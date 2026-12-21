@@ -110,6 +110,14 @@ p.instruction,p.feedback{margin:10px auto}
 .welcome #msg{color:#a33e1c;margin-top:10px}
 #profile{max-width:9em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .welcome select{font:inherit;background:white;border:2px solid #e7bb78;border-radius:14px;padding:9px;margin-bottom:12px;max-width:100%}
+
+.modelButtons{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:10px auto 14px}
+.modelButtons button{margin:0;padding:9px 14px;font-size:clamp(15px,4vw,19px)}
+#voice .myClip{font-size:16px;margin:8px 0 4px;color:#785739}
+#voice audio{width:min(100%,380px);display:block;margin:8px auto 14px}
+.nameCheck{display:flex;align-items:center;justify-content:center;gap:6px;margin:0 auto 10px;font-size:14px}
+.nameCheck button{padding:6px 13px;font-size:14px;flex-shrink:0}
+#betaMessage,#nameState{font-size:15px;color:#734019}
 </style>
 <body><main id="world">
 <header><div id="logo"><span>🦊</span><div>拼读奇遇岛<small>UFLI · 自然拼读</small></div></div>
@@ -866,6 +874,30 @@ function correction(){
  return '<div class="study">跟着分音再试一次<p>'+words.map(t=>t+' '+phones(t)).join('<br>')+'</p>'+(sentence?'先慢读每个词，再把它们连成一句。':mode==='heart'?w.tip:rule())+(vowel?'<p>/'+vowel+'/　'+tips[vowel]+'</p>':'')+'</div>'
 }
 </script><script>// The guest key is unchanged so existing progress can be claimed once.
+const canonicalName=name=>name.trim().normalize('NFKC').toLowerCase()
+const validName=name=>/^[\p{L}\p{N}_-]{1,12}$/u.test(name)
+const userHash=async name=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('island:'+name))),n=>n.toString(16).padStart(2,'0')).join('')
+function localName(name){
+ const prefix=profiles.path('')
+ return Object.keys(localStorage).filter(k=>k.startsWith(prefix)).map(k=>k.slice(prefix.length)).find(k=>canonicalName(k)===canonicalName(name))
+}
+async function checkName(){
+ const field=$('username'),out=$('nameState'),id=field.value.trim().normalize('NFC')
+ if(!validName(id)||!validName(canonicalName(id))){out.textContent='请用 1–12 个汉字、字母、数字、横线或下划线。';return}
+ const cloud=progressURL&&$('destination')?.value!=='local'
+ out.textContent='正在查重…'
+ try{
+  let used
+  if(cloud){
+   used=(await cloudSave.request({action:'available',user:await userHash(canonicalName(id))})).reserved
+   if(!used&&id!==canonicalName(id))used=(await cloudSave.request({action:'available',user:await userHash(id)})).exists
+  }else used=!!localName(id)
+  if(field.value.trim().normalize('NFC')===id)out.textContent=(cloud?'云端':'本机')+(used?'已有同名账户，请登录或换个昵称。':'可用，可继续新建。')
+ }catch{out.textContent='暂时无法查重，请稍后重试。'}
+}
+function nameCheckUI(){
+ return '<div class="nameCheck">'+btn('检查用户名','checkName()')+'<span id="nameState" role="status"></span></div>'
+}
 const fresh=()=>({level:1,data:{},rate:.8})
 const profiles={
  mode:'guest',nickname:'',id:'',secret:null,salt:null,pending:Promise.resolve(),busy:false,
@@ -888,7 +920,7 @@ const profiles={
  },
  async enter(create,file){
    if(this.busy)return
-   const id=$('username').value.trim(),msg=$('msg')
+   let id=$('username').value.trim(),msg=$('msg')
    if(!/^[\p{L}\p{N}_-]{1,12}$/u.test(id)){msg.textContent='请输入 1 至 12 个汉字、字母、数字、横线或下划线。';return}
    let pin=$('pin').value
    const claim=create&&$('claim')?.checked
@@ -897,8 +929,9 @@ const profiles={
    msg.textContent='正在打开进度…'
    try{
      await this.pending
+     if(!file&&!create&&!localStorage.getItem(this.path(id)))id=localName(id)||id
      const saved=localStorage.getItem(this.path(id))
-     if((create||file)&&saved){msg.textContent='本机已有此账户，请直接登录。';return}
+     if((create||file)&&(saved||localName(id))){msg.textContent='本机已有此账户，请直接登录。';return}
      if(!crypto.subtle){msg.textContent='请使用支持本地加密的浏览器打开游戏。';return}
      let next,secret,salt
      if(create){
@@ -978,20 +1011,30 @@ const cloudSave={
   try{
    const bytes=x=>new TextEncoder().encode(x)
    const hex=b=>Array.from(new Uint8Array(b),n=>n.toString(16).padStart(2,'0')).join('')
-   const user=hex(await crypto.subtle.digest('SHA-256',bytes('island:'+id)))
+   const normalized=canonicalName(id)
+   if(!validName(normalized))throw Error('请换一个昵称。')
    const key=await crypto.subtle.importKey('raw',bytes(pin),'PBKDF2',false,['deriveBits'])
-   const proof=hex(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',iterations:600000,salt:bytes(user)},key,256))
+
    const migrate=create&&profiles.mode==='local'
    const carry=create&&(migrate||$('claim')?.checked)
    if(migrate)await profiles.pending
-   const {session,rev,value}=await this.request({user,proof,action:create?'register':'login',value:carry?JSON.parse(publicProgress()):undefined})
+   let user
+   const enterName=async name=>{
+    user=await userHash(name)
+    const proof=hex(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',iterations:600000,salt:bytes(user)},key,256))
+    return this.request({name:create||id!==normalized?id:undefined,user,proof,action:create?'register':'login',value:carry?JSON.parse(publicProgress()):undefined})
+   }
+   let response
+   try{response=await enterName(create?normalized:id)}
+   catch(e){if(create||e.status!==401||normalized===id)throw e;response=await enterName(normalized)}
+   const {session,rev,value}=response
    for(const [k,v] of Object.entries(value.data))v.hwords=(v.special||[]).map(i=>heartList[k][i]?.en).filter(Boolean)
    const next=cleanProfile(value)
    if(!msg.isConnected||!box.open)return
    pro=false;releaseMic()
    if(!carry)db=next
    Object.assign(profiles,{id,mode:'cloud',secret:null,salt:null})
-   Object.assign(this,{session,rev,last:publicProgress(),message:'已同步'})
+   Object.assign(this,{session,user,beta:'',rev,last:publicProgress(),message:'已同步'})
    $('pin').value=''
    profiles.busy=false;closeBox()
    if(migrate)show('☁️ 进度已保存到云端','<p>'+id+' · 第 '+n+' 关</p><p>换设备时，勾选保存学习进度，选择 GitHub 云端，用刚才的昵称和 PIN 登录继续。</p><p class="note">本机原存档已保留，之后的进度只更新到云端。</p>'+btn('继续学习','closeBox()','primary'))
@@ -1078,7 +1121,8 @@ function migrateProfile(){
  if(!progressURL||profiles.mode!=='local'||profiles.busy)return
  show('☁️ 把本机进度保存到云端',`<div class="welcome">
  <p>第 ${n} 关 · 已通关 ${Object.values(db.data).filter(v=>v.win).length} 关</p>
- <input id="username" aria-label="云端昵称" maxlength="12" autocomplete="off" placeholder="云端昵称">
+ <input id="username" oninput="const o=document.getElementById('nameState');if(o)o.textContent=''" aria-label="云端昵称" maxlength="12" autocomplete="off" placeholder="云端昵称">
+ ${nameCheckUI()}
  <p><input id="pin" aria-label="云端 PIN" type="password" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="设置 6 位 PIN，可沿用原 PIN"></p>
  <p class="note">请家长确认。匿名学习进度和奖励会公开保存在 GitHub，包括历史记录。昵称、PIN、录音和错音词表不会写入。请勿使用真名。</p>
  <p class="note">原本机存档会保留。已有同名云存档时不会覆盖。</p>
@@ -1091,12 +1135,13 @@ function accounts(){
  if(profiles.id)return show('我的账户','<h3>'+profiles.id+'</h3><p>第 '+n+' 关 · 已通关 '+Object.values(db.data).filter(v=>v.win).length+' 关</p><p>'+storageLabel()+'</p>'+
  (profiles.mode==='cloud'?'<p id="syncStatus" role="status">'+cloudSave.message+'</p>'+btn('立即同步','cloudSave.flush()','primary'):(progressURL?btn('☁️ 将本机进度保存到云端','migrateProfile()','primary'):'')+btn('导出加密进度','backup()'))+btn('退出并切换账户','logout()'))
  show('🦊 欢迎来到拼读奇遇岛',`<div class="welcome">
- <input id="username" aria-label="用户名" maxlength="12" placeholder="取个昵称（不要用真名）" autocomplete="off">
+ <input id="username" oninput="const o=document.getElementById('nameState');if(o)o.textContent=''" aria-label="用户名" maxlength="12" placeholder="取个昵称（不要用真名）" autocomplete="off">
  <label><input id="persist" type="checkbox" onchange="toggleSave()"> 保存学习进度${progressURL?'':'到本机'}</label>
  <div id="playNow">${btn('开始试玩','beginAccount(false)','primary')}<p class="note">不保存进度，刷新后本次学习记录会消失。</p></div>
  <div id="saveOptions" hidden>
  <div id="availability" class="note" role="status"></div>
- ${progressURL?'<select id="destination" aria-label="保存位置" onchange="document.getElementById(&quot;cloudNotice&quot;).hidden=this.selectedIndex===1"><option value="cloud">GitHub 云端 · 换设备可继续</option><option value="local">仅保存在本机</option></select>':''}
+ ${progressURL?'<select id="destination" aria-label="保存位置" onchange="document.getElementById(&quot;cloudNotice&quot;).hidden=this.selectedIndex===1;document.getElementById(&quot;nameState&quot;).textContent=&quot;&quot;"><option value="cloud">GitHub 云端 · 换设备可继续</option><option value="local">仅保存在本机</option></select>':''}
+ ${nameCheckUI()}
  <input aria-label="PIN" id="pin" type="password" maxlength="6" inputmode="numeric" autocomplete="off" placeholder="自选或输入 6 位数字 PIN">
  ${progressURL?'<p class="note" id="cloudNotice">请家长确认。匿名进度会公开保存在 GitHub，历史版本也会保留。昵称、PIN 和录音不会写入存档。</p>':''}
  <p class="note">请记好昵称和 PIN，勿使用银行卡密码。</p>
@@ -1115,7 +1160,7 @@ async function logout(){
    let synced=await cloudSave.flush()
    if(synced&&cloudSave.last!==publicProgress())synced=await cloudSave.flush()
    if(!synced&&!confirm('进度尚未同步，仍要退出并放弃未保存的进度吗？'))return
-   clearTimeout(cloudSave.timer);cloudSave.timer=null;cloudSave.session=''
+   clearTimeout(cloudSave.timer);cloudSave.timer=null;cloudSave.session='';cloudSave.beta='';cloudSave.user=''
   }
   pro=false;releaseMic();Object.assign(profiles,{id:'',nickname:'',secret:null,salt:null,mode:'guest'})
   $('profile').title=''
@@ -1190,10 +1235,33 @@ async function checkISE(){
  draw()
 }
 if(/^https?:$/.test(location.protocol))checkISE()
+function speechHeaders(){
+ return {Authorization:'Bearer '+cloudSave.session,'X-User':cloudSave.user,'X-Beta':cloudSave.beta||''}
+}
+async function activateBeta(){
+ const pin=$('betaPin'),msg=$('betaMessage'),session=cloudSave.session
+ if(!pin||profiles.mode!=='cloud')return
+ if(!/^\d{10}$/.test(pin.value)){msg.textContent='请输入管理员发给你的 10 位公测码。';return}
+ msg.textContent='正在验证…'
+ try{
+  const r=await fetch(speechHost+'/api/beta',{method:'POST',headers:{...speechHeaders(),'Content-Type':'text/plain'},body:pin.value,signal:AbortSignal.timeout(10000),credentials:'omit'})
+  if(!msg.isConnected||session!==cloudSave.session)return
+  if(!r.ok){msg.textContent=r.status===429?'请稍等一分钟再试。':r.status===401?'请重新登录云账户。':'公测码不匹配或已失效。';return}
+  const data=await r.json()
+  if(session!==cloudSave.session||!msg.isConnected)return
+  cloudSave.beta=data.token
+  pin.value=''
+  settings()
+ }catch{msg.textContent='暂时无法验证，请检查网络。'}
+}
 function cloudOption(){
  let message
- if(readyISE){
-  message='<p class="note">请家长确认。每次录音和本题英文将'+(speechHost?'通过 Cloudflare 转发':'通过本机服务发送')+'至科大讯飞，可能消耗付费额度。游戏不会保存录音或把录音写入云存档。刷新页面或切换账户需重新开启。</p><label><input id="iseConsent" type="checkbox" '+(pro?'checked':'')+' onchange="pro=this.checked;settings()"> 我是家长，同意本次使用云评测</label>'
+ if(speechHost&&profiles.mode!=='cloud'){
+  message='<p class="note">讯飞仅限内部公测。请先登录云账户，再输入管理员为该用户名发放的公测码。普通跟读仍可使用浏览器。</p>'+btn('我的账户','accounts()')
+ }else if(speechHost&&readyISE&&!cloudSave.beta){
+  message='<p class="note">云账户 · '+profiles.id+'　请输入管理员发放的专属公测码。与登录 PIN 分开。</p><input type="password" id="betaPin" maxlength="10" autocomplete="off" inputmode="numeric" aria-label="公测码" placeholder="10 位公测码">'+btn('验证公测码','activateBeta()','primary')+'<div id="betaMessage" role="status"></div>'
+ }else if(readyISE){
+  message=(speechHost?'<p>✓ 已验证公测资格 · '+profiles.id+'</p>':'')+'<p class="note">请家长确认。每次录音和本题英文将'+(speechHost?'通过 Cloudflare 转发':'通过本机服务发送')+'至科大讯飞，可能消耗付费额度。游戏不会保存录音或把录音写入云存档。刷新页面或切换账户需重新开启。</p><label><input id="iseConsent" type="checkbox" '+(pro?'checked':'')+' onchange="pro=this.checked;settings()"> 我是家长，同意本次使用云评测</label>'
  }else if(location.protocol==='file:'){
   message='<p class="note">当前为文件版。请打开在线游戏，或配置密钥后运行「启动口语版.command」。</p>'
  }else{
@@ -1291,7 +1359,7 @@ async function cloudScore(blob,id,drill,signal){
  try{
   const pcm=await pcm16(blob)
   if(id!==round||!pro)return
-  const r=await fetch(speechHost+'/api/score',{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',headers:{'Content-Type':'application/octet-stream','X-Reading':target.replace(/[^a-zA-Z ]/g,'').trim().replace(/ +/g,' ')},body:pcm,signal})
+  const r=await fetch(speechHost+'/api/score',{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',headers:{...(speechHost?speechHeaders():{}),'Content-Type':'application/octet-stream','X-Reading':target.replace(/[^a-zA-Z ]/g,'').trim().replace(/ +/g,' ')},body:pcm,signal})
   const result=await r.json()
   if(id!==round)return
   if(!r.ok)throw Error(result.error)
@@ -1299,7 +1367,8 @@ async function cloudScore(blob,id,drill,signal){
   resultView(result,drill)
  }catch(e){
   if(id!==round)return
-  const reason={'ise-11201':'讯飞可用额度已用完。','ise-11200':'请为此应用开通语音评测（流式版）。','ise-10313':'请核对 APPID 和 APIKey 是否来自同一应用。',network:'请检查网络、系统时间和讯飞凭据。',invalid:'录音太短或格式不支持。',unclear:'没有听清，请靠近麦克风再读一次。',busy:'评测较多，请稍等再试。',config:'评测服务未配置。',timeout:'评测超时。'}[e.message]||'暂时无法取得评测结果。'
+  if(['login','beta'].includes(e.message)){cloudSave.beta='';pro=false}
+  const reason={login:'请重新登录云账户。',beta:'公测授权失效，请在设置中重新验证。','ise-11201':'讯飞可用额度已用完。','ise-11200':'请为此应用开通语音评测（流式版）。','ise-10313':'请核对 APPID 和 APIKey 是否来自同一应用。',network:'请检查网络、系统时间和讯飞凭据。',invalid:'录音太短或格式不支持。',unclear:'没有听清，请靠近麦克风再读一次。',busy:'评测较多，请稍等再试。',config:'评测服务未配置。',timeout:'评测超时。'}[e.message]||'暂时无法取得评测结果。'
   $('status').textContent=reason+(/^ise-\d+$/.test(e.message)?' 服务代码 '+e.message:'')+' 本次不计分，不扣血。'
   if(!drill&&q.mode!=='coach')$('status').insertAdjacentHTML('beforeend','<br>'+btn('关闭讯飞，重新录音','pro=false;record()')+btn('打字作答','typed()'))
  }
@@ -1389,14 +1458,22 @@ function startListening(track,id){
   try{asr.stop()}catch{abort()}
  }}
 }
+function replayModel(slow=false){
+ const mine=$('voice')?.querySelector('audio')
+ if(mine)mine.pause()
+ say(q.target,slow?Math.max(.5,db.rate*.72):db.rate)
+}
+function modelButtons(){
+ return '<div class="modelButtons">'+btn('🔊 听原音','replayModel()','tone')+btn('🐢 慢速听','replayModel(true)')+'</div>'
+}
 async function reviewSpeech(listener,id,url){
  const voice=$('voice')
- voice.innerHTML='<p>我的录音</p><audio controls src="'+url+'"></audio><div id="status" aria-live="polite">正在识别英语…</div>'+btn('重新录音','record()')+btn('打字作答','typed()')
+ voice.innerHTML=modelButtons()+'<p class="myClip">我的录音</p><audio onplay="stopPhoneme();window.speechSynthesis?.cancel()" controls src="'+url+'"></audio><div id="status" aria-live="polite">正在识别英语…</div>'+btn('重新录音','record()')+btn('打字作答','typed()')
  const text=listener?await listener.result:null
  if(round!==id||!voice.isConnected||!$('status'))return
  const status=$('status')
  if(!text){
-  status.textContent=browserEnabled()?'浏览器没有识别到英语。请重录、打字或让家长评分。':'请家长回听后评分。'
+  status.textContent=browserEnabled()?'没听清，听听原音，再试一次吧。':'请家长回听后评分。'
   status.insertAdjacentHTML('beforeend','<br>'+btn('家长评分','manual()'))
   return
  }
@@ -1407,7 +1484,7 @@ async function reviewSpeech(listener,id,url){
  detail.textContent=score===null?'未能匹配完整读音，可以重录。':'读音匹配度 '+score+'/100 · 超过 90 分通过（按识别文字估算）'
  status.append(document.createElement('br'),detail)
  const label=q.mode==='fight'?'出招':ok?(q.mode==='daily'?'领取金币':'领取红心'):'看看读法'
- status.insertAdjacentHTML('beforeend','<p>'+btn(label,'answer('+ok+')','primary')+'</p>'+btn('🔊 听示范','say(q.target)','tone'))
+ status.insertAdjacentHTML('beforeend','<p>'+btn(label,'answer('+ok+')','primary')+'</p>')
 }
 </script><script>// Lesson, setting, two spelling targets. @ and # stand for these words.
 // Listen, echo, name, double dictation, translation, transfer sentence, translation.
@@ -2784,10 +2861,10 @@ function settings(){
  ${browserSettings()}
  <p class="note">原创非官方练习 · 参考 UFLI Foundations 课程顺序</p>`)
 }
-function say(t){
+function say(t,rate=db.rate){
  stopPhoneme()
  if(!window.speechSynthesis)return alert('请使用支持英文朗读的浏览器。')
- speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=db.rate
+ speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=rate
  u.onerror=e=>{if(!['canceled','interrupted'].includes(e.error))alert('请检查系统是否安装英文语音。')}
  speechSynthesis.speak(u)
 }
@@ -2891,7 +2968,7 @@ async function record(drill=null){
  const clip=new Blob(parts,{type:rec.mimeType})
  url=URL.createObjectURL(clip)
  if(remote){
- $('voice').innerHTML='<p>本次跟读 · '+reading+'</p>'+btn('听示范','say("'+reading+'")')+'<audio controls src="'+url+'"></audio><div id="status" aria-live="polite"></div>'+btn('🎙 重录原题','record()')+(drill?btn('再练 '+drill,'record("'+drill+'")'):'')
+ $('voice').innerHTML='<p>本次跟读 · '+reading+'</p>'+(drill?btn('🔊 听原音','say("'+reading+'")','tone'):modelButtons())+'<audio onplay="stopPhoneme();window.speechSynthesis?.cancel()" controls src="'+url+'"></audio><div id="status" aria-live="polite"></div>'+btn('🎙 重录原题','record()')+(drill?btn('再练 '+drill,'record("'+drill+'")'):'')
  cloudScore(clip,id,drill,controller.signal)
  return
  }
@@ -2957,7 +3034,7 @@ function answer(ok,quality=0,afterExchange=false){
  home()
  if(q.first)return firstReview(ok,title,info,actions,top)
  if(ok&&['learn','heart'].includes(mode))actions=nextStudy()+btn('回到本课','soundLesson()')
- if(['learn','heart'].includes(mode))return studyPanel(mode==='heart'?3:2,title,'<p>'+info+'</p><p>'+target+' · '+w.cn+'</p>'+(!ok?correction():'')+btn('🔊 听示范','say(q.target)')+actions)
+ if(['learn','heart'].includes(mode))return studyPanel(mode==='heart'?3:2,title,'<p>'+info+'</p><p>'+target+' · '+w.cn+'</p>'+modelButtons()+(!ok?correction():'')+actions)
 }
 home()
 accounts()
