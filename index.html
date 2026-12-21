@@ -53,7 +53,7 @@ p.instruction,p.feedback{margin:10px auto}
 .rare .dragon:after{filter:hue-rotate(85deg)}
 @keyframes ready{from{transform:rotate(-2deg)}to{transform:rotate(2deg) translateY(-3px)}}
 .rush .actor{animation:charge .86s ease-in-out both}
-@keyframes charge{0%,100%{transform:none}15%{transform:rotate(calc(-1 * var(--tilt)))}45%,51%{transform:translateX(var(--move)) translateY(-10px) rotate(var(--tilt))}78%{transform:translateY(-3px)}}
+@keyframes charge{0%,100%{transform:none}15%{transform:rotate(calc(-1 * var(--tilt)))}45%,51%{transform:translateX(var(--move)) translateY(var(--jump,-10px)) rotate(var(--tilt))}78%{transform:translateY(-3px)}}
 .spark,.hit{position:absolute;font:bold 44px Arial;left:50%;bottom:24%;color:#ff9216;opacity:0;transform:translateX(-50%);-webkit-text-stroke:3px white;paint-order:stroke fill}
 .spark{font-size:80px}
 .rush .spark{animation:flash .32s .32s ease-in-out}
@@ -64,7 +64,7 @@ p.instruction,p.feedback{margin:10px auto}
 .hit.left{left:23%}.hit.right{left:77%}
 @keyframes showHit{0%{opacity:1;bottom:25%}60%{opacity:1;bottom:56%}100%{opacity:0;bottom:65%}}
 @media(max-width:500px){.firstTabs{gap:2px;padding:3px}.firstTabs button{font-size:12px;padding:9px 0}.duel div{font-size:13px}.firstTabs+figure{width:68%}}
-@media(prefers-reduced-motion:reduce){.duel .actor,.duel .actor:after,.duel .spark{animation:none}}
+
 @media(max-width:500px){.arena.duel{height:clamp(180px,58vw,235px)}.actor{width:min(40%,19svh)}}
 .strikeGroup .tile[aria-pressed=true]{background:#097d70;color:white;box-shadow:0 4px #09564e,0 0 0 2px #0f9386}
 .strikeGroup .fire{min-width:132px}
@@ -118,6 +118,25 @@ p.instruction,p.feedback{margin:10px auto}
 .nameCheck{display:flex;align-items:center;justify-content:center;gap:6px;margin:0 auto 10px;font-size:14px}
 .nameCheck button{padding:6px 13px;font-size:14px;flex-shrink:0}
 #nameState{font-size:15px;color:#734019}
+
+.duel .hit{width:max-content;white-space:nowrap;word-break:keep-all;overflow-wrap:normal;line-height:1.15;font-size:clamp(27px,13cqw,44px);font-variant-numeric:tabular-nums;pointer-events:none}
+.duel .dragon[data-motion=leap]{--jump:-17px;--tilt:-10deg}
+.duel .dragon[data-motion=pounce]{--jump:-6px;--tilt:-13deg}
+.duel .dragon[data-motion=float]{--jump:-23px;--tilt:-6deg}
+ .duel:not(.rush) .dragon[data-motion=float]{animation:soar 1.4s ease-in-out infinite alternate}
+ .duel:not(.rush) .dragon[data-motion=pounce]{animation:crouch .92s ease-in-out infinite alternate}
+ .duel.rare:not(.rush) .dragon{animation-duration:.86s}
+@keyframes soar{from{transform:translateY(-2px) rotate(-3deg)}to{transform:translateY(-13px) rotate(3deg)}}
+@keyframes crouch{from{transform:rotate(-3deg) translateY(-3px)}to{transform:rotate(2deg) scaleY(.94)}}
+
+.duel.gentle:not(.rush) .actor[data-motion],.duel.gentle .actor{animation:softReady 2s ease-in-out alternate infinite}
+.duel.gentle.rush .actor{animation:none}
+.duel.gentle.rush .spark{animation:softImpact .35s ease-out}
+.duel.gentle.land .dragon:after,.duel.gentle.miss .fox:after{animation:softImpact .35s ease-out}
+.duel.gentle .hit{animation:softHit 1.45s ease-out}
+@keyframes softReady{from{opacity:.88}to{opacity:1}}
+@keyframes softImpact{0%,100%{opacity:.48}50%{opacity:1;filter:brightness(1.22)}}
+@keyframes softHit{0%,75%{opacity:1}100%{opacity:0}}
 </style>
 <body><main id="world">
 <header><div id="logo"><span>🦊</span><div>拼读奇遇岛<small>UFLI · 自然拼读</small></div></div>
@@ -1022,7 +1041,7 @@ const cloudSave={
    const enterName=async name=>{
     user=await userHash(name)
     const proof=hex(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',iterations:600000,salt:bytes(user)},key,256))
-    return this.request({name:create||id!==normalized?id:undefined,user,proof,action:create?'register':'login',value:carry?JSON.parse(publicProgress()):undefined})
+    return this.request({name:id,user,proof,action:create?'register':'login',value:carry?JSON.parse(publicProgress()):undefined})
    }
    let response
    try{response=await enterName(create?normalized:id)}
@@ -1034,7 +1053,7 @@ const cloudSave={
    pro=false;releaseMic()
    if(!carry)db=next
    Object.assign(profiles,{id,mode:'cloud',secret:null,salt:null})
-   Object.assign(this,{session,user,rev,last:publicProgress(),message:'已同步'})
+   Object.assign(this,{admin:response.admin===true,session,user,rev,last:publicProgress(),message:'已同步'})
    $('pin').value=''
    profiles.busy=false;closeBox()
    if(migrate)show('☁️ 进度已保存到云端','<p>'+id+' · 第 '+n+' 关</p><p>换设备时，勾选保存学习进度，选择 GitHub 云端，用刚才的昵称和 PIN 登录继续。</p><p class="note">本机原存档已保留，之后的进度只更新到云端。</p>'+btn('继续学习','closeBox()','primary'))
@@ -1133,7 +1152,7 @@ function migrateProfile(){
 }
 function accounts(){
  if(profiles.id)return show('我的账户','<h3>'+profiles.id+'</h3><p>第 '+n+' 关 · 已通关 '+Object.values(db.data).filter(v=>v.win).length+' 关</p><p>'+storageLabel()+'</p>'+
- (profiles.mode==='cloud'?'<p id="syncStatus" role="status">'+cloudSave.message+'</p>'+btn('立即同步','cloudSave.flush()','primary'):(progressURL?btn('☁️ 将本机进度保存到云端','migrateProfile()','primary'):'')+btn('导出加密进度','backup()'))+btn('退出并切换账户','logout()'))
+ (profiles.mode==='cloud'?'<p id="syncStatus" role="status">'+cloudSave.message+'</p>'+btn('立即同步','cloudSave.flush()','primary')+(cloudSave.admin?'<p><a href="./admin.html" target="_blank" rel="noopener">打开管理员后台 ↗</a></p>':''):(progressURL?btn('☁️ 将本机进度保存到云端','migrateProfile()','primary'):'')+btn('导出加密进度','backup()'))+btn('退出并切换账户','logout()'))
  show('🦊 欢迎来到拼读奇遇岛',`<div class="welcome">
  <input id="username" oninput="const o=document.getElementById('nameState');if(o)o.textContent=''" aria-label="用户名" maxlength="12" placeholder="取个昵称（不要用真名）" autocomplete="off">
  <label><input id="persist" type="checkbox" onchange="toggleSave()"> 保存学习进度${progressURL?'':'到本机'}</label>
@@ -1143,7 +1162,7 @@ function accounts(){
  ${progressURL?'<select id="destination" aria-label="保存位置" onchange="document.getElementById(&quot;cloudNotice&quot;).hidden=this.selectedIndex===1;document.getElementById(&quot;nameState&quot;).textContent=&quot;&quot;"><option value="cloud">GitHub 云端 · 换设备可继续</option><option value="local">仅保存在本机</option></select>':''}
  ${nameCheckUI()}
  <input aria-label="PIN" id="pin" type="password" maxlength="6" inputmode="numeric" autocomplete="off" placeholder="自选或输入 6 位数字 PIN">
- ${progressURL?'<p class="note" id="cloudNotice">请家长确认。匿名进度会公开保存在 GitHub，历史版本也会保留。昵称、PIN 和录音不会写入存档。</p>':''}
+ ${progressURL?'<p class="note" id="cloudNotice">请家长确认。匿名进度会公开保存在 GitHub，历史版本也会保留。管理员可查看昵称和学习进度。公开存档不包含昵称、PIN 或录音。</p>':''}
  <p class="note">请记好昵称和 PIN，勿使用银行卡密码。</p>
  ${btn('新建并开始','beginAccount(true)','primary')}${btn('登录继续','beginAccount(false)')}
  <label class="note"><input id="claim" type="checkbox" checked> 新建时带上当前试玩进度</label>
@@ -2020,9 +2039,12 @@ function firstReset(){
  q.tiles=[]
  renderBlanks()
 }
+function gentleBattle(){
+ return matchMedia('(prefers-reduced-motion: reduce)').matches&&localStorage.getItem('island-full-motion')!=='on'
+}
 function firstArena(hit=''){
  const {hp,enemy,h}=battle
- return '<div class="arena duel '+(h?'rare':'')+'"><div>小狐狸 '+hp+'<progress max="100" value="'+hp+'"></progress></div><div>'+(n===1?(h?'幻影龙':'小紫龙'):monster(n,h))+' '+enemy+'<progress max="'+(h?160:100)+'" value="'+enemy+'"></progress></div><span class="actor fox"></span><span class="actor dragon'+(n===1?'':' creature')+'" data-icon="'+beast(n,h)+'"></span><span class="spark">✴</span>'+hit+'</div>'
+ return '<div class="arena duel '+(h?'rare ':'')+(gentleBattle()?'gentle':'')+'"><div>小狐狸 '+hp+'<progress max="100" value="'+hp+'"></progress></div><div>'+monster(n,h)+' '+enemy+'<progress max="'+(h?160:100)+'" value="'+enemy+'"></progress></div><span class="actor fox"></span><span class="actor dragon'+(n===1&&!h?'':' creature')+'" data-motion="'+(['leap','float','pounce','pounce','pounce','float','pounce','leap','float','leap','leap','pounce','float','float','pounce','float'][beasts.indexOf(beast(n,h))])+'" data-icon="'+beast(n,h)+'"></span><span class="spark">✴</span>'+hit+'</div>'
 }
 let exchanging=false
 function exchange(ok,quality){
@@ -2034,7 +2056,7 @@ function exchange(ok,quality){
  box.scrollTop=0
  $('content').inert=true
  field.classList.add('rush',ok?'land':'miss')
- const delay=matchMedia('(prefers-reduced-motion: reduce)').matches?160:880
+ const delay=field.classList.contains('gentle')?360:880
  setTimeout(()=>{
   exchanging=false
   $('content').inert=false
@@ -2858,6 +2880,7 @@ function settings(refresh=true){
  ${btn('🔊 试听','say(learningWords()[0].en)')}
  <p class="note">首次录音申请麦克风，本页内复用，题间静音。退出账户或离开页面会释放。</p>
  ${mic?btn('释放麦克风','releaseMic();settings()'):''}
+ ${matchMedia('(prefers-reduced-motion: reduce)').matches?`<p><label><input type="checkbox" ${gentleBattle()?'':'checked'} onchange="localStorage.setItem('island-full-motion',this.checked?'on':'off')"> 开启完整对战动画</label><br><small>系统已开启减少动态效果，默认使用柔和提示。</small></p>`:''}
  <div id="cloudOption">${cloudOption()}</div>
  <p>第 1 关至第 128 关 · ${storageLabel()}</p>
  <div id="browserOption">${browserSettings()}</div>

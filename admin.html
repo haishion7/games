@@ -1,0 +1,193 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<title>拼读奇遇岛 · 管理后台</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#153f3c;background:#f2f6f2;font:16px/1.55 system-ui,"PingFang SC",sans-serif}
+main{width:min(940px,100%);margin:auto;padding:0 16px 50px}
+header,.row,nav,.person,.actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header{padding:22px 0 18px;justify-content:space-between}header b{font-size:20px;letter-spacing:.03em}a{color:#146660;text-decoration:none;font-weight:600}
+h1,h2,h3,p{margin:0}h1{font-size:25px}h2{font-size:20px}h3{font-size:18px;overflow-wrap:anywhere}
+input,select,button{font:inherit;color:inherit;border:1px solid #cbdcd5;border-radius:12px;background:white;padding:11px 13px;min-height:46px}
+button,select,label{cursor:pointer}button{font-weight:650}button:disabled{opacity:.55;cursor:wait}
+:focus-visible{outline:3px solid #f5b844;outline-offset:2px}
+.primary{background:#096b61;color:white;border-color:#096b61}
+form,article,dialog{background:white;border:1px solid #dbe6df;border-radius:20px;padding:20px;box-shadow:0 4px 12px #153f3c06}
+form{max-width:420px;margin:7vh auto 0;padding:28px}form input,form button{width:100%;display:block;margin:7px 0 16px}
+small,.hint,footer{font-size:14px;color:#567169}.hint{margin:7px 0 20px}
+#summary{background:#0c584f;border-radius:20px;color:white;padding:20px;display:grid;grid-template-columns:repeat(3,1fr);margin-bottom:16px}
+#summary div{text-align:center;font-size:14px}#summary div+div{border-left:1px solid #ffffff40}#summary strong{display:block;font-size:28px}
+.row{justify-content:space-between}#query{flex:1;min-width:120px}select{max-width:100%;padding:10px}
+#people{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(360px,100%),1fr));gap:14px}
+article{padding:17px}.avatar{height:43px;width:43px;background:#ffe5b2;color:#815723;display:grid;place-items:center;border-radius:15px;font-weight:750;font-size:20px}
+.tag{color:#176757;background:#dff4ea;font-size:12px;padding:3px 8px;border-radius:8px}
+.person button{margin-left:auto;font-size:14px;min-height:40px}
+progress{display:block;width:100%;height:9px;accent-color:#0e8979;margin:8px 0 16px}
+.stats{margin:17px 0 0;font-size:14px;display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;border-top:1px solid #e4ece8;padding-top:10px}
+.actions label{display:flex;gap:7px;align-items:center;font-size:15px;padding:9px 0;font-weight:600}
+.actions input{width:21px;height:21px;min-height:0;accent-color:#047467;margin:0}
+.actions input:disabled{opacity:.55}#count{margin:13px 0;color:#567169;font-size:14px}
+#notice:not(:empty){position:sticky;z-index:4;top:8px;margin:10px 0;padding:11px 16px;border-radius:12px;background:#fff0ca;color:#6b4313;box-shadow:0 3px 15px #153f3c13}
+dialog{width:min(540px,94%);max-height:86svh;color:inherit;margin:auto}dialog::backdrop{background:#133c3bc2}dialog .row{position:sticky;top:-20px;background:white;padding:8px 0}
+.level{border-top:1px solid #e1ebe6;padding:12px 0}.level small{display:block;margin-top:4px}
+footer{margin-top:18px}#exit{padding:8px 11px} [hidden]{display:none!important}
+@media(max-width:440px){main{padding:0 12px 30px}header b{font-size:17px}form{padding:22px}#summary{padding:15px 5px}nav{gap:6px}nav button{padding:9px}nav select{width:100px}#query{width:0}article{padding:14px}}
+</style></head>
+<body><main>
+<header><b>🦊 拼读奇遇岛 · 管理后台</b><div class="row"><a href="./">返回游戏</a><button id="exit" hidden>退出</button></div></header>
+<div id="notice" role="status" aria-live="polite"></div>
+<form id="login">
+<h1>管理员登录</h1><p class="hint">请使用已开通管理权限的云账户。</p>
+<label>云用户名<input id="name" autocomplete="username" maxlength="12" required placeholder="输入游戏昵称"></label>
+<label>登录 PIN<input id="pin" type="password" inputmode="numeric" autocomplete="current-password" pattern="[0-9]{6}" maxlength="6" required placeholder="6 位数字"></label>
+<button class="primary" id="submit">进入后台</button><small>仅限管理员。请勿向他人索取或透露 PIN。</small>
+</form>
+<section hidden id="dashboard">
+<div id="summary"></div>
+<nav><input id="query" type="search" placeholder="搜索用户名" aria-label="搜索用户名"><select id="filter" aria-label="筛选账户"><option value="all">全部账户</option><option value="admin">管理员</option><option value="speech">已开通讯飞</option><option value="off">未开通讯飞</option></select><button id="reload">刷新</button></nav>
+<div id="count"></div><div id="people"></div>
+<footer>进度来自最近一次云同步。勾选或取消后立即保存。管理员可以查看全部云账户并管理权限，请谨慎授权。</footer>
+</section>
+<dialog id="details"><div class="row"><h2 id="detailTitle"></h2><button id="close">关闭</button></div><p class="hint" id="overview"></p><div id="levels"></div></dialog>
+</main>
+<script>
+'use strict'
+const api='https://phonics-island-progress.ids-du.workers.dev'
+const el=id=>document.getElementById(id)
+const norm=s=>s.trim().normalize('NFKC').toLowerCase()
+const bytes=s=>new TextEncoder().encode(s)
+const hex=b=>Array.from(new Uint8Array(b),v=>v.toString(16).padStart(2,'0')).join('')
+let users=[],session='',epoch=0,busy=false,timer
+function node(tag,text,cls){
+ const n=document.createElement(tag)
+ if(cls)n.className=cls
+ if(text!==undefined)n.textContent=text
+ return n
+}
+function tell(text){el('notice').textContent=text}
+function logout(){
+ epoch++;clearTimeout(timer);session='';users=[];busy=false
+ el('details').close()
+ for(const key of ['levels','people','summary','count','overview','detailTitle'])el(key).replaceChildren()
+ el('dashboard').hidden=el('exit').hidden=true
+ el('login').hidden=false;el('login').reset();el('submit').disabled=false;el('query').value='';el('filter').value='all';tell('')
+}
+async function request(path,body){
+ const headers=body?{'Content-Type':'application/json'}:{}
+ if(path==='/admin')headers.Authorization='Bearer '+session
+ const r=await fetch(api+path,{headers,method:body?'POST':'GET',body:body?JSON.stringify(body):undefined,credentials:'omit',cache:'no-store',signal:AbortSignal.timeout(20000)})
+ if(!r.ok)throw Object.assign(new Error(),{status:r.status})
+ return r.json()
+}
+function failed(e){
+ if(e.status===401||e.status===403){
+  const active=!!session
+  logout()
+  tell(e.status===403?'该账户没有管理权限。':active?'会话已过期，请重新登录。':'用户名或登录 PIN 不正确。')
+ }else tell(e.status===429?'操作过快，请稍后再试。':'连接中断，未能确认结果。请刷新后核对。')
+}
+async function login(){
+ const name=el('name').value.trim().normalize('NFC')
+ const pin=el('pin').value
+ el('pin').value=''
+ if(!/^[\p{L}\p{N}_-]{1,12}$/u.test(name)||!/^\d{6}$/.test(pin))throw {status:401}
+ const key=await crypto.subtle.importKey('raw',bytes(pin),'PBKDF2',false,['deriveBits'])
+ async function attempt(value){
+  const user=hex(await crypto.subtle.digest('SHA-256',bytes('island:'+value)))
+  const proof=hex(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',iterations:600000,salt:bytes(user)},key,256))
+  return request('/progress',{action:'login',name,user,proof})
+ }
+ try{return await attempt(name)}catch(e){if(e.status!==401||norm(name)===name)throw e;return attempt(norm(name))}
+}
+el('login').onsubmit=async e=>{
+ e.preventDefault()
+ const version=++epoch
+ el('submit').disabled=true;tell('正在验证管理权限…')
+ try{
+  const result=await login()
+  if(version!==epoch)return
+  if(!result.admin)throw {status:403}
+  session=result.session
+  await refresh()
+ }catch(e){if(epoch===version)failed(e)}
+ finally{el('submit').disabled=false}
+}
+async function refresh(){
+ if(busy||!session)return
+ const version=epoch
+ busy=true;tell('正在读取学习进度…')
+ try{
+  const data=await request('/admin')
+  if(version!==epoch)return
+  users=data.users.sort((a,b)=>Number(b.self)-Number(a.self)||a.name.localeCompare(b.name,'zh-CN'))
+  el('dashboard').hidden=el('exit').hidden=false;el('login').hidden=true
+  tell('');render()
+ }catch(e){if(epoch===version)failed(e)}
+ finally{if(epoch===version)busy=false}
+}
+function label(u){return u.name||'待登录 · '+u.id.slice(0,8)}
+function total(u,k){return u.levels.reduce((s,v)=>s+Number(v[k]||0),0)}
+function details(u){
+ el('detailTitle').textContent=label(u)
+ el('overview').textContent='当前第 '+u.level+' 关 · 已通关 '+total(u,'win')+' / 128 · 已收集 '+(total(u,'win')+total(u,'secret'))+' 张图鉴'
+ const list=el('levels');list.replaceChildren()
+ if(!u.levels.length)list.textContent='还没有同步关卡记录。'
+ for(const v of u.levels){
+  const line=node('div',undefined,'level')
+  line.append(node('b','第 '+v.n+' 关　'+(v.secret?'隐藏首领已击败':v.win?'已通关':'学习中')),node('small','单词 '+v.words+' · 特殊词 '+v.special+' · 探索完成 '+v.plays+' 次 · 金币 '+v.coins+(v.ear?' · 听辨已完成':'')))
+  list.append(line)
+ }
+ el('details').showModal()
+}
+async function change(u,field,box){
+ if(busy){box.checked=u[field];return}
+ const enabled=box.checked
+ if(field==='admin'&&!confirm((enabled?'授予':'撤销')+'「'+label(u)+'」的管理员权限？'+(enabled?'此账户将能查看所有云用户的进度并修改权限。':''))){box.checked=u[field];return}
+ const version=epoch
+ busy=true;box.disabled=true;tell('正在保存…')
+ try{
+  const r=await request('/admin',{target:u.id,field,enabled})
+  if(version!==epoch)return
+  u[field]=r.enabled;render()
+  tell(label(u)+' · '+(field==='admin'?'管理员权限':'讯飞评测')+(u[field]?'已开通':'已撤销'))
+ }catch(e){if(version===epoch){box.checked=u[field];box.disabled=false;failed(e)}}
+ finally{if(version===epoch)busy=false}
+}
+function render(){
+ const summary=el('summary');summary.replaceChildren()
+ for(const [text,num] of [['云账户',users.length],['管理员',users.filter(u=>u.admin).length],['已开通讯飞',users.filter(u=>u.speech).length]]){
+  const d=node('div',text);d.prepend(node('strong',num));summary.append(d)
+ }
+ const term=norm(el('query').value),filter=el('filter').value
+ const data=users.filter(u=>norm(label(u)).includes(term)&&(filter==='all'||(filter==='off'?!u.speech:u[filter])))
+ el('count').textContent='显示 '+data.length+' / '+users.length+' 个账户'
+ const root=el('people');root.replaceChildren()
+ if(!data.length)root.textContent='没有匹配的用户，试试其他昵称或筛选条件。'
+ for(const u of data){
+  const card=node('article'),head=node('div',undefined,'person')
+  const info=node('div');info.append(node('h3',label(u)),node('small',[(u.owner?'主管理员':u.admin?'管理员':'学员'),u.self?'本人':''].filter(Boolean).join(' · ')))
+  const open=node('button','查看进度');open.onclick=()=>details(u)
+  head.append(node('div',Array.from(label(u))[0].toUpperCase(),'avatar'),info,open)
+  const stats=node('div',undefined,'stats')
+  stats.append(node('span','当前第 '+u.level+' 关'),node('span','通关 '+total(u,'win')+'/128'),node('span','图鉴 '+(total(u,'win')+total(u,'secret'))+' 张'))
+  const bar=node('progress');bar.max=128;bar.value=total(u,'win');bar.setAttribute('aria-label','通关进度')
+  const actions=node('div',undefined,'actions')
+  for(const [field,text] of [['admin','管理员'],['speech','讯飞评测']]){
+   const option=node('label'),box=node('input')
+   box.type='checkbox';box.checked=u[field];box.disabled=field==='admin'&&(u.self||u.owner)
+   box.setAttribute('aria-label',label(u)+' '+text)
+   box.onchange=()=>change(u,field,box);option.append(box,text);actions.append(option)
+  }
+  card.append(head,stats,bar,actions);root.append(card)
+ }
+}
+el('query').oninput=el('filter').onchange=render
+el('reload').onclick=refresh;el('exit').onclick=logout;el('close').onclick=()=>el('details').close()
+function idle(){
+ clearTimeout(timer)
+ timer=setTimeout(()=>{if(session){logout();tell('长时间未操作，请重新登录。')}},15*60*1000)
+}
+for(const event of ['pointerdown','keydown','scroll'])document.addEventListener(event,idle,{passive:true})
+window.addEventListener('pagehide',logout)
+</script></body></html>
