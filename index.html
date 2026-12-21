@@ -117,7 +117,7 @@ p.instruction,p.feedback{margin:10px auto}
 #voice audio{width:min(100%,380px);display:block;margin:8px auto 14px}
 .nameCheck{display:flex;align-items:center;justify-content:center;gap:6px;margin:0 auto 10px;font-size:14px}
 .nameCheck button{padding:6px 13px;font-size:14px;flex-shrink:0}
-#betaMessage,#nameState{font-size:15px;color:#734019}
+#nameState{font-size:15px;color:#734019}
 </style>
 <body><main id="world">
 <header><div id="logo"><span>🦊</span><div>拼读奇遇岛<small>UFLI · 自然拼读</small></div></div>
@@ -1034,7 +1034,7 @@ const cloudSave={
    pro=false;releaseMic()
    if(!carry)db=next
    Object.assign(profiles,{id,mode:'cloud',secret:null,salt:null})
-   Object.assign(this,{session,user,beta:'',rev,last:publicProgress(),message:'已同步'})
+   Object.assign(this,{session,user,rev,last:publicProgress(),message:'已同步'})
    $('pin').value=''
    profiles.busy=false;closeBox()
    if(migrate)show('☁️ 进度已保存到云端','<p>'+id+' · 第 '+n+' 关</p><p>换设备时，勾选保存学习进度，选择 GitHub 云端，用刚才的昵称和 PIN 登录继续。</p><p class="note">本机原存档已保留，之后的进度只更新到云端。</p>'+btn('继续学习','closeBox()','primary'))
@@ -1160,7 +1160,7 @@ async function logout(){
    let synced=await cloudSave.flush()
    if(synced&&cloudSave.last!==publicProgress())synced=await cloudSave.flush()
    if(!synced&&!confirm('进度尚未同步，仍要退出并放弃未保存的进度吗？'))return
-   clearTimeout(cloudSave.timer);cloudSave.timer=null;cloudSave.session='';cloudSave.beta='';cloudSave.user=''
+   clearTimeout(cloudSave.timer);cloudSave.timer=null;cloudSave.session='';cloudSave.user=''
   }
   pro=false;releaseMic();Object.assign(profiles,{id:'',nickname:'',secret:null,salt:null,mode:'guest'})
   $('profile').title=''
@@ -1219,49 +1219,50 @@ async function backup(){
 }
 let pro=false,readyISE=false,iseState='loading'
 const speechHost=progressURL?new URL(progressURL).origin:''
+const permissionNotice='如需讯飞使用权限，请联系管理员（抖音：海泩）。'
+let iseCheck=0
+function speechHeaders(){
+ return {Authorization:'Bearer '+cloudSave.session,'X-User':cloudSave.user}
+}
 async function checkISE(){
  if(!/^https?:$/.test(location.protocol))return
+ const session=cloudSave.session,version=++iseCheck
+ if(speechHost&&profiles.mode!=='cloud')return
+ const draw=()=>{
+  if($('cloudOption'))$('cloudOption').innerHTML=cloudOption()
+  if($('browserOption'))$('browserOption').innerHTML=browserSettings()
+ }
  iseState='loading'
- const draw=()=>{if($('cloudOption'))$('cloudOption').innerHTML=cloudOption()}
+ readyISE=false
  draw()
  try{
-  const r=await fetch(speechHost+'/api/status',{cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(8000)})
-  if(!r.ok)throw Error()
+  const r=await fetch(speechHost+'/api/status',{headers:speechHost?speechHeaders():{},cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(8000)})
   const x=await r.json()
-  readyISE=x.ready===true&&x.provider==='xfyun-ise'
-  iseState=readyISE?'ready':'missing'
- }catch{iseState='offline';readyISE=false}
+  if(version!==iseCheck||session!==cloudSave.session)return
+  if(r.status===401)iseState='expired'
+  else if(!r.ok)iseState='offline'
+  else if(speechHost&&x.authorized!==true)iseState='denied'
+  else{
+   readyISE=x.ready===true&&x.provider==='xfyun-ise'
+   iseState=readyISE?'ready':'missing'
+  }
+ }catch{
+  if(version!==iseCheck||session!==cloudSave.session)return
+  iseState='offline'
+ }
  if(!readyISE)pro=false
  draw()
-}
-if(/^https?:$/.test(location.protocol))checkISE()
-function speechHeaders(){
- return {Authorization:'Bearer '+cloudSave.session,'X-User':cloudSave.user,'X-Beta':cloudSave.beta||''}
-}
-async function activateBeta(){
- const pin=$('betaPin'),msg=$('betaMessage'),session=cloudSave.session
- if(!pin||profiles.mode!=='cloud')return
- if(!/^\d{10}$/.test(pin.value)){msg.textContent='请输入管理员发给你的 10 位公测码。';return}
- msg.textContent='正在验证…'
- try{
-  const r=await fetch(speechHost+'/api/beta',{method:'POST',headers:{...speechHeaders(),'Content-Type':'text/plain'},body:pin.value,signal:AbortSignal.timeout(10000),credentials:'omit'})
-  if(!msg.isConnected||session!==cloudSave.session)return
-  if(!r.ok){msg.textContent=r.status===429?'请稍等一分钟再试。':r.status===401?'请重新登录云账户。':'公测码不匹配或已失效。';return}
-  const data=await r.json()
-  if(session!==cloudSave.session||!msg.isConnected)return
-  cloudSave.beta=data.token
-  pin.value=''
-  settings()
- }catch{msg.textContent='暂时无法验证，请检查网络。'}
 }
 function cloudOption(){
  let message
  if(speechHost&&profiles.mode!=='cloud'){
-  message='<p class="note">讯飞仅限内部公测。请先登录云账户，再输入管理员为该用户名发放的公测码。普通跟读仍可使用浏览器。</p>'+btn('我的账户','accounts()')
- }else if(speechHost&&readyISE&&!cloudSave.beta){
-  message='<p class="note">云账户 · '+profiles.id+'　请输入管理员发放的专属公测码。与登录 PIN 分开。</p><input type="password" id="betaPin" maxlength="10" autocomplete="off" inputmode="numeric" aria-label="公测码" placeholder="10 位公测码">'+btn('验证公测码','activateBeta()','primary')+'<div id="betaMessage" role="status"></div>'
+  message='<p class="note">请先登录云账户。'+permissionNotice+' 普通跟读仍可使用浏览器。</p>'+btn('我的账户','accounts()')
+ }else if(speechHost&&iseState==='denied'){
+  message='<p class="note">云账户「'+profiles.id+'」尚未开通讯飞评测。</p><p>'+permissionNotice+'</p><p class="note">只需提供云用户名，请勿提供登录 PIN。</p>'+btn('刷新权限','checkISE()')
+ }else if(speechHost&&iseState==='expired'){
+  message='<p>登录已过期，请重新登录云账户。</p>'+btn('我的账户','accounts()')
  }else if(readyISE){
-  message=(speechHost?'<p>✓ 已验证公测资格 · '+profiles.id+'</p>':'')+'<p class="note">请家长确认。每次录音和本题英文将'+(speechHost?'通过 Cloudflare 转发':'通过本机服务发送')+'至科大讯飞，可能消耗付费额度。游戏不会保存录音或把录音写入云存档。刷新页面或切换账户需重新开启。</p><label><input id="iseConsent" type="checkbox" '+(pro?'checked':'')+' onchange="pro=this.checked;settings()"> 我是家长，同意本次使用云评测</label>'
+  message=(speechHost?'<p>✓ 已开通讯飞评测 · '+profiles.id+'</p>':'')+'<p class="note">请家长确认。每次录音和本题英文将'+(speechHost?'通过 Cloudflare 转发':'通过本机服务发送')+'至科大讯飞，可能消耗付费额度。游戏不会保存录音或把录音写入云存档。刷新页面或切换账户需重新开启。</p><label><input id="iseConsent" type="checkbox" '+(pro?'checked':'')+' onchange="pro=this.checked;settings(false)"> 我是家长，同意本次使用云评测</label>'
  }else if(location.protocol==='file:'){
   message='<p class="note">当前为文件版。请打开在线游戏，或配置密钥后运行「启动口语版.command」。</p>'
  }else{
@@ -1367,8 +1368,8 @@ async function cloudScore(blob,id,drill,signal){
   resultView(result,drill)
  }catch(e){
   if(id!==round)return
-  if(['login','beta'].includes(e.message)){cloudSave.beta='';pro=false}
-  const reason={login:'请重新登录云账户。',beta:'公测授权失效，请在设置中重新验证。','ise-11201':'讯飞可用额度已用完。','ise-11200':'请为此应用开通语音评测（流式版）。','ise-10313':'请核对 APPID 和 APIKey 是否来自同一应用。',network:'请检查网络、系统时间和讯飞凭据。',invalid:'录音太短或格式不支持。',unclear:'没有听清，请靠近麦克风再读一次。',busy:'评测较多，请稍等再试。',config:'评测服务未配置。',timeout:'评测超时。'}[e.message]||'暂时无法取得评测结果。'
+  if(['login','permission'].includes(e.message)){readyISE=false;iseState=e.message==='login'?'expired':'denied';pro=false}
+  const reason={login:'请重新登录云账户。',permission:permissionNotice,'ise-11201':'讯飞可用额度已用完。','ise-11200':'请为此应用开通语音评测（流式版）。','ise-10313':'请核对 APPID 和 APIKey 是否来自同一应用。',network:'请检查网络、系统时间和讯飞凭据。',invalid:'录音太短或格式不支持。',unclear:'没有听清，请靠近麦克风再读一次。',busy:'评测较多，请稍等再试。',config:'评测服务未配置。',timeout:'评测超时。'}[e.message]||'暂时无法取得评测结果。'
   $('status').textContent=reason+(/^ise-\d+$/.test(e.message)?' 服务代码 '+e.message:'')+' 本次不计分，不扣血。'
   if(!drill&&q.mode!=='coach')$('status').insertAdjacentHTML('beforeend','<br>'+btn('关闭讯飞，重新录音','pro=false;record()')+btn('打字作答','typed()'))
  }
@@ -2851,14 +2852,15 @@ function closeBox(){
 box.oncancel=e=>{e.preventDefault();closeBox()}
 function show(title,body){stop();$('content').innerHTML='<h2>'+title+'</h2>'+body;if(!box.open)box.showModal();box.scrollTop=0}
 function btn(label,action,cls=''){return '<button class="'+cls+'" onclick="'+action.replaceAll('"','&quot;')+'">'+label+'</button>'}
-function settings(){
+function settings(refresh=true){
+ if(refresh)checkISE()
  show('声音与学习设置',`<label>示范语速 <input type="range" min=".5" max="1.1" step=".1" value="${db.rate}" oninput="db.rate=+this.value;save()"></label>
  ${btn('🔊 试听','say(learningWords()[0].en)')}
  <p class="note">首次录音申请麦克风，本页内复用，题间静音。退出账户或离开页面会释放。</p>
  ${mic?btn('释放麦克风','releaseMic();settings()'):''}
  <div id="cloudOption">${cloudOption()}</div>
  <p>第 1 关至第 128 关 · ${storageLabel()}</p>
- ${browserSettings()}
+ <div id="browserOption">${browserSettings()}</div>
  <p class="note">原创非官方练习 · 参考 UFLI Foundations 课程顺序</p>`)
 }
 function say(t,rate=db.rate){
