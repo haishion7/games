@@ -109,6 +109,7 @@ p.instruction,p.feedback{margin:10px auto}
 .welcome input[type=checkbox]{accent-color:#14855a;width:20px;height:20px;vertical-align:middle}
 .welcome #msg{color:#a33e1c;margin-top:10px}
 #profile{max-width:9em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.welcome select{font:inherit;background:white;border:2px solid #e7bb78;border-radius:14px;padding:9px;margin-bottom:12px;max-width:100%}
 </style>
 <body><main id="world">
 <header><div id="logo"><span>🦊</span><div>拼读奇遇岛<small>UFLI · 自然拼读</small></div></div>
@@ -919,7 +920,7 @@ const profiles={
      db=next;home()
      await this.pending
      if(claim)localStorage.removeItem(key)
-     closeBox()
+     profiles.busy=false;closeBox()
    }catch{msg.textContent='请检查账户名、PIN 和进度文件是否匹配。'}
    finally{this.busy=false}
  }
@@ -942,7 +943,7 @@ function cleanProfile(x){
  out.drills=Array.isArray(x.drills)?x.drills.filter(t=>t&&typeof t.word==='string'&&/^[a-z]{1,32}$/.test(t.word)&&typeof t.p==='string'&&Object.hasOwn(mouth,t.p)).slice(0,60):[]
  return out
 }
-const progressURL=''
+const progressURL='https://phonics-island-progress.ids-du.workers.dev/progress'
 function storageLabel(){
  return {guest:'本次试玩，不保存进度',local:'进度只保存在本机',cloud:'GitHub 云存档'}[profiles.mode]
 }
@@ -959,7 +960,7 @@ function publicProgress(){
 const cloudSave={
  async request(body){
   const res=await fetch(progressURL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),keepalive:true,signal:AbortSignal.timeout(20000)})
-  if(!res.ok)throw Error(({401:'昵称或 PIN 不正确，或登录已过期。',409:body.action==='save'?'其他设备已更新进度，请重新登录。':'昵称已使用，请登录或换一个昵称。',429:'操作太快，请稍等一分钟。',507:'云存档已满，请联系管理员。'})[res.status]||'云存档暂时不可用。')
+  if(!res.ok)throw Object.assign(Error(({401:'昵称或 PIN 不正确，或登录已过期。',409:body.action==='save'?'其他设备已更新进度，请重新登录。':'昵称已使用，请登录或换一个昵称。',429:'操作太快，请稍等一分钟。',507:'云存档已满，请联系管理员。'})[res.status]||'云存档暂时不可用。'),{status:res.status})
   return res.json()
  },
  status(message,badge){
@@ -980,21 +981,32 @@ const cloudSave={
    const user=hex(await crypto.subtle.digest('SHA-256',bytes('island:'+id)))
    const key=await crypto.subtle.importKey('raw',bytes(pin),'PBKDF2',false,['deriveBits'])
    const proof=hex(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',iterations:600000,salt:bytes(user)},key,256))
-   const {session,rev,value}=await this.request({user,proof,action:create?'register':'login'})
+   const migrate=create&&profiles.mode==='local'
+   const carry=create&&(migrate||$('claim')?.checked)
+   if(migrate)await profiles.pending
+   const {session,rev,value}=await this.request({user,proof,action:create?'register':'login',value:carry?JSON.parse(publicProgress()):undefined})
    for(const [k,v] of Object.entries(value.data))v.hwords=(v.special||[]).map(i=>heartList[k][i]?.en).filter(Boolean)
    const next=cleanProfile(value)
    if(!msg.isConnected||!box.open)return
    pro=false;releaseMic()
-   if(!create||!$('claim')?.checked)db=next
-   Object.assign(profiles,{id,mode:'cloud'})
-   Object.assign(this,{session,rev,last:create?'':publicProgress(),message:'已同步'})
-   closeBox()
-  }catch(e){msg.textContent=e instanceof TypeError?'连接失败，请检查网络后重试。':e.message}
+   if(!carry)db=next
+   Object.assign(profiles,{id,mode:'cloud',secret:null,salt:null})
+   Object.assign(this,{session,rev,last:publicProgress(),message:'已同步'})
+   $('pin').value=''
+   profiles.busy=false;closeBox()
+   if(migrate)show('☁️ 进度已保存到云端','<p>'+id+' · 第 '+n+' 关</p><p>换设备时，勾选保存学习进度，选择 GitHub 云端，用刚才的昵称和 PIN 登录继续。</p><p class="note">本机原存档已保留，之后的进度只更新到云端。</p>'+btn('继续学习','closeBox()','primary'))
+  }catch(e){
+   msg.textContent=e instanceof TypeError||e.name==='TimeoutError'?'云端连接失败，请检查网络后重试。本机账户可选择「仅保存在本机」登录。':e.message
+   if(!create&&e.status===401&&localStorage.getItem(profiles.path(id))){
+    msg.textContent='云端登录失败。本机有同名存档，可先登录本机，再从账户页转存到云端。'
+    msg.insertAdjacentHTML('beforeend',btn('用此 PIN 登录本机','profiles.enter(false)'))
+   }
+  }
   finally{profiles.busy=false}
  },
  queue(){
   const text=publicProgress()
-  if(text===this.last&&!this.running){clearTimeout(this.timer);this.status('已同步',' ✓');return}
+  if(text===this.last&&!this.running){clearTimeout(this.timer);this.timer=null;this.status('已同步',' ✓');return}
   this.status('等待同步',' …')
   if(!this.timer&&!this.running)this.timer=setTimeout(()=>this.flush(),6500)
  },
@@ -1020,28 +1032,77 @@ function beginAccount(create){
   profiles.nickname=$('username').value.trim().slice(0,12)
   closeBox();return
  }
- if(progressURL)return cloudSave.enter(create)
+ if(progressURL&&$('destination').value==='cloud')return cloudSave.enter(create)
  return profiles.enter(create)
+}
+async function checkCloud(){
+ const notice=$('availability'),destination=$('destination')
+ if(!progressURL||!notice)return
+ notice.textContent='正在检查云存档…'
+ try{
+  const res=await fetch(progressURL,{cache:'no-store',signal:AbortSignal.timeout(6000)})
+  const {ready}=await res.json()
+  if(!notice.isConnected)return
+  if(ready){
+   notice.textContent=''
+   return
+  }
+  notice.textContent='云存档等待管理员开通，暂时可使用本机存档。'
+ }catch{
+  notice.textContent='暂时连不上云端，请检查网络。仍可登录本机账户。'
+ }
+ if(!notice.isConnected)return
+ if(destination){
+  destination.value='local'
+  destination.options[0].disabled=true
+  $('cloudNotice').hidden=true
+ }else if($('migrateButton'))$('migrateButton').hidden=true
+ notice.insertAdjacentHTML('beforeend',btn('重试','retryCloud()'))
+}
+function retryCloud(){
+ if($('destination')){
+  $('destination').options[0].disabled=false
+  $('destination').value='cloud'
+  $('cloudNotice').hidden=false
+ }else if($('migrateButton'))$('migrateButton').hidden=false
+ checkCloud()
 }
 function toggleSave(){
  const on=$('persist').checked
  $('saveOptions').hidden=!on
  $('playNow').hidden=on
+ if(on&&progressURL)retryCloud()
  $('msg').textContent=''
+}
+function migrateProfile(){
+ if(!progressURL||profiles.mode!=='local'||profiles.busy)return
+ show('☁️ 把本机进度保存到云端',`<div class="welcome">
+ <p>第 ${n} 关 · 已通关 ${Object.values(db.data).filter(v=>v.win).length} 关</p>
+ <input id="username" aria-label="云端昵称" maxlength="12" autocomplete="off" placeholder="云端昵称">
+ <p><input id="pin" aria-label="云端 PIN" type="password" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="设置 6 位 PIN，可沿用原 PIN"></p>
+ <p class="note">请家长确认。匿名学习进度和奖励会公开保存在 GitHub，包括历史记录。昵称、PIN、录音和错音词表不会写入。请勿使用真名。</p>
+ <p class="note">原本机存档会保留。已有同名云存档时不会覆盖。</p>
+ <div id="availability" class="note" role="status"></div><div id="migrateButton">${btn('创建云账户并同步','cloudSave.enter(true)','primary')}</div>
+ <div id="msg" role="status"></div></div>`)
+ $('username').value=profiles.id
+ checkCloud()
 }
 function accounts(){
  if(profiles.id)return show('我的账户','<h3>'+profiles.id+'</h3><p>第 '+n+' 关 · 已通关 '+Object.values(db.data).filter(v=>v.win).length+' 关</p><p>'+storageLabel()+'</p>'+
- (profiles.mode==='cloud'?'<p id="syncStatus" role="status">'+cloudSave.message+'</p>'+btn('立即同步','cloudSave.flush()','primary'):btn('导出加密进度','backup()','primary'))+btn('退出并切换账户','logout()'))
+ (profiles.mode==='cloud'?'<p id="syncStatus" role="status">'+cloudSave.message+'</p>'+btn('立即同步','cloudSave.flush()','primary'):(progressURL?btn('☁️ 将本机进度保存到云端','migrateProfile()','primary'):'')+btn('导出加密进度','backup()'))+btn('退出并切换账户','logout()'))
  show('🦊 欢迎来到拼读奇遇岛',`<div class="welcome">
  <input id="username" aria-label="用户名" maxlength="12" placeholder="取个昵称（不要用真名）" autocomplete="off">
- <label><input id="persist" type="checkbox" onchange="toggleSave()"> 保存学习进度${progressURL?'到 GitHub 云端':'到本机'}</label>
+ <label><input id="persist" type="checkbox" onchange="toggleSave()"> 保存学习进度${progressURL?'':'到本机'}</label>
  <div id="playNow">${btn('开始试玩','beginAccount(false)','primary')}<p class="note">不保存进度，刷新后本次学习记录会消失。</p></div>
  <div id="saveOptions" hidden>
+ <div id="availability" class="note" role="status"></div>
+ ${progressURL?'<select id="destination" aria-label="保存位置" onchange="document.getElementById(&quot;cloudNotice&quot;).hidden=this.selectedIndex===1"><option value="cloud">GitHub 云端 · 换设备可继续</option><option value="local">仅保存在本机</option></select>':''}
  <input aria-label="PIN" id="pin" type="password" maxlength="6" inputmode="numeric" autocomplete="off" placeholder="自选或输入 6 位数字 PIN">
- <p class="note">${progressURL?'请家长确认。匿名进度会公开保存在 GitHub，历史版本也会保留。昵称、PIN 和录音不会写入存档。':'仅本浏览器保存，换设备前请导出备份。'}请记好昵称和 PIN，勿使用银行卡密码。</p>
+ ${progressURL?'<p class="note" id="cloudNotice">请家长确认。匿名进度会公开保存在 GitHub，历史版本也会保留。昵称、PIN 和录音不会写入存档。</p>':''}
+ <p class="note">请记好昵称和 PIN，勿使用银行卡密码。</p>
  ${btn('新建并开始','beginAccount(true)','primary')}${btn('登录继续','beginAccount(false)')}
  <label class="note"><input id="claim" type="checkbox" checked> 新建时带上当前试玩进度</label>
- <details><summary>本机账户和备份</summary>${progressURL?btn('登录本机账户','profiles.enter(false)'):''}${btn('导入加密进度','$("upload").click()')}<input hidden type="file" accept=".json" id="upload" onchange="if(this.files.length)profiles.enter(false,this.files[0]);this.value=''"></details>
+ <details><summary>本机备份</summary>${btn('导入加密进度','$("upload").click()')}<input hidden type="file" accept=".json" id="upload" onchange="if(this.files.length)profiles.enter(false,this.files[0]);this.value=''"></details>
  </div><div id="msg" role="status"></div></div>`)
  $('username').value=profiles.nickname
 }
@@ -1051,7 +1112,9 @@ async function logout(){
  try{
   await profiles.pending
   if(profiles.mode==='cloud'){
-   if(!await cloudSave.flush()&&!confirm('进度尚未同步，仍要退出并放弃未保存的进度吗？'))return
+   let synced=await cloudSave.flush()
+   if(synced&&cloudSave.last!==publicProgress())synced=await cloudSave.flush()
+   if(!synced&&!confirm('进度尚未同步，仍要退出并放弃未保存的进度吗？'))return
    clearTimeout(cloudSave.timer);cloudSave.timer=null;cloudSave.session=''
   }
   pro=false;releaseMic();Object.assign(profiles,{id:'',nickname:'',secret:null,salt:null,mode:'guest'})
@@ -2641,7 +2704,7 @@ function home(){
 }
 function stop(){stopPhoneme();round++;cleanup?.();cleanup=null;window.speechSynthesis?.cancel()}
 function closeBox(){
- if(exchanging||profiles.busy&&$('username')&&!profiles.id)return
+ if(exchanging||profiles.busy)return
  const interrupted=box.open&&q?.mode==='fight'&&battle?.trial&&battle.t>0&&battle.hp>0&&battle.enemy>0&&$('content').querySelector('.arena')
  if(interrupted&&!confirm('免费机会已经使用，退出后需要通过学习和探索再次挑战。确定退出吗？'))return
  stop();box.close();home()
@@ -2838,6 +2901,7 @@ home()
 accounts()
 document.addEventListener('visibilitychange',()=>{if(document.hidden)cloudSave.flush()})
 window.addEventListener('pagehide',()=>cloudSave.flush())
+window.addEventListener('online',()=>cloudSave.flush())
 </script><!-- Pronunciations adapted from CMUdict. Offline sounds synthesized using eSpeak NG.
 Copyright (C) 1993-2015 Carnegie Mellon University. All rights reserved.
 
