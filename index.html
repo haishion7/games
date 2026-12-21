@@ -1172,17 +1172,35 @@ async function backup(){
  'w':'先把嘴唇收圆向前，再迅速打开滑入下一个音。',
  'j':'舌面前部靠近上颚，迅速滑向后面的元音。'
 }
-let pro=false,readyISE=false
-if(/^https?:$/.test(location.protocol)&&!location.hostname.endsWith('.github.io')){
- fetch('/api/status').then(r=>r.json()).then(x=>{
+let pro=false,readyISE=false,iseState='loading'
+const speechHost=progressURL?new URL(progressURL).origin:''
+async function checkISE(){
+ if(!/^https?:$/.test(location.protocol))return
+ iseState='loading'
+ const draw=()=>{if($('cloudOption'))$('cloudOption').innerHTML=cloudOption()}
+ draw()
+ try{
+  const r=await fetch(speechHost+'/api/status',{cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(8000)})
+  if(!r.ok)throw Error()
+  const x=await r.json()
   readyISE=x.ready===true&&x.provider==='xfyun-ise'
-  if($('cloudOption'))$('cloudOption').innerHTML=cloudOption()
- }).catch(()=>{})
+  iseState=readyISE?'ready':'missing'
+ }catch{iseState='offline';readyISE=false}
+ if(!readyISE)pro=false
+ draw()
 }
+if(/^https?:$/.test(location.protocol))checkISE()
 function cloudOption(){
- return '<h3>科大讯飞 · 英语语音评测</h3>'+(readyISE?
- '<p class="note">请家长确认。开启后，每次录音和本题英文会发送至科大讯飞评测，可能产生费用。游戏不保存录音，只保存需练习的词和音。关闭页面或切换账户后需要重新开启。</p><label><input type="checkbox" '+(pro?'checked':'')+' onchange="pro=this.checked;settings()"> 我是家长，同意本次使用云评测</label>':
- '<p class="note">'+(location.protocol==='file:'?'当前为文件版。使用讯飞请配置密钥后运行「启动口语版.command」，打开本机游戏网址。':'本机尚未配置讯飞凭据。')+'</p>')+btn('我的错音本 · '+(db.drills||[]).length,'drillList()')
+ let message
+ if(readyISE){
+  message='<p class="note">请家长确认。每次录音和本题英文将'+(speechHost?'通过 Cloudflare 转发':'通过本机服务发送')+'至科大讯飞，可能消耗付费额度。游戏不会保存录音或把录音写入云存档。刷新页面或切换账户需重新开启。</p><label><input id="iseConsent" type="checkbox" '+(pro?'checked':'')+' onchange="pro=this.checked;settings()"> 我是家长，同意本次使用云评测</label>'
+ }else if(location.protocol==='file:'){
+  message='<p class="note">当前为文件版。请打开在线游戏，或配置密钥后运行「启动口语版.command」。</p>'
+ }else{
+  const reason=iseState==='loading'?'正在检查讯飞服务…':iseState==='offline'?'暂时无法连接评测服务。':speechHost?'管理员尚未配置讯飞评测。':'本机尚未配置讯飞凭据。'
+  message='<p class="note">'+reason+' 仍可使用浏览器练习。</p>'+(iseState==='loading'?'':btn('重新检查','checkISE()'))
+ }
+ return '<h3>科大讯飞 · 英语语音评测</h3>'+message+btn('我的错音本 · '+(db.drills||[]).length,'drillList()')
 }
 function drillList(){
  const rows=db.drills||[]
@@ -1211,7 +1229,8 @@ function remember(result){
  save()
 }
 async function pcm16(blob){
- const decoder=new OfflineAudioContext(1,1,16000)
+ const Decoder=window.OfflineAudioContext||window.webkitOfflineAudioContext
+ const decoder=new Decoder(1,1,16000)
  const decoded=await decoder.decodeAudioData(await blob.arrayBuffer())
  if(decoded.duration<.2||decoded.duration>14)throw Error('invalid')
  const size=decoded.length
@@ -1236,7 +1255,7 @@ function resultView(result,drill){
  const details=[]
  if(accuracy!==null)details.push('准确度 '+accuracy+'%')
  if(completion!==null)details.push('完整度 '+completion+'%')
- let html='<h3>讯飞总分 '+quality+' 分</h3><small>'+details.join(' · ')+'</small>'
+ let html='<h3>讯飞总分 '+quality+'/100</h3><small>'+details.join(' · ')+'</small>'
  if((q.focus&&drill)||q.mode==='coach'){
   const focus=flat.filter(x=>x.expected===q.focus)
   if(focus.length)html+='<p>本次 /'+q.focus+'/ '+(focus.every(x=>x.flag==='ok')&&quality>=80&&!issueNames[words[0]?.flag]?'练成啦！':'再试一次！')+'</p>'
@@ -1272,7 +1291,7 @@ async function cloudScore(blob,id,drill,signal){
  try{
   const pcm=await pcm16(blob)
   if(id!==round||!pro)return
-  const r=await fetch('/api/score',{method:'POST',headers:{'Content-Type':'application/octet-stream','X-Reading':target.replace(/[^a-zA-Z ]/g,'').trim().replace(/ +/g,' ')},body:pcm,signal})
+  const r=await fetch(speechHost+'/api/score',{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',headers:{'Content-Type':'application/octet-stream','X-Reading':target.replace(/[^a-zA-Z ]/g,'').trim().replace(/ +/g,' ')},body:pcm,signal})
   const result=await r.json()
   if(id!==round)return
   if(!r.ok)throw Error(result.error)
@@ -1282,6 +1301,7 @@ async function cloudScore(blob,id,drill,signal){
   if(id!==round)return
   const reason={'ise-11201':'讯飞可用额度已用完。','ise-11200':'请为此应用开通语音评测（流式版）。','ise-10313':'请核对 APPID 和 APIKey 是否来自同一应用。',network:'请检查网络、系统时间和讯飞凭据。',invalid:'录音太短或格式不支持。',unclear:'没有听清，请靠近麦克风再读一次。',busy:'评测较多，请稍等再试。',config:'评测服务未配置。',timeout:'评测超时。'}[e.message]||'暂时无法取得评测结果。'
   $('status').textContent=reason+(/^ise-\d+$/.test(e.message)?' 服务代码 '+e.message:'')+' 本次不计分，不扣血。'
+  if(!drill&&q.mode!=='coach')$('status').insertAdjacentHTML('beforeend','<br>'+btn('关闭讯飞，重新录音','pro=false;record()')+btn('打字作答','typed()'))
  }
 }
 </script><script>// Speech recognition only. Derived from CMUdict.
