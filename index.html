@@ -137,13 +137,32 @@ p.instruction,p.feedback{margin:10px auto}
 @keyframes softReady{from{opacity:.88}to{opacity:1}}
 @keyframes softImpact{0%,100%{opacity:.48}50%{opacity:1;filter:brightness(1.22)}}
 @keyframes softHit{0%,75%{opacity:1}100%{opacity:0}}
+.levelNav{display:flex;align-items:center;justify-content:center;gap:7px}
+.levelNav button:not(#selector){min-width:0;font-size:15px;padding:5px 10px;background:#fff9e6}
+.levelNav button:disabled{opacity:.55}
+footer{justify-content:center;gap:clamp(4px,1.6vw,20px)}
+footer button{white-space:nowrap}
+.trailInfo{font-size:14px;color:#296254;margin:8px auto}
+.wordRows>div{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.2fr) 56px;align-items:center;gap:6px;border-bottom:1px solid #eccf9f;padding:9px 0;font-size:16px}
+.wordRows button{font-size:16px;overflow-wrap:anywhere;min-width:0;margin:0;padding:6px}
+.wordRows small{font-size:13px}
+.ranks{display:grid;grid-template-columns:.75fr 2fr repeat(3,.85fr);font-size:15px;align-items:stretch}
+.ranks>*{padding:10px 0;border-bottom:1px solid #e1d5ba}
+.ranks b{background:#f5e6c5}
+.ranks .mine,.myRank{color:#0f665b;background:#d6f7ed;font-weight:800}
+@media(max-width:600px){
+ .levelNav button:not(#selector){font-size:13px;padding:5px 7px}
+ .levelNav #selector{padding:6px 12px;font-size:15px}
+ footer button{font-size:clamp(12px,3.6vw,16px);padding:7px 5px;min-width:0;margin:0;border-width:2px}
+ .ranks,.wordRows>div,.wordRows button{font-size:13px}
+}
 </style>
 <body><main id="world">
 <header><div id="logo"><span>🦊</span><div>拼读奇遇岛<small>UFLI · 自然拼读</small></div></div>
 <nav><button id="profile" onclick="accounts()">账户</button><b>❤️ <span id="hearts"></span></b><b>🪙 <span id="coins"></span></b><button onclick="album()">📚 图鉴</button><button aria-label="设置" onclick="settings()">⚙</button></nav></header>
-<div id="level"><button onclick="levels()" id="selector"></button><div id="topic"></div></div>
+<div id="level"><div class="levelNav"><button id="prior" onclick="stepLevel(-1)">‹ 上一关</button><button onclick="levels()" id="selector"></button><button id="following" onclick="stepLevel(1)">下一关 ›</button></div><div id="topic"></div></div>
 <div id="places"></div>
-<footer><button onclick="levels()">🗺️　关卡地图</button><button onclick="quests()">📜　日常任务</button></footer>
+<footer><button onclick="levels()">🗺️ 地图</button><button onclick="myWords()">📖 词汇表</button><button onclick="ranking()">🏆 排行榜</button><button onclick="quests()">📜 任务</button></footer>
 </main><dialog id="box"><button class="close" onclick="closeBox()" aria-label="关闭">×</button><section id="content"></section></dialog>
 <script>// Capitals mark the part to watch during the reading demonstration.
 const lessons=`a·短音/æ/，嘴角展开，下巴放低 Ant蚂蚁 cAt猫 bAg书包
@@ -399,9 +418,10 @@ function countHearts(){
  if(n===114)return earnedSpellings().size+Number(s.hwords.includes('receive'))+Number(!!s.ear)
  return earnedGroups().size+Number(!!s.hwords.length)+Number(!!s.ear)
 }
-function canExplore(){return countHearts()>=heartGoal()||!!s.previousAccess}
+function canExplore(){return !!s.previousAccess||countHearts()>=heartGoal()&&(!s.seen||pendingWords()===0)}
 function heartLesson(index=0){
  heartAt=index
+ visitWord(64+index)
  const w=special(),done=s.hwords.includes(w.en)
  studyPanel(3,'❤️ Heart Words',heartList[n].map((v,j)=>btn((s.hwords.includes(v.en)?'❤️ ':'')+v.en,'heartLesson('+j+')',index===j?'on':'')).join('')+spell(w)+'<p>'+w.cn+' · '+phones(w.en)+'</p><p>记住橙色部分。'+w.tip+'。</p>'+btn('🔊 听示范','say(special().en)')+btn(done?'🎙 再读一次':'🎙 跟读拿红心','ask("heart",0,1);record()','primary')+'<p>'+btn('听音选词','ask("heart",0,3)')+btn('返回学习广场','learn()')+'</p><small>特殊词任选一个可得一颗红心 · 已有 '+countHearts()+' ❤️</small>')
 }
@@ -882,8 +902,9 @@ function soundLesson(){
  courseSound()
 }
 function learn(i){
- if(n===114)return words114(i??nextWord114()??0)
- courseWords(i??Math.max(0,nextStudyIndex()))
+ const at=i??Math.max(0,nextStudyIndex())
+ visitWord(at)
+ courseWords(at)
 }
 function correction(){
  const {w,target,mode,sentence}=q
@@ -985,7 +1006,8 @@ function cleanProfile(x){
  for(let i=1;i<=128;i++){
    const v=x.data[i];if(!v)continue
    if(i===114)upgrade114(v);else upgradeCourse(i,v)
-   out.data[i]={...(i===114?{edition114:2,grey114:!!v.grey114,previousAccess:!!v.previousAccess}:{courseEdition:1,previousAccess:!!v.previousAccess}),bonusIndex:Number.isSafeInteger(v.bonusIndex)&&v.bonusIndex>=0?v.bonusIndex:0,ear:!!v.ear,stars:picks(v.stars,(lessons[i-1].study??lessons[i-1].words).length),done:picks(v.done,4),
+   const seen=Array.isArray(v.seen)?v.seen.filter(x=>Number.isSafeInteger(x)&&x>=100&&x<=10000000&&(x%100<64?(lessons[i-1].study??lessons[i-1].words)[x%100]:heartList[i][x%100-64])).slice(0,80):undefined
+   out.data[i]={seen,...(i===114?{edition114:2,grey114:!!v.grey114,previousAccess:!!v.previousAccess}:{courseEdition:1,previousAccess:!!v.previousAccess}),bonusIndex:Number.isSafeInteger(v.bonusIndex)&&v.bonusIndex>=0?v.bonusIndex:0,ear:!!v.ear,stars:picks(v.stars,(lessons[i-1].study??lessons[i-1].words).length),done:picks(v.done,4),
      dailyOffsets:Array.isArray(v.dailyOffsets)?Array.from({length:4},(_,k)=>{
       const x=v.dailyOffsets[k]
       return Number.isSafeInteger(x)&&x>=0?x:0
@@ -1003,7 +1025,7 @@ function publicProgress(){
  const value={level:db.level,rate:db.rate,data:{}}
  for(const [k,v] of Object.entries(db.data)){
   const entry={stars:v.stars,done:v.done,coins:v.coins}
-  for(const f of ['win','secret','ear','mastered','trial','heart','grey114','previousAccess','date','plays','courseEdition','edition114','bonusIndex','dailyOffsets'])if(v[f]!=null)entry[f]=v[f]
+  for(const f of ['win','secret','ear','mastered','trial','heart','grey114','previousAccess','date','plays','courseEdition','edition114','bonusIndex','dailyOffsets','seen'])if(v[f]!=null)entry[f]=v[f]
   entry.special=heartList[k].flatMap((t,i)=>v.hwords?.includes(t.en)?[i]:[])
   value.data[k]=entry
  }
@@ -1011,7 +1033,8 @@ function publicProgress(){
 }
 const cloudSave={
  async request(body){
-  const res=await fetch(progressURL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),keepalive:true,signal:AbortSignal.timeout(20000)})
+  const payload=JSON.stringify(body)
+  const res=await fetch(progressURL,{method:'POST',headers:{'Content-Type':'application/json'},body:payload,keepalive:payload.length<60000,signal:AbortSignal.timeout(20000)})
   if(!res.ok)throw Object.assign(Error(({401:'昵称或 PIN 不正确，或登录已过期。',409:body.action==='save'?'其他设备已更新进度，请重新登录。':'昵称已使用，请登录或换一个昵称。',429:'操作太快，请稍等一分钟。',507:'云存档已满，请联系管理员。'})[res.status]||'云存档暂时不可用。'),{status:res.status})
   return res.json()
  },
@@ -1320,7 +1343,7 @@ async function pcm16(blob){
  const Decoder=window.OfflineAudioContext||window.webkitOfflineAudioContext
  const decoder=new Decoder(1,1,16000)
  const decoded=await decoder.decodeAudioData(await blob.arrayBuffer())
- if(decoded.duration<.2||decoded.duration>14)throw Error('invalid')
+ if(decoded.duration<.2||decoded.duration>22)throw Error('invalid')
  const size=decoded.length
  const bytes=new ArrayBuffer(size*2),view=new DataView(bytes)
  const channels=Array.from({length:decoded.numberOfChannels},(_,i)=>decoded.getChannelData(i))
@@ -1331,7 +1354,12 @@ async function pcm16(blob){
   view.setInt16(i*2,Math.max(-32768,Math.min(32767,Math.round(sample*32767))),true)
  }
  if(peak<.006)throw Error('unclear')
- return bytes
+ // Retain a little leading and trailing silence but avoid sending long pauses at the ends.
+ let start=0,end=size
+ const floor=Math.max(70,Math.min(360,peak*32767*.028))
+ while(start<end&&Math.abs(view.getInt16(start*2,true))<floor)start++
+ while(end>start&&Math.abs(view.getInt16((end-1)*2,true))<floor)end--
+ return bytes.slice(Math.max(0,start-4800)*2,Math.min(size,end+5600)*2)
 }
 function damageFor(quality,ms){
  return 22+Math.max(0,12-Math.floor(ms/1000))+Math.max(0,Math.round((quality-70)*.8))
@@ -1390,7 +1418,7 @@ async function cloudScore(blob,id,drill,signal){
   if(['login','permission'].includes(e.message)){readyISE=false;iseState=e.message==='login'?'expired':'denied';pro=false}
   const reason={login:'请重新登录云账户。',permission:permissionNotice,'ise-11201':'讯飞可用额度已用完。','ise-11200':'请为此应用开通语音评测（流式版）。','ise-10313':'请核对 APPID 和 APIKey 是否来自同一应用。',network:'请检查网络、系统时间和讯飞凭据。',invalid:'录音太短或格式不支持。',unclear:'没有听清，请靠近麦克风再读一次。',busy:'评测较多，请稍等再试。',config:'评测服务未配置。',timeout:'评测超时。'}[e.message]||'暂时无法取得评测结果。'
   $('status').textContent=reason+(/^ise-\d+$/.test(e.message)?' 服务代码 '+e.message:'')+' 本次不计分，不扣血。'
-  if(!drill&&q.mode!=='coach')$('status').insertAdjacentHTML('beforeend','<br>'+btn('关闭讯飞，重新录音','pro=false;record()')+btn('打字作答','typed()'))
+  if(!drill&&q.mode!=='coach')$('status').insertAdjacentHTML('beforeend','<br>'+btn('关闭讯飞，重新录音','pro=false;record()')+btn('打字作答','typed()')+(q.mode==='learn'?nextWordButton(q.i):''))
  }
 }
 </script><script>// Speech recognition only. Derived from CMUdict.
@@ -1447,35 +1475,67 @@ function speechMatch(text,item=q){
  }
  return best||{score:null,ok:false,homophone:false,target:item.target}
 }
+// A result event may hold only the first phrase. Keep the cumulative result list
+// and replace interim text when the browser revises it.
 function startListening(track,id){
  if(!browserEnabled()||!speechAPI())return null
- let asr,finished=false,timeout,resolveResult
+ const sentence=!!q.sentence,expected=voiceWords(q.target).length
+ let engine,ended=false,stopping=false,timeout,retry,resolveResult,starts=0
+ let prefix=[''],live=[],lastText='',blocked=false
  const result=new Promise(resolve=>{resolveResult=resolve})
+ function best(){
+  const candidates=live.length?live:prefix
+  return candidates.filter(Boolean).sort((a,b)=>(speechMatch(b).score??-1)-(speechMatch(a).score??-1))[0]||lastText||null
+ }
  function finish(value){
-  if(finished)return
-  finished=true
-  clearTimeout(timeout)
+  if(ended)return
+  ended=true;clearTimeout(timeout);clearTimeout(retry)
   resolveResult(value)
  }
- function abort(){finish(null);try{asr?.abort()}catch{}}
- try{
-  const Recognition=speechAPI()
-  asr=new Recognition()
-  asr.lang='en-US'
-  asr.interimResults=false
-  asr.maxAlternatives=1
+ function abort(){finish(null);try{engine?.abort()}catch{}}
+ function launch(){
+  if(ended||stopping||round!==id)return
+  retry=null
+  const Recognition=speechAPI(),asr=engine=new Recognition()
+  starts++
+  asr.lang='en-US';asr.continuous=sentence;asr.interimResults=true;asr.maxAlternatives=3
   asr.onresult=e=>{
-   if(round!==id)return
-   const text=Array.from(e.results,r=>r[0].transcript).join(' ').trim()
-   finish(text||null)
+   if(ended||round!==id||engine!==asr)return
+   let phrases=prefix
+   for(const r of Array.from(e.results)){
+    const choices=Array.from(r).slice(0,3).map(a=>a.transcript.trim()).filter(Boolean)
+    if(choices.length)phrases=phrases.flatMap(t=>choices.map(c=>(t+' '+c).trim())).slice(0,12)
+   }
+   if(!phrases[0])return
+   live=phrases;lastText=phrases[0]
+   const hint=$('liveSpeech')
+   if(hint)hint.textContent='听到：'+lastText
+   if(!sentence&&e.results[0]?.isFinal)finish(best())
   }
-  asr.onerror=asr.onend=()=>finish(null)
-  asr.start(track)
- }catch{abort()}
+  asr.onerror=e=>{
+   if(engine!==asr||ended)return
+   blocked=e.error!=='no-speech'
+   if(blocked)finish(best())
+  }
+  asr.onend=()=>{
+   if(engine!==asr||ended)return
+   if(sentence&&!stopping&&!blocked&&starts<4&&round===id&&voiceWords(best()||'').length<expected){
+    if(live.length)prefix=live
+    live=[]
+    retry=setTimeout(()=>{try{launch()}catch{finish(best())}},120)
+   }else finish(best())
+  }
+  try{asr.start(track)}catch{
+   try{asr.start()}catch{finish(best())}
+  }
+ }
+ try{launch()}catch{abort()}
  return {result,abort,end(){
-  if(finished)return
-  timeout=setTimeout(abort,4500)
-  try{asr.stop()}catch{abort()}
+  if(ended||stopping)return
+  stopping=true
+  if(retry){finish(best());return}
+  timeout=setTimeout(()=>{finish(best());try{engine?.abort()}catch{}},sentence?7000:4500)
+  try{engine.stop()}catch{finish(best())}
  }}
 }
 function replayModel(slow=false){
@@ -1493,8 +1553,8 @@ async function reviewSpeech(listener,id,url){
  if(round!==id||!voice.isConnected||!$('status'))return
  const status=$('status')
  if(!text){
-  status.textContent=browserEnabled()?'没听清，听听原音，再试一次吧。':'请家长回听后评分。'
-  status.insertAdjacentHTML('beforeend','<br>'+btn('家长评分','manual()'))
+  status.textContent=browserEnabled()?'录音已保留，可回听。浏览器没听清，请重读或让家长评分。':'请家长回听后评分。'
+  status.insertAdjacentHTML('beforeend','<br>'+btn('家长评分','manual()')+(q.mode==='learn'?nextWordButton(q.i):''))
   return
  }
  const {ok,score,homophone,target}=speechMatch(text)
@@ -2005,7 +2065,8 @@ function firstQuestion(k,fighting=false){
  }
  const sentenceHTML=isolated&&type==='pick'?'':'<div class="firstLine">'+display+'</div>'
  const prompt=type==='speak'?'<details><summary>看看英文提示</summary>'+sentenceHTML+'</details>':sentenceHTML+'<small>'+cn+'</small>'
- const top=fighting?arena():firstTabs(k,true)+journeyPicture()+
+ if(variant?.item.card&&type==='speak')task='小小翻译员，用英语说出“'+w.cn+'”这个词。'
+ const top=fighting?arena():firstTabs(k,true)+(variant.item.card?'<div class="wordChallenge">📝 新词卡 · '+(type==='speak'?'说一说':'读一读')+'</div>':journeyPicture())+
   '<div class="rotateTask">第 '+(variant.index+1)+' / '+variant.size+' 题 '+btn('换一题','changeDaily()','tone')+'</div>'
  show(fighting?'第 '+(k+1)+' 回合 · '+(battle.h?'进阶 · 句子表达':'基础 · '+L.topic):(n===1?'第一课':'第 '+n+' 课')+' · 日常任务',top+'<p class="instruction">'+task+'</p>'+prompt+
  '<div class="listen">'+btn(isolated?'🔊 听单词':'🔊 听整句','say(q.line)','tone')+(!isolated&&!sentence&&['voice','read','speak'].includes(type)?btn('🔊 听单词','say(q.target)','tone'):'')+'</div>'+controls+
@@ -2114,6 +2175,7 @@ function nextWord114(){
  return i<0?null:i
 }
 function next114(){
+ if(L.groups)return nextStudy()
  if(canExplore())return btn('进入探索广场','quests()','primary')
  const i=nextWord114()
  if(i!==null)return btn('下一组 · '+patternOf(L.words[i]),'learn('+i+')','primary')
@@ -2128,6 +2190,7 @@ function progress114(){
 }
 function highlight114(w){return w.raw.replace(/[A-Z]+/g,t=>'<b class="focus">'+t.toLowerCase()+'</b>')}
 function study114(){
+ if(L.groups)return courseSound()
  studyPanel(0,'',btn('🔊 /eɪ/','hear("eɪ")','tone')+'<p class="note">'+rule()+'</p>'+
  '<div class="families114">'+patterns114.map(([key])=>'<div><strong>'+key+'</strong>'+L.words.map((w,i)=>patternOf(w)===key?btn(highlight114(w),'learn('+i+');say(L.words['+i+'].en)'):'').join('')+'</div>').join('')+'</div>'+
  '<p class="note">每组任选一个词，跟读或听音选词得 1 颗心。再完成听辨和 receive，共 7 颗。</p>'+next114())
@@ -2730,14 +2793,18 @@ function earnedGroups(){
  return new Set(s.stars.map(i=>L.study[i]?.key).filter(Number.isInteger))
 }
 function nextStudyIndex(){
- const earned=earnedGroups()
- return L.study.findIndex(w=>!earned.has(w.key))
+ const earned=n===114?earnedSpellings():earnedGroups()
+ for(const [key,g] of L.groups.entries()){
+  const next=g.words.find(w=>!visited(L.study.indexOf(w)))
+  if(next)return L.study.indexOf(next)
+  if(!earned.has(n===114?g.label:key))return L.study.indexOf(g.words[0])
+ }
+ return -1
 }
 function nextStudy(){
- if(n===114)return next114()
  if(canExplore())return btn('进入探索广场','quests()','primary')
  const i=nextStudyIndex()
- if(i>=0)return btn('练习 '+L.groups[L.study[i].key].label,'learn('+i+')','primary')
+ if(i>=0)return btn((visited(i)?'跟读 ':'学习 ')+L.study[i].en,'learn('+i+')','primary')
  return !s.ear?btn('去听辨','compareLesson()','primary'):btn('学习特殊词','heartLesson()','primary')
 }
 function loseCourseHeart(){
@@ -2763,26 +2830,25 @@ function courseSound(){
  const sound=focusSounds?soundButtons(focusSounds):''
  const buttons=L.groups.map(({label,words},key)=>'<div><strong><button class="familyPlay" onclick="say(L.study['+L.study.indexOf(words[0])+'].en)" aria-label="听 '+label+' 示例">🔊 '+label+'</button></strong><section>'+words.map(w=>{
   const i=L.study.indexOf(w)
-  return btn(highlight114(w),'learn('+i+');say(L.study['+i+'].en)')
+  return btn((visited(i)?'✓ ':'')+highlight114(w),'learn('+i+');say(L.study['+i+'].en)')
  }).join('')+'</section></div>').join('')
  studyPanel(0,'','<div class="study">'+title+(title?btn('🔊 字母名','say(L.topic.toUpperCase())','tone'):'')+
  (sound||btn('🔊 听例词','say(L.study[0].en)','tone'))+'<p>'+rule()+'</p></div>'+
  '<div class="families114 courseGroups">'+buttons+'</div>'+
- '<p class="note">每组任选一词得 1 颗心，听辨和特殊词各 1 颗。共 '+heartGoal()+' 颗解锁探索。</p>'+nextStudy())
+ groupCounter()+'<p class="note">学完所有例词，每行跟读通过一词。听辨和特殊词各 1 颗，共 '+heartGoal()+' 颗解锁探索。</p>'+nextStudy())
 }
 function courseWords(i){
  const w=L.study[i],g=L.groups[w.key]
- studyPanel(2,g.label,'<div>'+g.words.map(v=>{
+ studyPanel(2,g.label,groupCounter()+'<div>'+g.words.map(v=>{
   const at=L.study.indexOf(v)
-  return btn((s.stars.includes(at)?'✓ ':'')+v.en,'learn('+at+')',at===i?'on':'')
+  return btn((s.stars.includes(at)?'❤️ ':visited(at)?'✓ ':'')+v.en,'learn('+at+')',at===i?'on':'')
  }).join('')+'</div><div class="study">'+spell(w)+'<b>'+w.cn+'</b>　'+phones(w.en)+
- '<p>'+soundButtons(pronunciations[w.en]||'')+'</p><small>'+rule()+'</small></div>'+
- btn('🔊 听整词','demo('+i+')')+btn(earnedGroups().has(w.key)?'🎙 再练一次':'🎙 跟读拿红心','readWord('+i+')','primary')+
- btn('听音选词','ask("learn",'+i+')')+'<br><small>'+voiceHint()+'</small><p>'+nextStudy()+'</p>'+phrasePreview())
+ '<p>'+soundButtons(pronunciations[w.en]||'')+'</p><small>'+(n===114?patterns114[w.key][1]:rule())+'</small></div>'+
+ btn('🔊 听整词','demo('+i+')')+btn((n===114?earnedSpellings().has(g.label):earnedGroups().has(w.key))?'🎙 再练一次':'🎙 跟读拿红心','readWord('+i+')','primary')+
+ btn('听音选词','ask("learn",'+i+')')+'<br><small>'+voiceHint()+'</small><p>'+nextWordButton(i)+'</p>'+phrasePreview())
 }
 function extraPanel(k){
- if(n===114)return extension114()
- return '<details class="extension114"><summary>拓展词 · '+L.bonus.length+' 个　听音挑战 +10 🪙</summary>'+
+ return '<div class="bonusLead">'+btn('🔊 新词挑战 · '+L.bonus.length+' 词','bonusQuiz('+k+')','tone')+'</div><details class="extension114"><summary>拓展词 · '+L.bonus.length+' 个　听音挑战 +10 🪙</summary>'+
  L.bonus.map((v,i)=>btn('🔊 '+highlight114(v)+' '+v.cn,'say(L.bonus['+i+'].en)')).join('')+'<br>'+
  btn('开始听音挑战','bonusQuiz('+k+')','primary')+'</details>'
 }
@@ -2844,14 +2910,293 @@ for(const [id,pair] of Object.entries(coursePairs)){
 Object.assign(pronunciations,{"a": "eɪ", "achievement": "ə tʃ iː v m ə n t", "afternoon": "æ f t ər n uː n", "age": "eɪ dʒ", "agriculture": "æ ɡ r ɪ k ʌ l tʃ ər", "air": "ɛ r", "all": "ɔ l", "an": "æ n", "annoy": "ə n ɔɪ", "any": "ɛ n iː", "appear": "ə p ɪ r", "architecture": "ɑ r k ə t ɛ k tʃ ər", "are": "ɑ r", "as": "æ z", "august": "ɑ ɡ ə s t", "author": "ɔ θ ər", "autumn": "ɔ t ə m", "baked": "b eɪ k t", "bang": "b æ ŋ", "bar": "b ɑ r", "basic": "b eɪ s ɪ k", "basket": "b æ s k ə t", "batch": "b æ tʃ", "beach": "b iː tʃ", "beard": "b ɪ r d", "bedroom": "b ɛ d r uː m", "beds": "b ɛ d z", "before": "b ɪ f ɔ r", "benches": "b ɛ n tʃ ɪ z", "best": "b ɛ s t", "better": "b ɛ t ər", "bilateral": "b aɪ l æ t ər ə l", "binoculars": "b ə n ɑ k j ə l ər z", "black": "b l æ k", "blank": "b l æ ŋ k", "blend": "b l ɛ n d", "blew": "b l uː", "blind": "b l aɪ n d", "block": "b l ɑ k", "blood": "b l ʌ d", "blow": "b l oʊ", "bolt": "b oʊ l t", "bomb": "b ɑ m", "bonus": "b oʊ n ə s", "bough": "b aʊ", "boyish": "b ɔɪ ɪ ʃ", "brain": "b r eɪ n", "branch": "b r æ n tʃ", "breakable": "b r eɪ k ə b ə l", "brochure": "b r oʊ ʃ ʊ r", "broom": "b r uː m", "bruise": "b r uː z", "brushes": "b r ʌ ʃ ɪ z", "brute": "b r uː t", "bubble": "b ʌ b ə l", "budge": "b ʌ dʒ", "bull": "b ʊ l", "bush": "b ʊ ʃ", "business": "b ɪ z n ə s", "buzzes": "b ʌ z ɪ z", "call": "k ɔ l", "called": "k ɔ l d", "candy": "k æ n d iː", "cane": "k eɪ n", "capture": "k æ p tʃ ər", "card": "k ɑ r d", "careless": "k ɛ r l ə s", "carpet": "k ɑ r p ə t", "cartoon": "k ɑ r t uː n", "cash": "k æ ʃ", "castle": "k æ s ə l", "cause": "k ɑ z", "cent": "s ɛ n t", "chain": "tʃ eɪ n", "change": "tʃ eɪ n dʒ", "character": "k ɛ r ɪ k t ər", "chemistry": "k ɛ m ə s t r iː", "chest": "tʃ ɛ s t", "childhood": "tʃ aɪ l d h ʊ d", "chirp": "tʃ ɝ p", "choice": "tʃ ɔɪ s", "chop": "tʃ ɑ p", "chopsticks": "tʃ ɑ p s t ɪ k s", "chore": "tʃ ɔ r", "clam": "k l æ m", "clapped": "k l æ p t", "clean": "k l iː n", "cleaned": "k l iː n d", "cliff": "k l ɪ f", "climb": "k l aɪ m", "climbing": "k l aɪ m ɪ ŋ", "closed": "k l oʊ z d", "clown": "k l aʊ n", "clutch": "k l ʌ tʃ", "coat": "k oʊ t", "cob": "k ɑ b", "cod": "k ɑ d", "code": "k oʊ d", "coil": "k ɔɪ l", "coldest": "k oʊ l d ə s t", "collar": "k ɑ l ər", "colt": "k oʊ l t", "comb": "k oʊ m", "come": "k ʌ m", "comfortable": "k ʌ m f ər t ə b ə l", "compare": "k ə m p ɛ r", "complete": "k ə m p l iː t", "cone": "k oʊ n", "coolish": "k uː l ɪ ʃ", "core": "k ɔ r", "cot": "k ɑ t", "cough": "k ɑ f", "could": "k ʊ d", "count": "k aʊ n t", "cowboy": "k aʊ b ɔɪ", "coy": "k ɔɪ", "crown": "k r aʊ n", "cruise": "k r uː z", "crying": "k r aɪ ɪ ŋ", "culture": "k ʌ l tʃ ər", "curl": "k ɝ l", "curt": "k ɝ t", "cushion": "k ʊ ʃ ə n", "cut": "k ʌ t", "cyclist": "s aɪ k ə l ɪ s t", "dad": "d æ d", "dancing": "d æ n s ɪ ŋ", "dare": "d ɛ r", "dark": "d ɑ r k", "daughter": "d ɔ t ər", "dead": "d ɛ d", "dear": "d ɪ r", "decision": "d ɪ s ɪ ʒ ə n", "deck": "d ɛ k", "dentist": "d ɛ n t ə s t", "departure": "d ɪ p ɑ r tʃ ər", "design": "d ɪ z aɪ n", "destroy": "d ɪ s t r ɔɪ", "development": "d ɪ v ɛ l ə p m ə n t", "did": "d ɪ d", "die": "d aɪ", "director": "d ər ɛ k t ər", "disagreement": "d ɪ s ə ɡ r iː m ə n t", "disallow": "d ɪ s ə l aʊ", "discomfort": "d ɪ s k ʌ m f ər t", "discussion": "d ɪ s k ʌ ʃ ə n", "dishonest": "d ɪ s ɑ n ə s t", "distrust": "d ɪ s t r ʌ s t", "ditch": "d ɪ tʃ", "division": "d ɪ v ɪ ʒ ə n", "do": "d uː", "dodge": "d ɑ dʒ", "doe": "d oʊ", "does": "d ʌ z", "doing": "d uː ɪ ŋ", "dolphin": "d ɑ l f ə n", "done": "d ʌ n", "donkey": "d ɑ ŋ k iː", "doughnut": "d oʊ n ʌ t", "dream": "d r iː m", "dress": "d r ɛ s", "dresses": "d r ɛ s ə z", "drink": "d r ɪ ŋ k", "driver": "d r aɪ v ər", "drought": "d r aʊ t", "dryness": "d r aɪ n ə s", "due": "d uː", "ear": "ɪ r", "easier": "iː z iː ər", "eat": "iː t", "echo": "ɛ k oʊ", "editor": "ɛ d ə t ər", "education": "ɛ dʒ ə k eɪ ʃ ə n", "elephant": "ɛ l ə f ə n t", "employment": "ɛ m p l ɔɪ m ə n t", "emptiness": "ɛ m p t iː n ə s", "enjoyable": "ɛ n dʒ ɔɪ ə b ə l", "eucalyptus": "j uː k ə l ɪ p t ə s", "europe": "j ʊ r ə p", "exam": "ɪ ɡ z æ m", "excuse": "ɪ k s k j uː s", "explosion": "ɪ k s p l oʊ ʒ ə n", "fair": "f ɛ r", "fairness": "f ɛ r n ə s", "fall": "f ɔ l", "far": "f ɑ r", "fare": "f ɛ r", "farmer": "f ɑ r m ər", "fasten": "f æ s ə n", "fastest": "f æ s t ə s t", "fat": "f æ t", "fault": "f ɔ l t", "fear": "f ɪ r", "feather": "f ɛ ð ər", "feature": "f iː tʃ ər", "feet": "f iː t", "fetch": "f ɛ tʃ", "feud": "f j uː d", "fight": "f aɪ t", "fill": "f ɪ l", "filled": "f ɪ l d", "fine": "f aɪ n", "finger": "f ɪ ŋ ɡ ər", "first": "f ɝ s t", "fishing": "f ɪ ʃ ɪ ŋ", "fittest": "f ɪ t ə s t", "fixed": "f ɪ k s t", "fizz": "f ɪ z", "flight": "f l aɪ t", "flow": "f l oʊ", "flower": "f l aʊ ər", "foe": "f oʊ", "foggy": "f ɑ ɡ iː", "fold": "f oʊ l d", "for": "f ɔ r", "found": "f aʊ n d", "fracture": "f r æ k tʃ ər", "friendly": "f r ɛ n d l iː", "from": "f r ʌ m", "frosty": "f r ɔ s t iː", "frown": "f r aʊ n", "full": "f ʊ l", "furniture": "f ɝ n ɪ tʃ ər", "fuzz": "f ʌ z", "gap": "ɡ æ p", "gas": "ɡ æ s", "gear": "ɡ ɪ r", "germ": "dʒ ɝ m", "ghastly": "ɡ æ s t l iː", "ghetto": "ɡ ɛ t oʊ", "ghost": "ɡ oʊ s t", "giggle": "ɡ ɪ ɡ ə l", "girlish": "ɡ ɝ l ɪ ʃ", "glass": "ɡ l æ s", "gnat": "n æ t", "gnaw": "n ɔ", "gnome": "n oʊ m", "goodness": "ɡ ʊ d n ə s", "graph": "ɡ r æ f", "grass": "ɡ r æ s", "gray": "ɡ r eɪ", "grew": "ɡ r uː", "group": "ɡ r uː p", "guitar": "ɡ ɪ t ɑ r", "gym": "dʒ ɪ m", "hall": "h ɔ l", "handle": "h æ n d ə l", "handy": "h æ n d iː", "hang": "h æ ŋ", "happiest": "h æ p iː ə s t", "happiness": "h æ p iː n ə s", "hard": "h ɑ r d", "hardness": "h ɑ r d n ə s", "harmful": "h ɑ r m f ə l", "harmless": "h ɑ r m l ə s", "harvest": "h ɑ r v ə s t", "has": "h æ z", "hay": "h eɪ", "hear": "h ɪ r", "heavy": "h ɛ v iː", "helped": "h ɛ l p t", "helpless": "h ɛ l p l ə s", "her": "h ɝ", "here": "h ɪ r", "high": "h aɪ", "hilly": "h ɪ l iː", "his": "h ɪ z", "hitch": "h ɪ tʃ", "hoe": "h oʊ", "hold": "h oʊ l d", "honey": "h ʌ n iː", "honk": "h ɑ ŋ k", "hook": "h ʊ k", "hopeless": "h oʊ p l ə s", "hoping": "h oʊ p ɪ ŋ", "horn": "h ɔ r n", "host": "h oʊ s t", "hotel": "h oʊ t ɛ l", "how": "h aʊ", "huge": "h j uː dʒ", "hung": "h ʌ ŋ", "hurt": "h ɝ t", "hutch": "h ʌ tʃ", "i": "aɪ", "icy": "aɪ s iː", "if": "ɪ f", "illness": "ɪ l n ə s", "incredible": "ɪ n k r ɛ d ə b ə l", "instead": "ɪ n s t ɛ d", "invention": "ɪ n v ɛ n ʃ ə n", "inventor": "ɪ n v ɛ n t ər", "jar": "dʒ ɑ r", "join": "dʒ ɔɪ n", "jolt": "dʒ oʊ l t", "jungle": "dʒ ʌ ŋ ɡ ə l", "kicking": "k ɪ k ɪ ŋ", "kindly": "k aɪ n d l iː", "kneel": "n iː l", "knew": "n uː", "knight": "n aɪ t", "knit": "n ɪ t", "knitting": "n ɪ t ɪ ŋ", "knob": "n ɑ b", "knock": "n ɑ k", "knot": "n ɑ t", "knowingly": "n oʊ ɪ ŋ l iː", "knowledge": "n ɑ l ə dʒ", "knuckle": "n ʌ k ə l", "lace": "l eɪ s", "lady": "l eɪ d iː", "landed": "l æ n d ə d", "largest": "l ɑ r dʒ ə s t", "launch": "l ɔ n tʃ", "law": "l ɔ", "lay": "l eɪ", "laziness": "l eɪ z iː n ə s", "lead": "l iː d", "lecture": "l ɛ k tʃ ər", "lie": "l aɪ", "lion": "l aɪ ə n", "loaf": "l oʊ f", "local": "l oʊ k ə l", "lodge": "l ɑ dʒ", "longest": "l ɔ ŋ ɡ ə s t", "longish": "l ɔ ŋ ɪ ʃ", "looked": "l ʊ k t", "lost": "l ɔ s t", "loud": "l aʊ d", "luck": "l ʌ k", "machine": "m ə ʃ iː n", "mad": "m æ d", "made": "m eɪ d", "maid": "m eɪ d", "mail": "m eɪ l", "mall": "m ɔ l", "manufacture": "m æ n j ə f æ k tʃ ər", "maple": "m eɪ p ə l", "maps": "m æ p s", "market": "m ɑ r k ə t", "mate": "m eɪ t", "mature": "m ə tʃ ʊ r", "may": "m eɪ", "messy": "m ɛ s iː", "mice": "m aɪ s", "might": "m aɪ t", "mild": "m aɪ l d", "mind": "m aɪ n d", "missed": "m ɪ s t", "misty": "m ɪ s t iː", "mixture": "m ɪ k s tʃ ər", "moment": "m oʊ m ə n t", "money": "m ʌ n iː", "monkey": "m ʌ ŋ k iː", "most": "m oʊ s t", "moth": "m ɔ θ", "motor": "m oʊ t ər", "movable": "m uː v ə b ə l", "mud": "m ʌ d", "mute": "m j uː t", "name": "n eɪ m", "napkin": "n æ p k ɪ n", "nation": "n eɪ ʃ ə n", "naughty": "n ɔ t iː", "near": "n ɪ r", "neck": "n ɛ k", "needed": "n iː d ə d", "neutral": "n uː t r ə l", "nice": "n aɪ s", "nicer": "n aɪ s ər", "no": "n oʊ", "noisy": "n ɔɪ z iː", "notch": "n ɑ tʃ", "now": "n aʊ", "nudge": "n ʌ dʒ", "nurse": "n ɝ s", "oatmeal": "oʊ t m iː l", "of": "ə v", "off": "ɔ f", "oil": "ɔɪ l", "older": "oʊ l d ər", "oldish": "oʊ l d ɪ ʃ", "out": "aʊ t", "owl": "aʊ l", "paid": "p eɪ d", "pain": "p eɪ n", "pal": "p æ l", "parachute": "p ɛ r ə ʃ uː t", "pause": "p ɔ z", "pay": "p eɪ", "pear": "p ɛ r", "pears": "p ɛ r z", "pebble": "p ɛ b ə l", "perch": "p ɝ tʃ", "perfect": "p ər f ɛ k t", "perhaps": "p ər h æ p s", "permission": "p ər m ɪ ʃ ə n", "person": "p ɝ s ə n", "pete": "p iː t", "pianist": "p iː æ n ə s t", "pick": "p ɪ k", "picked": "p ɪ k t", "pickle": "p ɪ k ə l", "piece": "p iː s", "pillow": "p ɪ l oʊ", "pilot": "p aɪ l ə t", "pine": "p aɪ n", "planned": "p l æ n d", "playing": "p l eɪ ɪ ŋ", "plays": "p l eɪ z", "point": "p ɔɪ n t", "poll": "p oʊ l", "popular": "p ɑ p j ə l ər", "possible": "p ɑ s ə b ə l", "post": "p oʊ s t", "predictable": "p r ɪ d ɪ k t ə b ə l", "prepare": "p r iː p ɛ r", "prepay": "p r iː p eɪ", "preschool": "p r iː s k uː l", "preview": "p r iː v j uː", "price": "p r aɪ s", "print": "p r ɪ n t", "progress": "p r ɑ ɡ r ɛ s", "proud": "p r aʊ d", "prove": "p r uː v", "pry": "p r aɪ", "puff": "p ʌ f", "puppies": "p ʌ p iː z", "puppy": "p ʌ p iː", "purse": "p ɝ s", "push": "p ʊ ʃ", "question": "k w ɛ s tʃ ə n", "rage": "r eɪ dʒ", "rainbow": "r eɪ n b oʊ", "rained": "r eɪ n d", "rash": "r æ ʃ", "read": "r iː d", "ready": "r ɛ d iː", "rebuild": "r iː b ɪ l d", "receive": "r ə s iː v", "reddish": "r ɛ d ɪ ʃ", "regular": "r ɛ ɡ j ə l ər", "relation": "r iː l eɪ ʃ ə n", "reliable": "r ɪ l aɪ ə b ə l", "repair": "r ɪ p ɛ r", "replay": "r iː p l eɪ", "reply": "r ɪ p l aɪ", "requirement": "r ɪ k w aɪ r m ə n t", "reread": "r iː r iː d", "responsible": "r iː s p ɑ n s ə b ə l", "retirement": "r iː t aɪ ər m ə n t", "rich": "r ɪ tʃ", "ridge": "r ɪ dʒ", "rink": "r ɪ ŋ k", "rip": "r ɪ p", "rocky": "r ɑ k iː", "rod": "r ɑ d", "rode": "r oʊ d", "rooftop": "r uː f t ɑ p", "round": "r aʊ n d", "royal": "r ɔɪ ə l", "rubbed": "r ʌ b d", "rug": "r ʌ ɡ", "saddest": "s æ d ə s t", "sadly": "s æ d l iː", "safely": "s eɪ f l iː", "sail": "s eɪ l", "sang": "s æ ŋ", "saw": "s ɔ", "say": "s eɪ", "scene": "s iː n", "scientist": "s aɪ ə n t ɪ s t", "scoop": "s k uː p", "score": "s k ɔ r", "scratch": "s k r æ tʃ", "screw": "s k r uː", "scroll": "s k r oʊ l", "sculpture": "s k ʌ l p tʃ ər", "seeing": "s iː ɪ ŋ", "sees": "s iː z", "selfish": "s ɛ l f ɪ ʃ", "sensible": "s ɛ n s ə b ə l", "settlement": "s ɛ t ə l m ə n t", "sharp": "ʃ ɑ r p", "shed": "ʃ ɛ d", "sheep": "ʃ iː p", "shelf": "ʃ ɛ l f", "shin": "ʃ ɪ n", "shiny": "ʃ aɪ n iː", "shopping": "ʃ ɑ p ɪ ŋ", "shorter": "ʃ ɔ r t ər", "shortish": "ʃ ɔ r t ɪ ʃ", "shoulder": "ʃ oʊ l d ər", "shout": "ʃ aʊ t", "shrimp": "ʃ r ɪ m p", "shrink": "ʃ r ɪ ŋ k", "shrub": "ʃ r ʌ b", "shut": "ʃ ʌ t", "shy": "ʃ aɪ", "shyness": "ʃ aɪ n ə s", "sick": "s ɪ k", "sickness": "s ɪ k n ə s", "sight": "s aɪ t", "signature": "s ɪ ɡ n ə tʃ ər", "silly": "s ɪ l iː", "simple": "s ɪ m p ə l", "singer": "s ɪ ŋ ər", "sketch": "s k ɛ tʃ", "skull": "s k ʌ l", "skunk": "s k ʌ ŋ k", "sleep": "s l iː p", "slice": "s l aɪ s", "slip": "s l ɪ p", "slippery": "s l ɪ p ər iː", "slow": "s l oʊ", "sly": "s l aɪ", "smaller": "s m ɔ l ər", "smell": "s m ɛ l", "smile": "s m aɪ l", "smiling": "s m aɪ l ɪ ŋ", "smooth": "s m uː ð", "smudge": "s m ʌ dʒ", "sniff": "s n ɪ f", "snore": "s n ɔ r", "socks": "s ɑ k s", "soften": "s ɑ f ə n", "soil": "s ɔɪ l", "solar": "s oʊ l ər", "song": "s ɔ ŋ", "sound": "s aʊ n d", "soy": "s ɔɪ", "spark": "s p ɑ r k", "spear": "s p ɪ r", "spicy": "s p aɪ s iː", "splash": "s p l æ ʃ", "sport": "s p ɔ r t", "spot": "s p ɑ t", "sprout": "s p r aʊ t", "square": "s k w ɛ r", "staff": "s t æ f", "stair": "s t ɛ r", "starfish": "s t ɑ r f ɪ ʃ", "start": "s t ɑ r t", "started": "s t ɑ r t ɪ d", "stayed": "s t eɪ d", "step": "s t ɛ p", "stern": "s t ɝ n", "stir": "s t ɝ", "stitch": "s t ɪ tʃ", "stopped": "s t ɑ p t", "stopping": "s t ɑ p ɪ ŋ", "stormy": "s t ɔ r m iː", "straw": "s t r ɔ", "street": "s t r iː t", "strength": "s t r ɛ ŋ k θ", "stretch": "s t r ɛ tʃ", "stroll": "s t r oʊ l", "strong": "s t r ɔ ŋ", "structure": "s t r ʌ k tʃ ər", "stump": "s t ʌ m p", "such": "s ʌ tʃ", "suddenly": "s ʌ d ə n l iː", "sung": "s ʌ ŋ", "sunlit": "s ʌ n l ɪ t", "surf": "s ɝ f", "swear": "s w ɛ r", "sweater": "s w ɛ t ər", "sweetish": "s w iː t ɪ ʃ", "swimming": "s w ɪ m ɪ ŋ", "tail": "t eɪ l", "tallish": "t ɔ l ɪ ʃ", "tank": "t æ ŋ k", "tap": "t æ p", "tasty": "t eɪ s t iː", "taught": "t ɔ t", "tea": "t iː", "team": "t iː m", "teeth": "t iː θ", "temperature": "t ɛ m p r ə tʃ ər", "tennis": "t ɛ n ə s", "tension": "t ɛ n ʃ ə n", "terrible": "t ɛ r ə b ə l", "thank": "θ æ ŋ k", "the": "ð ə", "there": "ð ɛ r", "thing": "θ ɪ ŋ", "thinnest": "θ ɪ n ɪ s t", "thinnish": "θ ɪ n ɪ ʃ", "third": "θ ɝ d", "though": "ð oʊ", "threw": "θ r uː", "throw": "θ r oʊ", "thumb": "θ ʌ m", "thumbprint": "θ ʌ m p r ɪ n t", "tickle": "t ɪ k ə l", "tidiness": "t aɪ d iː n ə s", "tight": "t aɪ t", "tiny": "t aɪ n iː", "title": "t aɪ t ə l", "to": "t uː", "toast": "t oʊ s t", "toll": "t oʊ l", "tomb": "t uː m", "took": "t ʊ k", "tooth": "t uː θ", "toothbrush": "t uː θ b r ə ʃ", "trainer": "t r eɪ n ər", "tray": "t r eɪ", "treatment": "t r iː t m ə n t", "tricycle": "t r aɪ s ɪ k ə l", "trilingual": "t r aɪ l ɪ ŋ ɡ w ə l", "trip": "t r ɪ p", "truck": "t r ʌ k", "true": "t r uː", "trunk": "t r ʌ ŋ k", "trying": "t r aɪ ɪ ŋ", "tub": "t ʌ b", "tune": "t uː n", "turkey": "t ɝ k iː", "turtle": "t ɝ t ə l", "twice": "t w aɪ s", "uncle": "ʌ ŋ k ə l", "unicorn": "j uː n ɪ k ɔ r n", "uniform": "j uː n ə f ɔ r m", "unilateral": "j uː n ə l æ t ər ə l", "unique": "j uː n iː k", "unit": "j uː n ə t", "unkind": "ə n k aɪ n d", "unknown": "ə n n oʊ n", "unlucky": "ə n l ʌ k iː", "useless": "j uː s l ə s", "using": "j uː z ɪ ŋ", "valley": "v æ l iː", "visitor": "v ɪ z ɪ t ər", "vivid": "v ɪ v ə d", "voice": "v ɔɪ s", "void": "v ɔɪ d", "vote": "v oʊ t", "wait": "w eɪ t", "war": "w ɔ r", "warm": "w ɔ r m", "warmish": "w ɔ r m ɪ ʃ", "wash": "w ɑ ʃ", "washed": "w ɑ ʃ t", "watches": "w ɑ tʃ ə z", "wavy": "w eɪ v iː", "wax": "w æ k s", "weakness": "w iː k n ə s", "wear": "w ɛ r", "weather": "w ɛ ð ər", "wedge": "w ɛ dʒ", "well": "w ɛ l", "wetter": "w ɛ t ər", "whip": "w ɪ p", "whisk": "w ɪ s k", "whistle": "w ɪ s ə l", "who": "h uː", "whole": "h oʊ l", "why": "w aɪ", "wiggle": "w ɪ ɡ ə l", "window": "w ɪ n d oʊ", "winter": "w ɪ n t ər", "wishing": "w ɪ ʃ ɪ ŋ", "wood": "w ʊ d", "wore": "w ɔ r", "work": "w ɝ k", "worker": "w ɝ k ər", "world": "w ɝ l d", "worse": "w ɝ s", "worth": "w ɝ θ", "would": "w ʊ d", "wrap": "r æ p", "wrapping": "r æ p ɪ ŋ", "wring": "r ɪ ŋ", "wrinkle": "r ɪ ŋ k ə l", "wrist": "r ɪ s t", "writing": "r aɪ t ɪ ŋ", "written": "r ɪ t ə n", "wrong": "r ɔ ŋ", "yawn": "j ɔ n", "year": "j ɪ r", "yet": "j ɛ t", "youngish": "j ʌ ŋ ɪ ʃ", "zap": "z æ p"})
 // Keep weak syllables and accent variants consistent with the lesson labels.
 Object.assign(pronunciations,{needed:'n iː d ɪ d',landed:'l æ n d ɪ d',cough:'k ɔ f',bought:'b ɔ t',sat:'s æ t',sit:'s ɪ t',cent:'s ɛ n t'})
+</script><script>// Number prefixes refer to the existing spelling groups. Append, never renumber saved words.
+const wordRows=`1 1At在 2rAt老鼠 2pAn平底锅 2sAd难过的|vAn面包车 jAm果酱 tAg标签
+2 1Mad生气的 1Man男人 2saM山姆|Mop拖把 Mud泥土 raM公羊
+3 1Sad难过的 1Sip小口喝 2yeS是的|Sea大海 Star星星 Sun阳光
+4 1faT胖的 2Tan棕褐色 2Tin锡罐|Tip尖端 Tug用力拉 Toes脚趾
+5 1An一个 2Tap轻拍 2Sam山姆|mAn男人 fAn扇子 cAb出租车
+6 1Pam帕姆 1Pad垫子 2naP小睡|Pin别针 Pup小狗 Pat轻拍
+7 1Fan扇子 1Fin鱼鳍 2oFF关掉|Fog雾 Fun有趣的 Fast快的
+8 1It它 1If如果 2pIt坑 2sIp小口喝 2tIn锡罐 2tIp尖端|lIp嘴唇 dIg挖 bIb围嘴
+9 1Nan奶奶 1Nip轻咬 2maN男人 2tiN锡罐 2paN平底锅|Nod点头 Now现在 Name名字
+10 1pAn平底锅 1nAp小睡 2fIn鱼鳍 2sIp小口喝|pIt坑 tIn锡罐 sAt坐了
+11 1rAM公羊 1sAM山姆 2pAN平底锅 2cAN罐头|vAN面包车 tAN棕褐色 swAM游过
+12 1On在上面 1Off关掉 1mOp拖把 1pOp砰响 1tOp顶部 1nOt不|cOt小床 hOp跳 sOb啜泣
+13 1Dip蘸 1Dot圆点 2maD生气的 2saD难过的 2diD做过|Den兽穴 Dish盘子 Damp潮湿的
+14 1Can能 1Cod鳕鱼 1Cop警察 1Cut切|Cost花费 Camp营地 Club俱乐部
+15 1Us我们 1Um嗯 1cUp杯子 1fUn有趣的 1pUp小狗 1nUt坚果|bUn小面包 hUt小屋 tUb浴盆
+16 1Got得到了 1Gas气体 2piG猪 2doG狗 2taG标签|Goat山羊 Gate大门 Gold金子
+17 1Bin箱子 1Bug虫子 2cuB幼兽 2biB围嘴 2caB出租车|Boat船 Book书 Bike自行车
+18 1End尽头 1Ed埃德 1bEt打赌 1dEn兽穴 1fEd喂过 1gEt得到 1mEt遇见了 1nEt网 1pEg小木钉 1sEt一套 1tEn十|bEg请求 bEnt弯曲的 bEst最好的 tEnt帐篷 pEst害虫 sEnt送出了
+19 1mAt垫子 2wEt湿的 3fIn鱼鳍 4mOp拖把 5mUd泥土|pAd垫子 dIp蘸 cOd鳕鱼 bUd花苞
+20 1capS帽子 1potS锅 1dotS圆点 1batS蝙蝠|tapS轻拍 sitS坐着 matS垫子 duckS鸭子
+21 1bedS床 1canS罐头 1legS腿 2goeS去|bugS虫子 eggS鸡蛋 fanS扇子
+22 1Ken肯 1Kick踢 2Cut切 2Cap帽子|King国王 Kiss亲吻 Kitten小猫
+23 1Hen母鸡 1Ham火腿 1Hug拥抱 1Hot热的|Hip臀部 Hum哼唱 Hill小山
+24 1Rag抹布 1Ram公羊 1Rot腐烂 1Rib肋骨|Rob抢走 Rush冲 Rain雨
+25 1Rat老鼠 2gRab抓住 2gRin咧嘴笑 2dRop掉落|tRap陷阱 cRop庄稼 fRom来自
+26 1Lap膝上 1Let让 1Lot许多 1Lid盖子|Lump小块 Lost丢失的 List清单
+27 1teLL告诉 2gAL女孩 3feLt感觉到 3meLt融化|siLk丝绸 piLL药丸 weLL井
+28 1Wig假发 1Wag摇摆 1Win赢 1Wit机智|Wish愿望 Wash洗 Wave挥手
+29 1Jog慢跑 1Job工作 1Jug水罐|Joy快乐 Join加入 Joke笑话
+30 1Yap小狗叫 1Yell大喊 1Yak牦牛|Yawn打哈欠 Yarn毛线 Young年幼的
+31 1fiX修理 1maX最大值 1miX混合 1aX斧头|teXt文字 neXt下一个 taXi出租车
+32 1QUick快的 1QUack鸭叫 1QUest探索|QUiet安静的 QUestion问题 QUarter四分之一
+33 1Vat大桶 1Vet兽医 2haVE有 2giVE给|Vest背心 Vase花瓶 Violin小提琴
+34 1Zest热情 1Zigzag曲折线 2iS是 2aS作为|Zone区域 Zipper拉链 Zebra斑马
+35 1cAp帽子 2sAnd沙子 3grAb抓住 3trAp陷阱|crAck裂缝 flAt平的 mAsk面罩
+36 1bIt一点 2grIn咧嘴笑 3lIst清单 3wInd风|twIn双胞胎 spIn旋转 clIp夹子
+37 1dOg狗 2slOt狭槽 2drOp掉下 2sOft柔软的|spOt斑点 frOst霜 slOt狭槽
+38 1trAp陷阱 2fIn鱼鳍 3clOp马蹄声|slAm砰地关上 grId网格 trOt小跑
+39 1mUg杯子 1bUs公交车 2stUmp树桩|blUnt钝的 crUst外皮 dUst灰尘
+40 1nEt网 1lEg腿 2bEst最好的 2rEst休息 2wEst西方|chEst胸口 crEst顶端 smEll气味
+41 1flAg旗子 2swIm游泳 3frOg青蛙 4plUm李子 5dEsk课桌|stAnd站立 spIll洒出 clUb俱乐部 trEnd趋势
+42 1sniFF嗅 2weLL井 3leSS更少 4fiZZ嘶嘶声|stuFF东西 driLL钻头 croSS穿过 jaZZ爵士乐
+43 1hALL走廊 2stROLL散步 3skULL头骨|fALLing落下 rOLLing滚动 pULLing拉着
+44 1sACK袋子 2pECK啄 3kICK踢 4lOCK锁 5tUCK塞进|snaCK零食 bloCK积木 stiCK木棍 tiCK滴答声
+45 1SHell贝壳 2bruSH刷子 2puSH推 2freSH新鲜的|SHock震惊 SHine照耀 daSH猛冲
+46 1THan比 1THus因此 1THere那里|broTHer兄弟 weaTHer天气 togeTHer一起
+47 1THorn刺 1THud砰的一声 2teeTH牙齿|norTH北方 cloTH布 tooTH牙齿
+48 1CHill寒冷 2beaCH海滩 3pinCH捏|CHair椅子 bunCH一束 peaCH桃子
+49 1miLL磨坊 2wALL墙 3kiCK踢 4SHell贝壳 5THick厚的|sniFF嗅 SHape形状 THread线 CHase追赶
+50 1WHy为什么 1WHere哪里 2alPHabet字母表|WHite白色 WHistle口哨 troPHy奖杯
+51 1rANG响过 2brING带来 3strONG强壮的 4flUNG扔了|swING秋千 clUNG紧抓过 wrONG错误的
+52 1sANK沉了 2wINK眨眼 3mONK和尚 4sUNK沉没|trUNK树干 stINK臭味 thANK感谢
+53 1hiLL小山 2paCK打包 3riCH富有的 4WHip鞭子 5sING唱歌|CHess国际象棋 WHisper低语 splaSH飞溅
+54 1rAt老鼠 2rAtE比率 2gAtE大门 2wAvE挥手|sAfE安全的 lAtE迟到 bAkE烘烤
+55 1sIt坐 2sItE地点 2tImE时间 2lIkE喜欢|sIdE侧面 whItE白色 smIlE微笑
+56 1rOb抢走 2rObE长袍 2bOnE骨头 2jOkE笑话|rOsE玫瑰 hOlE洞 glObE地球仪
+57 1nAmE名字 2lInE线 3vOtE投票 4scEnE场景|mAkE制作 rIcE米饭 hOpE希望
+58 1mUlE骡子 2prUnE西梅 2rUdE粗鲁的|mUlE骡子 usE使用 jUnE六月
+59 1tAkE拿 2sIdE侧面 3nOsE鼻子 4thEmE主题 5tUnE曲调|shAkE摇动 shInE照耀 stOvE炉子
+60 1plaCE地方 2sliCE薄片 2twiCE两次|danCE跳舞 voiCE声音 fenCE围栏
+61 1wAGE工资 2refUGE避难所|briDGE桥 staGE舞台 messAGE消息
+62 1plAtE盘子 2riCE米饭 3lIvE居住 4abOvE上方|glOvE手套 gOnE离开了 givE给
+63 1busES公交车 1kissES亲吻 2lunchES午餐 2beachES海滩|glassES眼镜 matchES比赛 teachES教
+64 1packED打包了 2openED打开了 3addED加了|walkED走了 climbED爬过 visitED参观了
+65 1restING休息 2lookING看着 2cookING做饭|sleepING睡觉 drawING画画 singING唱歌
+66 1rEd红色 2hE他 2wE我们|sO所以 bE是 hI你好
+67 1BEDtime睡觉时间 2MITten连指手套|SUNshine阳光 LUNCHbox饭盒 KITten小猫
+68 1PAper纸 2TENnis网球|TAble桌子 TIger老虎 MEnu菜单
+69 1haTCH孵化 2streTCH伸展 3wiTCH女巫 5cluTCH抓紧|swiTCH开关 iTCH发痒 keTCHup番茄酱
+70 1baDGE徽章 2pleDGE承诺 3miDGE小飞虫 5buDGE挪动|smuDGE污迹 juDGE裁判
+71 1Job工作 2paTCH布贴 3peaCH桃子 4heDGE树篱 5staGE舞台|maTCH比赛 riDGE山脊 paGE页
+72 1mILD温和的 2fOLD折叠 3bIND捆绑 4vOLT伏特 5ghOST鬼|behIND在后面 tOLD告诉过 remIND提醒
+73 1bY在旁边 2spY间谍 2trY尝试|flY飞 babY宝宝 JulY七月
+74 1fuzzY毛茸茸的 2lazY懒惰的|happY快乐的 bellY肚子 emptY空的
+75 1marBLE弹珠 2purPLE紫色 3turTLE乌龟 4midDLE中间|neeDLE针 junGLE丛林 bucKLE搭扣
+76 1wiTCH女巫 2faCE脸 3fOLD折叠 4drY干的 5apPLE苹果|liTTle小的 braNCH树枝 niCE好的
+77 1tAR焦油 2bARn谷仓 3scARf围巾|shARk鲨鱼 smARt聪明的 yARd院子
+78 1nORth北方 2bORE让人无聊 2tORE撕了|dOOR门 flOOR地板 cORner角落
+79 1pARt部分 2fORce力量 3cORE果核|stARt开始 cORd绳索 sORE疼痛的
+80 1pER每 2clERk店员|nERve神经 sERve服务 dESERt沙漠
+81 1thIRsty口渴的 2tURtle海龟 1bIRd鸟 1skIRt短裙 2tURn转弯 2bURn燃烧|dIRt泥土 cURl卷曲 fUR毛皮
+82 1hER她的 2stIR搅拌 3hURt受伤 4wORth值得|wORm虫子 wORry担心 wORk工作
+83 1fAR远 2mORE更多 3bIRd鸟 4wORd单词|pARty聚会 swORd剑 thIRsty口渴
+84 1tAIl尾巴 1mAIl邮件 2sAY说 2awAY离开|wAIt等待 pAId付过钱 sprAY喷雾
+85 1slEEp睡觉 2drEAm梦 3hockEY曲棍球|grEEn绿色 chEEse奶酪 pEAch桃子 chimnEY烟囱
+86 1lOAd装载 2bOWl碗 1sOAp肥皂 2grOW生长 3dOE母鹿|cOAt外套 slOW缓慢的 elbOW手肘
+87 2sIGH叹气 2mIGHt可能 1tIE系上 2nIGHt夜晚 2rIGHt右边|smILe微笑 hIGH高的 lIGHt灯
+88 1wAY道路 2trEE树 3gOAt山羊 4skY天空|plAYground操场 stEAm蒸汽 thrOW扔
+89 1shOOk摇动了 1wOOd木头 1hOOk钩子 2pUsh推|stOOd站过 wOOl羊毛 hOOd兜帽
+90 1rOOt根 2stOOl凳子 1rOOm房间 2smOOth光滑的|zOO动物园 pOOl水池 nOOn中午 bOOt靴子
+91 1stEW炖菜 3flUE烟道 1blEW吹过 2sUIt套装 3trUE真实的|grEW长大了 blUE蓝色 glUE胶水
+92 1gOOd好的 2rOOm房间|hOOd兜帽 tOOl工具 rOOt根
+93 1AUtumn秋天 2clAW爪子 3nAUGHty淘气的|AUdio音频 drAWing画画 sAUcer茶碟
+94 1rEAdy准备好的 2wAll墙 3wAnt想要|hEAlth健康 hEAvy重的 swEAt汗
+95 1pOInt指 2enjOY享受|tOIlet厕所 bOIl煮沸 jOInt关节
+96 1clOUd云 2brOWn棕色|tOWel毛巾 hOUr小时 mOUntain山
+97 1tAIl尾巴 2gOOd好 3hEAd头 4jOY快乐 5tOWn城镇|rAIncoat雨衣 tOOth牙齿 brOWse浏览
+98 1KNock敲门 2WRap包裹 3cliMB爬|coMB梳子 laMB羔羊 WRist手腕
+99 1cupS杯子 2treeS树木 3peachES桃子|carS汽车 busES公交车 hatS帽子
+100 1youngER更年轻 2youngEST最年轻|highER更高 newEST最新 brightER更明亮
+101 1neatLY整齐地 1sadLY难过地|carefulLY小心地 easiLY容易地 happiLY快乐地
+102 1colorFUL多彩的 2fearLESS无畏的|thankFUL感激的 painLESS无痛的 joyFUL高兴的
+103 1UNwell不舒服 2UNwrap拆开|UNzip拉开拉链 UNdo撤销 UNable不能
+104 1PREtest预试 2REtell复述|REuse重复使用 REturn返回 REstart重新开始
+105 1DIShonest不诚实 2DISarm解除武装|DISorder混乱 DISlike不喜欢 DISmiss解散
+106 1UNkind不友好 2REplay重播 3softLY轻声地 4helpFUL有用的|UNhappy不开心 REwrite重写 slowLY慢慢地
+107 1taPPed轻拍了 2siTTing坐着 3jumpING跳着|wiNNing获胜 skiPPing跳绳 stoPPed停下了
+108 1saDDer更难过 2reDDest最红 3fastER更快|biGGest最大 thiNNer更瘦 hoTTest最热
+109 1writING写着 2widER更宽 3hopeFUL有希望的|takING拿着 givING给着 skatING滑冰
+110 1studIED学习过 2cryING哭着 3playED玩过|candIES糖果 happIEST最开心的 flyING飞行
+111 1sugAR糖 2visitOR访客|mirrOR镜子 tractOR拖拉机 collectOR收藏者
+112 1repAIR修理 2shARE分享 3pEAR梨|squARE正方形 spARE备用的 swEAR发誓
+113 1clEAR清楚的 2pEAR梨|nEARby附近 dEAR亲爱的 disappEAR消失
+114 1rEIn缰绳 2grEY灰色 3slEIGH雪橇|frEIGHt货物 hEY嘿 rEIgn统治
+115 1drEW画了 2fEW少数 3EUrope欧洲 4trUE真的 5cUE提示 6grOUp组|sOUp汤 rOUte路线 nEWspaper报纸
+116 1althOUGH虽然 2thrOUGHout贯穿 3enOUGH足够 5brOUGHt带来过|dOUGHnut甜甜圈 bOUGH树枝 thOUGHtful体贴的
+117 1Car车 2Circle圆形 3Gift礼物 4Gentle温柔的|Candle蜡烛 poliCe警察 Giant巨人
+118 1CHair椅子 2maCHine机器 3CHorus合唱团 4GNaw啃 5GHost鬼|CHicken鸡肉 sCHeme计划 siGN招牌
+119 1vacaTION假期 2televiSION电视 3discuSSION讨论|informaTION信息 direcTION方向 deciSION决定
+120 1creaTURE生物 2temperaTURE温度|strucTURE结构 furniTURE家具 moisTURE水分
+121 1readER读者 2visitOR访客 3cyclIST骑车人|bakER面包师 sailOR水手 dentIST牙医
+122 1coldISH有些冷 2bluISH微蓝的 3childISH孩子气的|yellowISH微黄的 pinkISH略粉的 smallISH偏小的
+123 1dustY多尘的 2muddY泥泞的 3shadY阴凉的|messY凌乱的 sandY多沙的 slipperY滑的
+124 1illNESS疾病 2lazINESS懒惰|brightNESS亮度 quietNESS安静 politeNESS礼貌
+125 1stateMENT陈述 2manageMENT管理|improveMENT改善 exciteMENT激动 equipMENT设备
+126 1lovABLE可爱的 2edIBLE可食用的 1breakABLE易碎的 2possIBLE可能的|drinkABLE可饮用的 wearABLE可穿戴的 flexIBLE灵活的
+127 1UNIty团结 2BImonthly每两月一次 3TRIpod三脚架|UNIverse宇宙 BIplane双翼飞机 TRIangle三角形
+128 1invenTION发明 2farmER农民 3cloudY多云的 4kindNESS善良 5washABLE可洗的 6BIcycle自行车|teachER老师 achieveMENT成就 helpFUL有帮助的 TRIcycle三轮车`
+// Keep the original study indices for old profiles. Word order on screen follows groups.
+const extensionHistory=new Set()
+for(const row of wordRows.split('\n')){
+ const [head,more]=row.split('|'),[number,...items]=head.split(' '),j=Number(number),l=lessons[j-1]
+ if(j===114){
+  l.study=l.words
+  l.groups=patterns114.map(([label],key)=>({label,words:l.words.filter(w=>patternOf(w)===label).map(w=>Object.assign(w,{key}))}))
+  l.bonus=market114
+ }
+ const skip=new Set([...l.study,...heartList[j]].map(w=>w.en))
+ for(const item of items){
+  const key=Number(item[0])-1,w=parseExample(item.slice(1))
+  if(skip.has(w.en))continue
+  skip.add(w.en)
+  w.key=key
+  l.study.push(w)
+  l.groups[key].words.push(w)
+ }
+ if([8,12,15,18].includes(j)){
+  const letter=({8:'i',12:'o',15:'u',18:'e'})[j]
+  const labels=['词首 ','词中 ','词尾 ']
+  const buckets=[[],[],[]]
+  for(const w of l.study){
+   const i=w.raw.indexOf(letter.toUpperCase())
+   buckets[i===0?0:i===w.en.length-1?2:1].push(w)
+  }
+  l.groups=buckets.map((words,i)=>({label:labels[i]+letter,words})).filter(g=>g.words.length)
+  l.groups.forEach((g,k)=>g.words.forEach(w=>w.key=k))
+ }
+ l.goal=l.groups.length+2
+ const avoid=new Set([...skip,...workshops[j-1].words.slice(0,2).map(w=>w.en)])
+ const fresh=[],review=[]
+ const base=buildDailyBank(j)
+ const tasks=base.flat().flatMap(x=>x[4]||[x[2]])
+ for(const w of [...more.split(' ').map(parseExample),...l.bonus]){
+  if(avoid.has(w.en))continue
+  avoid.add(w.en)
+  if(extensionHistory.has(w.en))continue
+  ;(tasks.includes(w.en)?review:fresh).push(w)
+ }
+ l.bonus=[...fresh,...review]
+ const cards=l.bonus.filter(w=>!tasks.includes(w.en))
+ // Put a new target before a repeat, while retaining the original scene questions for review.
+ const templates=[
+  ['Find “%” on this page.','Circle “%” on the map.','Can you spell “%”?'],
+  ['My card says “%”.','I can read “%”.','Look at the word “%”.'],
+  ['My word is “%”.','Can you say “%”?','Tell me the word “%”.']
+ ]
+ const cardTasks=base.map((items,k)=>{
+  const additions=[]
+  const usable=cards.length?cards:l.bonus
+  const limit=Math.max(1,Math.ceil(usable.length/3))
+  for(let i=0;i<limit;i++){
+   const w=usable[(i*3+k)%usable.length]
+   const type=['letter','read','speak','spell'][k]
+   if(k===3){
+    const b=l.bonus.find(other=>other.en!==w.en&&other.en.length<=9)||l.study[0]
+    const line='“'+w.en+'” and “'+b.en+'”.'
+    additions.push(doubleTask(line,w.cn+' · '+b.cn,[w,b]))
+   }else{
+    if(items.some(it=>it[2]===w.en)||additions.some(it=>it[2]===w.en))continue
+    let line=templates[k][(j+i)%3].replace('%',w.en)
+    if(line.toLowerCase().indexOf(w.en)!==line.indexOf('“')+1)line='“'+w.en+'” is on the card.'
+    additions.push(entry(line,w.cn,w,type))
+   }
+   additions.at(-1).card=true
+  }
+  const prior=x=>(x[4]||[x[2]]).some(t=>extensionHistory.has(t))
+  return [...items.filter(x=>!prior(x)),...additions,...items.filter(prior)]
+ })
+ dailyBanks.set(j,cardTasks)
+ for(const en of [...tasks,...l.bonus.map(w=>w.en)])extensionHistory.add(en)
+}
+</script><script>Object.assign(pronunciations,{"added": "æ d ə d", "alphabet": "æ l f ə b ɛ t", "audio": "ɑ d iː oʊ", "away": "ə w eɪ", "ax": "æ k s", "bats": "b æ t s", "beaches": "b iː tʃ ə z", "bedtime": "b ɛ d t aɪ m", "behind": "b ɪ h aɪ n d", "belly": "b ɛ l iː", "bent": "b ɛ n t", "bib": "b ɪ b", "bimonthly": "b aɪ m ʌ n θ l iː", "bin": "b ɪ n", "bind": "b aɪ n d", "biplane": "b aɪ p l eɪ n", "blunt": "b l ʌ n t", "bore": "b ɔ r", "bowl": "b oʊ l", "brighter": "b r aɪ t ər", "bring": "b r ɪ ŋ", "browse": "b r aʊ z", "buckle": "b ʌ k ə l", "bud": "b ʌ d", "bun": "b ʌ n", "bunch": "b ʌ n tʃ", "cab": "k æ b", "candies": "k æ n d iː z", "cans": "k æ n z", "caps": "k æ p s", "carefully": "k ɛ r f ə l iː", "cars": "k ɑ r z", "chase": "tʃ eɪ s", "cheese": "tʃ iː z", "chess": "tʃ ɛ s", "chicken": "tʃ ɪ k ə n", "chill": "tʃ ɪ l", "chimney": "tʃ ɪ m n iː", "circle": "s ɝ k ə l", "claw": "k l ɔ", "clerk": "k l ɝ k", "climbed": "k l aɪ m d", "cloth": "k l ɔ θ", "club": "k l ʌ b", "clung": "k l ʌ ŋ", "collector": "k ə l ɛ k t ər", "colorful": "k ʌ l ər f ə l", "cooking": "k ʊ k ɪ ŋ", "cop": "k ɑ p", "cord": "k ɔ r d", "cost": "k ɑ s t", "crack": "k r æ k", "crest": "k r ɛ s t", "crop": "k r ɑ p", "cross": "k r ɔ s", "crust": "k r ʌ s t", "damp": "d æ m p", "dance": "d æ n s", "dash": "d æ ʃ", "desert": "d ɛ z ər t", "direction": "d ər ɛ k ʃ ə n", "disarm": "d ɪ s ɑ r m", "dismiss": "d ɪ s m ɪ s", "disorder": "d ɪ s ɔ r d ər", "dots": "d ɑ t s", "drew": "d r uː", "drill": "d r ɪ l", "drinkable": "d r ɪ n k ə b ə l", "dusty": "d ʌ s t iː", "easily": "iː z ə l iː", "ed": "ɛ d", "edible": "ɛ d ə b ə l", "eggs": "ɛ ɡ z", "elbow": "ɛ l b oʊ", "empty": "ɛ m p t iː", "end": "ɛ n d", "equipment": "ɪ k w ɪ p m ə n t", "falling": "f ɑ l ɪ ŋ", "fans": "f æ n z", "fearless": "f ɪ r l ə s", "felt": "f ɛ l t", "fence": "f ɛ n s", "flat": "f l æ t", "flue": "f l uː", "flung": "f l ʌ ŋ", "flying": "f l aɪ ɪ ŋ", "force": "f ɔ r s", "freight": "f r eɪ t", "frost": "f r ɔ s t", "fun": "f ʌ n", "fuzzy": "f ʌ z iː", "gal": "ɡ æ l", "gate": "ɡ eɪ t", "gentle": "dʒ ɛ n t ə l", "giving": "ɡ ɪ v ɪ ŋ", "globe": "ɡ l oʊ b", "glove": "ɡ l ʌ v", "gone": "ɡ ɔ n", "got": "ɡ ɑ t", "grid": "ɡ r ɪ d", "grin": "ɡ r ɪ n", "happily": "h æ p ə l iː", "health": "h ɛ l θ", "hey": "h eɪ", "hi": "h aɪ", "higher": "h aɪ ər", "hip": "h ɪ p", "hockey": "h ɑ k iː", "hole": "h oʊ l", "hood": "h ʊ d", "hug": "h ʌ ɡ", "hum": "h ʌ m", "improvement": "ɪ m p r uː v m ə n t", "information": "ɪ n f ər m eɪ ʃ ə n", "itch": "ɪ tʃ", "jazz": "dʒ æ z", "joint": "dʒ ɔɪ n t", "joke": "dʒ oʊ k", "joyful": "dʒ ɔɪ f ə l", "july": "dʒ uː l aɪ", "june": "dʒ uː n", "ken": "k ɛ n", "ketchup": "k ɛ tʃ ə p", "kisses": "k ɪ s ə z", "kitten": "k ɪ t ə n", "lap": "l æ p", "late": "l eɪ t", "lazy": "l eɪ z iː", "legs": "l ɛ ɡ z", "less": "l ɛ s", "let": "l ɛ t", "lid": "l ɪ d", "line": "l aɪ n", "load": "l oʊ d", "looking": "l ʊ k ɪ ŋ", "lot": "l ɑ t", "lovable": "l ʌ v ə b ə l", "lump": "l ʌ m p", "lunches": "l ʌ n tʃ ɪ z", "make": "m eɪ k", "management": "m æ n ə dʒ m ə n t", "marble": "m ɑ r b ə l", "mask": "m æ s k", "matches": "m æ tʃ ə z", "max": "m æ k s", "menu": "m ɛ n j uː", "message": "m ɛ s ə dʒ", "met": "m ɛ t", "middle": "m ɪ d ə l", "midge": "m ɪ dʒ", "mill": "m ɪ l", "mirror": "m ɪ r ər", "mitten": "m ɪ t ə n", "moisture": "m ɔɪ s tʃ ər", "monk": "m ʌ ŋ k", "mop": "m ɑ p", "mountain": "m aʊ n t ə n", "nan": "n æ n", "nearby": "n ɪ r b aɪ", "neatly": "n iː t l iː", "needle": "n iː d ə l", "nerve": "n ɝ v", "newest": "n uː ə s t", "newspaper": "n uː z p eɪ p ər", "nip": "n ɪ p", "nod": "n ɑ d", "noon": "n uː n", "opened": "oʊ p ə n d", "packed": "p æ k t", "pad": "p æ d", "painless": "p eɪ n l ə s", "pam": "p æ m", "paper": "p eɪ p ər", "part": "p ɑ r t", "party": "p ɑ r t iː", "peck": "p ɛ k", "peg": "p ɛ ɡ", "per": "p ɝ", "pest": "p ɛ s t", "pill": "p ɪ l", "pinch": "p ɪ n tʃ", "pit": "p ɪ t", "place": "p l eɪ s", "playground": "p l eɪ ɡ r aʊ n d", "pledge": "p l ɛ dʒ", "police": "p ə l iː s", "politeness": "p ə l aɪ t n ə s", "pop": "p ɑ p", "pots": "p ɑ t s", "prune": "p r uː n", "pulling": "p ʊ l ɪ ŋ", "quarter": "k w ɔ r t ər", "quest": "k w ɛ s t", "quietness": "k w aɪ ə t n ə s", "raincoat": "r eɪ n k oʊ t", "ram": "r æ m", "rang": "r æ ŋ", "rate": "r eɪ t", "reader": "r iː d ər", "reddest": "r ɛ d ɪ s t", "refuge": "r ɛ f j uː dʒ", "reign": "r eɪ n", "remind": "r iː m aɪ n d", "rest": "r ɛ s t", "restart": "r iː s t ɑ r t", "resting": "r ɛ s t ɪ ŋ", "return": "r ɪ t ɝ n", "reuse": "r iː j uː s", "rib": "r ɪ b", "rob": "r ɑ b", "rolling": "r oʊ l ɪ ŋ", "root": "r uː t", "rot": "r ɑ t", "route": "r uː t", "rude": "r uː d", "rush": "r ʌ ʃ", "sack": "s æ k", "sadder": "s æ d ər", "safe": "s eɪ f", "sailor": "s eɪ l ər", "saucer": "s ɔ s ər", "scarf": "s k ɑ r f", "scheme": "s k iː m", "sent": "s ɛ n t", "serve": "s ɝ v", "shady": "ʃ eɪ d iː", "shake": "ʃ eɪ k", "shock": "ʃ ɑ k", "shook": "ʃ ʊ k", "side": "s aɪ d", "sigh": "s aɪ", "silk": "s ɪ l k", "sip": "s ɪ p", "site": "s aɪ t", "skating": "s k eɪ t ɪ ŋ", "skipping": "s k ɪ p ɪ ŋ", "slam": "s l æ m", "sleeping": "s l iː p ɪ ŋ", "slot": "s l ɑ t", "smallish": "s m ɔ l ɪ ʃ", "smart": "s m ɑ r t", "snack": "s n æ k", "sob": "s ɑ b", "sore": "s ɔ r", "spare": "s p ɛ r", "spill": "s p ɪ l", "spin": "s p ɪ n", "spray": "s p r eɪ", "spy": "s p aɪ", "statement": "s t eɪ t m ə n t", "steam": "s t iː m", "stink": "s t ɪ ŋ k", "stood": "s t ʊ d", "stool": "s t uː l", "stove": "s t oʊ v", "studied": "s t ʌ d iː d", "stuff": "s t ʌ f", "sunk": "s ʌ ŋ k", "sunshine": "s ʌ n ʃ aɪ n", "swam": "s w æ m", "sweat": "s w ɛ t", "swing": "s w ɪ ŋ", "sword": "s ɔ r d", "take": "t eɪ k", "taking": "t eɪ k ɪ ŋ", "tapped": "t æ p t", "taps": "t æ p s", "tar": "t ɑ r", "taxi": "t æ k s iː", "teaches": "t iː tʃ ə z", "television": "t ɛ l ə v ɪ ʒ ə n", "tell": "t ɛ l", "text": "t ɛ k s t", "than": "ð æ n", "thankful": "θ æ ŋ k f ə l", "thirsty": "θ ɝ s t iː", "thorn": "θ ɔ r n", "thoughtful": "θ ɔ t f ə l", "thread": "θ r ɛ d", "throughout": "θ r uː aʊ t", "thud": "θ ʌ d", "thus": "ð ʌ s", "tick": "t ɪ k", "tiger": "t aɪ ɡ ər", "time": "t aɪ m", "toes": "t oʊ z", "together": "t ə ɡ ɛ ð ər", "toilet": "t ɔɪ l ə t", "told": "t oʊ l d", "tool": "t uː l", "tore": "t ɔ r", "towel": "t aʊ ə l", "tractor": "t r æ k t ər", "trap": "t r æ p", "trend": "t r ɛ n d", "trophy": "t r oʊ f iː", "trot": "t r ɑ t", "tuck": "t ʌ k", "tug": "t ʌ ɡ", "twin": "t w ɪ n", "um": "ʌ m", "unable": "ə n eɪ b ə l", "undo": "ə n d uː", "unity": "j uː n ə t iː", "universe": "j uː n ə v ɝ s", "unwell": "ə n w ɛ l", "unwrap": "ə n r æ p", "unzip": "ə n z ɪ p", "us": "ʌ s", "vacation": "v eɪ k eɪ ʃ ə n", "vat": "v æ t", "violin": "v aɪ ə l ɪ n", "visited": "v ɪ z ɪ t ɪ d", "volt": "v oʊ l t", "wag": "w æ ɡ", "wage": "w eɪ dʒ", "walked": "w ɔ k t", "wearable": "w ɛ r ə b ə l", "west": "w ɛ s t", "whisper": "w ɪ s p ər", "wider": "w aɪ d ər", "wig": "w ɪ ɡ", "wink": "w ɪ ŋ k", "winning": "w ɪ n ɪ ŋ", "wit": "w ɪ t", "witch": "w ɪ tʃ", "wool": "w ʊ l", "worry": "w ɝ iː", "yap": "j æ p", "yarn": "j ɑ r n", "yell": "j ɛ l", "yellowish": "j ɛ l oʊ ɪ ʃ", "younger": "j ʌ ŋ ɡ ər", "youngest": "j ʌ ŋ ɡ ə s t", "zest": "z ɛ s t", "zipper": "z ɪ p ər", "zone": "z oʊ n"})
+Object.assign(pronunciations,{coldish:'k oʊ l d ɪ ʃ',pretest:'p r iː t ɛ s t',clop:'k l ɑ p',lunchbox:'l ʌ n tʃ b ɑ k s'})
+</script><script>// Stable item indices below 64 refer to study words. Higher indices refer to Heart Words.
+// Preserve visit order across lessons, even when children play them out of order.
+function prepareTrail(){
+ let seq=0
+ for(const v of Object.values(db.data))for(const x of v.seen||[])seq=Math.max(seq,Math.floor(x/100))
+ for(const [key,v] of Object.entries(db.data)){
+  if(v.seen)continue
+  const j=Number(key)
+  upgradeCourse(j,v)
+  if(v.win||v.mastered)v.previousAccess=true
+  v.seen=[]
+  for(const i of v.stars||[])if(learningWords(j)[i])v.seen.push(++seq*100+i)
+  heartList[j].forEach((w,i)=>{if(v.hwords?.includes(w.en))v.seen.push(++seq*100+64+i)})
+ }
+}
+function visited(i){return s.stars.includes(i)||s.seen?.some(x=>x%100===i)}
+function visitWord(i){
+ if(!s.seen)prepareTrail()
+ if(s.seen.some(x=>x%100===i))return
+ let seq=0
+ for(const v of Object.values(db.data))for(const x of v.seen||[])seq=Math.max(seq,Math.floor(x/100))
+ s.seen.push((seq+1)*100+i)
+ save()
+}
+function pendingWords(){return learningWords().filter((_,i)=>!visited(i)).length}
+function orderedIndices(){return L.groups.flatMap(g=>g.words.map(w=>L.study.indexOf(w)))}
+function nextWordButton(i){
+ const order=orderedIndices(),pos=order.indexOf(i)
+ let next=order[pos+1]
+ if(next===undefined)next=order.find(at=>!visited(at))
+ if(next===undefined)return nextStudy()
+ const label=(L.study[i].key===L.study[next].key?'下一个词':'下一组')+' · '+L.study[next].en+' ›'
+ return btn(label,'learn('+next+');say(L.study['+next+'].en)','primary')
+}
+function groupCounter(){
+ return '<div class="trailInfo">已学 '+(L.study.length-pendingWords())+' / '+L.study.length+' 词 · 每行跟读通过一个得 ❤️</div>'
+}
+function wordList(){
+ const records=new Map()
+ for(const [key,v] of Object.entries(db.data)){
+  const j=Number(key)
+  for(const encoded of v.seen||[]){
+   const i=encoded%100,w=i>=64?heartList[j][i-64]:learningWords(j)[i]
+   if(w&&(!records.has(w.en)||records.get(w.en).encoded>encoded))records.set(w.en,{...w,j,encoded})
+  }
+ }
+ return [...records.values()].sort((a,b)=>a.encoded-b.encoded)
+}
+function myWords(){
+ prepareTrail()
+ const list=wordList()
+ show('📖 我的词汇表','<p class="note">共 '+list.length+' 个词 · 按第一次学习的顺序记录，重复词只列一次。</p><input type="search" id="findWord" placeholder="搜索英文、中文或关卡" aria-label="查找单词"><div class="wordRows" id="wordRows"></div>')
+ function render(){
+  const term=$('findWord').value.trim().toLowerCase()
+  const matches=list.filter(w=>/^\d+$/.test(term)?w.j===Number(term):w.en.includes(term)||w.cn.includes(term))
+  $('wordRows').innerHTML=matches.map(w=>'<div>'+btn('🔊 '+(w.en==='i'?'I':w.en),'say("'+w.en+'")','tone')+'<span>/'+pronunciations[w.en].replaceAll(' ','')+'/<br>'+w.cn+'</span><small>初学<br>第 '+w.j+' 关</small></div>').join('')||'<p>'+(list.length?'没有匹配的词':'去学习广场打开第一个单词吧！')+'</p>'
+ }
+ $('findWord').oninput=render;render()
+}
+async function ranking(){
+ show('🏆 拼读排行榜','<p class="note">按通关数、图鉴数、探索完成次数依次排名。成绩相同并列，云账户使用匿名代号。</p><div id="ranks" aria-live="polite">正在更新…</div>')
+ const panel=$('ranks')
+ if(!progressURL){panel.textContent='请在在线版查看云账户排名。';return}
+ try{
+  const synced=profiles.mode!=='cloud'||await cloudSave.flush()
+  const {rows}=await cloudSave.request({action:'ranking',session:profiles.mode==='cloud'?cloudSave.session:undefined})
+  if(!panel.isConnected)return
+  const mine=rows.find(x=>x.me)
+  panel.innerHTML=(mine?'<p class="myRank">我的排名 · 第 '+mine.rank+' 名 '+(synced?'':'（进度尚未同步）')+'</p>':'<p class="note">登录云账户可查看自己的名次。</p>')+'<div class="ranks"><b>名次</b><b>小岛玩家</b><b>通关</b><b>图鉴</b><b>探索</b>'+
+   rows.map(x=>[x.rank,x.alias+(x.me?' · 我':''),x.wins,x.cards,x.plays].map(v=>'<span class="'+(x.me?'mine':'')+'">'+v+'</span>').join('')).join('')+'</div>'
+ }catch{panel.textContent='排行榜暂时无法加载。';panel.insertAdjacentHTML('beforeend',btn('重试','ranking()'))}
+}
 </script><script>const $=id=>document.getElementById(id), box=$('box'), key='phonics-island-v1'
 let db=JSON.parse(localStorage.getItem(key)||'null')||{level:1,data:{},rate:.8},L,s,n,q,battle,cleanup,started,round=0
 function save(){profiles.save()}
 function giftAvailable(){return !s.trial&&!s.win}
+function stepLevel(d){if(n+d>=1&&n+d<=128)choose(n+d)}
 function home(){
  n=db.level;L=lessons[n-1];s=db.data[n]??={stars:[],coins:0,done:[]}
  s.hwords??=[];s.plays??=0
  upgradeCourse(n,s)
+ if(!s.seen)prepareTrail()
+ $('prior').disabled=n===1;$('following').disabled=n===128
  if(canExplore()||s.win)s.mastered=true
  $('profile').textContent=profiles.id||profiles.nickname||'账户'
  $('hearts').textContent=countHearts();$('coins').textContent=s.coins
@@ -2860,7 +3205,7 @@ function home(){
  $('world').style.setProperty('--pos',s.coins>=30?'95%':canExplore()?'50%':'5%')
  $('places').innerHTML=['学习广场','探索广场','探险模式'].map((name,i)=>{
  let locked=i===1?!canExplore():i===2&&s.coins<30&&!giftAvailable()
- return '<button class="place" style="left:'+[4,35,67][i]+'%" onclick="'+['soundLesson()','quests()','fightMenu()'][i]+'">'+(i===0&&!canExplore()?'<span class="go">▼</span>':'')+'<strong>'+name+(locked?' 🔒':' ›')+'</strong><small>'+[countHearts()+' ❤️ · '+heartGoal()+' 解锁',locked?'需要 '+heartGoal()+' ❤️':'日常任务',giftAvailable()?'🎁 免费测一次':locked?'需要 30 🪙':s.win?'隐藏挑战已开':'挑战首领'][i]+'</small></button>'
+ return '<button class="place" style="left:'+[4,35,67][i]+'%" onclick="'+['soundLesson()','quests()','fightMenu()'][i]+'">'+(i===0&&!canExplore()?'<span class="go">▼</span>':'')+'<strong>'+name+(locked?' 🔒':' ›')+'</strong><small>'+[countHearts()+' ❤️ · '+heartGoal()+' 解锁',locked?(pendingWords()?'还需学 '+pendingWords()+' 词':'需要 '+heartGoal()+' ❤️'):'日常任务',giftAvailable()?'🎁 免费测一次':locked?'需要 30 🪙':s.win?'隐藏挑战已开':'挑战首领'][i]+'</small></button>'
  }).join('')
  save()
 }
@@ -2924,7 +3269,7 @@ function readWord(i){
 function demo(i){let el=document.querySelector('.word');el.outerHTML=spell(learningWords()[i]);say(learningWords()[i].en)}
 function day(){let d=new Date();return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000)}
 function quests(){
- if(!canExplore())return show('探索广场 🔒','<p>先集齐本关的 '+heartGoal()+' 颗红心吧！</p>'+btn('去学习','learn()','primary'))
+ if(!canExplore())return show('探索广场 🔒','<p>学完本课每个例词并集齐 '+heartGoal()+' 颗红心。</p>'+groupCounter()+btn('去学习','learn()','primary'))
  if(s.date!==day()){s.date=day();s.done=[];save()}
  return daily([0,1,2,3].find(k=>!s.done.includes(k))??0)
 }
@@ -2950,14 +3295,15 @@ function ask(mode,i,k=3){
  if(k===3)say(w.en)
 }
 function norm(t){return t.toLowerCase().replace(/[^a-z ]/g,'').trim().replace(/ +/g,' ')}
-function typed(){$('voice').innerHTML='<p>请打出你的回答</p><input id="entry" autocapitalize="off" autocomplete="off" spellcheck="false">'+btn(q.first&&q.mode==='fight'?'出招':'提交','answer(accepts($("entry").value))','primary')}
+function typed(){q.recorded=false;$('voice').innerHTML='<p>请打出你的回答</p><input id="entry" autocapitalize="off" autocomplete="off" spellcheck="false">'+btn(q.first&&q.mode==='fight'?'出招':'提交','answer(accepts($("entry").value))','primary')}
 let mic,pendingMic,micVersion=0
 function releaseMic(){
  stop();micVersion++
  mic?.getTracks().forEach(t=>t.stop());mic=null;pendingMic=null
 }
 async function getMic(){
- if(mic?.getAudioTracks()[0]?.readyState==='live')return mic
+ if(mic?.getAudioTracks()[0]?.readyState==='live'&&!mic.getAudioTracks()[0].muted)return mic
+ mic?.getTracks().forEach(t=>t.stop());mic=null
  if(!pendingMic){
    const version=micVersion
    pendingMic=navigator.mediaDevices.getUserMedia({audio:true}).then(stream=>{
@@ -2977,20 +3323,26 @@ document.addEventListener('visibilitychange',()=>{
 })
 async function record(drill=null){
  const remote=pro,controller=new AbortController()
- const reading=drill||q.target
- stop();let id=round,stream,rec,url,timer,listener,parts=[]
+ const reading=drill||q.target,long=!!q.sentence&&!drill,seconds=long?20:12
+ q.recorded=false
+ stop();let id=round,stream,rec,url,timer,listener,tick,tail,parts=[]
  $('voice').innerHTML='正在请求麦克风…'
- cleanup=()=>{controller.abort();listener?.abort();clearTimeout(timer);if(rec?.state==='recording')rec.stop();if(stream)stream.getAudioTracks()[0].enabled=false;if(url)URL.revokeObjectURL(url)}
+ cleanup=()=>{controller.abort();listener?.abort();clearTimeout(timer);clearInterval(tick);clearTimeout(tail);if(rec?.state==='recording')rec.stop();if(stream)stream.getAudioTracks()[0].enabled=false;if(url)URL.revokeObjectURL(url)}
  try{
  stream=await getMic()
  if(id!==round)return
  stream.getAudioTracks()[0].enabled=true
- rec=new MediaRecorder(stream)
+ const mime=['audio/webm;codecs=opus','audio/mp4','audio/ogg;codecs=opus'].find(t=>MediaRecorder.isTypeSupported?.(t))
+ rec=new MediaRecorder(stream,mime?{mimeType:mime}:undefined)
  rec.ondataavailable=e=>parts.push(e.data)
+ rec.onerror=()=>{if(id===round){stop();$('voice').innerHTML='录音中断，请重新录音。'+btn('重新录音','record()')}}
  rec.onstop=()=>{
+ clearInterval(tick);clearTimeout(timer);clearTimeout(tail)
  if(id!==round)return
  stream.getAudioTracks()[0].enabled=false
- const clip=new Blob(parts,{type:rec.mimeType})
+ const clip=new Blob(parts,{type:rec.mimeType||parts[0]?.type})
+ if(!clip.size){listener?.abort();$('voice').innerHTML='未录到声音，请检查麦克风。'+btn('重新录音','record()');return}
+ q.recorded=true
  url=URL.createObjectURL(clip)
  if(remote){
  $('voice').innerHTML='<p>本次跟读 · '+reading+'</p>'+(drill?btn('🔊 听原音','say("'+reading+'")','tone'):modelButtons())+'<audio onplay="stopPhoneme();window.speechSynthesis?.cancel()" controls src="'+url+'"></audio><div id="status" aria-live="polite"></div>'+btn('🎙 重录原题','record()')+(drill?btn('再练 '+drill,'record("'+drill+'")'):'')
@@ -2999,12 +3351,25 @@ async function record(drill=null){
  }
  reviewSpeech(listener,id,url)
  }
- if(!remote)listener=startListening(stream.getAudioTracks()[0],id)
  rec.start()
- $('voice').innerHTML='<p>正在录音，最长 12 秒</p>'+(drill?'<h3>'+drill+' · /'+q.focus+'/</h3><p>'+mouth[q.focus]+'</p>':'')+btn('◼ 结束录音','finishRecording()','primary')
- window.finishRecording=()=>{if(id!==round)return;clearTimeout(timer);listener?.end();stream.getAudioTracks()[0].enabled=false;if(!drill)q.elapsed=Date.now()-started;if(rec.state==='recording')rec.stop()}
- timer=setTimeout(window.finishRecording,12000)
- }catch{if(id===round){stop();$('voice').innerHTML='<p>'+(e.name==='NotAllowedError'?'麦克风权限未开启，请在浏览器和系统设置中允许访问。':'无法启动录音，请检查麦克风，或用 Chrome 打开游戏。')+'</p>'+btn('重试','record()')+(q.mode==='coach'?btn('返回错音本','drillList()'):q.mode==='heart'?btn('听音选词','ask("heart",0,3)'):q.mode==='learn'?btn('听音选词拿红心','ask("learn",q.i)'):btn('打字作答','typed()'))}}
+ if(!remote)listener=startListening(stream.getAudioTracks()[0],id)
+ const began=Date.now()
+ $('voice').innerHTML='<p>🔴 正在录音 · <span id="clockSeconds">0</span> / '+seconds+' 秒</p>'+(long?'<small>整句读完再点结束，中间可以停顿。</small><div id="liveSpeech" class="note"></div>':'')+(drill?'<h3>'+drill+' · /'+q.focus+'/</h3><p>'+mouth[q.focus]+'</p>':'')+btn('◼ 结束录音','finishRecording()','primary')
+ tick=setInterval(()=>{if($('clockSeconds'))$('clockSeconds').textContent=Math.floor((Date.now()-began)/1000)},300)
+ let ending=false
+ window.finishRecording=()=>{
+  if(id!==round||ending||rec.state==='inactive')return
+  ending=true;clearTimeout(timer);clearInterval(tick)
+  if(!drill)q.elapsed=Date.now()-started
+  const finish=()=>{
+   if(id!==round||rec.state==='inactive')return
+   listener?.end();rec.stop()
+  }
+  if(document.hidden)finish()
+  else tail=setTimeout(finish,long?350:160)
+ }
+ timer=setTimeout(window.finishRecording,seconds*1000)
+ }catch(e){if(id===round){stop();$('voice').innerHTML='<p>'+(e.name==='NotAllowedError'?'麦克风权限未开启，请在浏览器和系统设置中允许访问。':'无法启动录音，请检查麦克风，或用 Chrome 打开游戏。')+'</p>'+btn('重试','record()')+(q.mode==='coach'?btn('返回错音本','drillList()'):q.mode==='heart'?btn('听音选词','ask("heart",0,3)'):q.mode==='learn'?btn('听音选词拿红心','ask("learn",q.i)'):btn('打字作答','typed()'))}}
 }
 function manual(){
  if(q.first&&q.mode==='fight'){
@@ -3026,7 +3391,9 @@ function answer(ok,quality=0,afterExchange=false){
  }
  actions=btn('再看一次','heartLesson('+heartAt+')')+btn('继续学习','learn()')+(canExplore()?btn('进入探索广场','quests()','primary'):'')
  }else if(mode==='learn'){
- if(ok&&!s.stars.includes(i)){
+ visitWord(i)
+ if(ok&&!q.recorded){info='练习正确！跟读通过本行一个词可得红心。'}
+ else if(ok&&!s.stars.includes(i)){
   const before=countHearts()
   s.stars.push(i)
   info=countHearts()>before?'获得 1 颗 ❤️ · '+countHearts()+' 颗':'读对了！这组拼写的红心已经拿到啦。'
@@ -3058,7 +3425,8 @@ function answer(ok,quality=0,afterExchange=false){
  }
  home()
  if(q.first)return firstReview(ok,title,info,actions,top)
- if(ok&&['learn','heart'].includes(mode))actions=nextStudy()+btn('回到本课','soundLesson()')
+ if(mode==='learn')actions=nextWordButton(i)+(!ok||!q.recorded?btn('🎙 再读 '+w.en,'readWord('+i+')'):'')+btn('回到本课','soundLesson()')
+ if(ok&&mode==='heart')actions=nextStudy()+btn('回到本课','soundLesson()')
  if(['learn','heart'].includes(mode))return studyPanel(mode==='heart'?3:2,title,'<p>'+info+'</p><p>'+target+' · '+w.cn+'</p>'+modelButtons()+(!ok?correction():'')+actions)
 }
 home()
