@@ -1,7 +1,7 @@
 <!doctype html><html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
-<title>拼读奇遇岛 · 管理后台</title>
+<title>拼读奇遇岛与墨小侠 · 管理后台</title>
 <style>
 *{box-sizing:border-box}body{margin:0;color:#153f3c;background:#f2f6f2;font:16px/1.55 system-ui,"PingFang SC",sans-serif}
 main{width:min(940px,100%);margin:auto;padding:0 16px 50px}
@@ -40,7 +40,7 @@ footer{margin-top:18px}#exit{padding:8px 11px} [hidden]{display:none!important}
 #codes code{font-size:14px;user-select:all}#codes small{display:block;color:#48675d}
 </style></head>
 <body><main>
-<header><b>🦊 拼读奇遇岛 · 管理后台</b><div class="row"><a href="./">返回游戏</a><button id="exit" hidden>退出</button></div></header>
+<header><b>拼读奇遇岛与墨小侠 · 管理后台</b><div class="row"><a href="./">拼读奇遇岛</a><a href="./moxia/">墨小侠</a><button id="exit" hidden>退出</button></div></header>
 <div id="notice" role="status" aria-live="polite"></div>
 <form id="login">
 <h1>管理员登录</h1><p class="hint">请使用已开通管理权限的云账户。</p>
@@ -50,6 +50,8 @@ footer{margin-top:18px}#exit{padding:8px 11px} [hidden]{display:none!important}
 </form>
 <section hidden id="dashboard">
 <div id="summary"></div>
+<label>查看学习进度 <select id="game"><option value="island">拼读奇遇岛 · 128 关</option><option value="moxia">墨小侠 · 180 关</option></select></label>
+<p class="hint">两款游戏共用邀请码、管理员及讯飞权限。更改权限会同时生效。调试墨小侠请在游戏中用管理员账户登录。</p>
 <details id="invites"><summary>🎟 注册邀请码 <span id="remaining"></span></summary>
 <p class="hint">每个邀请码自生成起 24 小时内有效，仅限注册一个云账户。已有账户直接登录。请私下发给受邀家庭。</p>
 <button class="primary" id="issue">生成一个邀请码</button>
@@ -84,7 +86,7 @@ function logout(){
 }
 async function request(path,body){
  const headers=body?{'Content-Type':'application/json'}:{}
- if(path==='/admin')headers.Authorization='Bearer '+session
+ if(path.split('?')[0]==='/admin')headers.Authorization='Bearer '+session
  const r=await fetch(api+path,{headers,method:body?'POST':'GET',body:body?JSON.stringify(body):undefined,credentials:'omit',cache:'no-store',signal:AbortSignal.timeout(20000)})
  if(!r.ok)throw Object.assign(new Error(),{status:r.status})
  return r.json()
@@ -176,7 +178,7 @@ async function refresh(){
  const version=epoch
  busy=true;tell('正在读取学习进度…')
  try{
-  const data=await request('/admin')
+  const data=await request('/admin?games=both')
   if(version!==epoch)return
   showInvites(data.invites||[],data.serverTime)
   users=data.users.sort((a,b)=>Number(b.self)-Number(a.self)||a.name.localeCompare(b.name,'zh-CN'))
@@ -187,14 +189,20 @@ async function refresh(){
 }
 function label(u){return u.name||'待登录 · '+u.id.slice(0,8)}
 function total(u,k){return u.levels.reduce((s,v)=>s+Number(v[k]||0),0)}
+const chineseGame=()=>el('game').value==='moxia'
+const limit=()=>chineseGame()?180:128
+const progressOf=u=>chineseGame()?u.moxia:u
+const cardsOf=p=>chineseGame()?total(p,'stage'):total(p,'win')+total(p,'secret')
 function details(u){
+ const p=progressOf(u)
  el('detailTitle').textContent=label(u)
- el('overview').textContent='当前第 '+u.level+' 关 · 已通关 '+total(u,'win')+' / 128 · 已收集 '+(total(u,'win')+total(u,'secret'))+' 张图鉴'
+ el('overview').textContent=(chineseGame()?'墨小侠':'拼读奇遇岛')+' · 当前第 '+p.level+' 关 · 已通关 '+total(p,'win')+' / '+limit()+' · 已收集 '+cardsOf(p)+' 张图鉴'
  const list=el('levels');list.replaceChildren()
- if(!u.levels.length)list.textContent='还没有同步关卡记录。'
- for(const v of u.levels){
+ if(!p.levels.length)list.textContent='还没有同步关卡记录。'
+ for(const v of p.levels){
   const line=node('div',undefined,'level')
-  line.append(node('b','第 '+v.n+' 关　'+(v.secret?'隐藏首领已击败':v.win?'已通关':'学习中')),node('small','单词 '+v.words+' · 特殊词 '+v.special+' · 探索完成 '+v.plays+' 次 · 金币 '+v.coins+(v.ear?' · 听辨已完成':'')))
+  if(chineseGame())line.append(node('b','第 '+v.n+' 关　'+(v.win?'已通关':'修炼中')),node('small','决斗 '+v.stage+' / 3 · 银子 '+v.coins+' 两'+(v.task!=null?' · 任务 '+(v.task+1)+' / 4':'')))
+  else line.append(node('b','第 '+v.n+' 关　'+(v.secret?'隐藏首领已击败':v.win?'已通关':'学习中')),node('small','单词 '+v.words+' · 特殊词 '+v.special+' · 探索完成 '+v.plays+' 次 · 金币 '+v.coins+(v.ear?' · 听辨已完成':'')))
   list.append(line)
  }
  el('details').showModal()
@@ -228,9 +236,10 @@ function render(){
   const info=node('div');info.append(node('h3',label(u)),node('small',[(u.owner?'主管理员':u.admin?'管理员':'学员'),u.self?'本人':''].filter(Boolean).join(' · ')))
   const open=node('button','查看进度');open.onclick=()=>details(u)
   head.append(node('div',Array.from(label(u))[0].toUpperCase(),'avatar'),info,open)
+  const p=progressOf(u)
   const stats=node('div',undefined,'stats')
-  stats.append(node('span','当前第 '+u.level+' 关'),node('span','通关 '+total(u,'win')+'/128'),node('span','图鉴 '+(total(u,'win')+total(u,'secret'))+' 张'))
-  const bar=node('progress');bar.max=128;bar.value=total(u,'win');bar.setAttribute('aria-label','通关进度')
+  stats.append(node('span','当前第 '+p.level+' 关'),node('span','通关 '+total(p,'win')+'/'+limit()),node('span','图鉴 '+cardsOf(p)+' 张'))
+  const bar=node('progress');bar.max=limit();bar.value=total(p,'win');bar.setAttribute('aria-label','通关进度')
   const actions=node('div',undefined,'actions')
   for(const [field,text] of [['admin','管理员'],['speech','讯飞评测']]){
    const option=node('label'),box=node('input')
@@ -241,7 +250,7 @@ function render(){
   card.append(head,stats,bar,actions);root.append(card)
  }
 }
-el('query').oninput=el('filter').onchange=render
+el('game').onchange=el('query').oninput=el('filter').onchange=render
 el('reload').onclick=refresh;el('exit').onclick=logout;el('close').onclick=()=>el('details').close()
 function idle(){
  clearTimeout(timer)

@@ -189,6 +189,24 @@ body>header{display:none}
 .readAlong>div>div+div{border-top:1px dotted #b3a28c}
 .studyBody details{margin:16px auto}.studyBody summary{cursor:pointer;color:#87421c}
 .studyBody .sounds b,.roadmap button{font-family:system-ui,sans-serif}
+.libtools,.librow{display:flex;align-items:center;gap:10px;justify-content:space-between;margin:10px 0}
+.libtools>*{flex:1;min-width:0}
+.librow{text-align:left;border-top:1px solid #b9ab8d;padding:13px 0;margin:0}
+.librow>div:first-child{flex:1}.librow>div:last-child{text-align:center}
+.librow strong,.librow small,.relics small,.relics strong{display:block}
+.librow strong{font-size:21px;line-height:1.6}.librow span{color:#854124}
+.first-stage .librow button,.first-stage #flags button{padding:6px 10px;font-size:16px}
+#libStats{margin:12px 0;color:#34645a}#libStats progress{display:block;width:100%;height:9px;accent-color:#427669}
+.relics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,148px),1fr));gap:10px;margin:15px auto}
+.first-stage .relics button{margin:0;padding:9px 4px;font-size:17px;background:#fff9e590;border:1px solid #bca77b}
+.relics .sprite{width:96px;max-width:100%;margin:6px auto}
+.relics .locked .sprite{filter:grayscale(1);opacity:.38}
+.relics .earned small:last-child{color:#ac4126;font-weight:bold}
+#rankingRows table{width:100%;border-collapse:collapse;margin:16px auto;font-variant-numeric:tabular-nums}
+#rankingRows th{background:#264e48;color:#fff6da}
+#rankingRows td,#rankingRows th{padding:10px 3px;border-bottom:1px solid #cbb88c}
+#rankingRows .mine{background:#edd9ac;font-weight:bold;color:#91351e}
+@media(max-width:550px){.libtools{display:grid;grid-template-columns:1fr}.librow>div:last-child{max-width:92px}.librow strong{font-size:18px}.relics{grid-template-columns:repeat(2,minmax(0,1fr))}#rankingRows{font-size:14px}}
 .art0{background-image:url(./views0.jpg)}
 .sprite.foe0{background-image:url(./foes0.png);aspect-ratio:1.6}
 .art1{background-image:url(./views1.jpg)}
@@ -272,7 +290,8 @@ function fight(k){
  begin(k,k===2?[...core,i?q[10]:q.slice(5,10).find(x=>!core.includes(x)),q[11]]:core)
 }
 function shuffle(a){a=a.slice();for(let z=a.length-1;z>0;z--){let j=Math.floor(Math.random()*(z+1));[a[z],a[j]]=[a[j],a[z]]}return a}
-function say(v){
+function say(v,track=true){
+ if(track)trackSound(v,1)
  player?.pause()
  window.speechSynthesis?.cancel()
  if(speechPack[v]){
@@ -434,6 +453,7 @@ async function record(el){
  stream.getTracks().forEach(t=>t.stop())
  if(current!==version)return
  const blob=new Blob(chunks,{type:recorder.mimeType})
+ if(blob.size){if(q.entry){markEntry(q.entry,2);save()}else trackSound(q.v,2)}
  if(url)URL.revokeObjectURL(url)
  url=URL.createObjectURL(blob)
  $('#play').innerHTML='<audio controls src="'+url+'"></audio><p></p>'
@@ -489,7 +509,7 @@ let member=hosted?JSON.parse(sessionStorage.getItem(profileKey)||'null'):null
 let sandbox=false,rev=0,ready=false,admin=false,notice='',pending='',written='',sending,delay
 const authHeaders=()=>hosted&&member?{Authorization:'Bearer '+member.session,'X-User':member.user}:{}
 async function api(path,body){
- const response=await fetch(endpoint+path,{method:body?'POST':'GET',headers:{...(path==='/moxia'?{Authorization:'Bearer '+member.session}:{}),...(body?{'Content-Type':'application/json'}:{})},body:body?JSON.stringify(body):undefined,signal:AbortSignal.timeout(20000)})
+ const response=await fetch(endpoint+path,{method:body?'POST':'GET',headers:{...(member&&path.startsWith('/moxia')?{Authorization:'Bearer '+member.session}:{}),...(body?{'Content-Type':'application/json'}:{})},body:body?JSON.stringify(body):undefined,signal:AbortSignal.timeout(20000)})
  if(!response.ok)throw {status:response.status}
  return response.json()
 }
@@ -535,11 +555,11 @@ function accountBar(){
 }
 function accountMenu(create=false){
  const back=btn('返回江湖','village()')
- if(member&&ready)return panel('云账户 · '+esc(member.name),'<p>墨小侠的进度独立保存。关闭页面前，请确认已同步。</p>'+btn('立即同步','flushGame()','go')+btn('讯飞设置','settings()')+(admin?'<p><a href="./admin.html" target="_blank" rel="noopener">管理后台 · 发码与授权</a></p>':'')+'<p>'+btn('退出登录','signOut()')+back+'</p>')
+ if(member&&ready)return panel('云账户 · '+esc(member.name),'<p>墨小侠的进度独立保存。关闭页面前，请确认已同步。</p>'+btn('立即同步','flushGame()','go')+btn('讯飞设置','settings()')+(admin?'<p><a href="../admin.html" target="_blank" rel="noopener">管理后台 · 发码与授权</a></p>':'')+'<p>'+btn('退出登录','signOut()')+back+'</p>')
  show('<section class="panel gate"><h2>墨小侠 · 汉字江湖</h2><p>已有拼读奇遇岛云账户？用原昵称和 PIN 登录。</p>'+btn('登录继续','accountMenu()',create?'':'selected')+btn('邀请码注册','accountMenu(true)',create?'selected':'')+
  '<form onsubmit="enterGame(event,'+create+')"><label>昵称<input name="nickname" autocomplete="username" required maxlength="12" placeholder="1 至 12 个字，不用真名"></label><label>六位 PIN<input type="password" name="pin" required pattern="[0-9]{6}" inputmode="numeric" autocomplete="'+(create?'new':'current')+'-password"></label>'+
  (create?'<label>确认 PIN<input type="password" name="confirmPin" required inputmode="numeric" autocomplete="new-password"></label><label>邀请码<input name="invite" required placeholder="管理员发放，24 小时内有效"></label><small>两款游戏共用账号与权限。拼读岛会创建公开的匿名进度记录，请勿使用常用密码。</small>':'')+
- '<p><button class="go">'+(create?'注册并进入':'进入江湖')+'</button></p></form><div id="msg" role="status"></div>'+btn('先试玩 · 不存档','guestGame()')+' <a href="./admin.html">管理后台</a></section>')
+ '<p><button class="go">'+(create?'注册并进入':'进入江湖')+'</button></p></form><div id="msg" role="status"></div>'+btn('先试玩 · 不存档','guestGame()')+' <a href="../admin.html">管理后台</a></section>')
 }
 function guestGame(){
  sessionStorage.removeItem(profileKey);member=null;admin=false;ready=false;selectStage(direct??data.last??0)
@@ -564,7 +584,7 @@ async function enterGame(event,create){
   let profile
   try{profile=await attempt(create?canonical:name)}catch(e){if(create||name===canonical||e.status!==401)throw e;profile=await attempt(canonical)}
   sessionStorage.setItem(profileKey,JSON.stringify(profile))
-  location.replace(location.pathname+'#resume');location.reload()
+  location.reload()
  }catch(e){
   submit.disabled=false
   msg.textContent=({401:'昵称或 PIN 不正确。',409:'昵称已注册，请登录或换一个。',422:'邀请码无效、已用过或已过期。',429:'操作太频繁，请稍后重试。'})[e.status]||'暂时无法连接，请稍后再试。'
@@ -609,7 +629,7 @@ async function debugMenu(){
  '题组 <select id="debugRound"><option>第一组</option><option>第二组</option><option>第三组</option></select>'+
  row('日常任务',['听','说','读','写'],'task')+
  '阶次 <select id="debugRank"><option>一阶</option><option>二阶</option><option>三阶</option></select>'+
- row('决斗台',['开战','最后一题','胜利领奖','武器损坏'],'fight')+row('其他',['村庄','领取任务','决斗入口','完整收藏','错题复习'],'other'))
+ row('决斗台',['开战','最后一题','胜利领奖','武器损坏'],'fight')+row('其他',['村庄','领取任务','决斗入口','完整图鉴','错题复习'],'other'))
 }
 function tryScene(kind,j){
  if(!sandbox||!admin)return
@@ -645,7 +665,7 @@ function villagePage(content){
  save()
  show(`<div class="village${modern()?" first-stage":""}"><div class="top"><b><span class="seal">墨</span> 小侠 · ${sandbox?"调试不存档":preview||hosted&&!member?"试玩不存档":"汉字江湖"}</b>${accountBar()}${btn(esc(data.name),'settings()')}<strong>银子 ${v.silver} 两</strong><span>${v.weapon||'未装备'}</span>${btn('图鉴','collection()')}${btn('设置','settings()')}</div>
  <nav>${walk(-1)}${btn('第 '+levels[i][0]+' 关　'+levels[i][1]+' ▾','home()')}${walk(1)}<small>${levels[i][2]}　·　${levels[i][3]}</small></nav>${content}
- <footer>${btn('回到村庄','village()')}${btn('功法手册','teach()')}${btn('我的收藏','collection()')}${btn('任务簿','mission()')}</footer></div>`)
+ <footer>${btn('回到村庄','village()')}${btn('字词表','handbook()')}${btn('排行榜','ranking()')}${btn('任务簿','mission()')}</footer></div>`)
 }
 function village(){
  const nextSpot=v.weapon?2:v.task!==null||v.silver>=3?1:0
@@ -654,9 +674,6 @@ function village(){
 }
 function panel(title,body){
  villagePage('<div class="panel"><small>' + levels[i][2]+'　／　'+levels[i][1]+'</small><h2>'+title+'</h2>'+body+'<div id="msg" role="status"></div></div>')
-}
-function collection(){
- panel('本关收藏 · '+v.stage+' / 3','<div class="forms">'+gifts.map((g,j)=>'<div>'+(j?painted(j===1?-5:-6):painted(i))+['妖兽','武器','功夫卡'][j]+'<h3>'+g+'</h3><small>'+(v.stage>j?'已收藏':'第'+(j+1)+'阶奖励')+'</small></div>').join('')+'</div><p>装备损坏后，收藏仍会保留。</p>'+journal()+btn('回村','village()','go'))
 }
 const firstDrills=[
  ['张大嘴巴，发哪个音？','a','o','e'],['嘴唇拢圆，发哪个音？','o','a','e'],['嘴角向两边展开，发哪个音？','e','a','o'],
@@ -673,6 +690,7 @@ function quiz(item,act){
 let lessonStep=0
 function teach(step=0){
  lessonStep=step
+ if(step<3)studyPage(step)
  if(i===valleyId)return echoStudy(step)
  if(bySlot[i])return courseStudy(bySlot[i],step)
  if(step<3)return primer(step)
@@ -707,6 +725,7 @@ function taskAnswer(ok,el){
  if(v.task===null)return
  if(!ok){wrong=true;if(el)el.disabled=true;$('#msg').textContent='看看画里的小伙伴，再试试。';return}
  const s=data.skills['听说读写'[v.task]]??=[0,0];s[1]++;if(!wrong)s[0]++
+ markExercise(v.task)
  if(++v.task<4)return taskPage()
  v.task=null
  if(modern()){
@@ -799,7 +818,7 @@ function strike(ok,el){
  if(b.k===1)v.weapon=gifts[1]
  v.stage=Math.max(v.stage,b.k+1)
  if(b.k===2)data.cards[i+':2']=true
- panel('收获'+['妖兽','武器','功夫卡'][b.k]+' · '+gifts[b.k],painted(i,b.k)+(b.k===2?completionLink():'')+'<p>'+btn('查看收藏','collection()')+' '+btn(b.k<2?'下一阶':'回到村庄',b.k<2?'arena()':'village()','go')+'</p>')
+ panel('收获'+['妖兽','武器','功夫卡'][b.k]+' · '+gifts[b.k],painted(i,b.k)+(b.k===2?completionLink():'')+'<p>'+btn('查看图鉴','collection('+b.k+')')+' '+btn(b.k<2?'下一阶':'回到村庄',b.k<2?'arena()':'village()','go')+'</p>')
 }
 
 
@@ -865,7 +884,7 @@ function selectStage(j){
  if(activeCourseState)activeCourseState.battle=null
  i=j;data.last=i
  if(document.body)document.body.dataset.volume=Math.floor((levels[i][0]-1)/20)
- if(!sandbox&&!preview&&typeof history!=='undefined'&&location.protocol!=='file:')history.replaceState(null,'','#level-'+levels[i][0])
+ if(!preview&&typeof history!=='undefined'&&location.hash&&location.protocol!=='file:')history.replaceState(null,'',location.pathname+location.search)
  v=i?(data['chapter'+i]??={silver:0,weapon:'',task:null,stage:0,battle:null}):data.village
  gifts=[i?levels[i][4]:'小石狮',equipment[i],levels[i][5]]
  lions=i?['幼年','成年','觉醒'].map(x=>x+' · '+gifts[0]):['小石狮','青石狮','镇山狮王']
@@ -1237,6 +1256,141 @@ function echoStudy(step){
  }
  panel(['第一式 · 六个单韵母','第二式 · 山谷四声','第三式 · 数兔子和鱼'][step],tabs+part+btn(step===2?'参加出师考验':'下一式 →','teach('+(step+1)+')','go'))
  if(step===2)pad('二')
+}
+
+// Entry keys are local to a lesson. A word in two contexts can be practised separately.
+const stateOf=j=>j?data['chapter'+j]:data.village
+const firstTexts=[
+ [['妈妈','mā ma','妈妈牵着我的手。'],['小马','xiǎo mǎ','小马在溪边。'],['白鹅','bái é','水里有一只白鹅。']],
+ [['红衣','hóng yī','屋外晾着红衣。'],['小屋','xiǎo wū','山谷里有一间小屋。'],['小鱼','xiǎo yú','三条小鱼在水里游。']]
+]
+const catalogue=courseOrder.map((j,n)=>{
+ const l=bySlot[j]
+ const triples=l?l.focus.map((w,k)=>[w,l.pinyin.find(([c])=>c===w)?.[1]||'',l.parts[k]]):firstTexts[n]
+ const words=triples.map(([text,hint])=>({text,hint}))
+ if(l)for(const [text,hint] of l.pinyin){
+  if(!words.some(a=>a.text===text))words.push({text,hint})
+ }
+ if(n===0)words.push(...['妈','麻','马','骂','鹅'].map((text,k)=>({text,hint:['mā','má','mǎ','mà','é'][k]})))
+ if(n===1)words.push(...valley.examples.map((text,k)=>({text,hint:['yī','yí','yǐ','yì','wū','wú','wǔ','wù','yū','yú','yǔ','yù'][k]})))
+ if(n===20)for(const text of '一二三四五六七八九十')if(!words.some(a=>a.text===text))words.push({text,hint:''})
+ const lines=triples.map(([target,,text],k)=>{
+  const hint=l?l.blanks[k]:text.replace(target,'（　）')
+  const clause=hint.split(/[。！？；]/).find(x=>x.includes('（　）'))
+  const frame=clause.replace(/[“”]/g,'').replace('（　）','……')
+  return {text,hint,target,frame}
+ })
+ return [words,lines].map((group,type)=>group.map((entry,k)=>({...entry,j,num:n+1,type,k,key:'ws'[type]+k})))
+})
+const entries=type=>catalogue.flatMap(groups=>groups[type])
+const activity=e=>stateOf(e.j)?.study?.[e.key]||0
+function markEntry(e,flag){
+ const state=e.j?(data['chapter'+e.j]??={silver:0,stage:0,task:null,weapon:''}):data.village
+ const record=state.study??={}
+ record[e.key]=activity(e)|flag
+}
+function studyPage(step){
+ const num=levels[i][0],groups=catalogue[num-1]
+ if(num<=2){
+  if(step===2)groups[0].slice(0,3).forEach(e=>markEntry(e,1))
+  if(step===1)groups[0].slice(3,num===1?7:undefined).forEach(e=>markEntry(e,1))
+  return
+ }
+ if(step===1)groups[1].forEach(e=>markEntry(e,1))
+ if(step===1||step===0&&num<=20)groups[0].filter(e=>step===0?e.hint:e.k<3).forEach(e=>markEntry(e,1))
+}
+function trackSound(text,flag){
+ if(!text)return
+ const list=catalogue[levels[i][0]-1].flat().filter(e=>e.text===text)
+ if(!list.length)return
+ list.forEach(e=>markEntry(e,flag));save()
+}
+function markExercise(task){
+ const n=levels[i][0],r=v.round??0,[words,lines]=catalogue[n-1],l=bySlot[i]
+ const flagWord=w=>{const e=words.find(a=>a.text===w);if(e)markEntry(e,4)}
+ if(n<=2){
+  if(task===0||task===2)markEntry(words.find(e=>e.text===roundPool()[r][2])||words[r],4)
+ }else if(n<=20){
+  if(task!==1)flagWord(l.pinyin[r][0])
+  if(task===3)flagWord(l.pinyin[r+1]?.[0]||l.pinyin[0][0])
+ }else if(task===0)flagWord(n<=40?l.focus[r]:l.firstMention[r])
+ else if(task===2&&r>0&&n!==31){markEntry(lines[r],4);markEntry(words[r],4)}
+}
+const studyStatus=e=>{const f=activity(e);return !f?'未学':f===1?'已看过':[f&2?'已跟读':'',f&4?'已练习':''].filter(Boolean).join(' · ')}
+let libraryState
+function handbook(type=0,restore=false){
+ if(!restore)libraryState={type,term:'',level:0,filter:0,page:0}
+ const s=libraryState
+ if(s.type!==type){s.type=type;s.page=0}
+ const tabs=['字词表','句式列表'].map((t,j)=>btn(t,'handbook('+j+',true)',j===type?'selected':'')).join('')
+ panel('学习手册',tabs+'<div class="libtools"><input id="seek" type="search" aria-label="搜索手册" placeholder="字词、拼音、句子或关号" oninput="filterLibrary()"><select id="limitLevel" aria-label="筛选关卡" onchange="filterLibrary()"><option value="0">全部 180 关</option>'+courseOrder.map((j,k)=>'<option value="'+(k+1)+'">第 '+(k+1)+' 关 · '+levels[j][1]+'</option>').join('')+'</select></div>'+btn('本关 · '+levels[i][0],'scopeLibrary('+levels[i][0]+')')+btn('全部关卡','scopeLibrary(0)')+'<div id="flags"></div><div id="libStats" aria-live="polite"></div><div id="libRows"></div><div id="libPages"></div>')
+ $('#seek').value=s.term;$('#limitLevel').value=s.level
+ libraryRows()
+}
+function scopeLibrary(n){$('#limitLevel').value=n;$('#seek').value='';filterLibrary(0)}
+function filterLibrary(filter=libraryState.filter){
+ Object.assign(libraryState,{page:0,term:$('#seek').value,level:+$('#limitLevel').value,filter})
+ libraryRows()
+}
+const normalizeQuery=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f\s]/g,'')
+function libraryRows(){
+ const {level,type,term,filter}=libraryState,t=normalizeQuery(term)
+ const list=entries(type).filter(e=>(!level||level===e.num)&&(!t||(/^\d+$/.test(t)?+t===e.num:normalizeQuery(e.text+e.hint+(e.frame||'')+levels[e.j][1]).includes(t))))
+ const matched=list.filter(e=>[true,!activity(e),activity(e)===1,activity(e)&2,activity(e)&4][filter])
+ $('#flags').innerHTML=['全部','未学','只看过','已跟读','已练习'].map((t,k)=>btn(t,'filterLibrary('+k+')',filter===k?'selected':'')).join('')
+ const done=list.filter(activity).length
+ $('#libStats').innerHTML='已接触 '+done+' / '+list.length+' '+(type?'句':'项')+'　·　当前 '+matched.length+' 项<progress max="'+(list.length||1)+'" value="'+done+'"></progress>'
+ const pages=Math.max(1,Math.ceil(matched.length/12)),page=libraryState.page=Math.min(pages-1,libraryState.page)
+ $('#libRows').innerHTML=matched.slice(page*12,page*12+12).map(e=>{
+  const id=e.num+','+e.k
+  return '<div class="librow"><div><small>第 '+e.num+' 关 · '+levels[e.j][1]+'</small><strong>'+(type?e.frame:e.text)+'</strong><span>'+(type?e.text:e.hint)+'</span></div><div><small>'+studyStatus(e)+'</small>'+btn('▷ 听读','listenEntry('+id+')')+btn('练习','studyEntry('+id+')')+'</div></div>'
+ }).join('')||'<p>没有匹配项，换个关键词或筛选条件试试。</p>'
+ $('#libPages').innerHTML=(page?btn('上一页','turnLibrary(-1)'):'')+' '+(page+1)+' / '+pages+' '+(page<pages-1?btn('下一页','turnLibrary(1)'):'')
+}
+function turnLibrary(delta){libraryState.page+=delta;libraryRows();$('#flags').scrollIntoView({block:'start'})}
+function listenEntry(num,k){
+ const entry=catalogue[num-1][libraryState.type][k]
+ markEntry(entry,1);save();say(entry.text,false);libraryRows()
+}
+function studyEntry(num,k){
+ const type=libraryState.type,groups=catalogue[num-1],e=groups[type][k]
+ markEntry(e,1)
+ q={v:e.text,entry:e}
+ const choices=shuffle([e,...shuffle(groups[type].filter(x=>x.k!==k)).slice(0,2)])
+ const task=type?'读一读，补全句子。':'听示范，选出听到的字词。'
+ panel('第 '+num+' 关 · '+levels[e.j][1],questionTitle(task)+(type?'<article>'+e.hint+'</article>':'')+btn('▷ 听示范','say(q.v,false)','selected')+'<div class="choices">'+choices.map(x=>btn(x.target||x.text,'entryAnswer('+(x===e)+',this)')).join('')+'</div><p id="entryResult" role="status"></p>'+btn('跟读录音','record(this)')+'<div id="play"></div><p>'+btn('返回手册','handbook('+type+',true)')+btn('去第 '+num+' 关学习','selectStage('+e.j+');teach()')+'</p>')
+}
+function entryAnswer(ok,el){
+ if(!ok){el.disabled=true;$('#entryResult').textContent='再听一遍试试。';return}
+ markEntry(q.entry,4);save()
+ $('#entryResult').textContent='答对了！'+q.v
+ document.querySelectorAll('.choices button').forEach(x=>x.disabled=true)
+}
+function collection(type=0,vol=Math.floor((levels[i][0]-1)/20),only=false){
+ const labels=['妖兽','武器','功夫卡']
+ const has=(j,t)=>stateOf(j)?.stage>t
+ const count=t=>courseOrder.filter(j=>has(j,t)).length
+ const tabs=labels.map((a,t)=>btn(a+' '+count(t)+'/180','collection('+[t,vol,only]+')',type===t?'selected':'')).join('')
+ const select='<select aria-label="图鉴单元" onchange="collection('+type+',+this.value,'+only+')">'+bookNames.map((name,k)=>'<option value="'+k+'" '+(k===vol?'selected':'')+'>'+name+'</option>').join('')+'</select>'
+ const cards=courseOrder.filter((j,k)=>only?has(j,type):Math.floor(k/20)===vol).map(j=>{
+  const [n,title,,,beast,skill]=levels[j],name=[j?beast:'小石狮',equipment[j],skill][type],earned=has(j,type)
+  const pic=type===0?painted(j,Math.min(2,Math.max(0,(stateOf(j)?.stage||0)-1))):painted(type===1?-5:-6)
+  return btn('<small>第 '+n+' 关 · '+title+'</small>'+pic+'<strong>'+name+'</strong><small>'+(earned?'已收录':'第'+['一','二','三'][type]+'阶解锁')+'</small>','selectStage('+j+');arena()',earned?'earned':'locked')
+ }).join('')
+ panel('江湖图鉴 · '+[0,1,2].reduce((a,t)=>a+count(t),0)+' / 540',tabs+'<p>'+(only?'全部单元':select)+btn(only?'按单元查看':'只看已收录','collection('+[type,vol,!only]+')')+'</p><small>点卡片前往对应决斗台。武器损坏后，图鉴仍然保留。</small><div class="relics">'+(cards||'<p>还未收录此类图鉴。</p>')+'</div>'+journal())
+}
+async function ranking(){
+ panel('江湖排行榜','<p>按通关数、图鉴数依次排名，同分并列。仅展示墨小侠云账户的匿名代号。</p><div id="rankingRows" aria-live="polite">正在更新…</div>'+btn('刷新榜单','ranking()'))
+ const page=version,out=$('#rankingRows')
+ if(!hosted){out.innerHTML='<a href="https://haishion7.github.io/phonics-island/moxia/">请在在线版查看排行榜</a>';return}
+ try{
+  const synced=await flushGame()
+  const {rows}=await api('/moxia?ranking')
+  if(version!==page)return
+  const mine=rows.find(x=>x.me)
+  out.innerHTML=(mine?'<h3>我的名次 · 第 '+mine.rank+' 名</h3>':member?'':btn('登录查看我的名次','accountMenu()'))+(synced?'':'<p>进度未同步，显示上次成绩。</p>')+
+  '<table><thead><tr><th>名次</th><th>小侠</th><th>通关</th><th>图鉴</th></tr></thead><tbody>'+rows.map(r=>'<tr class="'+(r.me?'mine':'')+'"><td>'+r.rank+'</td><td>'+esc(r.alias)+(r.me?' · 我':'')+'</td><td>'+r.wins+'</td><td>'+r.cards+'</td></tr>').join('')+'</tbody></table>'+(rows.length?'':'<p>尚无云端成绩。</p>')
+ }catch{if(page===version)out.textContent='榜单暂时无法加载，请稍后刷新。'}
 }
 
 const speechPack={"啊":"./voice/0.mp3","喔":"./voice/1.mp3","鹅":"./voice/valley30.mp3","妈":"./voice/3.mp3","麻":"./voice/4.mp3","马":"./voice/valley28.mp3","骂":"./voice/6.mp3","爸":"./voice/7.mp3","趴":"./voice/8.mp3","发":"./voice/9.mp3","一":"./voice/10.mp3","二":"./voice/11.mp3","三":"./voice/12.mp3","四":"./voice/13.mp3","五":"./voice/valley6.mp3","六":"./voice/15.mp3","七":"./voice/16.mp3","八":"./voice/17.mp3","九":"./voice/18.mp3","十":"./voice/19.mp3","八，趴，妈，发":"./voice/20.mp3","你好":"./voice/21.mp3","你好！我是小墨。":"./voice/22.mp3","妈妈，马，鹅，一只鹅。":"./voice/23.mp3","爸爸，妈妈。":"./voice/24.mp3","一、二、三。":"./voice/25.mp3","一二三四五六七八九十":"./voice/26.mp3","我是小墨":"./voice/27.mp3","马，妈，骂":"./voice/28.mp3","放学以后":"./voice/29.mp3","妈，麻，马，骂":"./voice/30.mp3","爸爸":"./voice/31.mp3","三个桃子":"./voice/32.mp3","八，趴，妈，发。爸爸，妈妈。":"./voice/33.mp3","我喜欢看书，妹妹喜欢画画。":"./voice/34.mp3","两人轻轻挑下风筝。":"./voice/35.mp3","妈妈牵着孩子，白鹅在水里游。":"./voice/36.mp3","我叫小明。我今年八岁。我家有四个人。我有一个妹妹。我们每天一起去学校。放学以后，我喜欢看书，妹妹喜欢画画。":"./voice/story60.mp3","雨后，小竹在河边发现一只纸船。船上写着：“请帮我找回红风筝。”她抬头一看，风筝正挂在柳树上。小竹够不着，便请小墨拿来竹竿。两人轻轻挑下风筝，沿河往上走。桥头，一个男孩正在抹眼泪。看见风筝，他笑着把纸船送给了他们。":"./voice/38.mp3","张大嘴巴，发哪个音？":"./voice/q0.mp3","嘴唇拢圆，发哪个音？":"./voice/q1.mp3","嘴角向两边展开，发哪个音？":"./voice/q2.mp3","听一听，选出“妈”的韵母":"./voice/q3.mp3","听一听，选出“马”的韵母":"./voice/q4.mp3","白鹅的“鹅”怎么读？":"./voice/q5.mp3","先降再升的是哪个音？":"./voice/q6.mp3","第四声从高处降下来，选一选":"./voice/q7.mp3","找出第二声":"./voice/q8.mp3","“麻”里的 a 是几声？":"./voice/q9.mp3","哪一组都是第一声？":"./voice/valley32.mp3","“马、妈、骂”的声调顺序是？":"./voice/q11.mp3","哪一个和白鹅的“鹅”声调相同？":"./voice/q12.mp3","听音选声调":"./voice/q13.mp3","先上扬，再拐弯的是哪一组？":"./voice/q14.mp3","哪组声调和“妈、马”一样？":"./voice/q15.mp3","听读音，找出画里的伙伴":"./voice/q16.mp3","模仿小侠叫一声“妈”":"./voice/q17.mp3","读一读，mǎ 指的是谁？":"./voice/q18.mp3","溪里有一只鹅，写个“一”":"./voice/q19.mp3","听一听，找到溪边的小动物":"./voice/q20.mp3","听一听，画里的人是谁？":"./voice/q21.mp3","学小侠喊一声“妈”，把声音拉长":"./voice/q22.mp3","对着远处的妈妈喊一声“妈”":"./voice/q23.mp3","读一读，é 指的是谁？":"./voice/q24.mp3","读一读，mā 指的是谁？":"./voice/q25.mp3","一匹马，写一个“一”":"./voice/q26.mp3","一座桥，写一个“一”":"./voice/q27.mp3","嘴巴自然张大，舌头放平，发啊。":"./voice/q28.mp3","嘴唇拢圆，轻轻向前，发喔。":"./voice/q29.mp3","嘴角向两边展开，舌头稍微后缩，发鹅。":"./voice/q30.mp3","一声高高平平，二声向上扬，三声先降再升，四声从高处落下来。":"./voice/q31.mp3","妈妈的妈是一声，马是三声，鹅是二声。跟着读一遍，再试着写一横。":"./voice/q32.mp3","一声，妈":"./voice/q33.mp3","二声，麻":"./voice/q34.mp3","三声，马":"./voice/q35.mp3","四声，骂":"./voice/q36.mp3","妈妈":"./voice/q37.mp3","看小马，读一声“马”":"./voice/q38.mp3","看白鹅，读一声“鹅”":"./voice/q39.mp3","小马的声调先降再升，叫第三声。":"./voice/q40.mp3","白鹅的鹅，声音从低处往上扬。":"./voice/q41.mp3","衣":"./voice/valley0.mp3","姨":"./voice/valley1.mp3","椅":"./voice/valley2.mp3","意":"./voice/valley3.mp3","屋":"./voice/valley4.mp3","无":"./voice/valley5.mp3","雾":"./voice/valley7.mp3","淤":"./voice/valley8.mp3","鱼":"./voice/valley9.mp3","雨":"./voice/valley10.mp3","玉":"./voice/valley11.mp3","从桃花溪走进山谷。先读啊、喔、鹅，再学三个新朋友。":"./voice/valley12.mp3","牙齿排整齐，嘴角稍微展开，读衣。":"./voice/valley13.mp3","嘴唇向前突出，像要吹蜡烛，读屋。":"./voice/valley14.mp3","先读衣，舌头不动，把嘴唇收圆，读淤。":"./voice/valley15.mp3","给衣标声调，小点要去掉。给单韵母淤标声调，两点要留好。":"./voice/valley16.mp3","小鱼的鱼读第二声，下雨的雨读第三声。听一听，鱼，雨。":"./voice/valley17.mp3","两只白兔，三条小鱼。写二和三，都要从上往下，每一横从左往右。":"./voice/valley18.mp3","下一关去桃树下，把声母和韵母拼起来。":"./voice/valley19.mp3","牙齿排整齐，嘴角稍展开，发哪个音？":"./voice/valley20.mp3","嘴唇向前突出，像吹蜡烛，发哪个音？":"./voice/valley21.mp3","先读衣，再把嘴唇收圆，发哪个音？":"./voice/valley22.mp3","听一听，找出衣服的衣。":"./voice/valley23.mp3","听一听，找出小屋的屋。":"./voice/valley24.mp3","听一听，找出小鱼的鱼。":"./voice/valley25.mp3","读鱼的时候，声音怎样走？":"./voice/valley26.mp3","哪个音和第一关的马一样，先降再升？":"./voice/valley27.mp3","哪个音和第一关的鹅一样，是第二声？":"./voice/valley29.mp3","听一听，下雨的雨是几声？":"./voice/valley31.mp3","哪一组按第一声到第四声排列？":"./voice/valley33.mp3","听一听，先听到哪个音？":"./voice/valley34.mp3","屋，衣，鱼。":"./voice/valley35.mp3","听一听，鱼和雨的声调顺序是什么？":"./voice/valley36.mp3","鱼，雨。":"./voice/valley37.mp3","给单韵母加上声调，哪一个还保留两点？":"./voice/valley38.mp3","听一听，哪个字和妈妈的妈声调一样？":"./voice/valley39.mp3","妈，屋，鱼，雨。":"./voice/valley40.mp3","哪一组是我们学过的六个单韵母？":"./voice/valley41.mp3","听声音，找一找晾在屋外的东西。":"./voice/valley42.mp3","跟着小侠读衣。":"./voice/valley43.mp3","读一读，ū 在画里指什么？":"./voice/valley44.mp3","岸上有几只白兔？数一数，写个二。":"./voice/valley45.mp3","听声音，找一找山谷里的住处。":"./voice/valley46.mp3","跟着小侠读屋。":"./voice/valley47.mp3","读一读，ǘ 在水里指什么？":"./voice/valley48.mp3","溪里有几条鱼？数一数，写个三。":"./voice/valley49.mp3","听声音，找出水里的小伙伴。":"./voice/valley50.mp3","跟着小侠读鱼。":"./voice/valley51.mp3","读一读，ī 在画里指什么？":"./voice/valley52.mp3","看两只白兔，写个二。上横短，下横长。":"./voice/valley53.mp3","听一听，选出听到的词。":"./voice/ask0.mp3","听课文，哪个词最先出现？":"./voice/ask1.mp3","听课文，哪个词最后出现？":"./voice/ask2.mp3","听课文，哪个词在中间出现？":"./voice/ask3.mp3","哪句是故事的开头？":"./voice/ask4.mp3","哪句出现在故事末尾？":"./voice/ask5.mp3","按原文补全句子。":"./voice/ask6.mp3","听示范，跟着读一遍。":"./voice/ask7.mp3","听完故事，用自己的话复述。":"./voice/ask8.mp3","听一听，选出正确的拼音。":"./voice/ask9.mp3","根据课文，选择正确的答案。":"./voice/ask10.mp3","把字卡排成正确的顺序。":"./voice/ask11.mp3","读一读，完成书写任务。":"./voice/ask12.mp3","听故事，选出第一段的关键词。":"./voice/ask13.mp3","哪个声母要让上牙轻碰下唇？":"./voice/ask14.mp3","哪个音送出的气最明显？":"./voice/ask15.mp3","哪个音和哥哥开头一样？":"./voice/ask16.mp3","哪个拼法正确？":"./voice/ask17.mp3","哪一个是平舌音？":"./voice/ask18.mp3","哪一个不用翘舌？":"./voice/ask19.mp3","鱼的正确拼法是？":"./voice/ask20.mp3","哪一个音节是第三声？":"./voice/ask21.mp3","哪个字的韵母是复韵母？":"./voice/ask22.mp3","牛的正确标调是？":"./voice/ask23.mp3","月的正确拼法是？":"./voice/ask24.mp3","哪个字的韵母是前鼻音？":"./voice/ask25.mp3","云的韵母还原后是什么？":"./voice/ask26.mp3","哪个字以舌根抬起收尾？":"./voice/ask27.mp3","哪一组都是后鼻音？":"./voice/ask28.mp3","家的介音是什么？":"./voice/ask29.mp3","妈妈的第二个字通常怎样读？":"./voice/ask30.mp3","哪个音节要把调号标在前面的元音上？":"./voice/ask31.mp3","三只鸟又来两只，现在有几只？":"./voice/ask32.mp3","日和月放在一起组成哪个字？":"./voice/ask33.mp3","下列哪个字与河流最有关？":"./voice/ask34.mp3","森里有几个木？":"./voice/ask35.mp3","哪个器官帮助听声音？":"./voice/ask36.mp3","低的反义词是什么？":"./voice/ask37.mp3","面向前方，左手的另一边是哪边？":"./voice/ask38.mp3","文中哪种颜色属于蝴蝶？":"./voice/ask39.mp3","横折中间转弯时要不要另起一笔？":"./voice/ask40.mp3","哪个字是左右结构？":"./voice/ask41.mp3","小墨介绍自己应该说什么？":"./voice/ask42.mp3","询问姓名应该怎么说？":"./voice/ask43.mp3","我们一般指什么？":"./voice/ask44.mp3","课文里谁喜欢看书？":"./voice/ask45.mp3","表示所属关系用哪个字？":"./voice/ask46.mp3","怎么问苹果的数量？":"./voice/ask47.mp3","别人问你是不是学生，哪句能直接回答？":"./voice/ask48.mp3","哪句话表达爱好？":"./voice/ask49.mp3","不小心踩到别人应该说什么？":"./voice/ask50.mp3","故事里书是谁的？":"./voice/ask51.mp3","谁想吃苹果？":"./voice/ask52.mp3","茶前面适合用哪个量词？":"./voice/ask53.mp3","谁给妹妹煮面？":"./voice/ask54.mp3","十元买三个两元的桃，找回多少？":"./voice/ask55.mp3","哪个搭配正确？":"./voice/ask56.mp3","哪项活动最晚？":"./voice/ask57.mp3","七点半的分针指着几？":"./voice/ask58.mp3","如果今天周三，明天是星期几？":"./voice/ask59.mp3","五月一号的第二天是几号？":"./voice/ask60.mp3","到哪里参加宴会？":"./voice/ask61.mp3","老师和学生在哪里见面？":"./voice/ask62.mp3","哪项练习要用笔？":"./voice/ask63.mp3","小猫天黑后去了哪里？":"./voice/ask64.mp3","小猫在洞口外面吗？":"./voice/ask65.mp3","晚上出门要准备什么？":"./voice/ask66.mp3","文中谁陪我去医院？":"./voice/ask67.mp3","哪个词表示愿望？":"./voice/ask68.mp3","小鸟为什么飞走？":"./voice/ask69.mp3","吃早饭之前做什么？":"./voice/ask70.mp3","谁喜欢画画？":"./voice/ask71.mp3","最后到达的是哪里？":"./voice/ask72.mp3","面北向右再向后转，朝哪边？":"./voice/ask73.mp3","从门口看，柜子在哪边？":"./voice/ask74.mp3","在哪里能找到珍珠？":"./voice/ask75.mp3","过河时用了什么交通工具？":"./voice/ask76.mp3","去哪里路程更短？":"./voice/ask77.mp3","二十元买两斤虾找回多少？":"./voice/ask78.mp3","哪个搭配恰当？":"./voice/ask79.mp3","买旧盒子比新盒子少花多少？":"./voice/ask80.mp3","到集市过桥后怎么走？":"./voice/ask81.mp3","谁在记录？":"./voice/ask82.mp3","水变浑之前是什么样子？":"./voice/ask83.mp3","哪件事还没有做过？":"./voice/ask84.mp3","哪件事发生得最频繁？":"./voice/ask85.mp3","两个人为什么需要渔网？":"./voice/ask86.mp3","黄鱼比蓝鱼多游了几米？":"./voice/ask87.mp3","谁用的时间最短？":"./voice/ask88.mp3","形容动作完成情况常用哪个字？":"./voice/ask89.mp3","两人比较画本后有什么发现？":"./voice/ask90.mp3","海龟遇到的困难是什么？":"./voice/ask91.mp3","什么景物最能提示冬天？":"./voice/ask92.mp3","什么时候适合晒衣服？":"./voice/ask93.mp3","播种和收获之间每天做什么？":"./voice/ask94.mp3","哪位参加了跳远？":"./voice/ask95.mp3","现在小墨有什么新习惯？":"./voice/ask96.mp3","谁的工作需要画笔？":"./voice/ask97.mp3","什么东西需要归还？":"./voice/ask98.mp3","听见朋友的声音后心情怎样？":"./voice/ask99.mp3","为了登山今天做什么？":"./voice/ask100.mp3","女孩做了什么让大家夸她？":"./voice/ask101.mp3","绕路的直接原因是什么？":"./voice/ask102.mp3","问对方二选一用什么？":"./voice/ask103.mp3","倒水之前先做什么？":"./voice/ask104.mp3","同一时间小墨做哪两件事？":"./voice/ask105.mp3","如果明天下雨去哪里？":"./voice/ask106.mp3","什么结果出乎意料？":"./voice/ask107.mp3","哪个词说明寻找成功？":"./voice/ask108.mp3","我在洞里，叫人朝我走用什么？":"./voice/ask109.mp3","铃声真正来自哪里？":"./voice/ask110.mp3","为什么没有按原计划登山？":"./voice/ask111.mp3","外套是为了什么时候准备的？":"./voice/ask112.mp3","哪一站适合午间歇脚？":"./voice/ask113.mp3","客人最关心第二天的哪件事？":"./voice/ask114.mp3","在第几个路口转弯？":"./voice/ask115.mp3","哪个特征能认出钱袋？":"./voice/ask116.mp3","哪个变化说明风沙正在减弱？":"./voice/ask117.mp3","船夫回答了什么问题？":"./voice/ask118.mp3","用纸人是为了什么？":"./voice/ask119.mp3","谁写的信？":"./voice/ask120.mp3","过集市后到达哪里？":"./voice/ask121.mp3","什么细节最让人好奇？":"./voice/ask122.mp3","什么动作表现老人细心？":"./voice/ask123.mp3","读信后老人做什么？":"./voice/ask124.mp3","种子为什么会湿？":"./voice/ask125.mp3","体现了老人什么品质？":"./voice/ask126.mp3","晚霞用来形容什么？":"./voice/ask127.mp3","塞进布袋的它指什么？":"./voice/ask128.mp3","什么线索说明水不深？":"./voice/ask129.mp3","第三幅图中谁捡起纸船？":"./voice/ask130.mp3","男孩为什么从哭到笑？":"./voice/ask131.mp3","地图被放在什么地方？":"./voice/ask132.mp3","哪个词说明道路已经畅通？":"./voice/ask133.mp3","谁发现了宝剑？":"./voice/ask134.mp3","灯火被谁吹灭？":"./voice/ask135.mp3","师父讲故事比休息多多久？":"./voice/ask136.mp3","强调从头到尾用哪个词？":"./voice/ask137.mp3","越往山上走，树木怎样变化？":"./voice/ask138.mp3","谁没带帽子？":"./voice/ask139.mp3","石牛除了驮东西还会什么？":"./voice/ask140.mp3","哪队先到终点？":"./voice/ask141.mp3","认路要看红石头的哪里？":"./voice/ask142.mp3","开门不可缺少的条件是什么？":"./voice/ask143.mp3","下雨会改变小竹的什么决定？":"./voice/ask144.mp3","水池见底的原因是什么？":"./voice/ask145.mp3","小竹为什么反对走近路？":"./voice/ask146.mp3","昨天村民走错路的例子说明什么？":"./voice/ask147.mp3","哪件事起初只是猜测？":"./voice/ask148.mp3","收衣服说明小竹预料到什么？":"./voice/ask149.mp3","怎样检查路线图是否有用？":"./voice/ask150.mp3","为什么先运水又修渠？":"./voice/ask151.mp3","哪件事体现小竹体贴？":"./voice/ask152.mp3","描写景物采用了什么顺序？":"./voice/ask153.mp3","白狐为什么停下脚步？":"./voice/ask154.mp3","桂花糕让作者记起什么？":"./voice/ask155.mp3","是什么帮助作者想起台词？":"./voice/ask156.mp3","握棒时手心出汗表现什么？":"./voice/ask157.mp3","为什么要画容易看懂的地图？":"./voice/ask158.mp3","谁在模仿说话？":"./voice/ask159.mp3","回信还希望知道什么？":"./voice/ask160.mp3","同行这个名字最能表达什么？":"./voice/ask161.mp3","农人犯了什么错误？":"./voice/ask162.mp3","获救的人为什么违背约定？":"./voice/ask163.mp3","两只碗最主要的不同条件是什么？":"./voice/ask164.mp3","中秋时远方的舅舅怎样参与？":"./voice/ask165.mp3","姐姐为什么绣院子里的花？":"./voice/ask166.mp3","讲述者最晚几点到？":"./voice/ask167.mp3","短文主要说明什么？":"./voice/ask168.mp3","纸条上的它们指什么？":"./voice/ask169.mp3","地点前应该用哪个字？":"./voice/ask170.mp3","上完课再去朗读会最早几点到？":"./voice/ask171.mp3","小墨用什么经历说明他的爱好？":"./voice/ask172.mp3","从钟楼去藏书阁朝哪走？":"./voice/ask173.mp3","乙摊六个桃比甲摊贵多少？":"./voice/ask174.mp3","两人应该几点到？":"./voice/ask175.mp3","小兽最明显的耳朵特征是什么？":"./voice/ask176.mp3","哪条信息还没有证实？":"./voice/ask177.mp3","听完消息后大家要去哪里？":"./voice/ask178.mp3","小竹在地点之外补充了什么？":"./voice/ask179.mp3","最后一站是什么地方？":"./voice/ask180.mp3","怎样才能按时到会场？":"./voice/ask181.mp3","哪个安排是修改后的？":"./voice/ask182.mp3","谁发出的声音回到了小竹耳边？":"./voice/ask183.mp3","哪一个字表示又一次？":"./voice/ask184.mp3","哪个词与宁静意思相近？":"./voice/ask185.mp3","原句表达什么关系？":"./voice/ask186.mp3","哪个猜想有文中线索支持？":"./voice/ask187.mp3","风把纸船吹向了哪里？":"./voice/ask188.mp3","为什么写把地图放进贴心的口袋？":"./voice/ask189.mp3","小墨最大的变化是什么？":"./voice/ask190.mp3","地图空白的一角留给谁？":"./voice/ask191.mp3","爸爸在摘桃。小猫趴在树下。妈妈把桃子分给大家。":"./voice/story3.mp3","溪边有块大石头。小墨拿着小桶。小竹拉住桶绳。":"./voice/story4.mp3","哥哥走到洞口。他带来一本科学书。两个人坐下喝水。":"./voice/story5.mp3","七只小鸡走过来。它们向西走。小竹也想去竹林。":"./voice/story6.mp3","小墨写了一个字。小竹读了一个词。书签上系着红丝带。":"./voice/story7.mp3","风吹起一张纸。纸鸟张开翅膀。翅膀上写着一首诗。":"./voice/story8.mp3","我抬头看。云边飞过五只鹤。水里游着小鱼。":"./voice/story9.mp3","村口有匹大马。小墨想骑马。擂台上响起鼓声。":"./voice/story10.mp3","白花开了。一只黑蝴蝶飞来。花瓣落进水里。":"./voice/story11.mp3","小竹向大家问好。她伸出手。一头小牛闻了闻。":"./voice/story12.mp3","荷叶轻轻摇。月亮照池塘。兔子竖起长耳朵。":"./voice/story13.mp3","南山有条路。路上有个人。他走进竹林。":"./voice/story14.mp3","山村起了雾。云飘进树林。一群鸟飞出来。":"./voice/story15.mp3","长江水滚滚流。江面吹来一阵风。远处有座青山。":"./voice/story16.mp3","天上有颗星。山寺传来钟声。小墨很开心。":"./voice/story17.mp3","小鹿来到我家。它闻闻桃花。又看看树上的果子。":"./voice/story18.mp3","妈妈走来。我说你好。她递给我一块糖。":"./voice/story19.mp3","桃花村开大会。小墨摘下一个桃。小竹送来一本书。":"./voice/story20.mp3","石碑前有三只鸟。又飞来两只。现在一共有五只。":"./voice/story21.mp3","白天太阳升起。夜里月亮出来。日月相合就是明。":"./voice/story22.mp3","远处有座山。山下流着水。岸上是黄土。":"./voice/story23.mp3","一棵树长高了。两棵树让我想到林。三个木组成森。":"./voice/story24.mp3","用耳听鸟叫。用手拿画笔。用口读儿歌。":"./voice/story25.mp3","山很高，谷很低。大树旁有小树。山上花多，谷里花少。":"./voice/story26.mp3","向前走三步。往左转。竹门就在右手边。":"./voice/story27.mp3","竹叶是绿的。蝴蝶有黄翅膀。天空是蓝的。":"./voice/story28.mp3","一只有一横。十的第二笔是竖。人的第一笔是撇。":"./voice/story29.mp3","明是左右结构。苗是上下结构。国是全包围结构。":"./voice/story30.mp3","你好！我是小墨。她是小竹。":"./voice/story31.mp3","你叫什么名字？我叫小竹。这是你的名字吗？":"./voice/story32.mp3","小墨是我的朋友。我们一起上学。大家都喜欢画画。":"./voice/story33.mp3","爸爸喜欢看书。妈妈喜欢唱歌。哥哥和姐姐喜欢跑步。":"./voice/story34.mp3","这是我的书。那是你的笔。谁的笔在桌上？":"./voice/story35.mp3","篮子里有几个苹果？有三个苹果。篮子里没有梨。":"./voice/story36.mp3","你是学生吗？我是学生，你呢？我不是学生。":"./voice/story37.mp3","我喜欢看书。小竹爱听歌。我们一起玩球。":"./voice/story38.mp3","请借我一支笔。接过笔，我说谢谢。离开时，我说再见。":"./voice/story39.mp3","我家有四个人。这是哥哥的书。他喜欢读故事。":"./voice/story40.mp3","我想吃苹果。小竹要一个梨。我们把水果放进篮子。":"./voice/story41.mp3","请给我一杯水。师父想喝茶。小墨喝了半杯水。":"./voice/story42.mp3","爸爸做米饭。妈妈洗青菜。我给妹妹煮面。":"./voice/story43.mp3","一个桃子两元。我买了三个。一共付了六元。":"./voice/story44.mp3","一个苹果旁有一本书。书旁放着一杯茶。一只松鼠叼走一块饼。":"./voice/story45.mp3","早上我起床。中午我吃饭。晚上我看星星。":"./voice/story46.mp3","现在是七点整。再过三十分钟出发。出发时是七点半。":"./voice/story47.mp3","昨天种下种子。今天我来浇水。明天再来看它。":"./voice/story48.mp3","今天是五月一号。今天是星期三。明天是星期四。":"./voice/story49.mp3","请在星期六中午来。我们在果园见。请带来两个苹果。":"./voice/story50.mp3","老师走进教室。学生打开课本。大家一起学习中文。":"./voice/story51.mp3","我听老师读汉字。同桌读了一首诗。我在本子上写名字。":"./voice/story52.mp3","小猫跑来了。它又走到门外去。天黑时它跑回家。":"./voice/story53.mp3","山洞在哪里？洞口在树后面。小猫在洞里。":"./voice/story54.mp3","早上很冷，穿外套。中午很热，换短袖。晚上下雨，带上伞。":"./voice/story55.mp3","我从早上开始不舒服。我的头有点疼。妈妈陪我去医院。":"./voice/story56.mp3","我会游泳。今天有空，我能来。明天我想学画画。":"./voice/story57.mp3","一只小鸟落在树上。树下的花猫抬起头。小狗一叫，鸟就飞走了。":"./voice/story58.mp3","起床后，我先洗脸。再和家人吃早饭。最后背上书包去学校。":"./voice/story59.mp3","小墨沿着小河走。他经过一个圆圆的湖。最后看见蓝色的大海。":"./voice/story61.mp3","从龙宫向北走十步。向右转，朝东走。再向后转，现在面向西。":"./voice/story62.mp3","推开房门，左边是一张床。右边放着柜子。窗下有一张书桌。":"./voice/story63.mp3","桌子上有一盏灯。桌子下有一只箱子。箱子里藏着一颗珍珠。":"./voice/story64.mp3","爸爸开车送我到码头。我坐船过河。上岸后我骑车去学校。":"./voice/story65.mp3","书店离家只有一百米。码头离家有三公里。从家出发，到书店更近。":"./voice/story66.mp3","虾每斤八元。买两斤要付十六元。给二十元，应找回四元。":"./voice/story67.mp3","小竹戴上帽子。她穿好外套。最后换上防水的靴子。":"./voice/story68.mp3","漂亮的新盒子卖十五元。旧盒子只要五元。小墨选旧的，省下十元。":"./voice/story69.mp3","请问集市怎么走？过桥往左。贝壳多少钱？每个三元。我要四个，一共十二元。":"./voice/story70.mp3","海豹正在拍球呢。小竹在岸边数数。小墨正拿着笔记录。":"./voice/story71.mp3","早上水还是清的。午后下雨，水变浑了。傍晚雨已经停了。":"./voice/story72.mp3","我以前坐过木船。上周第一次见到海龟。我还没去过海底。":"./voice/story73.mp3","小墨每天晨读。他常常和伙伴踢球。有时候他也去钓鱼。":"./voice/story74.mp3","小竹跟小墨一起出发。他们带着渔网。两人合力捞出一袋垃圾。":"./voice/story75.mp3","红鱼游了十米。蓝鱼和红鱼一样远，也是十米远。黄鱼游了十二米，比红鱼多两米。":"./voice/story76.mp3","第一轮小墨用了九秒。小竹更快，只用八秒。海豹用七秒，是三位中最快的。":"./voice/story77.mp3","章鱼游得很快。海龟转身转得很慢。小竹画地图画得很仔细。":"./voice/story78.mp3","为了观察小鱼，我们带上画本。到海边后，我们画下鱼的花纹。回家一比，才发现每条鱼都不一样。":"./voice/story79.mp3","星期天，我们在礁石间发现一只被困的海龟。我们请来救护员，大家一起移开渔网。看它游向大海，我终于松了口气。":"./voice/story80.mp3","春天桃花开，夏天荷花盛开。秋天山路铺满落叶。冬天屋顶盖着白雪。":"./voice/story81.mp3","上午晴，适合晒衣服。下午多云，有大风。夜里山顶可能下雪。":"./voice/story82.mp3","春天我们在田里播下菜籽。每天早晨，小竹负责浇水。一个月后，我们收获了第一篮青菜。":"./voice/story83.mp3","运动会上，小兔参加跑步比赛。小墨参加跳远。小竹和哥哥在球场上打球。":"./voice/story84.mp3","过去我常常很晚才睡觉。现在我每天早起锻炼。午饭后我会安静地休息一会儿。":"./voice/story85.mp3","木匠在工坊里做桌子。老师在学校里教汉字。画师在山上画风景。":"./voice/story86.mp3","我向小竹借了雨伞。第二天，我把伞还给她。她送我一枚自己做的书签。":"./voice/story87.mp3","找不到路时，我急得直跺脚。山洞里传来叫声，我害怕得拉紧衣角。听见朋友的声音，我高兴地挥起手。":"./voice/story88.mp3","我希望能登上白云山。我们打算周六出发。今天先准备好水和地图。":"./voice/story89.mp3","庆典上，戴红花的女孩叫小青。她跑到门口，扶着老人走上台阶。大家都夸她热心。":"./voice/story90.mp3","因为昨夜下了大雨，山路很滑。所以大家决定绕路。虽然晚到了半小时，我们还是赶上了庆典。":"./voice/story91.mp3","你想喝茶还是喝水？我喝水或者喝茶都行。最后小墨给我倒了一杯温水。":"./voice/story92.mp3","先把茶叶放进杯子。再请师父倒入热水。然后等一会儿，让茶叶舒展开。":"./voice/story93.mp3","小墨一边走路，一边唱歌。小竹一边听，一边拍手。走到亭子时，两人一起停下来。":"./voice/story94.mp3","如果明天放晴，我们就去山顶。如果下雨，就留在学堂。不管天气怎样，都要带上画本。":"./voice/story95.mp3","虽然风很大，但是小鹰没有放弃。它调整翅膀，绕过山崖。最后它飞回了鸟巢。":"./voice/story96.mp3","小竹找了半天，终于找到了钥匙。她听了两遍才听懂师父的话。天黑前，她终于写完了日记。":"./voice/story97.mp3","我站在洞里，请小墨走进来。他把石头搬出去。我站在坡下，又请他走下来。":"./voice/story98.mp3","林子里传来铃声，小墨以为有人求助。他顺着声音来到松树下，却一个人也没看见。一阵风吹过，原来树枝上挂着一串风铃。":"./voice/story99.mp3","我们本想登顶，因为大雾，只好先到山亭等候。小竹一边画云，一边听我读游记。雾散了，虽然没赶上日出，我们却看见了彩虹。":"./voice/story100.mp3","明天要去流沙河，白天日头晒，我把草帽放在最上面。怕路上口渴，小竹装满了水壶。夜里可能凉，我们又各带了一件外套。":"./voice/story101.mp3","清晨我们从白云山南门出发。中午经过一座石桥，在茶棚歇脚。按计划，天黑以前能到流沙镇。":"./voice/story102.mp3","小墨问掌柜：“今晚还有双人房吗？”掌柜递来钥匙：“有，二楼靠窗的那间，住一晚，对吗？”小墨点头，又问：“明早几点供应早饭？”":"./voice/story103.mp3","从客栈出门，沿着河边一直走，经过药店。到第二个路口向右转。看到一棵歪脖子树，树后就是驿站。":"./voice/story104.mp3","到驿站后，小竹发现钱袋不见了。她记得在茶棚付钱时还拿着它，袋口绣着一朵桃花。听完描述，老板认出这正是伙计捡到的失物。":"./voice/story105.mp3","刚出镇时，远处的沙丘清清楚楚。风忽然变大，黄沙卷起来，连脚下的小路也看不清了。等我们从驿站再出来，天边已经露出一线蓝色。":"./voice/story106.mp3","小墨对船夫说：“打扰了，我们看不懂这张渡船时刻表。”“您能告诉我，去对岸的船几点开航吗？”船夫指着最后一行说：“下午三点。”小墨连忙道谢。":"./voice/story107.mp3","师父让我们做一座小桥模型。小竹找来几根竹条。我把它们并排摆好，用细绳绑紧。最后，我们把纸人放上去，检查桥面是否平稳。":"./voice/story108.mp3","亲爱的奶奶，您好！我们已到流沙镇，今天还做了一座小桥。祝您身体健康！您的孙女小竹，六月三日。":"./voice/story109.mp3","清早，我们离开客栈，先到驿站寄信。经过药店后，我们走到老树下，向南穿过集市。听见水声时，船夫已在渡口招手。":"./voice/story110.mp3","傍晚，沙滩上只剩一串脚印。小墨和小竹在渡口等船。一只小白兔忽然跑来，嘴里怎么还叼着一封信？":"./voice/story111.mp3","信上画着一位老人，眉毛像两道月牙。渡口有位老爷爷也有这样的眉毛，正弯腰给小狗包扎。小墨说：“他这么细心，我们去问问他吧。”":"./voice/story112.mp3","老人接过信，先把皱起的信纸抚平。他读了两行，忽然向河边跑去。我们追上他，才看见河上漂着一只空竹篮。":"./voice/story113.mp3","原来篮子里装的是给对岸的种子，现在全湿了。昨夜雨急，系篮子的绳子被冲断了。老人决定回家取出备用的种子，用油纸重新包好。":"./voice/story114.mp3","船靠岸时，孩子们终于收到了种子。看着他们小心地捧着纸包，老人露出笑容。我觉得老人最可贵的地方，是答应别人的事一定做到。":"./voice/story115.mp3","小竹问：“这包种子会开出什么颜色的花？”老人眨眨眼，说：“有的像白云，有的像晚霞。”“那我明年春天还要来！”小竹兴奋地喊道。":"./voice/story116.mp3","小墨把一封信递给小竹，请她交给船夫。她怕信纸弄湿，把它塞进了布袋。这里的她指小竹，它指那封信。":"./voice/story117.mp3","河边有一片浅滩，水只到小鸭的脚边。浅和滩都有三点水，意思可能与水有关。看见鸭子能站在河底，我猜浅的意思是不深。":"./voice/story118.mp3","第一幅，孩子折好纸船，放进溪水。第二幅，风把船吹走。第三幅，女孩在河弯处捡起它。第四幅，她打开船，里面竟是一张小小的求助条。":"./voice/story119.mp3","雨后，小竹在河边发现一只纸船。船上写着：“请帮我找回红风筝。”她一抬头，风筝正挂在柳树上。小竹够不着，便请小墨拿来竹竿。两人轻轻挑下风筝，沿河往上走。桥头，一个男孩正在抹眼泪。看见风筝，他笑着把纸船送给了他们。":"./voice/story120.mp3","到了火焰山脚，小竹把地图铺在石头上。小墨把水壶挂在腰间。出发前，他们把用过的纸放进了背包。":"./voice/story121.mp3","山道上，一块巨石挡住了去路。石匠们把大石头搬开，又把碎石扫干净。小墨把路边歪倒的木牌扶正了。":"./voice/story122.mp3","清晨，展架上的宝剑不见了。门口留下一串脚印，剑穗被小偷扯断了。幸好，看门人发现宝剑被藏在一堆干草下。":"./voice/story123.mp3","一阵大风吹灭了灯火。换个说法，灯火被大风吹灭了。小竹关上窗户，窗户也就被小竹关上了。":"./voice/story124.mp3","清晨出发，我们沿山道走了两小时。到亭子后，大家休息了十分钟。师父又讲了一会儿故事，讲了整整半小时。":"./voice/story125.mp3","师父讲了一遍口诀，叫我们从头读到尾。我为送水往山下跑了两趟。回到山顶，小竹告诉我，铜钟一共响了三次。":"./voice/story126.mp3","太阳升高，石板越来越热。我们越往山上走，树木越少。好在越靠近山口，迎面吹来的风越凉。":"./voice/story127.mp3","除了小墨，其他人都带了草帽。小竹除了带水，还带了几块米糕。出发前，小墨才想起帽子落在了客栈。":"./voice/story128.mp3","石牛不但能驮很重的货物，而且能认路。它不但找到了山泉，而且把大家带到了泉边。小墨夸它既有力气，又有智慧。":"./voice/story129.mp3","红队先把木球推到坡顶。球快到终点时，被一阵山风吹偏了。蓝队虽然出发得晚，却先越过了终点线。":"./voice/story130.mp3","师父说：“只要找到红石头，就能认出回村的路。”我们在岔路口发现一块红石头，背面刻着箭头。顺着它走，果然看见了熟悉的村门。":"./voice/story131.mp3","石门上写着：“只有两人同时敲响铜鼓，门才会开。”小墨独自试了两回，门依旧紧闭。两人约好一起敲，门终于打开了。":"./voice/story132.mp3","山顶的信使托我们送回一份名单。小竹说：“即使明天下雨，我也会按时出发。”为了保护名单，她提前准备好一个防水袋。":"./voice/story133.mp3","由于连日干旱，村口的水池见了底。因此，村民决定轮流去远处取水。一场雨过后，池边的青草又冒出了新芽。":"./voice/story134.mp3","小墨认为应当走近路，可以早些到村里。小竹不同意，因为近路上有一座断桥。看过地图后，两人决定改走大路。":"./voice/story135.mp3","我建议在路口立一块路牌。因为两条小路看起来几乎一样。昨天就有两位送水的村民走错了路，多走了一里。":"./voice/story136.mp3","小墨看见山腰升起一缕白烟，猜想有人在做饭。小竹只听见远处传来钟声，没有看见人。回村后才知道，那是温泉冒出的水汽。":"./voice/story137.mp3","天空忽然暗了，蚂蚁排成长队往高处搬家。小竹把院里的书搬进屋，又收起了衣服。第一滴雨落下时，小墨明白她为什么急着收东西了。":"./voice/story138.mp3","为了让大家顺利找到水源，小竹负责画路线图。小墨负责在岔路旁放上标记。最后请没走过这条路的朋友试走，看看能否找到泉眼。":"./voice/story139.mp3","火焰村缺水，有人提议每天用车运水，也有人想修一条水渠。运水今天就能开始，修渠却需要十天。大家商量后决定先运水，同时动手修渠。十天后，清水流进村子。村长每天查看水位，确认全村的水够用才停下水车。":"./voice/story140.mp3","我的朋友小竹总在发髻上系一条红带子，跑起来像一团小火苗。登昆仑时，我的鞋带散了。她没催我，反而蹲下来，替我挡住迎面的雪。看着她冻红的手，我才知道，原来体贴可以一句话也不说。":"./voice/story141.mp3","站在昆仑山口，我想起了故乡。远处的青山像一排安静的守卫。山下有条小河，河边的水车慢悠悠地转着。近处，奶奶家门前的桃树开了花，一片花瓣正落在我的肩头。":"./voice/story142.mp3","我最喜欢雪地里的白狐。它的毛几乎和雪一样白，只有鼻尖像一滴墨。它走几步就停下来，竖起耳朵听雪下的动静。每次看它歪着头认真听，我也忍不住屏住呼吸。":"./voice/story143.mp3","奶奶做的桂花糕是淡黄色的，表面点着几朵小花。还没入口，我就闻见一股清香。轻轻一咬，软软的，还有一点甜。我喜欢它，更因为每次蒸糕，奶奶总让我把第一块送给邻居。":"./voice/story144.mp3","我一直记得第一次上台那天。刚讲到小狐狸，我突然忘了台词。台下的小竹悄悄竖起两只手，做出狐狸耳朵的样子。我一下子想起下一句。后来掌声很响，可我记得最清楚的，还是那双帮我找回勇气的手。":"./voice/story145.mp3","接力赛开始前，我紧紧握着接力棒，手心都是汗。听见队友喊我的名字，我深吸一口气，盯住前方的白线。交棒成功时，我才发现自己一直咬着嘴唇。虽然只得第二，我却笑得很开心。":"./voice/story146.mp3","我想成为一名地图画师。小时候，爷爷总为看不清山路发愁。我希望画出的地图，连第一次上山的人也能看懂。这个月先从村口画到学校。画完后，我会请爷爷试着用它，再把难懂的标记改一改。":"./voice/story147.mp3","夜里，帐篷外有人学我说话。我问：“谁在外面？”外面也问：“谁在外面？”小竹捂着嘴笑。我忽然想到一个办法，对着山谷大喊：“请吃桃子！”过了一会儿，远处传来一模一样的声音。原来请我吃桃子的，是山谷里的回声。":"./voice/story148.mp3","小墨你好！谢谢你邀请我参加周六的读书会。我能准时到，还会带上那本讲雪山的画册。如果大家愿意，我想讲讲白狐的故事。请告诉我需要准备几把椅子。祝你天天开心！你的朋友小竹，七月五日。":"./voice/story149.mp3","什么是最好的礼物？参加昆仑文会前，我以为是一本漂亮的新书。那天，小竹送来一叠旧纸。纸上记着我们一路听到的故事，空白处还画了小小的插图。我把这些纸装订起来，在封面上写下“同行”。原来最珍贵的礼物，是有人记得我们共同度过的时光。":"./voice/story150.mp3","从前，一个农人偶然捡到一只撞上树桩的兔子。他放下农具，天天守在树旁，盼着再有兔子跑来。可田里长满了野草，兔子却没有再来。秋天，别人家的粮仓满了，他却没有收成。他把一次偶然的好运当成了每天都能发生的常事。":"./voice/story151.mp3","传说九色鹿救起了一个落水的人。那人答应保守秘密，不说出鹿的住处。后来他听说有人出重金寻找九色鹿，便忘了自己的诺言，带人来到河边。九色鹿讲出当年的经过。众人听后放下弓箭，明白了它的善良，也看清了那人的失信。":"./voice/story152.mp3","冬天，小墨把两只装水的小碗放在不同的地方。一只留在温暖的屋里，另一只放在寒冷的院子里。第二天，院子里的水结成了冰，屋里的水仍能流动。他把冰碗拿进屋。过了一段时间，冰又化成了水。这次观察中，两只碗所在地方的温度不同。":"./voice/story153.mp3","在小竹家，过春节时全家一起贴春联、吃年夜饭。到了端午，奶奶教孩子们包粽子，大家还去河边看龙舟。中秋夜，一家人坐在院里分月饼。远在外地的舅舅也打来电话，和大家一起看月亮。":"./voice/story154.mp3","山村来了客人，奶奶会取出茶壶，请客人先坐下。节日里，姐姐喜欢穿上自己绣了花的上衣。每朵小花都和院子里的花很像。我问为什么要绣这些花。她说：“这样走到哪儿，都像把家乡带在身边。”":"./voice/story155.mp3","通知：原定星期六上午的故事会改到星期日下午两点举行。地点从露天广场改到藏书楼二层。请参加讲述的同学提前十五分钟到场。只来听故事的同学可以按时到场。请自带水杯，不要把食物带进书楼。":"./voice/story156.mp3","山路上原来没有路牌，第一次来的客人常常走错。孩子们给每个岔路口画了一张图，还请老人试走，把看不懂的箭头换成了地标。一个月后，到村口问路的人少了。几张小图，竟让陌生的山路变得好走了。":"./voice/story157.mp3","天刚亮，小墨发现窗台上多了一个纸包。他问：“这是谁送的？”打开一看，里面是一把花籽和一张纸条。纸条上写着：“请把它们种在门前。”几个月后，花开了。路过的小竹笑了，小墨这才猜出送花籽的人是小竹。":"./voice/story158.mp3","小墨把“我在山上看风景”的在写成了再。小竹提醒他，表示地点应该写在。下一句写着“我看见了鸟叫”，他把看见改成听见。最后他又补了一句：“两只小鸟躲在松枝间，一声长，一声短。”这回连声音的特点也写清楚了。":"./voice/story159.mp3","昆仑文会有两个会场。上午九点，山脚书屋举办写作课。十点，山顶亭子举行朗读会。从书屋到亭子要走四十分钟，写作课要到九点四十分才结束。小墨两个活动都想参加。小竹算了算，即使下课马上出发，也会迟到二十分钟。她建议先选最想参加的一场，再借另一个会场的笔记。":"./voice/story160.mp3","各位好，我叫小墨，来自桃花村。我喜欢把陌生的路画成图。上个月，我和伙伴给村里的岔路口画了路牌。第一次来的客人也能找到学校。这次来到天宫，我想认识喜欢旅行的朋友，一起画一本能随身带走的小地图册。":"./voice/story161.mp3","天宫地图上方是北。天门在最南边，从天门向北走，第一站是云桥。过桥向东走，能看见一座红顶的钟楼。藏书阁就在钟楼北面。如果从藏书阁返回钟楼，就要先往南走。小墨把这条路画给了新朋友。":"./voice/story162.mp3","天宫集市的甲摊卖桃子，三个十二元。乙摊的桃子每个五元。小竹正好需要六个。在甲摊买要二十四元，在乙摊买要三十元。她选了甲摊，省下六元。不过，如果只买一个，还得先问甲摊能不能单卖。":"./voice/story163.mp3","小竹收到邀请：“周五傍晚六点，请到云亭参加仙桃宴。你会带朋友来吗？”她回信说：“谢谢邀请，我会和小墨一起到。我们能带两张自己画的地图来吗？”主人很快回复：“当然可以，请提前十分钟来布置。”于是两人约好五点五十分到场。":"./voice/story164.mp3","午后两点，一只白色小兽从钟楼旁跑过。看门人说，它左耳上有一块黑斑。卖桃人听见清脆的铃声，还看见它脖子上系着一条蓝带子。最后看见它的是船夫。他说小兽跟着一群鸟，朝云桥跑去了。":"./voice/story165.mp3","小墨问船夫：“您是亲眼看见小兽过桥，还是只看见它往桥边跑？”船夫说：“我只看见它跑向桥头。”小竹又问：“当时桥上还有谁？”船夫想起一位穿黄衣的画师。两人记下新的采访对象，也在“已经过桥”旁画了一个问号。":"./voice/story166.mp3","云海快讯：今天下午三点，画师在云亭找到了走失的小兽。小兽追着纸鸟跑进亭子，蓝色带子被凳脚挂住。画师帮它解开了带子。主人已赶来接走小兽。请仍在寻找的伙伴停止搜索，回到天门集合。":"./voice/story167.mp3","有人建议不许在云桥上放纸鸟，因为小兽容易追着纸鸟迷路。小墨认为可以保留这项游戏，但应把地点移到有围栏的广场。小竹补充说，广场上人多，也该安排专门的活动时间。两人把修改后的建议交给管理员。":"./voice/story168.mp3","欢迎来到天宫！先请看脚下的云桥，桥面上刻着四季的花。沿桥向东，红顶钟楼里挂着一口古钟。每到正午，钟声能传过整片云海。最后请到藏书阁，那里有一张会随风展开的地图。请轻声说话，别打扰正在读书的人。":"./voice/story169.mp3","大会上午十点开始。从天门走到会场要四十分钟，坐云车只要十五分钟。小墨和小竹九点半才到天门。云车票每人三元，他们一共有八元。两人马上买票，九点四十五分到达会场，还剩下两元。他们把余钱留着买水。":"./voice/story170.mp3","广播响起：“请参加听风比赛的选手注意，比赛地点由山顶改为山谷。”“原定下午两点开始，现在推迟半小时。请带好自己的号码牌。”小墨在笔记上划掉旧时间，写下两点半。他又提醒小竹，别再往山顶走。":"./voice/story171.mp3","“是谁在叫我？”小竹停下脚步，向山谷深处望去。“是我——”远处传来长长的声音，像一条绕过石壁的小河。她忽然笑了。原来山谷没有藏着别人，只是把她自己的话，轻轻地送了回来。":"./voice/story172.mp3","树林里有两块木牌。一块写“请在这里等”，在表示地点。另一块写“欢迎再来”，再表示又一次。小墨还发现，休和体只差一横。他在休息旁画了一个靠着树木的人。":"./voice/story173.mp3","清晨的林子很安静，也可以说很宁静。到了集市，人们说笑着，四周变得热闹起来。小竹说：“我听见了热闹的声音，也看见了热闹的场面。”她注意到，声音和听见更搭配。":"./voice/story174.mp3","虽然天色已晚，但是小墨还在修改地图。这句话强调的是转折。小竹把它改成“天色已经晚了，小墨却还在改地图”，意思没有改变。如果换成“因为天色已晚，所以小墨改地图”，就把转折误写成了因果。":"./voice/story175.mp3","藏书阁里有一本奇怪的书。晴天翻开它，纸上只有一片空白。一到雨天，细细的蓝线就从纸角爬出来，绕成一幅水道图。守书人叫它“雨图”。小竹猜，书页遇到水汽才会显出图案。她把这个猜想写在本子上，准备下一次下雨时再来观察。":"./voice/story176.mp3","从前，我是一只顺水漂流的纸船，肚子里装着男孩的求助信。这一次，风没把我送到小竹手里，反而把我吹进了芦苇丛。天快黑时，一只白鹅低头看了看我。它会把我带到哪里？请从白鹅的角度接着讲。":"./voice/story177.mp3","我给自己的文章起名叫《一张旧地图》。第一段写爷爷把地图交给我的那天。第二段写我怎样在空白处补上新修的桥，又怎样用它给迷路的人指路。结尾我删掉了“我很高兴”，换成“我把地图折好，放进了离心口最近的口袋”。":"./voice/story178.mp3","刚离开桃花村时，我每到一个路口都想等师父来带路。在流沙河，我第一次自己问船夫、查地图，还带着大家找到了渡口。今天站在天门前，我把新画的路线递给后来的人。原来那个怕迷路的孩子，也能成为别人的向导。":"./voice/story179.mp3","最后一场比试，太虚墨龙没有出招，只交给小墨一张白纸。“画出你走过的路。”它说。小墨画了桃花溪、山谷、渡口和云桥。小竹在每个转弯处写下一个帮助过他们的人的名字。地图上还空着一角。小墨把笔递给刚来的小侠：“下一段路，轮到你来画了。”那一角，正好能装下一个新的故事。":"./voice/story180.mp3"}
