@@ -33,6 +33,11 @@ dialog{width:min(540px,94%);max-height:86svh;color:inherit;margin:auto}dialog::b
 .level{border-top:1px solid #e1ebe6;padding:12px 0}.level small{display:block;margin-top:4px}
 footer{margin-top:18px}#exit{padding:8px 11px} [hidden]{display:none!important}
 @media(max-width:440px){main{padding:0 12px 30px}header b{font-size:17px}form{padding:22px}#summary{padding:15px 5px}nav{gap:6px}nav button{padding:9px}nav select{width:100px}#query{width:0}article{padding:14px}}
+#invites{margin:14px 0;padding:12px;background:#fff;border-radius:16px;border:1px solid #dbe6df}
+#invites summary{cursor:pointer;font-weight:bold}
+#codes{max-height:320px;overflow:auto}
+#codes .row{justify-content:space-between;border-top:1px solid #e3ece6;padding:9px 0}
+#codes code{font-size:14px;user-select:all}#codes small{display:block;color:#48675d}
 </style></head>
 <body><main>
 <header><b>🦊 拼读奇遇岛 · 管理后台</b><div class="row"><a href="./">返回游戏</a><button id="exit" hidden>退出</button></div></header>
@@ -45,6 +50,10 @@ footer{margin-top:18px}#exit{padding:8px 11px} [hidden]{display:none!important}
 </form>
 <section hidden id="dashboard">
 <div id="summary"></div>
+<details id="invites"><summary>🎟 注册邀请码 <span id="remaining"></span></summary>
+<p class="hint">每个邀请码限注册一个云账户。已有账户直接登录。请私下发给受邀家庭。</p>
+<button class="primary" id="issue">生成一个邀请码</button>
+<div id="codes" aria-live="polite"></div></details>
 <nav><input id="query" type="search" placeholder="搜索用户名" aria-label="搜索用户名"><select id="filter" aria-label="筛选账户"><option value="all">全部账户</option><option value="admin">管理员</option><option value="speech">已开通讯飞</option><option value="off">未开通讯飞</option></select><button id="reload">刷新</button></nav>
 <div id="count"></div><div id="people"></div>
 <footer>进度来自最近一次云同步。勾选或取消后立即保存。管理员可以查看全部云账户并管理权限，请谨慎授权。</footer>
@@ -67,9 +76,9 @@ function node(tag,text,cls){
 }
 function tell(text){el('notice').textContent=text}
 function logout(){
- epoch++;clearTimeout(timer);session='';users=[];busy=false
+ epoch++;codes=[];el('invites').open=false;clearTimeout(timer);session='';users=[];busy=false
  el('details').close()
- for(const key of ['levels','people','summary','count','overview','detailTitle'])el(key).replaceChildren()
+ for(const key of ['codes','remaining','levels','people','summary','count','overview','detailTitle'])el(key).replaceChildren()
  el('dashboard').hidden=el('exit').hidden=true
  el('login').hidden=false;el('login').reset();el('submit').disabled=false;el('query').value='';el('filter').value='all';tell('')
 }
@@ -113,6 +122,40 @@ el('login').onsubmit=async e=>{
  }catch(e){if(epoch===version)failed(e)}
  finally{el('submit').disabled=false}
 }
+let codes=[]
+function showInvites(items){
+ codes=items
+ el('remaining').textContent='· '+items.filter(x=>!x.usedBy).length+' 个可用'
+ const list=el('codes')
+ list.replaceChildren()
+ for(const item of items){
+  const row=node('div',undefined,'row'),body=node('div')
+  const display=item.code.match(/.{4}/g).join('-')
+  body.append(node('code',display),node('small',new Date(item.created).toLocaleDateString('zh-CN')+' · '+(item.usedBy?'已使用 · '+item.usedBy:'可用')))
+  row.append(body)
+  if(!item.usedBy){
+   const copy=node('button','复制')
+   copy.onclick=async()=>{
+    try{await navigator.clipboard.writeText(display);copy.textContent='已复制'}
+    catch{tell('请长按邀请码复制。')}
+   }
+   row.append(copy)
+  }
+  list.append(row)
+ }
+}
+el('issue').onclick=async()=>{
+ if(busy||!session)return
+ const version=epoch
+ busy=true;el('issue').disabled=true
+ try{
+  const {code}=await request('/admin',{action:'invite'})
+  if(version!==epoch)return
+  showInvites([{code,created:Date.now(),usedBy:''},...codes])
+  el('codes').scrollTop=0;tell('已生成一个邀请码，可复制后发给家长。')
+ }catch(e){if(version===epoch)failed(e)}
+ finally{el('issue').disabled=false;if(version===epoch)busy=false}
+}
 async function refresh(){
  if(busy||!session)return
  const version=epoch
@@ -120,6 +163,7 @@ async function refresh(){
  try{
   const data=await request('/admin')
   if(version!==epoch)return
+  showInvites(data.invites||[])
   users=data.users.sort((a,b)=>Number(b.self)-Number(a.self)||a.name.localeCompare(b.name,'zh-CN'))
   el('dashboard').hidden=el('exit').hidden=false;el('login').hidden=true
   tell('');render()
