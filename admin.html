@@ -51,7 +51,7 @@ footer{margin-top:18px}#exit{padding:8px 11px} [hidden]{display:none!important}
 <section hidden id="dashboard">
 <div id="summary"></div>
 <details id="invites"><summary>🎟 注册邀请码 <span id="remaining"></span></summary>
-<p class="hint">每个邀请码限注册一个云账户。已有账户直接登录。请私下发给受邀家庭。</p>
+<p class="hint">每个邀请码自生成起 24 小时内有效，仅限注册一个云账户。已有账户直接登录。请私下发给受邀家庭。</p>
 <button class="primary" id="issue">生成一个邀请码</button>
 <div id="codes" aria-live="polite"></div></details>
 <nav><input id="query" type="search" placeholder="搜索用户名" aria-label="搜索用户名"><select id="filter" aria-label="筛选账户"><option value="all">全部账户</option><option value="admin">管理员</option><option value="speech">已开通讯飞</option><option value="off">未开通讯飞</option></select><button id="reload">刷新</button></nav>
@@ -76,7 +76,7 @@ function node(tag,text,cls){
 }
 function tell(text){el('notice').textContent=text}
 function logout(){
- epoch++;codes=[];el('invites').open=false;clearTimeout(timer);session='';users=[];busy=false
+ epoch++;clearTimeout(expiryTimer);codes=[];el('invites').open=false;clearTimeout(timer);session='';users=[];busy=false
  el('details').close()
  for(const key of ['codes','remaining','levels','people','summary','count','overview','detailTitle'])el(key).replaceChildren()
  el('dashboard').hidden=el('exit').hidden=true
@@ -123,19 +123,33 @@ el('login').onsubmit=async e=>{
  finally{el('submit').disabled=false}
 }
 let codes=[]
-function showInvites(items){
+let expiryTimer,timeOffset=0
+const inviteNow=()=>Date.now()+timeOffset
+function showInvites(items,serverTime){
+ clearTimeout(expiryTimer)
+ if(Number.isFinite(serverTime))timeOffset=serverTime-Date.now()
+ const now=inviteNow()
+ const active=items.filter(x=>!x.usedBy&&x.expiresAt>now)
+ if(active.length){
+  const next=active.reduce((t,x)=>Math.min(t,x.expiresAt),Infinity)
+  expiryTimer=setTimeout(()=>showInvites(codes),Math.max(10,next-now))
+ }
  codes=items
- el('remaining').textContent='· '+items.filter(x=>!x.usedBy).length+' 个可用'
+ el('remaining').textContent='· '+active.length+' 个可用'
  const list=el('codes')
  list.replaceChildren()
  for(const item of items){
   const row=node('div',undefined,'row'),body=node('div')
   const display=item.code.match(/.{4}/g).join('-')
-  body.append(node('code',display),node('small',new Date(item.created).toLocaleDateString('zh-CN')+' · '+(item.usedBy?'已使用 · '+item.usedBy:'可用')))
+  const expired=now>=item.expiresAt
+  const until=new Date(item.expiresAt).toLocaleString('zh-CN',{hour12:false})
+  const state=item.usedBy?'已使用 · '+item.usedBy:expired?'已过期 · '+until:'可用 · '+until+' 到期'
+  body.append(node('code',display),node('small',state))
   row.append(body)
-  if(!item.usedBy){
+  if(!item.usedBy&&!expired){
    const copy=node('button','复制')
    copy.onclick=async()=>{
+    if(inviteNow()>=item.expiresAt){showInvites(codes);tell('邀请码已过期，请生成新码。');return}
     try{await navigator.clipboard.writeText(display);copy.textContent='已复制'}
     catch{tell('请长按邀请码复制。')}
    }
@@ -144,14 +158,15 @@ function showInvites(items){
   list.append(row)
  }
 }
+document.addEventListener('visibilitychange',()=>{if(session&&!document.hidden)showInvites(codes)})
 el('issue').onclick=async()=>{
  if(busy||!session)return
  const version=epoch
  busy=true;el('issue').disabled=true
  try{
-  const {code}=await request('/admin',{action:'invite'})
+  const {code,created,expiresAt,serverTime}=await request('/admin',{action:'invite'})
   if(version!==epoch)return
-  showInvites([{code,created:Date.now(),usedBy:''},...codes])
+  showInvites([{code,created,expiresAt,usedBy:''},...codes],serverTime)
   el('codes').scrollTop=0;tell('已生成一个邀请码，可复制后发给家长。')
  }catch(e){if(version===epoch)failed(e)}
  finally{el('issue').disabled=false;if(version===epoch)busy=false}
@@ -163,7 +178,7 @@ async function refresh(){
  try{
   const data=await request('/admin')
   if(version!==epoch)return
-  showInvites(data.invites||[])
+  showInvites(data.invites||[],data.serverTime)
   users=data.users.sort((a,b)=>Number(b.self)-Number(a.self)||a.name.localeCompare(b.name,'zh-CN'))
   el('dashboard').hidden=el('exit').hidden=false;el('login').hidden=true
   tell('');render()

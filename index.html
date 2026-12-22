@@ -178,12 +178,9 @@ footer button{white-space:nowrap}
 #topic{width:fit-content;max-width:min(94vw,720px);margin:10px auto 0;white-space:normal;font-size:clamp(17px,3.7vw,28px);color:#134c70;line-height:1.2}
 .libraryTabs{display:flex;justify-content:center;gap:6px;margin:10px auto 18px}
 .libraryTabs button{font-size:clamp(13px,3.5vw,16px);white-space:nowrap;margin:0;padding:7px 9px;min-width:0}
-#wordRows [data-add]{font-size:11px;padding:3px 6px;margin:4px 0;box-shadow:0 2px #d7c3a5}
-#lineRows>button{display:block;width:100%;box-sizing:border-box;margin:10px 0;text-align:left;line-height:1.45;font-size:18px;padding:11px 16px;border-radius:17px;background:white;box-shadow:0 2px #ebc78e}
+#lineRows details>button{display:block;width:100%;box-sizing:border-box;margin:10px 0;text-align:left;line-height:1.45;font-size:18px;padding:11px 16px;border-radius:17px;background:white;box-shadow:0 2px #ebc78e}
 #lineRows small{color:#38665d;font-size:14px;font-weight:600}
 #lineRows mark{background:#ffedb6;color:#9d430c;border-radius:4px}
-.drillItem{display:flex;align-items:center;flex-wrap:wrap;gap:6px;justify-content:center;padding:8px 0;border-top:1px solid #e6d7bf}
-.drillItem button{padding:6px 10px;font-size:15px}
 figure.dailyArt{border-radius:22px;display:grid;place-items:center;overflow:hidden;background:linear-gradient(#b8e9fa,#effcff 70%,#ffe1a5 70%);box-shadow:inset 0 0 0 4px white,0 3px 0 #c9ae80;min-height:105px}
 .dailyArt span{font-size:clamp(72px,11svh,105px);filter:drop-shadow(0 6px 1px #74410d30)}
 .dailyArt svg{display:block;width:100%;max-height:155px}
@@ -194,13 +191,21 @@ figure.dailyArt{border-radius:22px;display:grid;place-items:center;overflow:hidd
 #saveOptions .note{font-size:13px;line-height:1.4;margin:7px 0}
 #saveOptions [hidden]{display:none!important}
 @media(max-width:480px){#content h2{margin:6px 25px 14px;padding:0 12px;font-size:19px}#content .firstLine{font-size:21px}}
+#lineNav button{font-size:14px;padding:5px 10px;margin:8px 3px 2px}
+#lineRows details{background:#f9efd6;border-radius:16px;margin:9px 0;padding:10px;text-align:left}
+#lineRows summary{font-size:16px;color:#6c421d;cursor:pointer}
+#lineRows summary small{margin:4px 0 0 5px;font-size:15px;overflow-wrap:anywhere}
+#lineRows summary b{font-size:13px;float:right;background:#fff9ec;border-radius:12px;padding:1px 7px;color:#066557}
+#lineRows details[open]{background:#d8f3eb}
+#lineRows details[open] summary small{display:none}
+@media(max-width:395px){footer button{font-size:12px;padding:7px 4px}}
 </style>
 <body><main id="world">
 <header><div id="logo"><span>🦊</span><div>拼读奇遇岛<small>UFLI · 自然拼读</small></div></div>
 <nav><button id="profile" onclick="accounts()">账户</button><b>❤️ <span id="hearts"></span></b><b>🪙 <span id="coins"></span></b><button onclick="album()">📚 图鉴</button><button aria-label="设置" onclick="settings()">⚙</button></nav></header>
 <div id="level"><div class="levelNav"><button id="prior" onclick="stepLevel(-1)">‹ 上一关</button><button onclick="levels()" id="selector"></button><button id="following" onclick="stepLevel(1)">下一关 ›</button></div><div id="topic"></div></div>
 <div id="places"></div>
-<footer><button onclick="levels()">🗺️ 地图</button><button onclick="myWords()">📖 词汇表</button><button onclick="ranking()">🏆 排行榜</button><button onclick="quests()">📜 任务</button></footer>
+<footer><button onclick="levels()">🗺️ 地图</button><button onclick="myWords()">📖 学习手册</button><button onclick="ranking()">🏆 排行榜</button><button onclick="quests()">📜 任务</button></footer>
 </main><dialog id="box"><button class="close" onclick="closeBox()" aria-label="关闭">×</button><section id="content"></section></dialog>
 <script>// Capitals mark the part to watch during the reading demonstration.
 const lessons=`a·短音/æ/，嘴角展开，下巴放低 Ant蚂蚁 cAt猫 bAg书包
@@ -980,7 +985,7 @@ const profiles={
  },
  save(){
    if(this.mode==='guest')return
-   if(this.mode==='cloud'){reviewSync.queue();cacheCloud();return cloudSave.queue()}
+   if(this.mode==='cloud'){cacheCloud();return cloudSave.queue()}
    const text=JSON.stringify(db)
    const {id,secret,salt}=this
    this.pending=this.pending.catch(()=>{}).then(async()=>{
@@ -1043,7 +1048,6 @@ function cleanProfile(x){
      }):undefined,
      coins:Number.isSafeInteger(v.coins)?Math.max(v.coins,0):0,date:Number(v.date),win:!!v.win,secret:!!v.secret,trial:!!v.trial,mastered:!!v.mastered,heart:!!v.heart,hwords:Array.isArray(v.hwords)?[...new Set(v.hwords.filter(w=>heartList[i].some(t=>t.en===w)))]:[],plays:Number.isSafeInteger(v.plays)&&v.plays>0?v.plays:0}
  }
- out.drills=cleanDrills(x.drills)
  return out
 }
 const progressURL='https://phonics-island-progress.ids-du.workers.dev/progress'
@@ -1064,7 +1068,7 @@ const cloudSave={
  async request(body){
   const payload=JSON.stringify(body)
   const res=await fetch(progressURL,{method:'POST',headers:{'Content-Type':'application/json'},body:payload,keepalive:payload.length<60000,signal:AbortSignal.timeout(20000)})
-  if(!res.ok)throw Object.assign(Error(({401:'昵称或 PIN 不正确，或登录已过期。',422:'邀请码无效或已被使用，请联系管理员。',409:body.action==='save'?'其他设备已更新进度，请重新登录。':'昵称已使用，请登录或换一个昵称。',429:'操作太快，请稍等一分钟。',507:'云存档已满，请联系管理员。'})[res.status]||'云存档暂时不可用。'),{status:res.status})
+  if(!res.ok)throw Object.assign(Error(({401:'昵称或 PIN 不正确，或登录已过期。',422:'邀请码无效、已使用或已过期，请联系管理员获取新码。',409:body.action==='save'?'其他设备已更新进度，请重新登录。':'昵称已使用，请登录或换一个昵称。',429:'操作太快，请稍等一分钟。',507:'云存档已满，请联系管理员。'})[res.status]||'云存档暂时不可用。'),{status:res.status})
   return res.json()
  },
  status(message,badge){
@@ -1101,12 +1105,11 @@ const cloudSave={
    try{response=await enterName(create?normalized:id)}
    catch(e){if(create||e.status!==401||normalized===id)throw e;response=await enterName(normalized)}
    const {session,rev,value}=response
-   const next=cloudProfile(value,response.drills)
+   const next=cloudProfile(value)
    if(!msg.isConnected||!box.open)return
    pro=false;releaseMic()
    if(!carry)db=next
    forgetSession()
-   reviewSync.reset(response.drills)
    Object.assign(profiles,{id,mode:'cloud',secret:null,salt:null})
    Object.assign(this,{admin:response.admin===true,session,user,rev,last:publicProgress(),message:'已同步'})
    $('pin').value=''
@@ -1195,7 +1198,7 @@ function toggleSave(){
  $('msg').textContent=''
 }
 function inviteField(){
- return '<div id="inviteField"><strong>新用户注册</strong><input id="invite" aria-label="注册邀请码" autocomplete="off" maxlength="40" placeholder="邀请码（仅注册时填写）"><small>新用户请联系管理员获取一次性邀请码（抖音：海泩）。已有账户无需填写。</small></div>'
+ return '<div id="inviteField"><strong>新用户注册</strong><input id="invite" aria-label="注册邀请码" autocomplete="off" maxlength="40" placeholder="邀请码（仅注册时填写）"><small>新用户请联系管理员获取一次性邀请码（抖音：海泩），生成后 24 小时内有效。已有账户无需填写。</small></div>'
 }
 function syncDestination(){
  const local=!progressURL||$('destination')?.value==='local'
@@ -1208,7 +1211,7 @@ function migrateProfile(){
  <input id="username" oninput="const o=document.getElementById('nameState');if(o)o.textContent=''" aria-label="云端昵称" maxlength="12" autocomplete="off" placeholder="云端昵称">
  ${nameCheckUI()}${inviteField()}
  <p><input id="pin" aria-label="云端 PIN" type="password" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="设置 6 位 PIN，可沿用原 PIN"></p>
- <p class="note">请家长确认。匿名学习进度和奖励会公开保存在 GitHub，包括历史记录。昵称、PIN、录音和错音词表不会写入。请勿使用真名。</p>
+ <p class="note">请家长确认。匿名学习进度和奖励会公开保存在 GitHub，包括历史记录。昵称、PIN 和录音不会写入。请勿使用真名。</p>
  <p class="note">原本机存档会保留。已有同名云存档时不会覆盖。</p>
  <div id="availability" class="note" role="status"></div><div id="migrateButton">${btn('创建云账户并同步','cloudSave.enter(true)','primary')}</div>
  <div id="msg" role="status"></div></div>`)
@@ -1217,7 +1220,7 @@ function migrateProfile(){
 }
 function accounts(){
  if(profiles.id)return show('我的账户','<h3>'+profiles.id+'</h3><p>第 '+n+' 关 · 已通关 '+Object.values(db.data).filter(v=>v.win).length+' 关</p><p>'+storageLabel()+'</p>'+
- (profiles.mode==='cloud'?'<p id="syncStatus" role="status">'+cloudSave.message+'</p>'+btn('立即同步','cloudSave.flush();reviewSync.flush()','primary')+(cloudSave.admin?'<p><a href="./admin.html" target="_blank" rel="noopener">打开管理员后台 ↗</a></p>':''):(progressURL?btn('☁️ 将本机进度保存到云端','migrateProfile()','primary'):'')+btn('导出加密进度','backup()'))+btn('退出并切换账户','logout()'))
+ (profiles.mode==='cloud'?'<p id="syncStatus" role="status">'+cloudSave.message+'</p>'+btn('立即同步','cloudSave.flush()','primary')+(cloudSave.admin?'<p><a href="./admin.html" target="_blank" rel="noopener">打开管理员后台 ↗</a></p>':''):(progressURL?btn('☁️ 将本机进度保存到云端','migrateProfile()','primary'):'')+btn('导出加密进度','backup()'))+btn('退出并切换账户','logout()'))
  show('🦊 欢迎来到拼读奇遇岛',`<div class="welcome">
  <input id="username" oninput="const o=document.getElementById('nameState');if(o)o.textContent=''" aria-label="用户名" maxlength="12" placeholder="取个昵称（不要用真名）" autocomplete="off">
  <label><input id="persist" type="checkbox" onchange="toggleSave()"> 保存学习进度${progressURL?'':'到本机'}</label>
@@ -1227,7 +1230,7 @@ function accounts(){
  ${progressURL?'<select id="destination" aria-label="保存位置" onchange="syncDestination();document.getElementById(&quot;nameState&quot;).textContent=&quot;&quot;"><option value="cloud">GitHub 云端 · 换设备可继续</option><option value="local">登录已有本机账户</option></select>':''}
  ${nameCheckUI()}
  <input aria-label="PIN" id="pin" type="password" maxlength="6" inputmode="numeric" autocomplete="off" placeholder="自选或输入 6 位数字 PIN">
- ${progressURL?'<p class="note" id="cloudNotice">错音本单独保存在私有云端。请家长确认。匿名进度会公开保存在 GitHub，历史版本也会保留。管理员可查看昵称和学习进度。公开存档不包含昵称、PIN 或录音。</p>':''}
+ ${progressURL?'<p class="note" id="cloudNotice">请家长确认。匿名进度会公开保存在 GitHub，历史版本也会保留。管理员可查看昵称和学习进度。公开存档不包含昵称、PIN 或录音。</p>':''}
  <p class="note">本标签页登录有效期最长 12 小时，共用手机请记得退出。</p>
  ${btn('登录继续','beginAccount(false)','primary')}
  ${progressURL?inviteField()+'<div id="registerNow">'+btn('使用邀请码注册','beginAccount(true)')+'</div>':'<p>离线版仅支持试玩或登录已有本机账户。注册请打开在线版。</p>'}
@@ -1244,11 +1247,10 @@ async function logout(){
   if(profiles.mode==='cloud'){
    let synced=await cloudSave.flush()
    if(synced&&cloudSave.last!==publicProgress())synced=await cloudSave.flush()
-   if(!await reviewSync.flush())synced=false
    if(!synced&&!confirm('进度尚未同步，仍要退出并放弃未保存的进度吗？'))return
    clearTimeout(cloudSave.timer);cloudSave.timer=null;cloudSave.session='';cloudSave.user=''
   }
-  forgetSession();reviewSync.reset([])
+  forgetSession()
   pro=false;releaseMic();Object.assign(profiles,{id:'',nickname:'',secret:null,salt:null,mode:'guest'})
   $('profile').title=''
   db=JSON.parse(localStorage.getItem(key)||'null')||fresh()
@@ -1296,8 +1298,7 @@ function cacheCloud(){
  try{
   const current=publicProgress()
   sessionStorage.setItem(sessionSlot,JSON.stringify({mode:'cloud',id:profiles.id,session,user,rev,
-   until:Number(session.split('.')[1]),draft:last!==current?JSON.parse(current):null,
-   review:reviewSync.dirty?db.drills||[]:undefined}))
+   until:Number(session.split('.')[1]),draft:last!==current?JSON.parse(current):null}))
  }catch{}
 }
 function forgetSession(){
@@ -1307,9 +1308,9 @@ function forgetSession(){
   if(old?.mode==='local')localSessionKey(old.token,'clear').catch(()=>{})
  }catch{}
 }
-function cloudProfile(value,drills){
+function cloudProfile(value){
  for(const [k,v] of Object.entries(value.data))v.hwords=(v.special||[]).map(i=>heartList[k]?.[i]?.en).filter(Boolean)
- return cleanProfile({...value,drills})
+ return cleanProfile(value)
 }
 async function resumeGame(){
  let old
@@ -1328,11 +1329,9 @@ async function resumeGame(){
   }else{
    if(!progressURL||old.mode!=='cloud')throw Error()
    const r=await cloudSave.request({action:'resume',session:old.session})
-   db=cloudProfile(r.value,r.drills)
+   db=cloudProfile(r.value)
    const last=publicProgress()
-   reviewSync.reset(db.drills)
-   if(old.rev===r.rev&&old.draft)db=cloudProfile(old.draft,r.drills)
-   if(old.review)db.drills=cleanDrills(old.review)
+   if(old.rev===r.rev&&old.draft)db=cloudProfile(old.draft)
    Object.assign(cloudSave,{session:old.session,user:old.user,rev:r.rev,admin:!!r.admin,last,message:'已同步'})
    Object.assign(profiles,{mode:'cloud',id:old.id})
   }
@@ -1343,31 +1342,6 @@ async function resumeGame(){
    return show('云存档暂时无法连接',btn('重试','resumeGame()','primary')+btn('切换账户','forgetSession();accounts()'))
   }
   forgetSession();accounts()
- }
-}
-function cleanDrills(items){
- return (Array.isArray(items)?items:[]).filter(t=>t&&typeof t.word==='string'&&/^[a-z]{1,32}$/.test(t.word)&&(t.p===''||typeof t.p==='string'&&Object.hasOwn(mouth,t.p))).slice(0,60).map(({word,p})=>({word,p}))
-}
-const reviewSync={
- reset(items){clearTimeout(this.timer);this.last=JSON.stringify(items||[]);this.timer=null;this.running=null},
- get dirty(){return this.last!==JSON.stringify(db.drills||[])},
- queue(){
-  if(!this.dirty||this.timer||this.running)return
-  this.timer=setTimeout(()=>this.flush(),1500)
- },
- async flush(){
-  if(profiles.mode!=='cloud')return true
-  clearTimeout(this.timer);this.timer=null
-  if(this.running)return this.running
-  if(!this.dirty)return true
-  const session=cloudSave.session,items=db.drills||[],text=JSON.stringify(items)
-  this.running=cloudSave.request({action:'drills',session,items}).then(()=>{
-   if(session===cloudSave.session){this.last=text;cacheCloud()}
-   return true
-  }).catch(()=>{if(session===cloudSave.session)cloudSave.status('错音本未同步，请重试',' ⚠');return false})
-  const ok=await this.running
-  if(session===cloudSave.session){this.running=null;if(ok)this.queue()}
-  return ok
  }
 }
 </script><script>const mouth={
@@ -1465,66 +1439,9 @@ function cloudOption(){
   const reason=iseState==='loading'?'正在检查讯飞服务…':iseState==='offline'?'暂时无法连接评测服务。':speechHost?'管理员尚未配置讯飞评测。':'本机尚未配置讯飞凭据。'
   message='<p class="note">'+reason+' 仍可使用浏览器练习。</p>'+(iseState==='loading'?'':btn('重新检查','checkISE()'))
  }
- return '<h3>科大讯飞 · 英语语音评测</h3>'+message+btn('我的错音本 · '+(db.drills||[]).length,'drillList()')
-}
-function drillList(){
- const rows=db.drills||[]
- show('我的错音本',studyLibraryTabs('drill')+(rows.length?'<p class="note">待复练的整词可用浏览器跟读。标有音素的条目来自讯飞，需用讯飞确认该音已读准，也可手动移除。</p>'+rows.map(({word,p},i)=>'<div class="drillItem"><strong>'+word+'</strong> '+(p?soundButtons(p):'<small>整词待复练</small>')+btn('跟读','openDrill('+i+')','primary')+btn('移除','removeDrill('+i+')')+'</div>').join(''):'<p>还没有待练的音。跟读未通过时会自动加入，也能在词汇表主动收藏。</p>'))
-}
-function removeDrill(i){
- db.drills.splice(i,1);save();drillList()
-}
-function openDrill(i){
- const {word,p}=db.drills[i]
- q={mode:'coach',w:{en:word},target:word,settled:false,focus:p}
- show('错音练习','<div class="word">'+word+'</div>'+(p?soundButtons(p)+'<p>'+mouth[p]+'</p>':phones(word))+'<p>'+btn('🔊 听整词','say(q.target)')+'</p><div id="voice">'+btn('🎙 跟读评测','record()','primary')+'</div><small>'+voiceHint()+'</small>'+btn('返回错音本','drillList()'))
- started=Date.now()
+ return '<h3>科大讯飞 · 英语语音评测</h3>'+message
 }
 const issueNames={missing:'漏读',extra:'增读',repeat:'回读',replace:'替换'}
-function setPractice(word,p='',keep=true){
- if(!/^[a-z]{1,32}$/.test(word)||!Object.hasOwn(voicePack,word))return
- const rows=db.drills??=[]
- const idx=rows.findIndex(v=>v.word===word&&v.p===p)
- if(keep&&idx<0){rows.unshift({word,p});rows.length=Math.min(60,rows.length)}
- else if(!keep&&idx>=0)rows.splice(idx,1)
- else return
- save()
-}
-function browserPractice(text,pass){
- const words=voiceWords(q.target),heard=voiceWords(text)
- if(words.length===1){setPractice(words[0],'',!pass);return}
- if(pass)return
- if(words.length===heard.length){
-  for(const [i,word] of words.entries())if(!speechMatch(heard[i],{target:word}).ok)setPractice(word)
- }else{
-  // Avoid assigning all the following words to a child after one omission.
-  const rest=[...heard]
-  for(const word of words){
-   const at=rest.findIndex(t=>speechMatch(t,{target:word}).ok)
-   if(at>=0)rest.splice(at,1)
-   else setPractice(word)
-  }
- }
-}
-function remember(result,ref=q.target){
- const solo=!ref.trim().includes(' ')
- for(const entry of result.words){
-  let flagged=false
-  for(const p of new Set(entry.phones.map(x=>x.expected))){
-   const matches=entry.phones.filter(x=>x.expected===p)
-   if(!Object.hasOwn(mouth,p))continue
-   if(matches.some(x=>issueNames[x.flag])){
-    flagged=true;setPractice(entry.word,p)
-   }else if(solo&&result.quality>90&&matches.every(x=>x.flag==='ok')&&!issueNames[entry.flag]){
-    setPractice(entry.word,p,false)
-   }
-  }
-  const failed=!!issueNames[entry.flag]||(entry.score!=null&&entry.score<=90)||(solo&&result.quality<=90)
-  if(flagged)setPractice(entry.word,'',false)
-  else if(failed||solo)setPractice(entry.word,'',failed)
- }
- if(solo&&!result.words.length)setPractice(ref.toLowerCase(),'',result.quality<=90)
-}
 async function pcm16(blob){
  const Decoder=window.OfflineAudioContext||window.webkitOfflineAudioContext
  const decoder=new Decoder(1,1,16000)
@@ -1558,7 +1475,7 @@ function resultView(result,drill){
  if(accuracy!==null)details.push('准确度 '+accuracy+'%')
  if(completion!==null)details.push('完整度 '+completion+'%')
  let html='<h3>讯飞总分 '+quality+'/100</h3><small>'+details.join(' · ')+'</small>'
- if(q.focus&&(drill||q.mode==='coach')){
+ if(q.focus&&drill){
   const focus=flat.filter(x=>x.expected===q.focus)
   if(focus.length)html+='<p>本次 /'+q.focus+'/ '+(focus.every(x=>x.flag==='ok')&&quality>90&&!issueNames[words[0]?.flag]?'练成啦！':'再试一次！')+'</p>'
  }
@@ -1572,11 +1489,9 @@ function resultView(result,drill){
    html+='<div class="study"><b>'+x.word+' · /'+x.expected+'/ · '+issueNames[x.flag]+'</b><p>'+(x.flag==='extra'?'留意这里有没有多读一个音。':mouth[x.expected])+'</p>'+soundButtons(x.expected)+btn('🎙 单练 '+x.word,'retrySound('+i+')')+'</div>'
   }
  }else html+='<p>'+(flat.some(x=>x.flag==='ok')?'已返回的音素中未标出错音。':'本次没有可定位的音素检错信息。')+'</p>'
- if(db.drills?.some(x=>words.some(w=>w.word===x.word)))html+='<small>已加入错音本，可在词汇表中复练。</small>'
- else if(q.mode==='coach'&&quality>90)html+='<p>本次整词已通过。</p>'
  q.report=flat
- if(drill||q.mode==='coach'){
-  html+=q.mode==='coach'?btn('返回错音本','drillList()'):btn('回到原题再读','record()','primary')
+ if(drill){
+  html+=btn('回到原题再读','record()','primary')
  }else{
   const pass=quality>90
   const label=q.first&&q.mode==='fight'?'出招':q.mode==='fight'?(pass?'⚡ 出招 −'+damageFor(quality,q.elapsed):'结算本回合 · 自己 −25'):(pass?'提交成绩':'查看读法')
@@ -1599,14 +1514,13 @@ async function cloudScore(blob,id,drill,signal){
   const result=await r.json()
   if(id!==round)return
   if(!r.ok)throw Error(result.error)
-  remember(result,target)
   resultView(result,drill)
  }catch(e){
   if(id!==round)return
   if(['login','permission'].includes(e.message)){readyISE=false;iseState=e.message==='login'?'expired':'denied';pro=false}
   const reason={login:'请重新登录云账户。',permission:permissionNotice,'ise-11201':'讯飞可用额度已用完。','ise-11200':'请为此应用开通语音评测（流式版）。','ise-10313':'请核对 APPID 和 APIKey 是否来自同一应用。',network:'请检查网络、系统时间和讯飞凭据。',invalid:'录音太短或格式不支持。',unclear:'没有听清，请靠近麦克风再读一次。',busy:'评测较多，请稍等再试。',config:'评测服务未配置。',timeout:'评测超时。'}[e.message]||'暂时无法取得评测结果。'
   $('status').textContent=reason+(/^ise-\d+$/.test(e.message)?' 服务代码 '+e.message:'')+' 本次不计分，不扣血。'
-  if(!drill&&q.mode!=='coach')$('status').insertAdjacentHTML('beforeend','<br>'+btn('关闭讯飞，重新录音','pro=false;record()')+btn('打字作答','typed()')+(q.mode==='learn'?nextWordButton(q.i):''))
+  if(!drill)$('status').insertAdjacentHTML('beforeend','<br>'+btn('关闭讯飞，重新录音','pro=false;record()')+btn('打字作答','typed()')+(q.mode==='learn'?nextWordButton(q.i):''))
  }
 }
 </script><script>// Speech recognition only. Derived from CMUdict.
@@ -1736,13 +1650,12 @@ function modelButtons(){
 }
 async function reviewSpeech(listener,id,url){
  const voice=$('voice')
- voice.innerHTML=modelButtons()+'<p class="myClip">我的录音</p><audio onplay="stopPhoneme();window.speechSynthesis?.cancel()" controls src="'+url+'"></audio><div id="status" aria-live="polite">正在识别英语…</div>'+btn('重新录音','record()')+(q.mode==='coach'?btn('返回错音本','drillList()'):btn('打字作答','typed()'))
+ voice.innerHTML=modelButtons()+'<p class="myClip">我的录音</p><audio onplay="stopPhoneme();window.speechSynthesis?.cancel()" controls src="'+url+'"></audio><div id="status" aria-live="polite">正在识别英语…</div>'+btn('重新录音','record()')+btn('打字作答','typed()')
  const text=listener?await listener.result:null
  if(round!==id||!voice.isConnected||!$('status'))return
  const status=$('status')
  if(!text){
   status.textContent=browserEnabled()?'录音已保留，可回听。浏览器没听清，请重读或让家长评分。':'请家长回听后评分。'
-  if(q.mode==='coach'){status.textContent='未能识别。可以再录一次或回听对比。';return}
   status.insertAdjacentHTML('beforeend','<br>'+btn('家长评分','manual()')+(q.mode==='learn'?nextWordButton(q.i):''))
   return
  }
@@ -1752,12 +1665,6 @@ async function reviewSpeech(listener,id,url){
  const detail=document.createElement('small')
  detail.textContent=score===null?'未能匹配完整读音，可以重录。':'读音匹配度 '+score+'/100 · 超过 90 分通过（按识别文字估算）'
  status.append(document.createElement('br'),detail)
- browserPractice(text,ok)
- if(q.mode==='coach'){
-  if(ok)status.insertAdjacentHTML('beforeend','<p>'+(q.focus?'整词匹配，具体音素仍需讯飞确认。':'整词通过，已从错音本移除。')+'</p>')
-  return
- }
- if(!ok&&db.drills?.some(v=>voiceWords(q.target).includes(v.word)))status.insertAdjacentHTML('beforeend','<br><small>未匹配的词已加入错音本。浏览器不能确定具体错音。</small>')
  const label=q.mode==='fight'?'出招':ok?(q.mode==='daily'?'领取金币':'领取红心'):'看看读法'
  status.insertAdjacentHTML('beforeend','<p>'+btn(label,'answer('+ok+')','primary')+'</p>')
 }
@@ -1936,11 +1843,12 @@ function lessonCaption(j){
  if(/^[a-z]$/.test(topic)&&j<=34)return '字母'+topic.toUpperCase()+' '+(['a','i','o','u','e'].includes(topic)?'短音 ':'')+'/'+core[j]+'/'
  return topic+' · '+tip
 }
-function basicQuestions(){
+function basicQuestions(j=n,lesson=lessons[j-1],mix=shuffle){
+ const n=j,L=lesson
  const {daily,pair:[a,b]}=journeys[n]
  const choose=(w,line)=>{
   const pool=[...new Set([...L.words,...extra[n-1],...workshops[n-1].words].map(v=>v.en))].filter(v=>v!==w.en)
-  return entry(line,w.cn,w,'pick',shuffle(pool).slice(0,2))
+  return entry(line,w.cn,w,'pick',mix(pool).slice(0,2))
  }
  if(n===114){
   const [vein,rein,veil,they,prey,eight,weight,straight,great,rest,steak]=L.words
@@ -2168,7 +2076,7 @@ function firstTabs(index,dailyMode=false){
 }
 function studyPanel(index,title,body,progress=true){
 
- show(n===114?'第 114 课 · /eɪ/':n===1?'第一课 · 短元音 a':'第 '+n+' 课 · '+L.topic,firstTabs(index)+(progress?courseProgress():'')+(title?'<small>'+title+'</small>':'')+body)
+ show(n===114?'第 114 课 · /eɪ/':n===1?'第一课 · 短元音 a':'第 '+n+' 课 · '+L.topic,firstTabs(index)+(progress?courseProgress():'')+(title?'<small>'+title+'</small>':'')+body+(index===0?'<p>'+btn('📖 本关句式清单','myExpressions(n,"study")','tone')+'</p>':''))
 }
 const firstTasks=[
  ['This is a cat.','这是一只猫。','cat','letter'],
@@ -2279,7 +2187,7 @@ function firstQuestion(k,fighting=false){
   '<div class="rotateTask">第 '+(variant.index+1)+' / '+variant.size+' 题 '+btn('换一题','changeDaily()','tone')+'</div>'
  show(fighting?'第 '+(k+1)+' 回合 · '+(battle.h?'进阶 · 句子表达':'基础 · '+L.topic):(n===1?'第一课':'第 '+n+' 课')+' · 日常任务',top+'<p class="instruction">'+task+'</p>'+prompt+
  '<div class="listen">'+btn(isolated?'🔊 听单词':'🔊 听整句','say(q.line)','tone')+(!isolated&&!sentence&&['voice','read','speak'].includes(type)?btn('🔊 听单词','say(q.target)','tone'):'')+'</div>'+controls+
- (fighting?'':'<p class="note">今日 '+s.done.length+' / 4　·　每题 +10 🪙　·　已有 '+s.coins+' 🪙</p>'+extraPanel(k)+discover(currentScene())+(s.coins>=30?btn('进入探险','fightMenu()'):'')))
+ (fighting?'':'<p class="note">今日 '+s.done.length+' / 4　·　每题 +10 🪙　·　已有 '+s.coins+' 🪙</p>'+extraPanel(k)+btn('📖 本关句式清单','myExpressions(n,"daily")','tone')+discover(currentScene())+(s.coins>=30?btn('进入探险','fightMenu()'):'')))
  started=Date.now()
  if(type!=='speak')say(line)
 }
@@ -3664,7 +3572,7 @@ function wordList(){
 }
 function myWords(){
  prepareTrail()
- show('📖 全部词汇',studyLibraryTabs('words')+'<div id="wordStats" class="trailInfo"></div><div class="wordTools"><input type="search" id="findWord" placeholder="英文、中文或关卡" aria-label="查找单词"><select id="wordSort" aria-label="排序"><option value="level">按关卡</option><option value="abc">按字母 A–Z</option></select></div><div id="wordFilters"></div><div class="wordRows" id="wordRows"></div><div id="wordPages"></div>')
+ show('📖 学习手册',studyLibraryTabs('words')+'<div id="wordStats" class="trailInfo"></div><div class="wordTools"><input type="search" id="findWord" placeholder="英文、中文或关卡" aria-label="查找单词"><select id="wordSort" aria-label="排序"><option value="level">按关卡</option><option value="abc">按字母 A–Z</option></select></div><div id="wordFilters"></div><div class="wordRows" id="wordRows"></div><div id="wordPages"></div>')
  let page=0,filter=0
  const size=40
  function render(){
@@ -3679,17 +3587,11 @@ function myWords(){
   $('wordRows').innerHTML=matches.slice(page*size,page*size+size).map(w=>{
    const status=!w.flags?'未学':w.flags===1?'只看过':[w.flags&2?'录音过':'',w.flags&4?'练习过':''].filter(Boolean).join(' · ')
    const level=(/^\d+$/.test(term)?'第 '+Number(term)+' 关':'首现 '+w.j+' 关')+(w.first?'<br>初学 '+w.first+' 关':'')
-   return '<div class="'+(!w.flags?'unseen':'')+'"><button class="tone" data-en="'+w.en+'">🔊 '+(w.en==='i'?'I':w.en)+'</button><span>/'+pronunciations[w.en].replaceAll(' ','')+'/<br>'+w.cn+'<b>'+status+'</b></span><small>'+level+'<br><button data-add="'+w.en+'">'+(db.drills?.some(x=>x.word===w.en)?'已收藏':'+ 错音本')+'</button></small></div>'
+   return '<div class="'+(!w.flags?'unseen':'')+'"><button class="tone" data-en="'+w.en+'">🔊 '+(w.en==='i'?'I':w.en)+'</button><span>/'+pronunciations[w.en].replaceAll(' ','')+'/<br>'+w.cn+'<b>'+status+'</b></span><small>'+level+'</small></div>'
   }).join('')||'<p>没有匹配的单词</p>'
   $('wordPages').innerHTML=pages===1?'':'<button data-step="-1" '+(!page?'disabled':'')+'>上一页</button> '+(page+1)+' / '+pages+' <button data-step="1" '+(page+1===pages?'disabled':'')+'>下一页</button>'
  }
  $('wordRows').onclick=e=>{
-  if(e.target.dataset.add){
-   const word=e.target.dataset.add
-   if(!db.drills?.some(x=>x.word===word))setPractice(word)
-   $('content').querySelector('.libraryTabs').outerHTML=studyLibraryTabs('words')
-   render();return
-  }
   const en=e.target.dataset.en
   if(!en)return
   say(en)
@@ -3717,44 +3619,74 @@ async function ranking(){
 }
 
 function studyLibraryTabs(active){
- return '<div class="libraryTabs">'+[['words','单词','myWords()'],['lines','句式表达','myExpressions()'],['drill','错音本 '+(db.drills?.length||0),'drillList()']].map(([key,label,action])=>btn(label,action,key===active?'primary':'')).join('')+'</div>'
+ return '<div class="libraryTabs">'+[['words','单词','myWords()'],['lines','句式表达','myExpressions()']].map(([key,label,action])=>btn(label,action,key===active?'primary':'')).join('')+'</div>'
 }
 function expressions(){
  const list=[]
  for(const [j,banks] of dailyBanks){
-  const known=new Set()
-  for(const item of banks.flat()){
+  const known=new Map()
+  function add(item,section){
    const [line,cn,en,type,terms,w]=item
-   if(known.has(line))continue
-   known.add(line)
-   const targets=type==='spell'?terms:[en]
-   list.push({j,line,cn,targets,icon:item.icon,translated:/[。？！]$/.test(cn),gloss:w?.cn||cn})
+   if(!line.includes(' '))return
+   const targets=(type==='spell'&&terms?terms:[en]).filter(t=>t&&replaceToken(line,t,'')!==line)
+   const entry=known.get(line)||{j,line,targets:[],sections:[],icon:item.icon,cn:'',gloss:''}
+   if(!entry.sections.includes(section))entry.sections.push(section)
+   entry.targets=[...new Set([...entry.targets,...targets])]
+   if(/[。？！]$/.test(cn))entry.cn=cn
+   else entry.gloss||=cn||w?.cn
+   known.set(line,entry)
   }
+  for(const item of banks.flat())add(item,'探索')
+  for(const item of j===1?attacks:basicQuestions(j,lessons[j-1],a=>a))add(item,'基础')
+  for(const item of (j===1?transferFrames:challengeGroups(j)).flat())add(item,'进阶')
+  for(const row of storyRows)if(row.level===j)add([row.line,row.cn],'复习')
+  for(const x of known.values())list.push({...x,index:list.length})
  }
  return list
 }
-function myExpressions(){
+function myExpressions(level=0,back=''){
  const all=expressions()
- show('💬 句式表达',studyLibraryTabs('lines')+'<div class="wordTools"><input id="lineQuery" type="search" aria-label="搜索句式" placeholder="英文、中文或关卡"><select id="lineLevel" aria-label="选择关卡"><option value="">全部关卡</option>'+lessons.map((_,i)=>'<option value="'+(i+1)+'">第 '+(i+1)+' 关</option>').join('')+'</select></div><div id="lineStats" class="trailInfo"></div><div id="lineRows"></div><div id="linePages"></div>')
- let page=0
- const select=$('lineLevel'),query=$('lineQuery'),size=25
- select.value=String(n)
- function render(){
-  const t=query.value.trim().toLowerCase()
-  const matches=all.filter(x=>(!select.value||+select.value===x.j)&&(!t||(/^\d+$/.test(t)?+t===x.j:x.line.toLowerCase().includes(t)||x.cn.includes(t)||x.gloss.includes(t))))
-  const pages=Math.max(1,Math.ceil(matches.length/size))
-  $('lineStats').textContent='共 '+matches.length+' 句 · 点句子听示范'
-  $('lineRows').innerHTML=matches.slice(page*size,page*size+size).map(x=>{
-   const line=x.line.replace(new RegExp('\\b('+x.targets.join('|')+')\\b','gi'),s=>'<mark>'+s+'</mark>')
-   return '<button data-index="'+all.indexOf(x)+'"><small>第 '+x.j+' 关　'+(x.icon||'🔊')+'</small>'+line+'<small>'+(x.translated?'':'重点词 · ')+x.cn+'</small></button>'
-  }).join('')||'<p>没有找到，换个关键词试试。</p>'
-  $('linePages').innerHTML=pages===1?'':(page?btn('上一页','this.parentElement.step(-1)'):'')+' '+(page+1)+' / '+pages+' '+(page<pages-1?btn('下一页','this.parentElement.step(1)'):'')
+ const returnTo=back==='study'?btn('返回本课','soundLesson()'):back==='daily'?btn('返回任务','daily(q.k)'):''
+ show('📖 学习手册',studyLibraryTabs('lines')+
+ '<div class="wordTools"><input id="lineQuery" type="search" aria-label="搜索句式" placeholder="英文、中文或关卡"><select id="lineLevel" aria-label="选择关卡"><option value="">全部 128 关</option>'+lessons.map((_,i)=>'<option value="'+(i+1)+'">第 '+(i+1)+' 关</option>').join('')+'</select></div>'+
+ '<div id="lineNav">'+returnTo+'<button id="hereLines" class="tone">本关 · '+n+'</button><button id="allLines">全部关卡</button>'+'</div><div id="lineStats" class="trailInfo"></div><div id="lineRows"></div>')
+ const select=$('lineLevel'),query=$('lineQuery'),rows=$('lineRows')
+ function card(x){
+  const line=x.targets.length?x.line.replace(new RegExp('\\b('+x.targets.join('|')+')\\b','gi'),s=>'<mark>'+s+'</mark>'):x.line
+  return '<button data-index="'+x.index+'"><small>第 '+x.j+' 关 · '+x.sections.join(' / ')+'　🔊</small>'+line+'<small>'+(x.cn||'重点词 · '+x.gloss)+'</small></button>'
  }
- $('lineRows').onclick=e=>{const b=e.target.closest('[data-index]');if(b)say(all[b.dataset.index].line)}
- $('linePages').step=d=>{page+=d;render();box.scrollTop=0}
- select.onchange=()=>{page=0;query.value='';render()}
- query.oninput=()=>{page=0;select.value='';render()}
- render()
+ function render(){
+  const t=query.value.trim().toLowerCase(),selected=Number(select.value)
+  const groups=new Map()
+  let count=0
+  for(const x of all){
+   if(selected&&x.j!==selected)continue
+   if(t&&(/^\d+$/.test(t)?+t!==x.j:!x.line.toLowerCase().includes(t)&&!x.cn.includes(t)&&!x.gloss?.includes(t)))continue
+   if(!groups.has(x.j))groups.set(x.j,[])
+   groups.get(x.j).push(x);count++
+  }
+  $('lineStats').textContent=groups.size+' 关 · '+count+' 句 · 展开关卡，点句子听示范'
+  rows.replaceChildren()
+  if(!count){rows.textContent='没有找到，换个关键词试试。';return}
+  for(const [j,items] of groups){
+   const group=document.createElement('details')
+   const example=items.find(x=>x.icon)||items[0]
+   group.innerHTML='<summary><span>第 '+j+' 关 · '+lessons[j-1].topic+'</span><b>'+items.length+' 句</b><small>'+(example.icon||'💬')+' '+example.line+'</small></summary>'
+   function fill(){
+    if(group.open&&group.childElementCount===1)group.insertAdjacentHTML('beforeend',items.map(card).join(''))
+   }
+   group.open=!!selected||count<=35
+   group.ontoggle=fill;fill()
+   rows.append(group)
+  }
+ }
+ function goTo(j){select.value=j?String(j):'';query.value='';render();box.scrollTop=0}
+ $('hereLines').onclick=()=>goTo(n)
+ $('allLines').onclick=()=>goTo(0)
+ rows.onclick=e=>{const b=e.target.closest('[data-index]');if(b)say(all[b.dataset.index].line)}
+ select.onchange=()=>goTo(Number(select.value))
+ query.oninput=()=>{select.value='';render()}
+ goTo(level)
 }
 </script><script>const $=id=>document.getElementById(id), box=$('box'), key='phonics-island-v1'
 let db=JSON.parse(localStorage.getItem(key)||'null')||{level:1,data:{},rate:.8},L,s,n,q,battle,cleanup,started,round=0
@@ -3935,7 +3867,7 @@ async function record(drill=null){
   else tail=setTimeout(finish,long?350:160)
  }
  timer=setTimeout(window.finishRecording,seconds*1000)
- }catch(e){if(id===round){stop();$('voice').innerHTML='<p>'+(e.name==='NotAllowedError'?'麦克风权限未开启，请在浏览器和系统设置中允许访问。':'无法启动录音，请检查麦克风，或用 Chrome 打开游戏。')+'</p>'+btn('重试','record()')+(q.mode==='coach'?btn('返回错音本','drillList()'):q.mode==='heart'?btn('听音选词','ask("heart",0,3)'):q.mode==='learn'?btn('听音选词拿红心','ask("learn",q.i)'):btn('打字作答','typed()'))}}
+ }catch(e){if(id===round){stop();$('voice').innerHTML='<p>'+(e.name==='NotAllowedError'?'麦克风权限未开启，请在浏览器和系统设置中允许访问。':'无法启动录音，请检查麦克风，或用 Chrome 打开游戏。')+'</p>'+btn('重试','record()')+(q.mode==='heart'?btn('听音选词','ask("heart",0,3)'):q.mode==='learn'?btn('听音选词拿红心','ask("learn",q.i)'):btn('打字作答','typed()'))}}
 }
 function manual(){
  if(q.first&&q.mode==='fight'){
@@ -3945,7 +3877,6 @@ function manual(){
  $('status').innerHTML='单词、发音和流利度如何？<br>'+btn('再练练','answer(false)')+btn('读对了 80','answer(true,80)')+btn('清晰流利 100','answer(true,100)')}
 function answer(ok,quality=0,afterExchange=false){
  if(q.settled||exchanging)return
- if(q.recorded&&!pro&&!q.sentence&&q.w?.en)setPractice(q.w.en,'',!ok)
  if(q.first&&q.mode==='fight'&&!afterExchange)return exchange(ok,quality)
  q.settled=true
  if(!q.recorded)for(const en of q.blanks||[q.w?.en||q.target])markWord(en,4)
@@ -3999,9 +3930,9 @@ function answer(ok,quality=0,afterExchange=false){
 }
 home()
 resumeGame()
-document.addEventListener('visibilitychange',()=>{if(document.hidden){cloudSave.flush();reviewSync.flush()}})
-window.addEventListener('pagehide',()=>{cloudSave.flush();reviewSync.flush()})
-window.addEventListener('online',()=>{cloudSave.flush();reviewSync.flush()})
+document.addEventListener('visibilitychange',()=>{if(document.hidden){cloudSave.flush()}})
+window.addEventListener('pagehide',()=>{cloudSave.flush()})
+window.addEventListener('online',()=>{cloudSave.flush()})
 </script><!-- Pronunciations adapted from CMUdict. Word and sentence audio synthesized by iFLYTEK (Catherine). Phoneme and letter cues synthesized using eSpeak NG.
 Copyright (C) 1993-2015 Carnegie Mellon University. All rights reserved.
 
