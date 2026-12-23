@@ -234,6 +234,42 @@ body>header{display:none}
 body[data-volume="1"],body[data-volume="2"]{--land:url(./lands0.jpg)}body[data-volume="1"]:before{background:var(--land) center 0.4807692307692307% / max(100vw,309vh) auto no-repeat}body[data-volume="1"] .duel.clash{background:var(--land) center 33.493589743589745% / 116% auto no-repeat}body[data-volume="2"]:before{background:var(--land) center 66.50641025641025% / max(100vw,309vh) auto no-repeat}body[data-volume="2"] .duel.clash{background:var(--land) center 99.51923076923076% / 116% auto no-repeat}body[data-volume="3"],body[data-volume="4"]{--land:url(./lands1.jpg)}body[data-volume="3"]:before{background:var(--land) center 0.4807692307692307% / max(100vw,309vh) auto no-repeat}body[data-volume="3"] .duel.clash{background:var(--land) center 33.493589743589745% / 116% auto no-repeat}body[data-volume="4"]:before{background:var(--land) center 66.50641025641025% / max(100vw,309vh) auto no-repeat}body[data-volume="4"] .duel.clash{background:var(--land) center 99.51923076923076% / 116% auto no-repeat}body[data-volume="5"],body[data-volume="6"]{--land:url(./lands2.jpg)}body[data-volume="5"]:before{background:var(--land) center 0.4807692307692307% / max(100vw,309vh) auto no-repeat}body[data-volume="5"] .duel.clash{background:var(--land) center 33.493589743589745% / 116% auto no-repeat}body[data-volume="6"]:before{background:var(--land) center 66.50641025641025% / max(100vw,309vh) auto no-repeat}body[data-volume="6"] .duel.clash{background:var(--land) center 99.51923076923076% / 116% auto no-repeat}body[data-volume="7"],body[data-volume="8"]{--land:url(./lands3.jpg)}body[data-volume="7"]:before{background:var(--land) center 0.4807692307692307% / max(100vw,309vh) auto no-repeat}body[data-volume="7"] .duel.clash{background:var(--land) center 33.493589743589745% / 116% auto no-repeat}body[data-volume="8"]:before{background:var(--land) center 66.50641025641025% / max(100vw,309vh) auto no-repeat}body[data-volume="8"] .duel.clash{background:var(--land) center 99.51923076923076% / 116% auto no-repeat}</style>
 <header><button onclick="home()"><b><span class="seal">墨</span> 小侠</b>　汉字江湖</button><div><button onclick="book()">功夫秘籍</button> · <button onclick="settings()">侠客与家长</button></div></header><main></main>
 <script>
+// Race read-only health checks only. Never resend a PIN proof, a save or an audio clip.
+const islandFetch=(()=>{
+ let active='',pending
+ async function choose(primary){
+  const cn='https://phonics-island-d0gqefbk94a739434.service.tcloudbase.com/island'
+  const preferCN=/\/cn\/?$/.test(location.pathname)||new URLSearchParams(location.search).get('route')==='cn'
+  const hosts=preferCN?[cn,primary]:[primary,cn]
+  hosts.push('https://phonics-island-link-idsdu.pages.dev')
+  return new Promise((resolve,reject)=>{
+   let left=hosts.length,done=false
+   hosts.forEach((host,i)=>setTimeout(async()=>{
+    if(done)return
+    const ctl=new AbortController()
+    const timer=setTimeout(()=>ctl.abort(),10000)
+    try{
+     const r=await fetch(host+'/progress',{credentials:'omit',cache:'no-store',signal:ctl.signal})
+     if(!r.ok||!(await r.json()).ready)throw Error()
+     if(!done){done=true;active=host;resolve(host)}
+    }catch{if(!--left)reject(new TypeError('云端暂时无法连接'))}
+    finally{clearTimeout(timer)}
+   },i*1800))
+  })
+ }
+ return async(url,opts)=>{
+  if(!url.startsWith('https://'))return fetch(url,opts)
+  const dest=new URL(url)
+  const host=active||await (pending??=choose(dest.origin).finally(()=>{pending=null}))
+  try{
+   const response=await fetch(host+dest.pathname+dest.search,opts)
+   if(response.status>=500||response.status===429)active=''
+   return response
+  }catch(e){active='';throw e}
+ }
+})()
+
+
 const $=s=>document.querySelector(s),ink='#303a37'
 const land=`<svg class="land" viewBox="0 0 960 220" preserveAspectRatio="none"><defs><linearGradient id="mist" x2="0" y2="1"><stop stop-color="#729589"/><stop offset="1" stop-color="#edf0e6"/></linearGradient></defs><circle cx="655" cy="74" r="47" fill="#e49b77"/><path fill="url(#mist)" opacity=".52" d="M190 212Q330 166 445 69Q460 54 497 93L550 40Q570 24 650 123L769 44L861 92L940 21L990 220Z"/><path fill="url(#mist)" d="M300 220Q430 198 562 91Q586 65 630 123L707 164Q815 102 911 37L990 20V220Z"/><path fill="#699381" opacity=".45" d="M0 190Q166 216 375 200T730 189Q840 174 960 119V220H0"/><path fill="#3d6759" d="M960 0L954 0L912 220H928M954 46Q898 6 850 16Q896 37 954 46M932 95Q886 50 858 60Q894 88 932 95M925 121Q897 96 865 151Q902 135 925 121M930 144Q955 99 960 100V123Z"/><path fill="none" stroke="#485953" stroke-width="2" d="M467 40q8 0 13 7q5-10 16-10M500 24q5 1 8 5q4-7 11-6"/></svg>`
 const colors=['#8ba9a1','#e2968b','#a5a3a0','#d89856','#bc8354','#c3a15b']
@@ -438,7 +474,7 @@ async function applySettings(){
  if($('input[type=checkbox]').checked){
  const current=version
  try{if(location.protocol==='file:')throw Error()
- const status=await (await fetch((hosted?endpoint:'')+'/api/status',{headers:authHeaders()})).json()
+ const status=await (await islandFetch((hosted?endpoint:'')+'/api/status',{headers:authHeaders()})).json()
  if(hosted&&!status.authorized){if(current===version){$('input[type=checkbox]').checked=false;$('#msg').textContent='请登录并联系管理员开通讯飞权限。'}return}
  if(!status.ready)throw Error()
  if(current!==version)return;cloud=true
@@ -481,7 +517,7 @@ async function score(blob,el){
  try{
  const body=await pcm16(blob);if(body.byteLength>704000)throw Error()
  if(!el.isConnected)return
- const r=await fetch((hosted?endpoint:'')+'/api/score-zh',{method:'POST',headers:{...authHeaders(),'Content-Type':'application/octet-stream','X-Reading':encodeURIComponent(ref)},body})
+ const r=await islandFetch((hosted?endpoint:'')+'/api/score-zh',{method:'POST',headers:{...authHeaders(),'Content-Type':'application/octet-stream','X-Reading':encodeURIComponent(ref)},body})
  const result=await r.json()
  if([401,403].includes(r.status)){cloud=false;el.textContent='请重新登录或向管理员申请讯飞权限';return}
  if(!r.ok)throw Error()
@@ -523,8 +559,8 @@ const authHeaders=()=>hosted&&member?{Authorization:'Bearer '+member.session,'X-
 function frozenGame(name){
  ready=false;member=null;clearTimeout(delay)
  sessionStorage.removeItem(profileKey)
- sessionStorage.setItem('island-restricted',JSON.stringify({name,app:'moxia'}))
- location.replace('../locked.html')
+ sessionStorage.setItem('island-restricted',JSON.stringify({name,app:location.pathname.endsWith('/cn/')?'moxiaCN':'moxia'}))
+ location.replace(new URL('../locked.html',document.baseURI))
 }
 async function verifyMember(){
  if(!member||!ready||document.hidden)return
@@ -536,7 +572,7 @@ if(hosted){
  document.addEventListener('visibilitychange',verifyMember)
 }
 async function api(path,body){
- const response=await fetch(endpoint+path,{method:body?'POST':'GET',headers:{...(member&&path.startsWith('/moxia')?{Authorization:'Bearer '+member.session}:{}),...(body?{'Content-Type':'application/json'}:{})},body:body?JSON.stringify(body):undefined,signal:AbortSignal.timeout(20000)})
+ const response=await islandFetch(endpoint+path,{method:body?'POST':'GET',headers:{...(member&&path.startsWith('/moxia')?{Authorization:'Bearer '+member.session}:{}),...(body?{'Content-Type':'application/json'}:{})},body:body?JSON.stringify(body):undefined,signal:AbortSignal.timeout(20000)})
  if(response.status===423&&member)frozenGame(member.name)
  if(!response.ok)throw {status:response.status}
  return response.json()
@@ -583,11 +619,11 @@ function accountBar(){
 }
 function accountMenu(create=false){
  const back=btn('返回江湖','village()')
- if(member&&ready)return panel('云账户 · '+esc(member.name),'<p>墨小侠的进度独立保存。关闭页面前，请确认已同步。</p>'+btn('立即同步','flushGame()','go')+btn('讯飞设置','settings()')+(admin?'<p><a href="../admin.html" target="_blank" rel="noopener">管理后台 · 发码与授权</a></p>':'')+'<p>'+btn('退出登录','signOut()')+back+'</p>')
+ if(member&&ready)return panel('云账户 · '+esc(member.name),'<p>墨小侠的进度独立保存。关闭页面前，请确认已同步。</p>'+btn('立即同步','flushGame()','go')+btn('讯飞设置','settings()')+(admin?'<p><a href="../admin/" target="_blank" rel="noopener">管理后台 · 发码与授权</a></p>':'')+'<p>'+btn('退出登录','signOut()')+back+'</p>')
  show('<section class="panel gate"><h2>墨小侠 · 汉字江湖</h2><p>已有拼读奇遇岛云账户？用原昵称和 PIN 登录。</p>'+btn('登录继续','accountMenu()',create?'':'selected')+btn('邀请码注册','accountMenu(true)',create?'selected':'')+
  '<form onsubmit="enterGame(event,'+create+')"><label>昵称<input name="nickname" autocomplete="username" required maxlength="12" placeholder="1 至 12 个字，不用真名"></label><label>六位 PIN<input type="password" name="pin" required pattern="[0-9]{6}" inputmode="numeric" autocomplete="'+(create?'new':'current')+'-password"></label>'+
  (create?'<label>确认 PIN<input type="password" name="confirmPin" required inputmode="numeric" autocomplete="new-password"></label><label>邀请码<input name="invite" required placeholder="管理员发放，24 小时内有效"></label><small>两款游戏共用账号与权限。拼读岛会创建公开的匿名进度记录，请勿使用常用密码。</small>':'')+
- '<p><button class="go">'+(create?'注册并进入':'进入江湖')+'</button></p></form><div id="msg" role="status"></div>'+btn('先试玩 · 不存档','guestGame()')+' <a href="../admin.html">管理后台</a></section>')
+ '<p><button class="go">'+(create?'注册并进入':'进入江湖')+'</button></p></form><div id="msg" role="status"></div>'+btn('先试玩 · 不存档','guestGame()')+' <a href="../admin/">管理后台</a></section>')
 }
 function guestGame(){
  sessionStorage.removeItem(profileKey);member=null;admin=false;ready=false;selectStage(direct??data.last??0)
@@ -1635,7 +1671,7 @@ function collection(type=0,vol=Math.floor((levels[i][0]-1)/20),only=false){
 async function ranking(){
  panel('江湖排行榜','<p>按通关数、图鉴数依次排名，同分并列。仅展示墨小侠云账户的匿名代号。</p><div id="rankingRows" aria-live="polite">正在更新…</div>'+btn('刷新榜单','ranking()'))
  const page=version,out=$('#rankingRows')
- if(!hosted){out.innerHTML='<a href="https://haishion7.github.io/phonics-island/moxia/">请在在线版查看排行榜</a>';return}
+ if(!hosted){out.innerHTML='<a href="https://haishion7.github.io/games/moxia/">请在在线版查看排行榜</a>';return}
  try{
   const synced=await flushGame()
   const {rows}=await api('/moxia?ranking')
