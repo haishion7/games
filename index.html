@@ -969,6 +969,40 @@ function correction(){
  const tips={'æ':'嘴角拉开，下巴放低，舌尖靠近下牙。','ɛ':'嘴角微展，开口比 /æ/ 小一些。','ɪ':'嘴唇放松，短短读出，不要拉长。','ʌ':'嘴唇自然放松，舌头放在口腔中间。','ɑ':'嘴巴张开，舌头放低。','uː':'嘴唇收圆，声音拉长。','iː':'嘴角向两边伸展，把音拉长。','eɪ':'从半张嘴滑向微笑。','aɪ':'先张大嘴，再向两边展唇。','oʊ':'发音时嘴唇逐渐收圆。'}
  return '<div class="study">跟着分音再试一次<p>'+words.map(t=>t+' '+phones(t)).join('<br>')+'</p>'+(sentence?'先慢读每个词，再把它们连成一句。':mode==='heart'?w.tip:rule())+(vowel?'<p>/'+vowel+'/　'+tips[vowel]+'</p>':'')+'</div>'
 }
+</script><script>// Race read-only health checks only. Never resend a PIN proof, a save or an audio clip.
+const islandFetch=(()=>{
+ let active='',pending
+ async function choose(primary){
+  const cn='https://phonics-island-d0gqefbk94a739434.service.tcloudbase.com/island'
+  const preferCN=new URLSearchParams(location.search).get('route')==='cn'
+  const hosts=preferCN?[cn,primary]:[primary,cn]
+  hosts.push('https://phonics-island-link-idsdu.pages.dev')
+  return new Promise((resolve,reject)=>{
+   let left=hosts.length,done=false
+   hosts.forEach((host,i)=>setTimeout(async()=>{
+    if(done)return
+    const ctl=new AbortController()
+    const timer=setTimeout(()=>ctl.abort(),10000)
+    try{
+     const r=await fetch(host+'/progress',{credentials:'omit',cache:'no-store',signal:ctl.signal})
+     if(!r.ok||!(await r.json()).ready)throw Error()
+     if(!done){done=true;active=host;resolve(host)}
+    }catch{if(!--left)reject(new TypeError('云端暂时无法连接'))}
+    finally{clearTimeout(timer)}
+   },i*1800))
+  })
+ }
+ return async(url,opts)=>{
+  if(!url.startsWith('https://'))return fetch(url,opts)
+  const dest=new URL(url)
+  const host=active||await (pending??=choose(dest.origin).finally(()=>{pending=null}))
+  try{
+   const response=await fetch(host+dest.pathname+dest.search,opts)
+   if(response.status>=500||response.status===429)active=''
+   return response
+  }catch(e){active='';throw e}
+ }
+})()
 </script><script>// The guest key is unchanged so existing progress can be claimed once.
 const canonicalName=name=>name.trim().normalize('NFKC').toLowerCase()
 const validName=name=>/^[\p{L}\p{N}_-]{1,12}$/u.test(name)
@@ -1093,7 +1127,7 @@ function deadline(ms){
 const cloudSave={
  async request(body){
   const payload=JSON.stringify(body)
-  const res=await fetch(progressURL,{method:'POST',headers:{'Content-Type':'application/json'},body:payload,keepalive:payload.length<60000,signal:deadline(30000)})
+  const res=await islandFetch(progressURL,{method:'POST',headers:{'Content-Type':'application/json'},body:payload,keepalive:payload.length<60000,signal:deadline(30000)})
   if(!res.ok)throw Object.assign(Error(({401:'昵称或 PIN 不正确，或登录已过期。',422:'邀请码无效、已使用或已过期，请联系管理员获取新码。',409:body.action==='save'?'其他设备已更新进度，请重新登录。':'昵称已使用，请登录或换一个昵称。',429:'操作太快，请稍等一分钟。',507:'云存档已满，请联系管理员。'})[res.status]||'云存档暂时不可用。'),{status:res.status})
   return res.json()
  },
@@ -1190,7 +1224,7 @@ async function checkCloud(){
  const probe=notice.dataset.probe=String(Number(notice.dataset.probe||0)+1)
  notice.textContent='正在检查云存档，可以先填写资料。'
  try{
-  const res=await fetch(progressURL,{cache:'no-store',signal:deadline(15000)})
+  const res=await islandFetch(progressURL,{cache:'no-store',signal:deadline(15000)})
   if(!res.ok)throw Error()
   const {ready}=await res.json()
   if(!notice.isConnected||notice.dataset.probe!==probe)return
@@ -1254,7 +1288,7 @@ function accounts(){
  ${progressURL?'<select id="destination" aria-label="保存位置" onchange="syncDestination();document.getElementById(&quot;nameState&quot;).textContent=&quot;&quot;"><option value="cloud">GitHub 云端 · 换设备可继续</option><option value="local">登录已有本机账户</option></select>':''}
  ${nameCheckUI()}
  <input aria-label="PIN" id="pin" type="password" maxlength="6" inputmode="numeric" autocomplete="off" placeholder="自选或输入 6 位数字 PIN">
- ${progressURL?'<p class="note" id="cloudNotice">请家长确认。匿名进度会公开保存在 GitHub，历史版本也会保留。管理员可查看昵称和学习进度。公开存档不包含昵称、PIN 或录音。</p>':''}
+ ${progressURL?'<p class="note" id="cloudNotice">请家长确认。连接不稳时可通过腾讯云上海中转，匿名进度会公开保存在 GitHub，历史版本也会保留。管理员可查看昵称和学习进度。公开存档不包含昵称、PIN 或录音。</p>':''}
  <p class="note">本标签页登录有效期最长 12 小时，共用手机请记得退出。</p>
  ${btn('登录继续','beginAccount(false)','primary')}
  ${progressURL?inviteField()+'<div id="registerNow">'+btn('使用邀请码注册','beginAccount(true)')+'</div>':'<p>离线版仅支持试玩或登录已有本机账户。注册请打开在线版。</p>'}
@@ -1430,7 +1464,7 @@ async function checkISE(){
  readyISE=false
  draw()
  try{
-  const r=await fetch(speechHost+'/api/status',{headers:speechHost?speechHeaders():{},cache:'no-store',credentials:'omit',signal:deadline(8000)})
+  const r=await islandFetch(speechHost+'/api/status',{headers:speechHost?speechHeaders():{},cache:'no-store',credentials:'omit',signal:deadline(8000)})
   const x=await r.json()
   if(version!==iseCheck||session!==cloudSave.session)return
   if(r.status===401)iseState='expired'
@@ -1534,7 +1568,7 @@ async function cloudScore(blob,id,drill,signal){
  try{
   const pcm=await pcm16(blob)
   if(id!==round||!pro)return
-  const r=await fetch(speechHost+'/api/score',{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',headers:{...(speechHost?speechHeaders():{}),'Content-Type':'application/octet-stream','X-Reading':target.replace(/[^a-zA-Z ]/g,'').trim().replace(/ +/g,' ')},body:pcm,signal})
+  const r=await islandFetch(speechHost+'/api/score',{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',headers:{...(speechHost?speechHeaders():{}),'Content-Type':'application/octet-stream','X-Reading':target.replace(/[^a-zA-Z ]/g,'').trim().replace(/ +/g,' ')},body:pcm,signal})
   const result=await r.json()
   if(id!==round)return
   if(!r.ok)throw Error(result.error)
