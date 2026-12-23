@@ -1139,7 +1139,7 @@ const cloudSave={
   const payload=JSON.stringify(body)
   const res=await islandFetch(progressURL,{method:'POST',headers:{'Content-Type':'application/json'},body:payload,keepalive:payload.length<60000,signal:deadline(30000)})
   if(res.status===423&&body.session&&body.session===this.session)frozenScreen(profiles.id)
-  if(!res.ok)throw Object.assign(Error(({401:'昵称或 PIN 不正确，或登录已过期。',423:'账户已冻结，请联系管理员（抖音：海泩）。',412:'请填写管理员为该邀请码指定的昵称。',422:'邀请码无效、已使用或已过期，请联系管理员获取新码。',409:body.action==='save'?'其他设备已更新进度，请重新登录。':'昵称已使用，请登录或换一个昵称。',429:'操作太快，请稍等一分钟。',507:'云存档已满，请联系管理员。'})[res.status]||'云存档暂时不可用。'),{status:res.status})
+  if(!res.ok)throw Object.assign(Error(({401:'昵称或 PIN 不正确，或登录已过期。',423:'账户已冻结，请联系管理员（抖音：海泩）。',422:'邀请码无效、已使用或已过期，请联系管理员获取新码。',409:body.action==='save'?'其他设备已更新进度，请重新登录。':'昵称已使用，请登录或换一个昵称。',429:'操作太快，请稍等一分钟。',507:'云存档已满，请联系管理员。'})[res.status]||'云存档暂时不可用。'),{status:res.status})
   return res.json()
  },
  status(message,badge){
@@ -1151,8 +1151,8 @@ const cloudSave={
  async enter(create){
   if(profiles.busy)return
   const id=$('username').value.trim().normalize('NFC'),pin=$('pin').value,msg=$('msg')
-  const invite=create?$('invite')?.value.replace(/[-\s]/g,'').toUpperCase():undefined
-  if(create&&!/^[A-F0-9]{20}$/.test(invite||'')){msg.textContent='新用户需要管理员提供的 20 位邀请码。已有账户请点登录继续。';msg.scrollIntoView({block:'nearest'});return}
+  const invite=create?$('invite')?.value.trim():undefined
+  if(create&&!invite){msg.textContent='新用户需要管理员提供的完整邀请码。已有账户请点登录继续。';msg.scrollIntoView({block:'nearest'});return}
   if(!/^[\p{L}\p{N}_-]{1,12}$/u.test(id)||!/^\d{6}$/.test(pin)){msg.textContent='请输入 1–12 个字的昵称和 6 位数字 PIN。';msg.scrollIntoView({block:'nearest'});return}
   profiles.busy=true
   msg.textContent='正在连接云存档…'
@@ -1268,7 +1268,7 @@ function toggleSave(){
  $('msg').textContent=''
 }
 function inviteField(){
- return '<div id="inviteField"><strong>新用户注册 · 在下方粘贴完整邀请码</strong><input id="invite" aria-label="注册邀请码" autocomplete="off" maxlength="40" placeholder="邀请码（仅注册时填写）"><small>新用户请联系管理员获取一次性邀请码（抖音：海泩），生成后 24 小时内有效。已有账户无需填写。</small></div>'
+ return '<div id="inviteField"><strong>新用户注册 · 在下方粘贴完整邀请码</strong><input id="invite" aria-label="注册邀请码" autocomplete="off" maxlength="64" placeholder="邀请码（仅注册时填写）"><small>新用户请联系管理员获取一次性邀请码（抖音：海泩），生成后 24 小时内有效。已有账户无需填写。</small></div>'
 }
 function syncDestination(){
  const local=!progressURL||$('destination')?.value==='local'

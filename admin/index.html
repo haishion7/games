@@ -42,7 +42,7 @@ article small,#codes small{display:block}
 #invites summary{cursor:pointer;font-weight:bold}
 #codes{max-height:320px;overflow:auto}
 #codes .row{justify-content:space-between;border-top:1px solid #e3ece6;padding:9px 0}
-#codes code{font-size:14px;user-select:all}#codes small{display:block;color:#48675d}
+#codes code{overflow-wrap:anywhere;font-size:14px;user-select:all}#codes small{display:block;color:#48675d}
 #reportLinks{margin-bottom:16px;padding:12px 15px;background:#fff;border:1px solid #dbe6df;border-radius:15px}
 #reportLinks b{margin-right:auto}
 #reportBox{width:min(1060px,97vw);height:94svh;max-height:96svh;padding:0;border:0;border-radius:15px}
@@ -74,10 +74,10 @@ article.frozen{background:#fff7e6;border-color:#deb472}
 <p class="hint">两款游戏共用邀请码、管理员及讯飞权限。更改权限会同时生效。调试墨小侠请在游戏中用管理员账户登录。</p>
 <details id="invites"><summary>🎟 注册邀请码 <span id="remaining"></span></summary>
 <p class="hint">每个邀请码自生成起 24 小时内有效，仅限注册一个云账户。已有账户直接登录。请私下发给受邀家庭。</p>
-<label style="display:block">指定昵称（可选） <input id="inviteName" maxlength="12" placeholder="留空由家长自选"></label>
+<label style="display:block">收件人备注（可选） <input id="inviteName" maxlength="12" placeholder="例如 Ana"></label>
 <datalist id="monthChoices"><option value="1">一个月</option><option value="3">三个月</option><option value="6">半年</option><option value="12">一年</option></datalist>
 <label style="display:block;margin:10px 0">账号有效期（月） <input id="inviteMonths" type="number" list="monthChoices" min="1" max="1200" step="1" placeholder="不限"></label>
-<p class="hint">从注册成功起算，可填 1、6 等整月数，留空不限。指定昵称时请将昵称和邀请码一起发送。</p>
+<p class="hint">从注册成功起算，可填 1、6 等整月数，留空不限。备注会显示在码中，请用简称。Ana 填 1 个月生成 ana01 开头的码，00 表示不限。家长自行设置昵称和 PIN。</p>
 <button class="primary" id="issue">生成一个邀请码</button>
 <div id="codes" aria-live="polite"></div></details>
 <div id="sources" role="group" aria-label="注册线路"></div>
@@ -182,7 +182,7 @@ async function request(path,body){
  return r.json()
 }
 function failed(e){
- if(e.status===409)return tell('昵称已被注册，请换一个。')
+
  if(e.status===401||e.status===403){
   const active=!!session
   logout()
@@ -237,11 +237,11 @@ function showInvites(items,serverTime){
  list.replaceChildren()
  for(const item of items){
   const row=node('div',undefined,'row'),body=node('div')
-  const display=item.code.match(/.{4}/g).join('-')
+  const display=[item.code.slice(0,-20),...item.code.slice(-20).match(/.{4}/g)].filter(Boolean).join('-')
   const expired=now>=item.expiresAt
   const until=new Date(item.expiresAt).toLocaleString('zh-CN',{hour12:false})
   const state=item.usedBy?'已使用 · '+item.usedBy:expired?'已过期 · '+until:'可用 · '+until+' 到期'
-  body.append(node('code',display),node('small',state),node('small',(item.boundName||'自选昵称')+' · 账号有效期 '+duration(item.months)))
+  body.append(node('code',display),node('small',state),node('small',(item.recipient?'发给 '+item.recipient:'未备注')+' · 账号有效期 '+duration(item.months)))
   row.append(body)
   if(!item.usedBy&&!expired){
    const copy=node('button','复制')
@@ -260,7 +260,8 @@ function duration(n){return n?n+' 个月':'不限'}
 el('issue').onclick=async()=>{
  const input=el('inviteMonths')
  if(!input.reportValidity())return
- const name=el('inviteName').value.trim(),months=Number(input.value)
+ const name=el('inviteName').value.trim().normalize('NFKC'),months=Number(input.value)
+ if(name&&!/^[A-Za-z0-9\p{Script=Han}_]{1,12}$/u.test(name))return tell('备注限 12 个汉字、英文字母、数字或下划线。')
  if(busy||!session)return
  const version=epoch
  busy=true;el('issue').disabled=true
@@ -268,7 +269,7 @@ el('issue').onclick=async()=>{
   const {code,created,expiresAt,serverTime}=await request('/admin',{action:'invite',name,months})
   if(version!==epoch)return
   el('inviteName').value=input.value=''
-  showInvites([{code,created,expiresAt,boundName:name,months,usedBy:''},...codes],serverTime)
+  showInvites([{code,created,expiresAt,recipient:name,months,usedBy:''},...codes],serverTime)
   el('codes').scrollTop=0;tell('已生成一个邀请码，可复制后发给家长。')
  }catch(e){if(version===epoch)failed(e)}
  finally{el('issue').disabled=false;if(version===epoch)busy=false}
