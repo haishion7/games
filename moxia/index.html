@@ -652,7 +652,7 @@ async function enterGame(event,create){
   location.reload()
  }catch(e){
   submit.disabled=false
-  msg.textContent=({401:'昵称或 PIN 不正确。',409:'昵称已注册，请登录或换一个。',422:'邀请码无效、已用过或已过期。',429:'操作太频繁，请稍后重试。'})[e.status]||'暂时无法连接，请稍后再试。'
+  msg.textContent=({401:'昵称或 PIN 不正确。',409:'昵称已注册，请登录或换一个。',412:'请填写管理员为该邀请码指定的昵称。',422:'邀请码无效、已用过或已过期。',429:'操作太频繁，请稍后重试。'})[e.status]||'暂时无法连接，请稍后再试。'
  }
 }
 async function signOut(){

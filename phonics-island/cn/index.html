@@ -1139,7 +1139,7 @@ const cloudSave={
   const payload=JSON.stringify(body)
   const res=await islandFetch(progressURL,{method:'POST',headers:{'Content-Type':'application/json'},body:payload,keepalive:payload.length<60000,signal:deadline(30000)})
   if(res.status===423&&body.session&&body.session===this.session)frozenScreen(profiles.id)
-  if(!res.ok)throw Object.assign(Error(({401:'昵称或 PIN 不正确，或登录已过期。',423:'账户已冻结，请联系管理员（抖音：海泩）。',422:'邀请码无效、已使用或已过期，请联系管理员获取新码。',409:body.action==='save'?'其他设备已更新进度，请重新登录。':'昵称已使用，请登录或换一个昵称。',429:'操作太快，请稍等一分钟。',507:'云存档已满，请联系管理员。'})[res.status]||'云存档暂时不可用。'),{status:res.status})
+  if(!res.ok)throw Object.assign(Error(({401:'昵称或 PIN 不正确，或登录已过期。',423:'账户已冻结，请联系管理员（抖音：海泩）。',412:'请填写管理员为该邀请码指定的昵称。',422:'邀请码无效、已使用或已过期，请联系管理员获取新码。',409:body.action==='save'?'其他设备已更新进度，请重新登录。':'昵称已使用，请登录或换一个昵称。',429:'操作太快，请稍等一分钟。',507:'云存档已满，请联系管理员。'})[res.status]||'云存档暂时不可用。'),{status:res.status})
   return res.json()
  },
  status(message,badge){

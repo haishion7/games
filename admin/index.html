@@ -38,6 +38,7 @@ dialog{width:min(540px,94%);max-height:86svh;color:inherit;margin:auto}dialog::b
 footer{margin-top:18px}#exit{padding:8px 11px} [hidden]{display:none!important}
 @media(max-width:440px){main{padding:0 12px 30px}header b{font-size:17px}form{padding:22px}#summary{padding:15px 5px}nav{gap:6px}nav button{padding:9px}nav select{width:100px}#query{width:0}article{padding:14px}}
 #invites{margin:14px 0;padding:12px;background:#fff;border-radius:16px;border:1px solid #dbe6df}
+article small,#codes small{display:block}
 #invites summary{cursor:pointer;font-weight:bold}
 #codes{max-height:320px;overflow:auto}
 #codes .row{justify-content:space-between;border-top:1px solid #e3ece6;padding:9px 0}
@@ -73,6 +74,10 @@ article.frozen{background:#fff7e6;border-color:#deb472}
 <p class="hint">两款游戏共用邀请码、管理员及讯飞权限。更改权限会同时生效。调试墨小侠请在游戏中用管理员账户登录。</p>
 <details id="invites"><summary>🎟 注册邀请码 <span id="remaining"></span></summary>
 <p class="hint">每个邀请码自生成起 24 小时内有效，仅限注册一个云账户。已有账户直接登录。请私下发给受邀家庭。</p>
+<label style="display:block">指定昵称（可选） <input id="inviteName" maxlength="12" placeholder="留空由家长自选"></label>
+<datalist id="monthChoices"><option value="1">一个月</option><option value="3">三个月</option><option value="6">半年</option><option value="12">一年</option></datalist>
+<label style="display:block;margin:10px 0">账号有效期（月） <input id="inviteMonths" type="number" list="monthChoices" min="1" max="1200" step="1" placeholder="不限"></label>
+<p class="hint">从注册成功起算，可填 1、6 等整月数，留空不限。指定昵称时请将昵称和邀请码一起发送。</p>
 <button class="primary" id="issue">生成一个邀请码</button>
 <div id="codes" aria-live="polite"></div></details>
 <div id="sources" role="group" aria-label="注册线路"></div>
@@ -177,6 +182,7 @@ async function request(path,body){
  return r.json()
 }
 function failed(e){
+ if(e.status===409)return tell('昵称已被注册，请换一个。')
  if(e.status===401||e.status===403){
   const active=!!session
   logout()
@@ -235,7 +241,7 @@ function showInvites(items,serverTime){
   const expired=now>=item.expiresAt
   const until=new Date(item.expiresAt).toLocaleString('zh-CN',{hour12:false})
   const state=item.usedBy?'已使用 · '+item.usedBy:expired?'已过期 · '+until:'可用 · '+until+' 到期'
-  body.append(node('code',display),node('small',state))
+  body.append(node('code',display),node('small',state),node('small',(item.boundName||'自选昵称')+' · 账号有效期 '+duration(item.months)))
   row.append(body)
   if(!item.usedBy&&!expired){
    const copy=node('button','复制')
@@ -250,14 +256,19 @@ function showInvites(items,serverTime){
  }
 }
 document.addEventListener('visibilitychange',()=>{if(session&&!document.hidden)showInvites(codes)})
+function duration(n){return n?n+' 个月':'不限'}
 el('issue').onclick=async()=>{
+ const input=el('inviteMonths')
+ if(!input.reportValidity())return
+ const name=el('inviteName').value.trim(),months=Number(input.value)
  if(busy||!session)return
  const version=epoch
  busy=true;el('issue').disabled=true
  try{
-  const {code,created,expiresAt,serverTime}=await request('/admin',{action:'invite'})
+  const {code,created,expiresAt,serverTime}=await request('/admin',{action:'invite',name,months})
   if(version!==epoch)return
-  showInvites([{code,created,expiresAt,usedBy:''},...codes],serverTime)
+  el('inviteName').value=input.value=''
+  showInvites([{code,created,expiresAt,boundName:name,months,usedBy:''},...codes],serverTime)
   el('codes').scrollTop=0;tell('已生成一个邀请码，可复制后发给家长。')
  }catch(e){if(version===epoch)failed(e)}
  finally{el('issue').disabled=false;if(version===epoch)busy=false}
@@ -310,14 +321,14 @@ async function change(u,field,box){
  }catch(e){if(version===epoch){box.checked=u[field];box.disabled=false;failed(e)}}
  finally{if(version===epoch)busy=false}
 }
-async function manage(u,action){
- if(busy||!session||u.admin||u.self||u.owner)return
+async function manage(u,action,months=0){
+ if(busy||!session||(u.admin&&action!=='unfreeze')||u.self||u.owner)return
  const who=label(u),target=u.id
- const messages={freeze:'冻结后仍可登录查看账户状态，无法使用两款游戏、同步进度或进行讯飞评测。已有进度保留。',unfreeze:'解冻后，用户需要重新登录。',reset:'将生成新的 6 位 PIN，原 PIN 和旧登录立即失效。请先核实家长身份。'}
+ const messages={freeze:'冻结后仍可登录查看账户状态，无法使用两款游戏、同步进度或进行讯飞评测。已有进度保留。',unfreeze:'从现在起解冻，有效期为'+duration(months)+'。用户需要重新登录。',reset:'将生成新的 6 位 PIN，原 PIN 和旧登录立即失效。请先核实家长身份。'}
  if(action==='delete'){
   if(prompt('永久删除「'+who+'」的账号及拼读奇遇岛、墨小侠两款游戏当前的云进度？无法撤销。GitHub 历史和本地副本仍会保留。请输入「'+who+'」确认。')!==who)return
  }else if(!confirm('「'+who+'」'+messages[action]))return
- const version=epoch,body={action,target,confirmTarget:target}
+ const version=epoch,body={action,target,confirmTarget:target,...(action==='unfreeze'?{months}:{})}
  busy=true;tell('正在处理…')
  let pin
  try{
@@ -336,7 +347,8 @@ async function manage(u,action){
   if(action==='delete'){
    users=users.filter(x=>x.id!==target)
    showInvites(codes.filter(x=>x.usedBy!==who))
-  }else u.frozen=r.frozen
+  }else if(action==='unfreeze')Object.assign(u,{untilMs:r.untilMs,expired:false,frozen:false})
+  else if(action==='freeze')u.frozen=r.frozen
   render()
   tell(who+' · '+({freeze:'已冻结',unfreeze:'已解冻',delete:'已删除',reset:'PIN 已重置'})[action])
   if(action==='reset'){
@@ -370,7 +382,7 @@ function render(){
  if(!data.length)root.textContent='没有匹配的用户，试试其他昵称或筛选条件。'
  for(const u of data){
   const card=node('article'),head=node('div',undefined,'person')
-  const info=node('div');info.append(node('h3',label(u)),node('small',[(u.owner?'主管理员':u.admin?'管理员':'学员'),u.self?'本人':'',u.frozen?'已冻结':'','注册线路 · '+sourceLabels[u.source||'unknown']].filter(Boolean).join(' · ')))
+  const info=node('div');info.append(node('h3',label(u)),node('small',[(u.owner?'主管理员':u.admin?'管理员':'学员'),u.self?'本人':'',u.expired?'已到期冻结':u.frozen?'已冻结':'','注册线路 · '+sourceLabels[u.source||'unknown']].filter(Boolean).join(' · ')))
   const open=node('button','查看进度');open.onclick=()=>details(u)
   head.append(node('div',Array.from(label(u))[0].toUpperCase(),'avatar'),info,open)
   const p=progressOf(u)
@@ -385,13 +397,21 @@ function render(){
    box.onchange=()=>change(u,field,box);option.append(box,text);actions.append(option)
   }
   card.append(head,stats,bar,actions)
+  info.append(node('small',u.untilMs?'账号到期（北京时间） '+new Date(u.untilMs).toLocaleString('zh-CN',{timeZone:'Asia/Shanghai',hour12:false}):'账号有效期不限'))
   if(u.frozen)card.classList.add('frozen')
-  if(!u.owner&&!u.admin&&!u.self){
+  if(!u.owner&&!u.self&&(!u.admin||(u.expired&&users.some(a=>a.self&&a.owner)))){
    const controls=node('div',undefined,'controls')
+   const months=el('inviteMonths').cloneNode()
+   months.removeAttribute('id');months.value='';months.style.width='100px'
+   if(u.frozen){
+    const label=node('label','解冻时长（月） ')
+    label.append(months);controls.append(label)
+   }
    for(const [key,title] of [u.frozen?['unfreeze','解冻']:['freeze','冻结'],['reset','重置 PIN'],['delete','删除账户']]){
     const b=node('button',title,key==='delete'?'danger':'')
     b.disabled=key==='reset'&&!u.name
-    b.onclick=()=>manage(u,key);controls.append(b)
+    if(u.admin&&key!=='unfreeze')continue
+    b.onclick=()=>{if(key!=='unfreeze'||months.reportValidity())manage(u,key,Number(months.value))};controls.append(b)
    }
    card.append(controls)
   }
