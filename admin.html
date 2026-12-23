@@ -125,7 +125,7 @@ function logout(){
 async function request(path,body){
  const headers=body?{'Content-Type':'application/json'}:{}
  if(path.split('?')[0]==='/admin')headers.Authorization='Bearer '+session
- const r=await fetch(api+path,{headers,method:body?'POST':'GET',body:body?JSON.stringify(body):undefined,credentials:'omit',cache:'no-store',signal:AbortSignal.timeout(20000)})
+ const r=await fetch(api+path,{headers,method:body?'POST':'GET',body:body?JSON.stringify(body):undefined,credentials:'omit',cache:'no-store',signal:globalThis.AbortSignal?.timeout?.(20000)})
  if(!r.ok)throw Object.assign(new Error(),{status:r.status})
  return r.json()
 }

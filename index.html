@@ -989,7 +989,7 @@ async function checkName(){
    if(!used&&id!==canonicalName(id))used=(await cloudSave.request({action:'available',user:await userHash(id)})).exists
   }else used=!!localName(id)
   if(field.value.trim().normalize('NFC')===id)out.textContent=(cloud?'云端':'本机')+(used?'已有同名账户，请登录或换个昵称。':'可用，可继续新建。')
- }catch{out.textContent='暂时无法查重，请稍后重试。'}
+ }catch{out.textContent='暂时无法查重，请检查网络或更换浏览器。'}
 }
 function nameCheckUI(){
  return '<div class="nameCheck">'+btn('检查用户名','checkName()')+'<span id="nameState" role="status"></span></div>'
@@ -1083,10 +1083,17 @@ function publicProgress(){
  }
  return JSON.stringify(value)
 }
+function deadline(ms){
+ if(typeof AbortSignal!=='undefined'&&typeof AbortSignal.timeout==='function')return AbortSignal.timeout(ms)
+ if(typeof AbortController==='undefined')return undefined
+ const ctl=new AbortController()
+ setTimeout(()=>ctl.abort(),ms)
+ return ctl.signal
+}
 const cloudSave={
  async request(body){
   const payload=JSON.stringify(body)
-  const res=await fetch(progressURL,{method:'POST',headers:{'Content-Type':'application/json'},body:payload,keepalive:payload.length<60000,signal:AbortSignal.timeout(20000)})
+  const res=await fetch(progressURL,{method:'POST',headers:{'Content-Type':'application/json'},body:payload,keepalive:payload.length<60000,signal:deadline(30000)})
   if(!res.ok)throw Object.assign(Error(({401:'昵称或 PIN 不正确，或登录已过期。',422:'邀请码无效、已使用或已过期，请联系管理员获取新码。',409:body.action==='save'?'其他设备已更新进度，请重新登录。':'昵称已使用，请登录或换一个昵称。',429:'操作太快，请稍等一分钟。',507:'云存档已满，请联系管理员。'})[res.status]||'云存档暂时不可用。'),{status:res.status})
   return res.json()
  },
@@ -1136,7 +1143,7 @@ const cloudSave={
    profiles.busy=false;closeBox()
    if(migrate)show('☁️ 进度已保存到云端','<p>'+id+' · 第 '+n+' 关</p><p>换设备时，勾选保存学习进度，选择 GitHub 云端，用刚才的昵称和 PIN 登录继续。</p><p class="note">本机原存档已保留，之后的进度只更新到云端。</p>'+btn('继续学习','closeBox()','primary'))
   }catch(e){
-   msg.textContent=e instanceof TypeError||e.name==='TimeoutError'?'云端连接失败，请检查网络后重试。本机账户可选择「仅保存在本机」登录。':e.message
+   msg.textContent=e instanceof TypeError||['TimeoutError','AbortError'].includes(e.name)?'云端连接失败，请检查网络后重试。如果已提交过注册，请先尝试登录。':e.message
    msg.scrollIntoView({block:'nearest'})
    if(!create&&e.status===401&&localStorage.getItem(profiles.path(id))){
     msg.textContent='云端登录失败。本机有同名存档，可先登录本机，再从账户页转存到云端。'
@@ -1178,27 +1185,25 @@ function beginAccount(create){
  return profiles.enter(false)
 }
 async function checkCloud(){
- const notice=$('availability'),destination=$('destination')
+ const notice=$('availability')
  if(!progressURL||!notice)return
- notice.textContent='正在检查云存档…'
+ const probe=notice.dataset.probe=String(Number(notice.dataset.probe||0)+1)
+ notice.textContent='正在检查云存档，可以先填写资料。'
  try{
-  const res=await fetch(progressURL,{cache:'no-store',signal:AbortSignal.timeout(6000)})
+  const res=await fetch(progressURL,{cache:'no-store',signal:deadline(15000)})
+  if(!res.ok)throw Error()
   const {ready}=await res.json()
-  if(!notice.isConnected)return
+  if(!notice.isConnected||notice.dataset.probe!==probe)return
   if(ready){
    notice.textContent=''
    return
   }
   notice.textContent='云存档等待管理员开通，暂时可使用本机存档。'
  }catch{
-  notice.textContent='暂时连不上云端，请检查网络。仍可登录本机账户。'
+  if(notice.dataset.probe!==probe)return
+  notice.textContent='暂时无法连接注册服务。请用手机自带浏览器打开，或切换无线网络和移动数据后重试。'
  }
- if(!notice.isConnected)return
- if(destination){
-  destination.value='local';syncDestination()
-  destination.options[0].disabled=true
-  $('cloudNotice').hidden=true
- }else if($('migrateButton'))$('migrateButton').hidden=true
+ if(!notice.isConnected||notice.dataset.probe!==probe)return
  notice.insertAdjacentHTML('beforeend',btn('重试','retryCloud()'))
 }
 function retryCloud(){
@@ -1217,7 +1222,7 @@ function toggleSave(){
  $('msg').textContent=''
 }
 function inviteField(){
- return '<div id="inviteField"><strong>新用户注册</strong><input id="invite" aria-label="注册邀请码" autocomplete="off" maxlength="40" placeholder="邀请码（仅注册时填写）"><small>新用户请联系管理员获取一次性邀请码（抖音：海泩），生成后 24 小时内有效。已有账户无需填写。</small></div>'
+ return '<div id="inviteField"><strong>新用户注册 · 在下方粘贴完整邀请码</strong><input id="invite" aria-label="注册邀请码" autocomplete="off" maxlength="40" placeholder="邀请码（仅注册时填写）"><small>新用户请联系管理员获取一次性邀请码（抖音：海泩），生成后 24 小时内有效。已有账户无需填写。</small></div>'
 }
 function syncDestination(){
  const local=!progressURL||$('destination')?.value==='local'
@@ -1227,7 +1232,7 @@ function migrateProfile(){
  if(!progressURL||profiles.mode!=='local'||profiles.busy)return
  show('☁️ 把本机进度保存到云端',`<div class="welcome">
  <p>第 ${n} 关 · 已通关 ${Object.values(db.data).filter(v=>v.win).length} 关</p>
- <input id="username" oninput="const o=document.getElementById('nameState');if(o)o.textContent=''" aria-label="云端昵称" maxlength="12" autocomplete="off" placeholder="云端昵称">
+ <strong>用户名（自己取昵称，请勿填写邀请码）</strong><input id="username" oninput="const o=document.getElementById('nameState');if(o)o.textContent=''" aria-label="云端昵称" maxlength="12" autocomplete="off" placeholder="云端昵称">
  ${nameCheckUI()}${inviteField()}
  <p><input id="pin" aria-label="云端 PIN" type="password" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="设置 6 位 PIN，可沿用原 PIN"></p>
  <p class="note">请家长确认。匿名学习进度和奖励会公开保存在 GitHub，包括历史记录。昵称、PIN 和录音不会写入。请勿使用真名。</p>
@@ -1241,7 +1246,7 @@ function accounts(){
  if(profiles.id)return show('我的账户','<h3>'+profiles.id+'</h3><p>第 '+n+' 关 · 已通关 '+Object.values(db.data).filter(v=>v.win).length+' 关</p><p>'+storageLabel()+'</p>'+
  (profiles.mode==='cloud'?'<p id="syncStatus" role="status">'+cloudSave.message+'</p>'+btn('立即同步','cloudSave.flush()','primary')+(cloudSave.admin?'<p><a href="./admin.html" target="_blank" rel="noopener">打开管理员后台 ↗</a></p>':''):(progressURL?btn('☁️ 将本机进度保存到云端','migrateProfile()','primary'):'')+btn('导出加密进度','backup()'))+btn('退出并切换账户','logout()'))
  show('🦊 欢迎来到拼读奇遇岛',`<div class="welcome">
- <input id="username" oninput="const o=document.getElementById('nameState');if(o)o.textContent=''" aria-label="用户名" maxlength="12" placeholder="取个昵称（不要用真名）" autocomplete="off">
+ <strong>用户名（自己取昵称，请勿填写邀请码）</strong><input id="username" oninput="const o=document.getElementById('nameState');if(o)o.textContent=''" aria-label="用户名" maxlength="12" placeholder="取个昵称（不要用真名）" autocomplete="off">
  <label><input id="persist" type="checkbox" onchange="toggleSave()"> 保存学习进度${progressURL?'':'到本机'}</label>
  <div id="playNow">${btn('开始试玩','beginAccount(false)','primary')}<p class="note">不保存进度，刷新后本次学习记录会消失。</p></div>
  <div id="saveOptions" hidden>
@@ -1425,7 +1430,7 @@ async function checkISE(){
  readyISE=false
  draw()
  try{
-  const r=await fetch(speechHost+'/api/status',{headers:speechHost?speechHeaders():{},cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(8000)})
+  const r=await fetch(speechHost+'/api/status',{headers:speechHost?speechHeaders():{},cache:'no-store',credentials:'omit',signal:deadline(8000)})
   const x=await r.json()
   if(version!==iseCheck||session!==cloudSave.session)return
   if(r.status===401)iseState='expired'
