@@ -51,6 +51,11 @@ footer{margin-top:18px}#exit{padding:8px 11px} [hidden]{display:none!important}
 #reportBox button[aria-pressed=true]{background:#096b61;color:white}
 #reportBox iframe{width:100%;flex:1;border:0;min-height:0}
 #reportDownload{margin-left:auto;font-size:14px}
+.controls{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap}
+.controls button{flex:1;padding:10px 6px;font-size:14px;white-space:nowrap}
+.controls .danger{color:#a53422;border-color:#e9b5ae}
+article.frozen{background:#fff7e6;border-color:#deb472}
+#newPin{max-width:350px}#newPin strong{display:block;font-size:32px;letter-spacing:5px;margin:15px 0}
 </style></head>
 <body><main>
 <header><b>拼读奇遇岛与墨小侠 · 管理后台</b><div class="row"><a href="./">拼读奇遇岛</a><a href="./moxia/">墨小侠</a><button id="exit" hidden>退出</button></div></header>
@@ -71,10 +76,11 @@ footer{margin-top:18px}#exit{padding:8px 11px} [hidden]{display:none!important}
 <button class="primary" id="issue">生成一个邀请码</button>
 <div id="codes" aria-live="polite"></div></details>
 <div id="sources" role="group" aria-label="注册线路"></div>
-<nav><input id="query"  type="search" placeholder="搜索用户名" aria-label="搜索用户名"><select id="filter" aria-label="筛选账户"><option value="all">全部账户</option><option value="admin">管理员</option><option value="speech">已开通讯飞</option><option value="off">未开通讯飞</option></select><button id="reload">刷新</button></nav>
+<nav><input id="query"  type="search" placeholder="搜索用户名" aria-label="搜索用户名"><select id="filter" aria-label="筛选账户"><option value="all">全部账户</option><option value="frozen">已冻结</option><option value="admin">管理员</option><option value="speech">已开通讯飞</option><option value="off">未开通讯飞</option></select><button id="reload">刷新</button></nav>
 <div id="count"></div><div id="people"></div>
 <footer>进度来自最近一次云同步。勾选或取消后立即保存。管理员可以查看全部云账户并管理权限，请谨慎授权。</footer>
 </section>
+<dialog id="newPin"><b id="pinName"></b><strong id="pinOnce"></strong><p>新 PIN 只显示这一次，请私下告知家长。原 PIN 和旧登录均已失效。</p><button class="primary" onclick="this.closest('dialog').close()">我已记下</button></dialog>
 <dialog id="details"><div class="row"><h2 id="detailTitle"></h2><button id="close">关闭</button></div><p class="hint" id="overview"></p><div id="levels"></div></dialog>
 <dialog id="reportBox" aria-label="课程内容汇总">
 <div class="row"><button data-report="0">拼读奇遇岛</button><button data-report="1">墨小侠</button>
@@ -153,7 +159,9 @@ function showReport(index){
 for(const button of document.querySelectorAll('[data-report]'))button.onclick=()=>showReport(+button.dataset.report)
 el('reportBox').onclose=clearReport
 el('reportClose').onclick=()=>el('reportBox').close()
+el('newPin').onclose=()=>{el('pinOnce').textContent='';el('pinName').textContent=''}
 function logout(){
+ el('newPin').close()
  if(el('reportBox').open)el('reportBox').close()
  sourceTab='all';el('sources').replaceChildren();epoch++;clearTimeout(expiryTimer);codes=[];el('invites').open=false;clearTimeout(timer);session='';users=[];busy=false
  el('details').close()
@@ -298,6 +306,43 @@ async function change(u,field,box){
  }catch(e){if(version===epoch){box.checked=u[field];box.disabled=false;failed(e)}}
  finally{if(version===epoch)busy=false}
 }
+async function manage(u,action){
+ if(busy||!session||u.admin||u.self||u.owner)return
+ const who=label(u),target=u.id
+ const messages={freeze:'冻结后，两款游戏的云端登录、同步和讯飞评测都将停用，进度保留。',unfreeze:'解冻后，用户需要重新登录。',reset:'将生成新的 6 位 PIN，原 PIN 和旧登录立即失效。请先核实家长身份。'}
+ if(action==='delete'){
+  if(prompt('永久删除「'+who+'」的账号及拼读奇遇岛、墨小侠两款游戏当前的云进度？无法撤销。GitHub 历史和本地副本仍会保留。请输入「'+who+'」确认。')!==who)return
+ }else if(!confirm('「'+who+'」'+messages[action]))return
+ const version=epoch,body={action,target,confirmTarget:target}
+ busy=true;tell('正在处理…')
+ let pin
+ try{
+  if(action==='reset'){
+   const random=new Uint32Array(1)
+   do{crypto.getRandomValues(random)}while(random[0]>=4294000000)
+   pin=String(random[0]%1000000).padStart(6,'0')
+   const name=u.loginVariant==='original'?u.name:norm(u.name)
+   body.usernameHash=hex(await crypto.subtle.digest('SHA-256',bytes('island:'+name)))
+   const key=await crypto.subtle.importKey('raw',bytes(pin),'PBKDF2',false,['deriveBits'])
+   body.proof=hex(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',iterations:600000,salt:bytes(body.usernameHash)},key,256))
+  }
+  if(version!==epoch)return
+  const r=await request('/admin',body)
+  if(version!==epoch)return
+  if(action==='delete'){
+   users=users.filter(x=>x.id!==target)
+   showInvites(codes.filter(x=>x.usedBy!==who))
+  }else u.frozen=r.frozen
+  render()
+  tell(who+' · '+({freeze:'已冻结',unfreeze:'已解冻',delete:'已删除',reset:'PIN 已重置'})[action])
+  if(action==='reset'){
+   el('pinName').textContent=who+' 的新 PIN'
+   el('pinOnce').textContent=pin
+   el('newPin').showModal()
+  }
+ }catch(e){if(version===epoch)tell('无法确认操作结果，请刷新检查账户状态。若未收到新 PIN，请重新重置。')}
+ finally{if(version===epoch)busy=false}
+}
 const sourceLabels={all:'全部',tencent:'腾讯云',cloudflare:'Cloudflare',unknown:'未记录'}
 let sourceTab='all'
 function render(){
@@ -321,7 +366,7 @@ function render(){
  if(!data.length)root.textContent='没有匹配的用户，试试其他昵称或筛选条件。'
  for(const u of data){
   const card=node('article'),head=node('div',undefined,'person')
-  const info=node('div');info.append(node('h3',label(u)),node('small',[(u.owner?'主管理员':u.admin?'管理员':'学员'),u.self?'本人':'','注册线路 · '+sourceLabels[u.source||'unknown']].filter(Boolean).join(' · ')))
+  const info=node('div');info.append(node('h3',label(u)),node('small',[(u.owner?'主管理员':u.admin?'管理员':'学员'),u.self?'本人':'',u.frozen?'已冻结':'','注册线路 · '+sourceLabels[u.source||'unknown']].filter(Boolean).join(' · ')))
   const open=node('button','查看进度');open.onclick=()=>details(u)
   head.append(node('div',Array.from(label(u))[0].toUpperCase(),'avatar'),info,open)
   const p=progressOf(u)
@@ -331,11 +376,22 @@ function render(){
   const actions=node('div',undefined,'actions')
   for(const [field,text] of [['admin','管理员'],['speech','讯飞评测']]){
    const option=node('label'),box=node('input')
-   box.type='checkbox';box.checked=u[field];box.disabled=field==='admin'&&(u.self||u.owner)
+   box.type='checkbox';box.checked=u[field];box.disabled=field==='admin'&&(u.self||u.owner||u.frozen||u.admin&&!users.some(a=>a.owner&&a.self))
    box.setAttribute('aria-label',label(u)+' '+text)
    box.onchange=()=>change(u,field,box);option.append(box,text);actions.append(option)
   }
-  card.append(head,stats,bar,actions);root.append(card)
+  card.append(head,stats,bar,actions)
+  if(u.frozen)card.classList.add('frozen')
+  if(!u.owner&&!u.admin&&!u.self){
+   const controls=node('div',undefined,'controls')
+   for(const [key,title] of [u.frozen?['unfreeze','解冻']:['freeze','冻结'],['reset','重置 PIN'],['delete','删除账户']]){
+    const b=node('button',title,key==='delete'?'danger':'')
+    b.disabled=key==='reset'&&!u.name
+    b.onclick=()=>manage(u,key);controls.append(b)
+   }
+   card.append(controls)
+  }
+  root.append(card)
  }
 }
 el('game').onchange=el('query').oninput=el('filter').onchange=render
