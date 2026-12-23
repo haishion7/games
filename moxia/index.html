@@ -520,8 +520,24 @@ const profileKey='moxia-account-v1'
 let member=hosted?JSON.parse(sessionStorage.getItem(profileKey)||'null'):null
 let sandbox=false,rev=0,ready=false,admin=false,notice='',pending='',written='',sending,delay
 const authHeaders=()=>hosted&&member?{Authorization:'Bearer '+member.session,'X-User':member.user}:{}
+function frozenGame(name){
+ ready=false;member=null;clearTimeout(delay)
+ sessionStorage.removeItem(profileKey)
+ sessionStorage.setItem('island-restricted',JSON.stringify({name,app:'moxia'}))
+ location.replace('../locked.html')
+}
+async function verifyMember(){
+ if(!member||!ready||document.hidden)return
+ try{await api('/progress',{action:'access',session:member.session})}
+ catch(e){if(e.status===401){sessionStorage.removeItem(profileKey);location.reload()}}
+}
+if(hosted){
+ window.setInterval?.(verifyMember,60000)
+ document.addEventListener('visibilitychange',verifyMember)
+}
 async function api(path,body){
  const response=await fetch(endpoint+path,{method:body?'POST':'GET',headers:{...(member&&path.startsWith('/moxia')?{Authorization:'Bearer '+member.session}:{}),...(body?{'Content-Type':'application/json'}:{})},body:body?JSON.stringify(body):undefined,signal:AbortSignal.timeout(20000)})
+ if(response.status===423&&member)frozenGame(member.name)
  if(!response.ok)throw {status:response.status}
  return response.json()
 }
@@ -591,10 +607,11 @@ async function enterGame(event,create){
    const user=hex(await crypto.subtle.digest('SHA-256',bytes('island:'+value)))
    const proof=hex(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',iterations:600000,salt:bytes(user)},material,256))
    const result=await api('/progress',{action:create?'register':'login',name,user,proof,invite})
-   return {user,name,session:result.session}
+   return {user,name,session:result.session,frozen:result.frozen}
   }
   let profile
   try{profile=await attempt(create?canonical:name)}catch(e){if(create||name===canonical||e.status!==401)throw e;profile=await attempt(canonical)}
+  if(profile.frozen)return frozenGame(profile.name)
   sessionStorage.setItem(profileKey,JSON.stringify(profile))
   location.reload()
  }catch(e){

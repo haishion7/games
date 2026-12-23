@@ -1,0 +1,14 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>账户状态</title>
+<style>*{box-sizing:border-box}body{margin:0;display:grid;min-height:100svh;place-items:center;background:#fff4d9;color:#593820;font:17px/1.65 system-ui,sans-serif}main{text-align:center;background:#fffdf6;width:min(90%,400px);padding:30px 18px;border:4px solid white;border-radius:26px;box-shadow:0 7px #e5bd82}h1{font-size:24px;margin:.4em}strong{display:block;color:#10685d;overflow-wrap:anywhere}button{background:#096b60;color:white;border:0;border-radius:22px;font:inherit;padding:9px 22px;cursor:pointer}p{margin:16px 0}</style>
+<main><div aria-hidden="true" style="font-size:42px">🔒</div><strong></strong><h1>账户已冻结</h1><p>学习进度已保留。解冻前无法使用<br>拼读奇遇岛和墨小侠。</p><p>请家长联系管理员申请解冻<br>抖音 · 海泩</p><button>退出并返回登录</button></main>
+<script>
+const key='island-restricted',info=JSON.parse(sessionStorage.getItem(key)||'null')
+if(!info)location.replace('./')
+else{
+ document.querySelector('strong').textContent=info.name
+ document.querySelector('button').onclick=()=>{
+  sessionStorage.removeItem(key)
+  location.replace(({cn:'./cn/',moxia:'./moxia/',admin:'./admin.html'})[info.app]||'./')
+ }
+}
+</script></html>

@@ -1124,10 +1124,21 @@ function deadline(ms){
  setTimeout(()=>ctl.abort(),ms)
  return ctl.signal
 }
+function frozenScreen(name){
+ clearTimeout(cloudSave.timer)
+ cloudSave.session=''
+ profiles.mode='restricted'
+ forgetSession()
+ pro=false
+ releaseMic()
+ sessionStorage.setItem('island-restricted',JSON.stringify({name,app:/\/cn\/?$/.test(location.pathname)?'cn':'island'}))
+ location.replace(new URL('locked.html',document.baseURI))
+}
 const cloudSave={
  async request(body){
   const payload=JSON.stringify(body)
   const res=await islandFetch(progressURL,{method:'POST',headers:{'Content-Type':'application/json'},body:payload,keepalive:payload.length<60000,signal:deadline(30000)})
+  if(res.status===423&&body.session&&body.session===this.session)frozenScreen(profiles.id)
   if(!res.ok)throw Object.assign(Error(({401:'昵称或 PIN 不正确，或登录已过期。',423:'账户已冻结，请联系管理员（抖音：海泩）。',422:'邀请码无效、已使用或已过期，请联系管理员获取新码。',409:body.action==='save'?'其他设备已更新进度，请重新登录。':'昵称已使用，请登录或换一个昵称。',429:'操作太快，请稍等一分钟。',507:'云存档已满，请联系管理员。'})[res.status]||'云存档暂时不可用。'),{status:res.status})
   return res.json()
  },
@@ -1164,6 +1175,7 @@ const cloudSave={
    let response
    try{response=await enterName(create?normalized:id)}
    catch(e){if(create||e.status!==401||normalized===id)throw e;response=await enterName(normalized)}
+   if(response.frozen)return frozenScreen(id)
    const {session,rev,value}=response
    const next=cloudProfile(value)
    if(!msg.isConnected||!box.open)return
@@ -1396,7 +1408,7 @@ async function resumeGame(){
   profiles.busy=false;closeBox()
  }catch(e){
   profiles.busy=false
-  if(e.status===423){forgetSession();accounts();$('msg').textContent=e.message;return}
+  if(e.status===423)return frozenScreen(old.id)
   if(old.mode==='cloud'&&e.status!==401&&progressURL){
    return show('云存档暂时无法连接',btn('重试','resumeGame()','primary')+btn('切换账户','forgetSession();accounts()'))
   }
@@ -6965,6 +6977,14 @@ function answer(ok,quality=0,afterExchange=false){
 }
 home()
 resumeGame()
+async function verifyCloudAccess(){
+ if(document.hidden||profiles.mode!=='cloud'||!cloudSave.session)return
+ const session=cloudSave.session
+ try{await cloudSave.request({action:'access',session})}
+ catch(e){if(e.status===401&&session===cloudSave.session){forgetSession();location.reload()}}
+}
+window.setInterval?.(verifyCloudAccess,60000)
+document.addEventListener('visibilitychange',verifyCloudAccess)
 document.addEventListener('visibilitychange',()=>{if(document.hidden){cloudSave.flush()}})
 window.addEventListener('pagehide',()=>{cloudSave.flush()})
 window.addEventListener('online',()=>{cloudSave.flush()})

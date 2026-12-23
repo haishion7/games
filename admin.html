@@ -203,6 +203,10 @@ el('login').onsubmit=async e=>{
  try{
   const result=await login()
   if(version!==epoch)return
+  if(result.frozen){
+   sessionStorage.setItem('island-restricted',JSON.stringify({name:el('name').value.trim(),app:'admin'}))
+   return location.replace('./locked.html')
+  }
   if(!result.admin)throw {status:403}
   session=result.session
   await refresh()
@@ -309,7 +313,7 @@ async function change(u,field,box){
 async function manage(u,action){
  if(busy||!session||u.admin||u.self||u.owner)return
  const who=label(u),target=u.id
- const messages={freeze:'冻结后，两款游戏的云端登录、同步和讯飞评测都将停用，进度保留。',unfreeze:'解冻后，用户需要重新登录。',reset:'将生成新的 6 位 PIN，原 PIN 和旧登录立即失效。请先核实家长身份。'}
+ const messages={freeze:'冻结后仍可登录查看账户状态，无法使用两款游戏、同步进度或进行讯飞评测。已有进度保留。',unfreeze:'解冻后，用户需要重新登录。',reset:'将生成新的 6 位 PIN，原 PIN 和旧登录立即失效。请先核实家长身份。'}
  if(action==='delete'){
   if(prompt('永久删除「'+who+'」的账号及拼读奇遇岛、墨小侠两款游戏当前的云进度？无法撤销。GitHub 历史和本地副本仍会保留。请输入「'+who+'」确认。')!==who)return
  }else if(!confirm('「'+who+'」'+messages[action]))return
