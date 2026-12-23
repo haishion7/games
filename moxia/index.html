@@ -622,7 +622,7 @@ function accountMenu(create=false){
  if(member&&ready)return panel('云账户 · '+esc(member.name),'<p>墨小侠的进度独立保存。关闭页面前，请确认已同步。</p>'+btn('立即同步','flushGame()','go')+btn('讯飞设置','settings()')+(admin?'<p><a href="../admin/" target="_blank" rel="noopener">管理后台 · 发码与授权</a></p>':'')+'<p>'+btn('退出登录','signOut()')+back+'</p>')
  show('<section class="panel gate"><h2>墨小侠 · 汉字江湖</h2><p>已有拼读奇遇岛云账户？用原昵称和 PIN 登录。</p>'+btn('登录继续','accountMenu()',create?'':'selected')+btn('邀请码注册','accountMenu(true)',create?'selected':'')+
  '<form onsubmit="enterGame(event,'+create+')"><label>昵称<input name="nickname" autocomplete="username" required maxlength="12" placeholder="1 至 12 个字，不用真名"></label><label>六位 PIN<input type="password" name="pin" required pattern="[0-9]{6}" inputmode="numeric" autocomplete="'+(create?'new':'current')+'-password"></label>'+
- (create?'<label>确认 PIN<input type="password" name="confirmPin" required inputmode="numeric" autocomplete="new-password"></label><label>邀请码<input name="invite" required placeholder="管理员发放，24 小时内有效"></label><small>两款游戏共用账号与权限。拼读岛会创建公开的匿名进度记录，请勿使用常用密码。</small>':'')+
+ (create?'<label>确认 PIN<input type="password" name="confirmPin" required inputmode="numeric" autocomplete="new-password"></label><label>邀请码<input name="invite" required placeholder="管理员发放，24 小时内有效"></label><small>两款游戏共用账号与权限。登录玩家可在排行榜看到注册昵称。拼读岛会创建公开的匿名进度记录，请勿使用常用密码。</small>':'')+
  '<p><button class="go">'+(create?'注册并进入':'进入江湖')+'</button></p></form><div id="msg" role="status"></div>'+btn('先试玩 · 不存档','guestGame()')+' <a href="../admin/">管理后台</a></section>')
 }
 function guestGame(){
@@ -1669,7 +1669,7 @@ function collection(type=0,vol=Math.floor((levels[i][0]-1)/20),only=false){
  panel('江湖图鉴 · '+[0,1,2].reduce((a,t)=>a+count(t),0)+' / 540',tabs+'<p>'+(only?'全部单元':select)+btn(only?'按单元查看':'只看已收录','collection('+[type,vol,!only]+')')+'</p><small>点卡片前往对应决斗台。武器损坏后，图鉴仍然保留。</small><div class="relics">'+(cards||'<p>还未收录此类图鉴。</p>')+'</div>'+journal())
 }
 async function ranking(){
- panel('江湖排行榜','<p>按通关数、图鉴数依次排名，同分并列。仅展示墨小侠云账户的匿名代号。</p><div id="rankingRows" aria-live="polite">正在更新…</div>'+btn('刷新榜单','ranking()'))
+ panel('江湖排行榜','<p>按通关数、图鉴数依次排名，同分并列。登录云账户可查看注册昵称，游客仅显示代号。</p><div id="rankingRows" aria-live="polite">正在更新…</div>'+btn('刷新榜单','ranking()'))
  const page=version,out=$('#rankingRows')
  if(!hosted){out.innerHTML='<a href="https://haishion7.github.io/games/moxia/">请在在线版查看排行榜</a>';return}
  try{
@@ -1678,7 +1678,7 @@ async function ranking(){
   if(version!==page)return
   const mine=rows.find(x=>x.me)
   out.innerHTML=(mine?'<h3>我的名次 · 第 '+mine.rank+' 名</h3>':member?'':btn('登录查看我的名次','accountMenu()'))+(synced?'':'<p>进度未同步，显示上次成绩。</p>')+
-  '<table><thead><tr><th>名次</th><th>小侠</th><th>通关</th><th>图鉴</th></tr></thead><tbody>'+rows.map(r=>'<tr class="'+(r.me?'mine':'')+'"><td>'+r.rank+'</td><td>'+esc(r.alias)+(r.me?' · 我':'')+'</td><td>'+r.wins+'</td><td>'+r.cards+'</td></tr>').join('')+'</tbody></table>'+(rows.length?'':'<p>尚无云端成绩。</p>')
+  '<table><thead><tr><th>名次</th><th>小侠</th><th>通关</th><th>图鉴</th></tr></thead><tbody>'+rows.map(r=>'<tr class="'+(r.me?'mine':'')+'"><td>'+r.rank+'</td><td style="overflow-wrap:anywhere">'+esc(r.alias)+(r.me?' · 我':'')+'</td><td>'+r.wins+'</td><td>'+r.cards+'</td></tr>').join('')+'</tbody></table>'+(rows.length?'':'<p>尚无云端成绩。</p>')
  }catch{if(page===version)out.textContent='榜单暂时无法加载，请稍后刷新。'}
 }
 

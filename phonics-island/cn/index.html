@@ -147,7 +147,7 @@ footer button{white-space:nowrap}
 .wordRows button{font-size:16px;overflow-wrap:anywhere;min-width:0;margin:0;padding:6px}
 .wordRows small{font-size:13px}
 .ranks{display:grid;grid-template-columns:.75fr 2fr repeat(3,.85fr);font-size:15px;align-items:stretch}
-.ranks>*{padding:10px 0;border-bottom:1px solid #e1d5ba}
+.ranks>*{min-width:0;overflow-wrap:anywhere;padding:10px 0;border-bottom:1px solid #e1d5ba}
 .ranks b{background:#f5e6c5}
 .ranks .mine,.myRank{color:#0f665b;background:#d6f7ed;font-weight:800}
 @media(max-width:600px){
@@ -1281,7 +1281,7 @@ function migrateProfile(){
  <strong>用户名（自己取昵称，请勿填写邀请码）</strong><input id="username" oninput="const o=document.getElementById('nameState');if(o)o.textContent=''" aria-label="云端昵称" maxlength="12" autocomplete="off" placeholder="云端昵称">
  ${nameCheckUI()}${inviteField()}
  <p><input id="pin" aria-label="云端 PIN" type="password" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="设置 6 位 PIN，可沿用原 PIN"></p>
- <p class="note">请家长确认。匿名学习进度和奖励会公开保存在 GitHub，包括历史记录。昵称、PIN 和录音不会写入。请勿使用真名。</p>
+ <p class="note">请家长确认。登录玩家可在排行榜看到注册昵称。匿名学习进度和奖励会公开保存在 GitHub，包括历史记录。昵称、PIN 和录音不会写入。请勿使用真名。</p>
  <p class="note">原本机存档会保留。已有同名云存档时不会覆盖。</p>
  <div id="availability" class="note" role="status"></div><div id="migrateButton">${btn('创建云账户并同步','cloudSave.enter(true)','primary')}</div>
  <div id="msg" role="status"></div></div>`)
@@ -1300,7 +1300,7 @@ function accounts(){
  ${progressURL?'<select id="destination" aria-label="保存位置" onchange="syncDestination();document.getElementById(&quot;nameState&quot;).textContent=&quot;&quot;"><option value="cloud">GitHub 云端 · 换设备可继续</option><option value="local">登录已有本机账户</option></select>':''}
  ${nameCheckUI()}
  <input aria-label="PIN" id="pin" type="password" maxlength="6" inputmode="numeric" autocomplete="off" placeholder="自选或输入 6 位数字 PIN">
- ${progressURL?'<p class="note" id="cloudNotice">请家长确认。连接不稳时可通过腾讯云上海中转，匿名进度会公开保存在 GitHub，历史版本也会保留。管理员可查看昵称和学习进度。公开存档不包含昵称、PIN 或录音。</p>':''}
+ ${progressURL?'<p class="note" id="cloudNotice">请家长确认。登录玩家可在排行榜看到注册昵称。连接不稳时可通过腾讯云上海中转，匿名进度会公开保存在 GitHub，历史版本也会保留。管理员可查看昵称和学习进度。公开存档不包含昵称、PIN 或录音。</p>':''}
  <p class="note">本标签页登录有效期最长 12 小时，共用手机请记得退出。</p>
  ${btn('登录继续','beginAccount(false)','primary')}
  ${progressURL?inviteField()+'<div id="registerNow">'+btn('使用邀请码注册','beginAccount(true)')+'</div>':'<p>离线版仅支持试玩或登录已有本机账户。注册请打开在线版。</p>'}
@@ -6616,7 +6616,7 @@ function myWords(){
  render()
 }
 async function ranking(){
- show('🏆 拼读排行榜','<p class="note">按通关数、图鉴数、探索完成次数依次排名。成绩相同并列，云账户使用匿名代号。</p><div id="ranks" aria-live="polite">正在更新…</div>')
+ show('🏆 拼读排行榜','<p class="note">按通关数、图鉴数、探索完成次数依次排名。成绩相同并列。登录云账户可查看注册昵称，游客仅显示代号。</p><div id="ranks" aria-live="polite">正在更新…</div>')
  const panel=$('ranks')
  if(!progressURL){panel.textContent='请在在线版查看云账户排名。';return}
  try{
@@ -6625,7 +6625,7 @@ async function ranking(){
   if(!panel.isConnected)return
   const mine=rows.find(x=>x.me)
   panel.innerHTML=(mine?'<p class="myRank">我的排名 · 第 '+mine.rank+' 名 '+(synced?'':'（进度尚未同步）')+'</p>':'<p class="note">登录云账户可查看自己的名次。</p>')+'<div class="ranks"><b>名次</b><b>小岛玩家</b><b>通关</b><b>图鉴</b><b>探索</b>'+
-   rows.map(x=>[x.rank,x.alias+(x.me?' · 我':''),x.wins,x.cards,x.plays].map(v=>'<span class="'+(x.me?'mine':'')+'">'+v+'</span>').join('')).join('')+'</div>'
+   rows.map(x=>[x.rank,x.alias.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')+(x.me?' · 我':''),x.wins,x.cards,x.plays].map(v=>'<span class="'+(x.me?'mine':'')+'">'+v+'</span>').join('')).join('')+'</div>'
  }catch{panel.textContent='排行榜暂时无法加载。';panel.insertAdjacentHTML('beforeend',btn('重试','ranking()'))}
 }
 
