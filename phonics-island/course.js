@@ -146,3 +146,4 @@ extendPlaza(7,"🐟","fin","和 fan 开头相同，表示鱼鳍的是哪个词�
 extendPlaza(8,"🐟","pin","哪个词中间的元音和 in 开头相同，意思是别针？","pin 和 in 都含短 i，试着去掉开头的 /p/。")
 extendPlaza(9,"🪺","net","哪个词以鼻音 /n/ 开头，可以用来捕鱼？","net 的 n 在词首，fan 的 n 在词尾。")
 extendPlaza(10,"🧳","pin","把 pan 的短 a 换成短 i。","pan → pin。开头和结尾不变，只换中间的元音。")
+extendPlaza(11,"🍓","jam","哪个词表示果酱，末尾要闭上双唇？","jam 末尾是 am，fan 末尾是 an。比较双唇和舌尖。")
