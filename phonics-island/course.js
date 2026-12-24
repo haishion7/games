@@ -147,3 +147,4 @@ extendPlaza(8,"🐟","pin","哪个词中间的元音和 in 开头相同，意思
 extendPlaza(9,"🪺","net","哪个词以鼻音 /n/ 开头，可以用来捕鱼？","net 的 n 在词首，fan 的 n 在词尾。")
 extendPlaza(10,"🧳","pin","把 pan 的短 a 换成短 i。","pan → pin。开头和结尾不变，只换中间的元音。")
 extendPlaza(11,"🍓","jam","哪个词表示果酱，末尾要闭上双唇？","jam 末尾是 am，fan 末尾是 an。比较双唇和舌尖。")
+extendPlaza(12,"🍲","pot","和 hot 押韵，能用来煮汤的是什么？","hot → pot，保留短 o 和末尾的 t。")
