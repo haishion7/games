@@ -753,3 +753,11 @@ coin 在词中用 oi，boy 在词末用 oy。 四项 7 / 7 / 6 / 6，拓展 toil
 检查通过 · 每题有图和示范录音，拓展词已纳入四项，进阶目标句与日常不重复。
 
 下一步 · 第 96 关 · ou和ow　把 house 开头的 h 换成 m，哪种小动物出现了？
+
+### 第 96 关 · ou和ow
+
+mouse 和 house 用 ou 表示滑动的 /aʊ/。 四项 8 / 7 / 7 / 8，拓展 towel、hour、mountain、round、sound、count、shout、ground、proud、sprout、down、town、crown、clown、frown、flower、soup。基础 76，进阶 33 个题位。
+
+检查通过 · 每题有图和示范录音，拓展词已纳入四项，进阶目标句与日常不重复。
+
+下一步 · 第 97 关 · 双元音复习　哪个词表示队伍，元音和 see 相同？

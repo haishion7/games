@@ -231,3 +231,4 @@ extendPlaza(92,"🍲","food","book 和 food 都写 oo，哪个词指食物？","
 extendPlaza(93,"⏸️","pause","需要暂停视频，哪个词和 sauce 用相同的元音组合？","pause 和 sauce 都有 au，比较 saw 的 aw。")
 extendPlaza(94,"🍞","bread","哪种食物的 ea 和 head 里的 ea 同音？","bread 和 head 中的 ea 都读 /ɛ/，不同于 team。")
 extendPlaza(95,"🪙","coin","哪个词表示硬币，双元音放在两个辅音之间？","coin 在词中用 oi，boy 在词末用 oy。")
+extendPlaza(96,"🐭","mouse","把 house 开头的 h 换成 m，哪种小动物出现了？","mouse 和 house 用 ou 表示滑动的 /aʊ/。")
