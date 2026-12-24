@@ -198,3 +198,4 @@ extendPlaza(59,"🪢","rope","跳绳时用的东西，哪个词中有 o e？","r
 extendPlaza(60,"🧊","rice","在 ice 前加 r，得到什么主食？","rice 和 ice 都以 /aɪs/ 结尾，ce 读 /s/。")
 extendPlaza(61,"📖","page","把 cage 的开头换成 p，得到书里的一页。","page 末尾的 ge 读 /dʒ/，与 cage 押韵。")
 extendPlaza(62,"🏠","home","哪个词表示家，元音和 rope 相同？","home 里的 o 读 /oʊ/，再听听 love 的例外读音。")
+extendPlaza(63,"📦","boxes","不止一个 box，要加什么词尾？","box 末尾有咝音，boxes 要多读一个音节 /ɪz/。")
