@@ -173,3 +173,4 @@ extendPlaza(34,"🦓","zoo","哪里能看到很多动物？开头的声音像蜜
 extendPlaza(35,"🚩","flag","哪个词表示旗子，元音和 bag 里的相同？","flag 保留短 a，开头的 f 和 l 连起来读。")
 extendPlaza(36,"🏊","swim","哪个动作能在水里做，元音和 sit 相同？","swim 的 s 和 w 连起来读，中间是短 i。")
 extendPlaza(37,"🛑","stop","看见红灯要做什么？元音和 hot 一样。","stop 保留短 o，开头两个音都要读清。")
+extendPlaza(38,"🦀","crab","哪个海边小动物的元音和 bag 相同？","crab 中的 a 是短音，和 fish、hot 的元音不同。")
