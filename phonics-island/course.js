@@ -177,3 +177,4 @@ extendPlaza(38,"🦀","crab","哪个海边小动物的元音和 bag 相同？","
 extendPlaza(39,"🥁","drum","乐队里哪件乐器的元音和 cup 一样？","drum 把 d、r 连起来，再读短 u 和 m。")
 extendPlaza(40,"⛺","tent","露营时住的东西，哪个词的元音和 pen 相同？","tent 中间读短 e，尾部的 n 和 t 都要保留。")
 extendPlaza(41,"🖐️","hand","哪个身体部位和 flag 中的元音一样？","hand 中间是短 a，注意鼻音 n 和末尾 d。")
+extendPlaza(42,"🧗","cliff","哪个词指悬崖，词尾两个字母只发一个摩擦音？","cliff 末尾的 ff 只读一次 /f/。")
