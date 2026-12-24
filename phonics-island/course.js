@@ -161,3 +161,4 @@ extendPlaza(22,"🧒","kid","表示小孩，开头发音和 cat 一样，后面�
 extendPlaza(23,"🐔","hen","先轻轻哈气，再读 en，哪只动物出现了？","hen 的 h 读 /h/，开头轻轻呼气。")
 extendPlaza(24,"🐀","rat","把 cat 的开头换成 /r/，得到一种小动物。","rat 和 cat 只换了开头，舌头不要碰上齿龈。")
 extendPlaza(25,"🐸","frog","青蛙这个词开头有两个辅音，先发 f 再发什么？","frog 开头连读 /fr/，两个音之间不加元音。")
+extendPlaza(26,"🪵","log","把 dog 的开头换成 l，得到一截木头。","log 开头的 l 要让舌尖碰到上齿龈。")
