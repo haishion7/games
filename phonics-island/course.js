@@ -242,3 +242,4 @@ extendPlaza(103,"🔓","unlock","门已经锁上，要做相反的动作，用�
 extendPlaza(104,"📖","reread","这页没看懂，再读一遍用哪个词？","re- 表示再次，reread 就是再读。pre- 则表示预先。")
 extendPlaza(105,"💬","disagree","你和同伴意见不一样，给 agree 加什么前缀？","dis- 可以表示否定，disagree 就是不同意。")
 extendPlaza(106,"🎲","unfair","分玩具时有人多拿了，给 fair 加什么表示不公平？","un- 加在 fair 前表示否定，注意和 re- 的意思区分。")
+extendPlaza(107,"🛑","stopped","昨天停了下来，把 stop 变成过去式。","stop 末尾短元音后只有一个辅音字母，先双写 p 再加 ed。")
