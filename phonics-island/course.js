@@ -215,3 +215,4 @@ extendPlaza(76,"🕯️","badge","佩戴的徽章，哪个词以 dge 结尾？",
 extendPlaza(77,"🚗","car","在 ar 前加 c，什么能开上路？","car 里的 ar 连读，和 farm 里的 ar 对比。")
 extendPlaza(78,"🌽","corn","哪个词表示玉米，和 fork 有相同的带 r 元音？","corn 里的 or 和 more 里的 ore 可以发相同的音。")
 extendPlaza(79,"⭐","star","哪个词表示星星，带 r 的部分和 car 相同？","star 用 ar，storm 用 or，先听元音再拼写。")
+extendPlaza(80,"🌿","fern","哪种植物的元音和 her 相同？","fern 里的 er 要合成一个带 r 元音。")
