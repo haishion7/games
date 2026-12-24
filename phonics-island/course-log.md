@@ -961,3 +961,11 @@ act 加 or 是 actor，比较 teach 加 er 的 teacher。 四项 7 / 7 / 6 / 6�
 检查通过 · 每题有图和示范录音，拓展词已纳入四项，进阶目标句与日常不重复。
 
 下一步 · 第 122 关 · -ish　这片叶子有点绿，但不是纯绿色。
+
+### 第 122 关 · -ish
+
+green 加 ish 表示略带绿色，不表示更绿。 四项 7 / 7 / 7 / 6，拓展 yellowish、pinkish、smallish、longish、youngish、coolish、sweetish、boyish、girlish。基础 59，进阶 33 个题位。
+
+检查通过 · 每题有图和示范录音，拓展词已纳入四项，进阶目标句与日常不重复。
+
+下一步 · 第 123 关 · -y　太阳出来了，把 sun 变成描述天气的形容词。

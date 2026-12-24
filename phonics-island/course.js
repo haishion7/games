@@ -257,3 +257,4 @@ extendPlaza(118,"🧑‍🍳","chef","哪种职业在厨房工作？开头的 ch
 extendPlaza(119,"🚉","station","等火车要去哪里？词尾和 nation 押韵。","station 里的 tion 读 /ʃən/，和 vision 的 sion 比较。")
 extendPlaza(120,"🖼️","picture","哪个词表示图片，和 nature 结尾的读音一样？","picture 里的 ture 在美式英语中常读 /tʃər/。")
 extendPlaza(121,"🎭","actor","在舞台上表演的人，把 act 变成职业名称。","act 加 or 是 actor，比较 teach 加 er 的 teacher。")
+extendPlaza(122,"🟢","greenish","这片叶子有点绿，但不是纯绿色。","green 加 ish 表示略带绿色，不表示更绿。")
