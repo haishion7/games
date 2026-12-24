@@ -151,3 +151,4 @@ extendPlaza(12,"🍲","pot","和 hot 押韵，能用来煮汤的是什么？","h
 extendPlaza(13,"🐕","dog","哪个词表示小狗，开头发音时喉咙会振动？","dog 开头的 d 和 red 末尾的 d 都读 /d/。")
 extendPlaza(14,"🧢","cap","把 cat 最后一个音换成 /p/，得到什么？","cap 和 cat 开头的 c 都读 /k/。")
 extendPlaza(15,"🐞","sun","哪个词中间的元音和 up 开头一样，在天上发光？","sun 的 u 读短音 /ʌ/，对照 up 和 mud。")
+extendPlaza(16,"🎁","bag","哪个词表示包，最后的音和 gum 开头一样？","bag 的 g 在末尾，gum 的 g 在开头，都读 /ɡ/。")
