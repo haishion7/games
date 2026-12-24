@@ -206,3 +206,4 @@ extendPlaza(67,"🌅","sunset","太阳落山时，把 sun 和 set 合成什么�
 extendPlaza(68,"🤖","robot","哪个机器人的英文可以拆成 ro 和 bot？","robot 的第一个音节是开音节，第二个是闭音节。")
 extendPlaza(69,"⚾","catch","接住球的动作，短 a 后面用三个字母表示 /tʃ/。","catch 末尾的 tch 只读一个音。")
 extendPlaza(70,"🌉","bridge","哪个词表示桥，短 i 后接 /dʒ/？","bridge 末尾 dge 一起读，和 badge 的结尾对比。")
+extendPlaza(71,"🥪","lunch","中午吃的那一餐，为什么结尾不用 tch？","lunch 在 ch 前有辅音 n，不是短元音直接接 /tʃ/。")
