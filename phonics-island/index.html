@@ -1095,6 +1095,7 @@ function cleanProfile(x){
    const seen=Array.isArray(v.seen)?v.seen.filter(x=>Number.isSafeInteger(x)&&x>=100&&x<=10000000&&(x%100<64?(lessons[i-1].study??lessons[i-1].words)[x%100]:heartList[i][x%100-64])).slice(0,80):undefined
    const activity=Array.isArray(v.activity)?v.activity.filter(x=>Number.isSafeInteger(x)&&x>=32768&&x<=1e9&&x%8&&vocabIds[Math.floor(x%32768/8)]).slice(0,128):undefined
    out.data[i]={lines:Array.isArray(v.lines)?v.lines.filter(x=>Number.isInteger(x)&&x>=0&&x<65536).slice(0,128):undefined,activity,seen,...(i===114?{edition114:2,grey114:!!v.grey114,previousAccess:!!v.previousAccess}:{courseEdition:1,previousAccess:!!v.previousAccess}),bonusIndex:Number.isSafeInteger(v.bonusIndex)&&v.bonusIndex>=0?v.bonusIndex:0,ear:!!v.ear,stars:picks(v.stars,(lessons[i-1].study??lessons[i-1].words).length),done:picks(v.done,4),
+     practiceIds:Array.isArray(v.practiceIds)?[...new Set(v.practiceIds.filter(x=>Number.isInteger(x)&&x>=0&&x<128))]:undefined,
      dailyOffsets:Array.isArray(v.dailyOffsets)?Array.from({length:4},(_,k)=>{
       const x=v.dailyOffsets[k]
       return Number.isSafeInteger(x)&&x>=0?x:0
@@ -1111,7 +1112,7 @@ function publicProgress(){
  const value={level:db.level,rate:db.rate,data:{}}
  for(const [k,v] of Object.entries(db.data)){
   const entry={stars:v.stars,done:v.done,coins:v.coins}
-  for(const f of ['win','secret','ear','mastered','trial','heart','grey114','previousAccess','date','plays','courseEdition','edition114','bonusIndex','dailyOffsets','seen','activity','lines'])if(v[f]!=null)entry[f]=v[f]
+  for(const f of ['win','secret','ear','mastered','trial','heart','grey114','previousAccess','date','plays','courseEdition','edition114','bonusIndex','dailyOffsets','practiceIds','seen','activity','lines'])if(v[f]!=null)entry[f]=v[f]
   entry.special=heartList[k].flatMap((t,i)=>v.hwords?.includes(t.en)?[i]:[])
   value.data[k]=entry
  }
@@ -2142,12 +2143,12 @@ function firstTabs(index,dailyMode=false){
  const labels=dailyMode?['听音补字母','看图跟读','看图说话','拼写挑战']:['知识点与发音','听音对比','单词学习','Heart Words']
  return '<div class="firstTabs">'+labels.map((text,j)=>{
  const action=dailyMode?'daily('+j+')':['soundLesson()','compareLesson()','learn()','heartLesson()'][j]
- return '<button aria-pressed="'+(j===index)+'" onclick="'+action+'">'+(dailyMode&&s.done.includes(j)?'✓ ':'')+text+'</button>'
+ return '<button aria-pressed="'+(j===index)+'" onclick="'+action+'">'+(dailyMode&&(pilots.has(n)?pilotCounts()[j]>=2:s.done.includes(j))?'✓ ':'')+text+'</button>'
  }).join('')+'</div>'
 }
 function studyPanel(index,title,body,progress=true){
 
- show(n===114?'第 114 课 · /eɪ/':n===1?'第一课 · 短元音 a':'第 '+n+' 课 · '+L.topic,firstTabs(index)+(progress?courseProgress():'')+(title?'<small>'+title+'</small>':'')+body+(index===0?'<p>'+btn('📖 本关句式清单','myExpressions(n,"study")','tone')+'</p>':''))
+ show(n===114?'第 114 课 · /eɪ/':n===1?'第一课 · 短元音 a':'第 '+n+' 课 · '+L.topic,firstTabs(index)+(index===0&&pilots.has(n)?pilotIntro():'')+(progress?courseProgress():'')+(title?'<small>'+title+'</small>':'')+body+(index===0?'<p>'+btn('📖 本关句式清单','myExpressions(n,"study")','tone')+'</p>':''))
 }
 const firstTasks=[
  ['This is a cat.','这是一只猫。','cat','letter'],
@@ -2196,7 +2197,7 @@ function updateTransfer(ok){
 function phrasePreview(){
  const review=availableStories().filter(t=>t.level<=n).slice(-2)
  const bonus=n>1&&review.length?'<details><summary>复习学过的短句</summary>'+review.map(t=>btn('🔊 '+t.line+'<small>'+t.cn+'</small>','markLine('+t.level+','+JSON.stringify(t.line)+');say('+JSON.stringify(t.line)+')')).join('')+'</details>':''
- return '<details class="preview"><summary>听例句 · 进阶挑战会换词</summary>'+currentTasks().map(([line,cn],i)=>
+ return (pilots.has(n)?'<p class="note">'+pilots.get(n).goal+'</p>':'')+'<details class="preview"><summary>听例句 · 进阶挑战会换词</summary>'+currentTasks().map(([line,cn],i)=>
  btn('🔊 '+line+'<small>'+cn+'</small>','markLine(n,currentTasks()['+i+'][0]);say(currentTasks()['+i+'][0])','tone')).join('')+'</details>'+bonus
 }
 function prepareStrike(button,ok,quality=0){
@@ -2215,8 +2216,11 @@ function firstVoice(){
 }
 function firstQuestion(k,fighting=false){
  const variant=fighting?null:dailyVariant(k)
- const pool=fighting&&!battle.h?(n===1?attacks:basicQuestions()):null
- const [line,cn,word,type,foils,meta,blankWords]=variant?variant.item:battle.h?transferPrompt():pool[k%pool.length]
+ const custom=fighting&&pilots.has(n)
+ const mission=custom?pilotTurn():null
+ if(custom&&!mission)return
+ const pool=fighting&&!custom&&!battle.h?(n===1?attacks:basicQuestions()):null
+ const [line,cn,word,type,foils,meta,blankWords]=variant?variant.item:custom?mission:battle.h?transferPrompt():pool[k%pool.length]
  const en=word.toLowerCase(),sentence=fighting&&battle.h
  const w=meta||{raw:en.replace('a','A'),en,cn:({cat:'猫',hat:'帽子',sam:'山姆',bag:'包',mat:'垫子',ant:'蚂蚁',nap:'打盹',black:'黑色',grabs:'抓住',packs:'收拾',naps:'打盹',sat:'坐过'})[en]}
  q={variant,allowLine:!fighting&&type==='read',mode:fighting?'fight':'daily',first:true,k,w,line,cn,target:sentence?line:en,sentence,translation:sentence?cn:w.cn,settled:false}
@@ -2240,7 +2244,7 @@ function firstQuestion(k,fighting=false){
   q.blanks=fighting?[en]:foils
   q.tiles=[]
   const targets=fighting?[w]:blankWords
-  task=(fighting?'听一听，拼出':'听一听，依次拼出')+targets.map(v=>'「'+v.cn+'」').join('和')+'。'
+  task=(targets.length===1?'听一听，拼出':'听一听，依次拼出')+targets.map(v=>'「'+v.cn+'」').join('和')+'。'
   q.blanks.forEach((key,i)=>{
    display=replaceToken(display,key,'<mark id="blank'+i+'">'+'_'.repeat(key.length)+'</mark>')
   })
@@ -2253,13 +2257,15 @@ function firstQuestion(k,fighting=false){
   display=sentence?line:replaceToken(line,word,marked)
   controls=firstVoice()
  }
+ if(custom&&battle.active.situation)task=battle.active.situation+'<br>'+task
+ if(custom&&battle.active.retry)task='再试一次 · '+task
  const sentenceHTML=isolated&&type==='pick'?'':'<div class="firstLine">'+display+'</div>'
  const prompt=type==='speak'?'<details><summary>看看英文提示</summary>'+sentenceHTML+'</details>':sentenceHTML+'<small>'+cn+'</small>'
  const top=fighting?arena():firstTabs(k,true)+journeyPicture()+
   '<div class="rotateTask">第 '+(variant.index+1)+' / '+variant.size+' 题 '+btn('换一题','changeDaily()','tone')+'</div>'
  show(fighting?'第 '+(k+1)+' 回合 · '+(battle.h?'进阶 · 句子表达':'基础 · '+L.topic):(n===1?'第一课':'第 '+n+' 课')+' · 日常任务',top+'<p class="instruction">'+task+'</p>'+prompt+
  '<div class="listen">'+btn(isolated?'🔊 听单词':'🔊 听整句','markLine(n,q.line);say(q.line)','tone')+(!isolated&&!sentence&&['voice','read','speak'].includes(type)?btn('🔊 听单词','say(q.target)','tone'):'')+'</div>'+controls+
- (fighting?'':'<p class="note">今日 '+s.done.length+' / 4　·　每题 +10 🪙　·　已有 '+s.coins+' 🪙</p>'+extraPanel(k)+btn('📖 本关句式清单','myExpressions(n,"daily")','tone')+discover(currentScene())+(s.coins>=30?btn('进入探险','fightMenu()'):'')))
+ (fighting?'':'<p class="note">'+missionNote()+'</p>'+extraPanel(k)+btn('📖 本关句式清单','myExpressions(n,"daily")','tone')+discover(currentScene())+(readyToFight()?btn('进入探险','fightMenu()'):'')))
  started=Date.now()
  if(type!=='speak')say(line)
 }
@@ -2294,7 +2300,7 @@ function gentleBattle(){
 }
 function firstArena(hit=''){
  const {hp,enemy,h}=battle
- return '<div class="arena duel '+(h?'rare ':'')+(gentleBattle()?'gentle':'')+'"><div>小狐狸 '+hp+'<progress max="100" value="'+hp+'"></progress></div><div>'+monster(n,h)+' '+enemy+'<progress max="'+(h?160:100)+'" value="'+enemy+'"></progress></div><span class="actor fox"></span><span class="actor dragon creature" style="'+artStyle(n,h)+'" data-motion="'+['leap','float','pounce'][(n+Number(h))%3]+'"></span><span class="spark">✴</span>'+hit+'</div>'
+ return '<div class="arena duel '+(h?'rare ':'')+(gentleBattle()?'gentle':'')+'"><div>小狐狸 '+hp+'<progress max="100" value="'+hp+'"></progress></div><div>'+monster(n,h)+' '+enemy+'<progress max="'+(battle.max??(h?160:100))+'" value="'+enemy+'"></progress></div><span class="actor fox"></span><span class="actor dragon creature" style="'+artStyle(n,h)+'" data-motion="'+['leap','float','pounce'][(n+Number(h))%3]+'"></span><span class="spark">✴</span>'+hit+'</div>'
 }
 let exchanging=false
 function exchange(ok,quality){
@@ -2318,11 +2324,13 @@ function firstReview(ok,title,info,actions,top){
  const dailyMode=q.mode==='daily'
  const pic=dailyMode?firstTabs(q.k,true)+journeyPicture():top
  const keys=q.blanks||[q.w.en]
+ if(q.mission)info+='<p>'+ (q.mission.why||q.mission.cue)+'</p>'
+ if(dailyMode&&pilots.has(n))info+='<br>'+missionNote()
  const correct=q.line.replace(new RegExp('\\b('+keys.join('|')+')\\b','gi'),v=>'<mark>'+v+'</mark>')
  show(dailyMode?(n===1?'第一课':'第 '+n+' 课')+' · 日常任务':title,pic+'<p class="feedback">'+(dailyMode?title+'　':'')+info+'</p><div class="firstLine">'+correct+'</div><small>'+q.cn+'</small>'+
- (!ok&&q.blanks?.length>1?'<div class="study">'+keys.map((key,i)=>$('blank'+i).textContent===key?'✓ '+key:'再拼一次 '+key.split('').join(' · ')).join('<br>')+'</div>':!ok&&q.sentence?'<div class="study">先听一遍例句，再把每个词连起来说。</div>':!ok?'<div class="study">'+q.w.en+' · '+q.w.cn+'　'+phones(q.w.en)+'<br>'+rule()+soundButtons(core[n]||'')+'</div>':'')+
+ (!ok&&q.blanks?.length>1?'<div class="study">'+keys.map((key,i)=>$('blank'+i).textContent===key?'✓ '+key:'再拼一次 '+key.split('').join(' · ')).join('<br>')+'</div>':!ok&&q.sentence?'<div class="study">先听一遍例句，再把每个词连起来说。</div>':!ok&&!q.mission?'<div class="study">'+q.w.en+' · '+q.w.cn+'　'+phones(q.w.en)+'<br>'+rule()+soundButtons(core[n]||'')+'</div>':'')+
  '<div class="listen">'+(q.line===q.w.en?'':btn('🔊 听整句','markLine(n,q.line);say(q.line)','tone'))+keys.map(key=>btn('🔊 '+key,'say("'+key+'")','tone')).join('')+'</div>'+
- (dailyMode?btn(ok?'下一项':'再试一次','daily('+(ok?(q.k+1)%4:q.k)+')','primary')+(ok?btn('同类再练','daily('+q.k+')'):'')+(s.coins>=30?btn('去探险','fightMenu()'):''):actions))
+ (dailyMode?btn(ok?'下一项':'再试一次','daily('+(ok?nextMission(q.k):q.k)+')','primary')+(ok?btn('同类再练','daily('+q.k+')'):'')+(readyToFight()?btn('去探险','fightMenu()'):''):actions))
 }
 </script><script>// One heart per spelling family, one for listening, one for the irregular word.
 const patterns114=[
@@ -2608,12 +2616,14 @@ const dailyBanks=new Map()
 function dailyVariant(k){
  if(!dailyBanks.has(n))dailyBanks.set(n,buildDailyBank(n))
  const bank=dailyBanks.get(n)[k]
+ if(typeof pilots!=="undefined"&&pilots.has(n))return pilotDaily(k,bank)
  // Older saves only tracked completed categories. Start each completed one on its first alternative.
  s.dailyOffsets??=Array.from({length:4},(_,i)=>Number(s.done.includes(i)))
  const index=s.dailyOffsets[k]%bank.length
  return {item:bank[index],index,size:bank.length}
 }
-function advanceDaily(){
+function advanceDaily(passed=false){
+ if(q.variant.pilot)return finishPilotDaily(q.k,q.variant,passed)
  s.dailyOffsets[q.k]=(q.variant.index+1)%q.variant.size
 }
 function changeDaily(){
@@ -6668,6 +6678,7 @@ function expressions(){
   for(const item of banks.flat())add(item,'探索')
   for(const item of j===1?attacks:basicQuestions(j,lessons[j-1],a=>a))add(item,'基础')
   for(const item of (j===1?transferFrames:challengeGroups(j)).flat())add(item,'进阶')
+  if(typeof pilots!=='undefined')for(const t of pilots.get(j)?.challenges||[])add(t.item,'进阶')
   for(const row of storyRows)if(row.level===j)add([row.line,row.cn],'复习')
   for(const x of known.values())list.push({...x,index:list.length})
  }
@@ -6725,6 +6736,344 @@ function myExpressions(level=0,back=''){
  goTo(level)
 }
 </script><script>const beastArt=Array.from({length:18},(_,i)=>'beasts/'+i+'.jpg')
+</script><script>// Lesson-specific missions use the existing, fully voiced sentence library.
+// Keep task indices append-only: completion keys are 32*category + index.
+const pilots=new Map()
+function pilotLesson(j,goal,words,daily,rules,scenes){
+ const l=lessons[j-1]
+ const byName=new Map([...l.words,...l.bonus,...l.study,...heartList[j]].map(w=>[w.en,w]))
+ const word=t=>{const w=byName.get(t);if(!w)throw Error(j+' missing word '+t);return w}
+ const rows=t=>t.trim().split('\n').map(x=>x.split('|'))
+ const banks=dailyBanks.get(j)
+ for(const [k,pic,keys,line] of rows(daily)){
+  const ws=keys.split(' ').map(word),cn=lineBook[line][1]
+  const item=k==='3'?doubleTask(line,cn,ws):entry(line,cn,ws[0],['letter','read','speak'][k])
+  item.icon=pic
+  banks[k].push(item)
+ }
+ const challenges=rows(scenes).map(([key,line,cue,alt1,alt2])=>{
+  const item=entry(line,lineBook[line][1],word(key),'read')
+  return {item,cue,choices:[line,alt1,alt2]}
+ })
+ const basic=words.split(' ').map(word)
+ const puzzles=rows(rules).map(([cue,options,why])=>{
+  const choices=options.split(' '),w=word(choices[0])
+  return {cue,choices,why,item:entry(w.en,w.cn,w,'pick')}
+ })
+ pilots.set(j,{goal,challenges,basic,puzzles})
+}
+const pilotDemos={
+ 1:['把 cat 中的 /k/ 换成 /m/，怎么读？','mat','保留 /æ/ 和 /t/，把开头改成 /m/，连读 /m/ /æ/ /t/。'],
+ 19:['听听 pad 和 pen，开头相同，中间呢？','pad pen','pad 中间是短 a /æ/，pen 中间是短 e /ɛ/。慢慢读，留意嘴巴张开的大小。'],
+ 60:['rice 和 race 只换了一个字母，哪里读得不同？','rice race','结尾的 ce 都读 /s/。rice 中的 i 读 /aɪ/，race 中的 a 读 /eɪ/。'],
+ 114:['vein、great、receive，哪两个元音相同？','vein great receive','vein 的 ei 和 great 的 ea 都读 /eɪ/。receive 里的 ei 要读 /iː/。'],
+ 128:['rain 变成 rainy，意思怎么变？','rainy cloudy','-y 可以把名词变成形容词。rain 是雨，rainy 是多雨的。cloud 变成 cloudy 也一样。']
+}
+function pilotIntro(){
+ const [cue,words,why]=pilotDemos[n]
+ return '<div class="study"><strong>今天学会什么</strong><br>'+pilots.get(n).goal+
+ '<details><summary>试一试 · '+cue+'</summary><p>'+why+'</p>'+
+ words.split(' ').map(w=>btn('🔊 '+w,'say("'+w+'")','tone')).join('')+'</details></div>'
+}
+function pilotCounts(v=s){
+ const ids=new Set(v.practiceIds)
+ return [0,1,2,3].map(k=>dailyBanks.get(n)[k].reduce((count,_,i)=>count+Number(ids.has(k*32+i)),0))
+}
+function readyToFight(){
+ return pilots.has(n)?s.coins>=80&&pilotCounts().every(x=>x>=2)&&canExplore():s.coins>=30
+}
+function missionNote(){
+ if(!pilots.has(n))return '今日 '+s.done.length+' / 4　·　每题 +10 🪙　·　已有 '+s.coins+' 🪙'
+ return '四项各答对两道不同题 · 跨天保留<br>'+pilotCounts().map((x,k)=>['补音','跟读','说词','拼写'][k]+' '+Math.min(2,x)+'/2').join('　')+'<br>每题 +10 🪙 · 已有 '+s.coins+' / 80 🪙'
+}
+function nextMission(k=-1){
+ if(!pilots.has(n))return k<0?([0,1,2,3].find(t=>!s.done.includes(t))??0):(k+1)%4
+ const counts=pilotCounts()
+ return [1,2,3,4].map(i=>(k+i)%4).find(t=>counts[t]<2)??(k+1)%4
+}
+const pilotQueues=new WeakMap()
+function pilotDaily(k,bank){
+ if(!pilotQueues.has(s))pilotQueues.set(s,[])
+ const queues=pilotQueues.get(s)
+ if(!queues[k]?.length){
+  const seen=new Set(s.practiceIds)
+  const known=new Set(bank.filter((_,i)=>seen.has(32*k+i)).map(x=>x[2]))
+  const rank=i=>seen.has(32*k+i)?2:known.has(bank[i][2])?1:0
+  queues[k]=shuffle(bank.map((_,i)=>i)).sort((a,b)=>rank(a)-rank(b))
+ }
+ const index=queues[k][0]
+ return {item:bank[index],index,size:bank.length,pilot:true}
+}
+function finishPilotDaily(k,variant,passed){
+ const queue=pilotQueues.get(s)[k]
+ queue.shift()
+ if(!passed)return
+ const ids=s.practiceIds??=[]
+ const key=k*32+variant.index
+ if(!ids.includes(key))ids.push(key)
+ // Prefer a different target for the next successful turn.
+ const next=queue.findIndex(i=>!ids.includes(k*32+i)&&dailyBanks.get(n)[k][i][2]!==variant.item[2])
+ if(next>0)queue.unshift(...queue.splice(next,1))
+}
+function pilotDeck(j,advanced){
+ const {basic,puzzles,challenges}=pilots.get(j)
+ const deck=[]
+ if(!advanced){
+  const context=shuffle((j===1?attacks:basicQuestions(j,lessons[j-1],shuffle)).filter(t=>t[0].includes(' ')))
+  const puzzlePool=shuffle([...puzzles])
+  const targets=shuffle([...basic])
+  // Mix rule reasoning, decoding and encoding in every opening round.
+  for(let i=0;i<targets.length;i+=2){
+   const block=[]
+   if(puzzlePool.length)block.push(puzzlePool.pop())
+   for(const w of targets.slice(i,i+2)){
+    block.push({item:entry(w.en,w.cn,w,(block.some(x=>x.item[3]==='voice')?'spell':'voice'))})
+   }
+   if(context.length)block.push({item:context.pop()})
+   deck.push(...shuffle(block))
+  }
+  deck.push(...context.map(item=>({item})),...puzzlePool,...shuffle(deck.filter(t=>!t.cue&&!t.item[0].includes(" ")).map(({item})=>({item:entry(item[0],item[1],item[5],item[3]==='voice'?'spell':'voice')}))))
+ }else{
+  const frames=j===1?transferFrames:challengeGroups(j)
+  const explored=new Set(dailyBanks.get(j).flat().map(t=>t[0]))
+  const readings=shuffle(frames.map(g=>shuffle(g.filter(t=>!explored.has(t[0])))))
+  const prompts=shuffle([...challenges])
+  for(let i=0;i<prompts.length;i++){
+   const block=[]
+   const g=readings[i%readings.length]
+   if(i%2===1){
+    const scene=prompts[(i+2)%prompts.length],item=scene.item.slice()
+    item[3]='speak'
+    block.push({item,situation:scene.cue})
+   }else if(g.length){
+    const item=g.pop().slice()
+    item[3]=i===0?'read':'speak'
+    block.push({item})
+   }
+   block.push({...prompts[i],kind:'respond'})
+   const other=prompts[(i+Math.floor(prompts.length/2))%prompts.length]
+   block.push({...other,kind:'order'})
+   deck.push(...shuffle(block))
+  }
+  for(const item of readings.flat())deck.push({item:[...item.slice(0,3),'speak']})
+  for(const scene of prompts){
+   if(deck.some(t=>t.situation===scene.cue))continue
+   const item=scene.item.slice()
+   item[3]='speak'
+   deck.push({item,situation:scene.cue})
+  }
+ }
+ return deck
+}
+// One intervening turn before revisiting the same concept with a different response.
+function pilotRetry(b){
+ const t=b.active
+ if(!t||t.retry||b.hp<=25)return
+ const item=t.item.slice()
+ if(b.h){
+  item[3]=t.kind?'speak':'read'
+  b.deck.splice(1,0,{item,retry:true,situation:t.cue||t.situation})
+ }else{
+  const w=item[5]||pilots.get(n).basic.find(w=>w.en===item[2].toLowerCase())||q?.w
+  if(!w)return
+  b.deck.splice(1,0,{item:entry(w.en,w.cn,w,item[3]==='spell'?'voice':'spell'),retry:true})
+ }
+}
+function pilotTurn(){
+ if(!battle.deck?.length)battle.deck=pilotDeck(n,battle.h)
+ const t=battle.active=battle.deck.shift()
+ if(!t.cue)return t.item
+ const [line,cn,en,,,w]=t.item
+ q={mode:'fight',first:true,mission:t,k:battle.t,line,cn,w,target:line,settled:false,tiles:[]}
+ const order=t.kind==='order'
+ const head=arena()+'<p class="instruction">'+(order?'把单词排成一句话':t.kind?'选择最合适的英文回应':'想一想，再选词')+'</p><div class="study">'+t.cue+'</div>'
+ const controls=order?pilotOrder(line):strikeChoices(shuffle(t.choices.map((label,i)=>[label,i===0])))
+ show('第 '+(battle.t+1)+' 回合 · '+(battle.h?'情境迁移':'拼读推理'),head+controls)
+ started=Date.now()
+ return null
+}
+function pilotOrder(line){
+ const words=line.replace(/[.?!]$/,'').split(' ')
+ q.order=words
+ const pool=shuffle(words.slice())
+ if(pool.join(' ')===words.join(' '))pool.push(pool.shift())
+ return '<p class="note">'+q.cn+'</p><div id="assembled" class="firstLine">…</div>'+pool.map(x=>btn(x,'pilotTile(this)','tile')).join('')+
+ '<p>'+btn('退一格','pilotTile()')+'<button class="primary" id="assembleFire" disabled onclick="answer(q.tiles.every((b,i)=>b.textContent===q.order[i]))">出招</button></p>'
+}
+function pilotTile(b){
+ if(b){q.tiles.push(b);b.disabled=true}
+ else if(q.tiles.length)q.tiles.pop().disabled=false
+ $('assembled').textContent=q.tiles.map(x=>x.textContent).join(' ')||'…'
+ $('assembleFire').disabled=q.tiles.length!==q.order.length
+}
+
+pilotLesson(1,'听出 /æ/ 在词首还是词中，换一个辅音读出新词。','apple ant cat bag mat at rat pan sad van jam tag hat bat nap',`
+0|🍎|apple|Pick an apple.
+0|🍳|pan|Wash the pan.
+0|🚐|van|The van stops.
+1|🧢|hat|Put on a hat.
+1|🍓|jam|Pass the jam.
+1|🟫|mat|Sit on the mat.
+2|🍎|apple|Eat an apple.
+2|👜|bag|Open the bag.
+2|🍳|pan|I need a pan.
+3|🐱🧢|cat hat|The cat is in a hat.
+3|🍓🍳|jam pan|Sam has jam in a pan.
+3|🟫🎒|mat bag|My mat is in the bag.`,`
+把 cat 开头的 c 换成 h，变成戴在头上的东西。|hat bat mat|cat → hat。开头换成 /h/，后面的 /æt/ 不变。
+把 mat 的 m 换成 r，哪一个是老鼠？|rat cat bat|rat 的开头是 /r/，末尾还是 /æt/。
+听音规律和 apple 一样，哪个词一开口就是 /æ/？|ant pan hat|ant 先发 /æ/，另外两个先发辅音。
+哪个词和 cat 押韵，又能用来打球？|bat bag van|bat 和 cat 都以 /æt/ 结尾。
+把 bag 最后的 g 换成 t，读哪个词？|bat tag pan|bag → bat。保留 /bæ/，只换最后一个音。
+把 pan 开头的音换成 /v/，能开走的是什么？|van jam nap|pan 和 van 的中间音都是 /æ/。
+从 mat 去掉开头的 /m/，还剩什么？|at mat ant|连读 /æ/ 和 /t/，得到 at。
+哪个词和 bag 押韵，可以挂在行李上？|tag hat sad|tag 和 bag 都以 /æɡ/ 结尾。`,`
+hat|Wear my hat.|朋友没带帽子，请他戴你的。|Get my bag.|Wash the mat.
+cat|I see the cat.|你看到了那只猫，告诉朋友。|I see a van.|I see a mat.
+bag|Pack my bag.|要出发了，请人收拾你的包。|Open the bag.|Find the van.
+pan|Find a pan.|想煎鸡蛋，请朋友找锅。|Find my bag.|Get a hat.
+apple|Slice my apple.|苹果太大了，请把它切开。|Pick an apple.|Eat an apple.
+mat|Wash the mat.|垫子脏了，请把它洗干净。|Wash the pan.|Sit on the mat.
+jam|Open the jam.|果酱的盖子很紧，请人打开。|Pass the jam.|Open the bag.
+van|I see a van.|从窗户看到一辆面包车，告诉大家。|I see a mat.|I see the cat.
+nap|Cats can nap.|说说猫累了能做什么。|The van stops.|My bag is red.`)
+
+pilotLesson(19,'听清五个短元音，辨别词首和词中的元音，再换音组词。','cat at bed pen sit in hot on sun up mat wet fin mop mud pad dip cod bud dog cup',`
+0|🐈|cat|I see the cat.
+0|🛏️|bed|Make the bed.
+0|🪑|sit|Please sit down.
+0|🍲|hot|The pot is hot.
+0|☀️|sun|I see the sun.
+1|🖊️|pen|Get a pen.
+1|🦈|fin|Find the fin.
+1|⬆️|up|Roll up the mat.
+2|⛺|wet|The tent is wet.
+2|🐕|dog|Pat the dog.
+2|🟫|mat|Get the mat.
+3|🪣🥛|mop up|Mop up the milk.
+3|🪑🛏️|sit bed|Sit on the bed.
+3|☀️🌡️|sun hot|The sun is hot.`,`
+把 cat 的开头换成 /m/，元音不变。|mat wet sit|cat 和 mat 中间都是短 a /æ/。
+找出和 pen 中间发音相同的词。|bed pad bud|pen 和 bed 的 e 都读 /ɛ/。
+和 in 开头的元音相同的是哪个词的中间音？|fin sun hot|in 的词首和 fin 的词中都是 /ɪ/。
+把 mop 的开头换成 /h/，结尾换成 /t/，保留元音。|hot hat hut|短 o 保留下来，得到 hot。
+找出和 up 开头的元音相同的词。|sun sit pen|up 和 sun 里的 u 都读 /ʌ/。
+哪个词的短元音在最前面？|at cat mat|at 先读 /æ/，再读 /t/。
+把 bed 的 e 换成短 u，会长成一朵花的是什么？|bud bed bad|bed → bud，只换中间的音。
+听音规律和 sit 相同，哪个词表示把薯条蘸一下？|dip pad dog|dip 和 sit 中间都是 /ɪ/。
+哪个词以短 o 开头？|on in up|on 的元音在词首，in 和 up 用的是不同的元音。
+哪个词和 wet 的中间音一样？|pen pan pin|比较 pen、pan、pin，只有 e 发 /ɛ/。`,`
+sun|The sun is up.|天亮了，告诉家人太阳升起来了。|The sun is red.|The sun is hot.
+bed|My bed is warm.|说说你的床很暖和。|My bag is wet.|The bed is red.
+pen|I lost my pen.|找不到钢笔了，告诉老师发生了什么。|Use my pen.|My pen is red.
+hot|Is it hot?|想知道烫不烫，该怎么问？|It is hot.|Is it wet?
+sit|Can you sit?|问问对方能不能坐下。|I can sit.|We sit here.
+mud|My feet are in the mud.|低头一看，你的脚陷在泥里了。|The dog is wet.|My feet are hot.
+mat|Wash the mat.|垫子脏了，请朋友清洗。|Wash the pan.|Sit on the mat.
+dog|A dog runs.|一只狗在跑，告诉同伴你看到什么。|A pig runs.|A dog sits.
+wet|I am wet.|你淋雨了，告诉家人你身上湿了。|I am hot.|My bag is wet.`)
+
+pilotLesson(60,'看到词尾 ce，试读 /s/。区分 -ace 和 -ice，再到生活中选对词。','face race lace pace space ice nice rice mice place slice twice dance voice fence price once one by',`
+0|🍚|rice|I cook rice for you.
+0|🍞|slice|Slice the bread.
+0|🔔🔔|twice|The bell rings twice.
+1|🍖|slice|Slice the ham.
+1|🚴|pace|Ride at this pace.
+1|🤖|dance|The robot can dance.
+2|🎂|slice|Slice the cake.
+2|🍙|rice|Let us make rice balls for lunch.
+2|🪐|space|The theme of these books is space.
+3|🏃|race|Can kids race?
+3|🍎|slice|Slice my apple.
+3|🧊|ice|The ice is unsafe to walk on.`,`
+把 ice 前面加 r，变成一种主食。|rice race nice|r + ice → rice，结尾的 ce 读 /s/。
+换掉 face 的第一个音，变成比赛。|race rice price|face 和 race 都以 /eɪs/ 结尾。
+哪一个词像 ice 一样以 /aɪs/ 结尾，意思是老鼠的复数？|mice race pace|mouse 的复数是 mice，读音和 ice 押韵。
+哪个词中的 c 和 cat 中的 c 发音不同？|dance cake cup|dance 末尾 c 后面有 e，读 /s/；cake 和 cup 的 c 读 /k/。
+在 pace 前面加上音 /s/，选出新词。|space place face|在 pace 前加 /s/，得到 space。
+把 lace 前面加 p，得到表示地点的词。|place pace price|p + lace → place，保留 l 的音。
+买东西先看价格。哪个词和 rice 押韵？|price pace race|price 的开头是 /pr/，后面和 rice 一样。
+铃响了两次，哪个词表示次数？|twice nice mice|twice 表示两次，末尾的 ce 发 /s/。
+只听见声音没看见人。哪个词表示声音？|voice face fence|voice 末尾仍是 /s/，前面的 oi 发 /ɔɪ/。
+哪个词和 face 一样以 /eɪs/ 结尾？|lace slice twice|lace 里的 a 是长音，slice 和 twice 里是长 i。`,`
+rice|Could I have some more rice?|还没吃饱，礼貌地请求再添一点米饭。|I cook rice for you.|Could I have some ice?
+nice|Have a nice day.|道别时祝对方今天愉快。|Have a nice meal.|It is a nice picnic.
+nice|What a nice day for a picnic!|你想赞叹今天真适合野餐。|Have a nice day.|What a cold day!
+price|Is this the regular price or a special offer?|结账前想知道商品是原价还是特价。|Does the price include lunch?|Could I have some rice?
+space|What a smart way to save space!|朋友把衣服卷起来收纳，夸他真会节省空间。|The theme of these books is space.|I need a bigger bag.
+dance|We dance for enjoyment.|大家跳舞纯粹是为了开心，说明原因。|We dance to win.|The robot can dance.
+face|Draw a cute face on the tube.|做手工，请对方在纸筒上画张可爱的脸。|Wash your face.|Draw a face on the cup.
+slice|Sam picks the biggest slice of cake.|山姆挑了最大的一块蛋糕。|Sam picks the smallest slice of cake.|Sam picks the biggest apple.
+race|Finishing my first race was a real achievement.|第一次跑完全程，你觉得很有成就感。|I missed my first race.|I want to start my first race.`)
+
+pilotLesson(114,'听到 /eɪ/，比较 ei、ey、eigh、aigh、ea。借助词义选拼写，留意 receive 的 /iː/。','vein rein veil they prey eight weight straight great break steak grey sleigh freight hey reign obey neighbor weigh receive',`
+0|🌿|vein|A leaf has a vein.
+0|🦉|prey|The owl spots its prey.
+1|🧕|veil|She wears a veil.
+1|🍐|eight|I see eight pears.
+2|🐎|rein|Hold the rein.
+2|🥩|steak|We cook a steak.
+3|🍎|they|They sell fruit.
+3|⚖️|weight|What is the weight?`,`
+马车夫拉的是缰绳，哪一个拼写正确？|rein rain reign|rein 是缰绳，rain 是雨，reign 是统治。三个词读音相同。
+国王的统治持续了很久，选出表示统治的词。|reign rein rain|统治用 reign，g 不单独发音。
+哪个词的 ei 不读 /eɪ/？|receive vein veil|receive 中 ei 读 /iː/，vein 和 veil 中读 /eɪ/。
+哪个词的 ea 和 great 一样读 /eɪ/？|steak bread tea|steak 与 great 的 ea 同音，bread 是 /ɛ/，tea 是 /iː/。
+用哪个单词表示把箱子放上秤称重的动作？|weigh weight eight|weigh 是动词，weight 是重量。注意末尾有没有 /t/。
+数字 8 和吃过的 ate 同音，选出数字。|eight weight ate|eight 和 ate 都读 /eɪt/，weight 开头还有 /w/。
+哪个词有 aigh，表示沿着一条直线？|straight freight great|straight 里的 aigh 读 /eɪ/。
+和 they 一样在词尾用 ey 表示 /eɪ/，意思是遵守。|obey eight break|obey 和 they 结尾都是 ey，读 /eɪ/。
+选出猫头鹰捕食的猎物。|prey pray grey|prey 是猎物，pray 是祈祷，两个词都读 /preɪ/。
+雪地里拉着走的车，哪个词用了 eigh？|sleigh grey veil|sleigh 的 eigh 和 weigh 中的 eigh 发音相同。
+汽车停下来要踩刹车。和 brake 同音、表示休息的词是哪一个？|break steak great|break 和 brake 同音，休息用 break，刹车用 brake。
+送货的火车运的是货物，选出这个词。|freight eight straight|freight 里 eigh 读 /eɪ/，开头有 /fr/。`,`
+weigh|How much does an elephant weigh?|在动物园询问一头大象有多重。|How tall is the elephant?|How much does an apple weigh?
+straight|Walk straight ahead.|朋友问路，让他不要拐弯，继续向前。|Turn right here.|Walk back home.
+great|This is a great market.|逛完集市后，夸一夸这个地方。|This market is closed.|This is a grey building.
+break|We need a break.|大家走累了，提议停下来歇歇。|We need a steak.|We need to run.
+weigh|Please weigh these grapes.|想知道这些葡萄的重量，请摊主帮忙。|Please count these grapes.|Please weigh these apples.
+they|They disagree.|两位朋友的意见正好相反，怎么描述？|They agree.|They are baking.
+they|They match.|两只手套正好配成一对，怎么说？|They disagree.|They are missing.
+they|They are baking.|面包师正在用烤箱做点心，告诉伙伴他们在做什么。|They are shopping.|They are weighing fruit.
+they|They see that bag.|两位朋友看到了远处那个包，选出正确描述。|They see this bag.|They carry that bag.`)
+
+pilotLesson(128,'拆开词根和词缀，判断它表示人、性质、动作还是数量，再用句子说明。','action decision picture teacher actor artist greenish rainy kindness movement readable visible unicycle bicycle triangle invention farmer cloudy washable achievement scientist happiness comfortable disagreement business',`
+0|🧑‍🏫|teacher|Thank your teacher.
+0|🌧️|rainy|What can we do on a rainy day?
+0|🎬|action|Take action now.
+1|🍃|greenish|The paint is greenish.
+1|🚜|farmer|The farmer let me sit on his tractor.
+1|🤝|kindness|Show some kindness.
+2|🖼️|picture|Hang the picture on the wall.
+2|🏃|movement|Try this movement.
+2|🚲|bicycle|Fix my bicycle.
+3|🎨🎭|artist actor|The artist paints an actor.
+3|🌥️🌧️|cloudy rainy|It is cloudy and rainy.
+3|🪧|visible readable|The sign is visible and readable.
+3|🧼🖊️|washable visible|The washable label is visible.`,`
+把 teach 变成教书的人。|teacher teaching teaches|teach + er → teacher。这里 -er 表示做这件事的人。
+把 kind 变成表示善良这种品质的名词。|kindness kindly kinder|kind + ness → kindness，表示一种品质。
+衣服可以水洗，在标签上找哪个词？|washable washing washed|wash + able 表示可以洗的。
+想表达有点绿，但不是纯绿色。|greenish greener greenest|-ish 表示略带某种颜色；-er 用于比较。
+从 move 变成动作或运动这个名词。|movement moving mover|move + ment → movement；mover 则表示移动的人或物。
+哪个词的开头告诉你它只有一个轮子？|unicycle bicycle tricycle|uni- 表示一，bi- 表示二，tri- 表示三。
+根据词首判断，哪个图形应该画三条边？|triangle circle square|tri- 表示三，triangle 有三条边、三个角。
+把 happy 变成名词，先把 y 换成 i。|happiness happily happier|happy → happiness，-ness 表示状态。
+两个同学意见不同，给 agreement 加上表示否定的前缀。|disagreement agreement achievement|dis- 表示相反，disagreement 是意见不合。
+找出表示发明成果的名词，而非发明者或动作。|invention inventor invent|invent + ion → invention，inventor 才是发明者。
+别人能清楚地读懂你的字迹，哪个词最准确？|readable reader reading|read + able 表示可以读懂或看清的。
+哪个职业名称和 artist 一样用 -ist 结尾？|scientist farmer actor|scientist 和 artist 都用 -ist 表示从事某项工作的人。
+给 cloud 加上表示天气特征的词尾。|cloudy clouds cloud|cloud + y → cloudy，表示多云的。
+从 decide 变成表示决定的名词。|decision deciding decided|decide 变为 decision，注意结尾的拼写变化。`,`
+unicycle|A unicycle has one wheel.|小朋友问独轮车有几个轮子，请解释。|A unicycle has two wheels.|A bicycle has one wheel.
+readable|Use washable ink to make a readable sign.|要做一块字迹清楚、墨水又能洗掉的牌子，给出建议。|Use permanent ink to make a readable sign.|Use washable ink to make a hidden sign.
+teacher|Our teacher is an actor.|老师还有一个身份，他会上台演戏。|Our teacher is an artist.|Our actor is a farmer.
+visible|Is it visible?|想确认远处的人能不能看见它，怎么问？|It is visible.|Is it washable?
+cloudy|A cloudy day can turn rainy.|提醒朋友，多云的天气也有可能下雨。|A rainy day can turn sunny.|A cloudy day can turn sunny.
+bicycle|A bicycle passes a tricycle.|两轮车超过了三轮车，选对先后关系。|A tricycle passes a bicycle.|A unicycle passes a tricycle.
+movement|Can we see movement?|观察毛毛虫时，问同伴能不能看到动静。|We can see movement.|Can we hear music?
+kindness|Your kindness helps me face the darkness.|朋友的善意帮你面对黑暗，表达你的感受。|Your kindness makes me afraid.|I see a little movement.
+action|Turn your vision into action.|同伴有好想法却没开始做，鼓励他付诸行动。|Wait for someone else to act.|Keep your plan a secret.`)
 </script><script>const $=id=>document.getElementById(id), box=$('box'), key='phonics-island-v1'
 let db=JSON.parse(localStorage.getItem(key)||'null')||{level:1,data:{},rate:.8},L,s,n,q,battle,cleanup,started,round=0
 function save(){profiles.save()}
@@ -6741,10 +7090,10 @@ function home(){
  $('hearts').textContent=countHearts();$('coins').textContent=s.coins
  $('selector').innerHTML='第 '+n+' 关　⌄'
  $('topic').textContent=n===1?'字母 Aa · 短音 /æ/':L.topic
- $('world').style.setProperty('--pos',s.coins>=30?'95%':canExplore()?'50%':'5%')
+ $('world').style.setProperty('--pos',readyToFight()?'95%':canExplore()?'50%':'5%')
  $('places').innerHTML=['学习广场','探索广场','探险模式'].map((name,i)=>{
- let locked=i===1?!canExplore():i===2&&s.coins<30&&!giftAvailable()
- return '<button class="place" style="left:'+[4,35,67][i]+'%" onclick="'+['soundLesson()','quests()','fightMenu()'][i]+'">'+(i===0&&!canExplore()?'<span class="go">▼</span>':'')+'<strong>'+name+(locked?' 🔒':' ›')+'</strong><small>'+[countHearts()+' ❤️ · '+heartGoal()+' 解锁',locked?(pendingWords()?'还需学 '+pendingWords()+' 词':'需要 '+heartGoal()+' ❤️'):'日常任务',giftAvailable()?'🎁 免费测一次':locked?'需要 30 🪙':s.win?'隐藏挑战已开':'挑战首领'][i]+'</small></button>'
+ let locked=i===1?!canExplore():i===2&&!readyToFight()&&!giftAvailable()
+ return '<button class="place" style="left:'+[4,35,67][i]+'%" onclick="'+['soundLesson()','quests()','fightMenu()'][i]+'">'+(i===0&&!canExplore()?'<span class="go">▼</span>':'')+'<strong>'+name+(locked?' 🔒':' ›')+'</strong><small>'+[countHearts()+' ❤️ · '+heartGoal()+' 解锁',locked?(pendingWords()?'还需学 '+pendingWords()+' 词':'需要 '+heartGoal()+' ❤️'):'日常任务',giftAvailable()?'🎁 免费测一次':locked?(pilots.has(n)?'四项各 2 · 80 🪙':'需要 30 🪙'):s.win?'隐藏挑战已开':'挑战首领'][i]+'</small></button>'
  }).join('')
  save()
 }
@@ -6813,16 +7162,17 @@ function day(){let d=new Date();return Math.floor(Date.UTC(d.getFullYear(),d.get
 function quests(){
  if(!canExplore())return show('探索广场 🔒','<p>学完本课每个例词并集齐 '+heartGoal()+' 颗红心。</p>'+groupCounter()+btn('去学习','learn()','primary'))
  if(s.date!==day()){s.date=day();s.done=[];save()}
- return daily([0,1,2,3].find(k=>!s.done.includes(k))??0)
+ return daily(nextMission())
 }
 function daily(k){firstQuestion(k)}
 function fightMenu(){
- if(giftAvailable())return show('🎁 第 '+n+' 关 · 快速检测','<i>'+beast(n,false)+'</i><p>已经会「'+L.topic+'」了吗？</p><p>免费挑战普通首领，获胜就能收卡并跳到下一关。</p><p class="note">每关一次，首次提交答案后消耗。战败或中途退出不扣金币和红心。答错一次扣 25 点生命。</p>'+btn('免费挑战','fight(false,true)','primary')+'<p>'+btn('先去学习','learn()')+(s.coins>=30?btn('常规挑战','fight(false)'):'')+'</p>')
+ if(giftAvailable())return show('🎁 第 '+n+' 关 · 快速检测','<i>'+beast(n,false)+'</i><p>已经会「'+L.topic+'」了吗？</p><p>免费挑战普通首领，获胜就能收卡并跳到下一关。</p><p class="note">每关一次，首次提交答案后消耗。战败或中途退出不扣金币和红心。答错一次扣 25 点生命。</p>'+btn('免费挑战','fight(false,true)','primary')+'<p>'+btn('先去学习','learn()')+(readyToFight()?btn('常规挑战','fight(false)'):'')+'</p>')
 
- if(s.coins<30)return show('探险模式 🔒','<p>还差 '+(30-s.coins)+' 枚金币</p>'+btn('去做任务','quests()','primary'))
- show('探险模式','<i>'+beast(n,false)+'</i><p>答对就出招，反应越快伤害越高。讯飞评测通过后，发音质量每高于 70 分 5 分，多造成 4 点伤害。答错扣 25 点生命。</p><p class="note">胜利得图鉴。战败扣 20 金币，金币不足 20 时再失去 1 颗心。中途退出不结算。</p>'+btn('基础 · 发音与单词','fight(false)','primary')+(s.win?btn('进阶 · 句子表达','fight(true)'):'<p>🔒 打败首领后发现隐藏挑战</p>'))
+ if(pilots.has(n)&&!readyToFight())return show('探险模式 🔒','<p>'+pilots.get(n).goal+'</p><p>'+missionNote()+'</p>'+btn('继续练习','quests()','primary'))
+ if(!readyToFight())return show('探险模式 🔒','<p>还差 '+(30-s.coins)+' 枚金币</p>'+btn('去做任务','quests()','primary'))
+ show('探险模式','<i>'+beast(n,false)+'</i><p>答对就出招，反应越快伤害越高。讯飞评测通过后，发音质量每高于 70 分 5 分，多造成 4 点伤害。'+(pilots.has(n)?'本关单次最多造成 42 点伤害。':'')+'答错扣 25 点生命。</p><p class="note">胜利得图鉴。战败扣 20 金币，金币不足 20 时再失去 1 颗心。中途退出不结算。</p>'+btn('基础 · 发音与单词','fight(false)','primary')+(s.win?btn('进阶 · 句子表达','fight(true)'):'<p>🔒 打败首领后发现隐藏挑战</p>'))
 }
-function fight(h,trial=false){if(trial&&!giftAvailable())return fightMenu();battle={h,trial,hp:100,enemy:h?160:100,t:0};nextTurn()}
+function fight(h,trial=false){if(trial?(!giftAvailable()||h):(!readyToFight()||h&&!s.win))return fightMenu();const max=pilots.has(n)?(h?240:175):(h?160:100);battle={h,trial,hp:100,enemy:max,max,t:0};nextTurn()}
 function nextTurn(){firstQuestion(battle.t,true)}
 function arena(){return firstArena()}
 function shuffle(a){for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
@@ -6946,12 +7296,14 @@ function answer(ok,quality=0,afterExchange=false){
  }else if(ok)info='这个词的红心已经拿到啦！'
  actions=ok&&canExplore()?btn('进入探索广场','quests()','primary'):btn(ok?'继续学习':'再练一次',ok?'learn()':'learn('+i+')','primary')
  }else if(mode==='daily'){
- if(ok){advanceDaily();s.plays++;s.coins+=10;if(!s.done.includes(k))s.done.push(k);info='获得 10 🪙 · 共 '+s.coins+' 枚'}
- actions=btn('日常任务','quests()')+(ok?s.coins>=30?btn('挑战首领','fightMenu()','primary'):'':btn('再试一次','daily('+k+')','primary'))
+ if(ok){advanceDaily(true);s.plays++;s.coins+=10;if(!s.done.includes(k))s.done.push(k);info='获得 10 🪙 · 共 '+s.coins+' 枚'}
+ actions=btn('日常任务','quests()')+(ok?readyToFight()?btn('挑战首领','fightMenu()','primary'):'':btn('再试一次','daily('+k+')','primary'))
  }else{
  let b=battle,damage=damageFor(pro?quality:0,q.elapsed??Date.now()-started)
+ if(pilots.has(n))damage=Math.min(damage,42)
  if(q.first&&ok)damage=Math.min(damage,b.enemy)
- if(q.first&&b.h)updateTransfer(ok)
+ if(!ok&&pilots.has(n))pilotRetry(b)
+ if(q.first&&b.h&&!pilots.has(n))updateTransfer(ok)
  if(b.trial)s.trial=true
  b.t++
  if(ok){b.enemy=Math.max(0,b.enemy-damage);info='⚡ 造成 '+damage+' 点伤害'}else{b.hp-=25;info='生命 −25'}
@@ -6959,14 +7311,14 @@ function answer(ok,quality=0,afterExchange=false){
  if(!b.enemy){
  s[b.h?'secret':'win']=true;s.mastered=true;title='胜利！收获图鉴卡';info+=card(n,b.h)
  if(b.trial)info='快速检测通过 · 已掌握本关'+card(n,false)
- actions=btn('查看图鉴','album()')+(!b.h&&s.coins>=30?btn(n===1?'进阶 · 句子表达':'隐藏挑战','fight(true)'):'')+(n<128?btn('下一关','choose(n+1)','primary'):btn('回到小岛','closeBox()'))
+ actions=btn('查看图鉴','album()')+(!b.h&&readyToFight()?btn(n===1?'进阶 · 句子表达':'隐藏挑战','fight(true)'):'')+(n<128?btn('下一关','choose(n+1)','primary'):btn('回到小岛','closeBox()'))
  }else if(!b.hp&&b.trial){
  title='先来练一练吧';info='免费检测已结束，金币和红心都保留。'
  actions=!canExplore()?btn('去学习广场','learn()','primary'):btn('去探索广场','quests()','primary')
  }else if(!b.hp){
  title='休息一下，再来挑战';s.coins=Math.max(0,s.coins-20);info='金币 −20'
  if(s.coins<20&&countHearts()){loseCourseHeart();info+=' · 红心 −1'}
- actions=!canExplore()?btn('补充红心','learn()'):s.coins<30?btn('去赚金币','quests()'):btn('再次挑战','fightMenu()')
+ actions=!canExplore()?btn('补充红心','learn()'):!readyToFight()?btn('去赚金币','quests()'):btn('再次挑战','fightMenu()')
  }else actions=btn('下一回合','nextTurn()','primary')
  }
  home()
