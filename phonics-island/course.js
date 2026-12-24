@@ -183,3 +183,4 @@ extendPlaza(44,"🎒","pack","收拾行李时用哪个动词？短 a 后面听�
 extendPlaza(45,"🚢","ship","哪个词表示轮船，开头是让人安静的声音？","ship 开头的 sh 和 fish 末尾的 sh 都读 /ʃ/。")
 extendPlaza(46,"👇","this","指手边的一件东西，哪个词以浊 th 开头？","this 要让气流从舌尖和牙齿间通过，同时振动声带。")
 extendPlaza(47,"🛁","bath","哪个词表示洗澡，尾音与 thin 开头相同？","bath 末尾的 th 读清音 /θ/，与 this 的浊音不同。")
+extendPlaza(48,"🍟","chip","把 ship 开头的 sh 换成 ch，得到什么词？","chip 开头读 /tʃ/，先阻住气流，再放开。")
