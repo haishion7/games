@@ -6851,7 +6851,7 @@ function nextMission(){return missionRun().k}
 function missionBadge(item,showWord=false){
  const targets=item[3]==='spell'?item[4]:[item[2]]
  const words=lessons[n-1].bonus.filter(w=>targets.includes(w.en))
- if(!words.length)return ''
+ if(!words.length)return item.spaced?'<div class="newTarget">🧠 旧词新用 · 复习前面的拼读规律</div>':''
  return '<div class="newTarget">🌟 拓展词 · '+words.map(w=>(showWord?w.en+' · ':'')+w.cn).join(' / ')+'</div>'
 }
 const pilotQueues=new WeakMap()
@@ -6879,7 +6879,8 @@ function finishPilotDaily(k,variant,passed){
  if(next>0)queue.unshift(...queue.splice(next,1))
 }
 function pilotDeck(j,advanced){
- const {basic,puzzles,challenges}=pilots.get(j)
+ const {basic,puzzles,challenges,transferDeck}=pilots.get(j)
+ if(advanced&&transferDeck)return transferDeck()
  const deck=[]
  if(!advanced){
   const context=shuffle((j===1?attacks:basicQuestions(j,lessons[j-1],shuffle)).filter(t=>t[0].includes(' ')))
@@ -7137,7 +7138,7 @@ bicycle|A bicycle passes a tricycle.|两轮车超过了三轮车，选对先后�
 movement|Can we see movement?|观察毛毛虫时，问同伴能不能看到动静。|We can see movement.|Can we hear music?
 kindness|Your kindness helps me face the darkness.|朋友的善意帮你面对黑暗，表达你的感受。|Your kindness makes me afraid.|I see a little movement.
 action|Turn your vision into action.|同伴有好想法却没开始做，鼓励他付诸行动。|Wait for someone else to act.|Keep your plan a secret.`)
-</script><script src="course.js"></script><script>const $=id=>document.getElementById(id), box=$('box'), key='phonics-island-v1'
+</script><script src="course.js?v=128a"></script><script>const $=id=>document.getElementById(id), box=$('box'), key='phonics-island-v1'
 let db=JSON.parse(localStorage.getItem(key)||'null')||{level:1,data:{},rate:.8},L,s,n,q,battle,cleanup,started,round=0
 function save(){profiles.save()}
 function giftAvailable(){return !s.trial&&!s.win}

@@ -9,6 +9,7 @@ Object.assign(islandProps,{
  mud:'<path d="M9 52Q0 32 25 35Q43 9 55 34Q92 18 85 51Q111 70 73 73Q61 94 35 76Q-6 80 9 52Z" fill="#985b37"/><path d="M21 54Q51 36 73 50M37 63L59 62" stroke="#da9966" fill="none"/>',
  milk:'<path d="M30 9H70V25L83 42V93H17V42L30 25Z" fill="#fff"/><path d="M30 9H70V25H30ZM18 43H82V79H18Z" fill="#59b8e9"/><path d="M50 48Q24 73 50 73Q75 73 50 48Z" fill="white"/>'
 })
+Object.assign(plazaSymbols,{spill:'💦',bright:'🌟',shoes:'👟',spill:'💦',drinks:'🥤',thirsty:'🥵',wear:'👕',puppy:'🐶',teddy:'🧸',playing:'🎲',playful:'🎾',enjoy:'😄',party:'🎉',reign:'👑',queen:'👸',stand:'🧍',plant:'🪴',window:'🪟',take:'🤲',market:'🏪',sleeping:'💤',yawn:'🥱',tired:'😴',laugh:'😆',hurt:'🩹',smell:'👃',touch:'✋',read:'📖',pack:'🧳',dress:'👗',frog:'🐸',quiet:'🤫',water:'💧',give:'🎁',milk:'🥛'})
 const plazaTokens=line=>line.toLowerCase().match(/[a-z]+(?:'[a-z]+)?/g)||[]
 const plazaVoiceIndex=new Map()
 for(const line of Object.keys(lineBook)){
@@ -28,7 +29,8 @@ taskPicture=function(item,j){
  const scene=plazaLessons.get(j)
  const others=words.filter(w=>!keys.includes(w)&&plazaIcon(w)&&!['me','you','my','this','that','these','they','at','day'].includes(w))
  const props=keys.slice()
- if(props.length===1&&others.length)props.push(others.at(-1))
+ const context=others.reverse().find(other=>!['at','in','on','up','from','my','it','am','is','and','so','you','me','go','not','get'].includes(other)&&plazaIcon(other)!==(plazaIcon(keys[0])||item.icon))
+ if(props.length===1&&context)props.push(context)
  const night=/\b(night|moon|dark|star|sleep|bed|evening)\b/i.test(line)
  const sea=/\b(sea|boat|ocean|fish|swim|ship|pond|shore|fin|wave|river)\b/i.test(line)
  const room=/\b(bed|room|desk|table|book|cup|plate|pot|lamp|cook|bag|box|mug|pen|class|kitchen)\b/i.test(line)
@@ -39,13 +41,38 @@ taskPicture=function(item,j){
  function draw(en,cx,size,k){
 
   const art=islandProps[en]
-  let glyph=plazaIcon(en)||item.icon||scene.symbol
+  const phrase=plazaIcon(en)||item.icon||scene.symbol
+  let glyph=phrase
   if(!plazaIcon(en)&&Array.from(glyph).length>3)size=Math.min(45,size)
   const shade='<ellipse cx="'+cx+'" cy="130" rx="'+size*.43+'" ry="9" fill="#44332b" opacity=".13"/>'
   const eyes=en==='cat'?'<path d="M34 36v4M66 36v4" stroke-width="6"/>':''
   return shade+(art?'<g transform="translate('+(cx-size/2)+' '+(133-size*.9)+') scale('+size/100+')" stroke="#523832" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">'+art+eyes+'</g>':'<text x="'+cx+'" y="119" text-anchor="middle" font-family="Apple Color Emoji,Segoe UI Emoji,Noto Color Emoji,sans-serif" font-size="'+Math.round(size*.79)+'">'+glyph+'</text>')
  }
  return head+wall+floor+props.map((en,k)=>draw(en,props.length===1?160:k?228:98,props.length===1?125:k?89:115,k)).join('')+'</svg>'
+}
+// Rotate a shuffled list of distinct lines. Each trio mixes speaking, meaning and syntax.
+// A line only returns after all other lines have appeared, then in a different mode.
+function mixedMissions(challenges,review){
+ const cards=shuffle([...challenges])
+ const groups=[]
+ for(let i=0;i<cards.length;i+=3)groups.push(shuffle(['speak','respond','order']))
+ const tasks=[]
+ for(let round=0;round<3;round++){
+  for(const [i,scene] of cards.entries()){
+   const kind=groups[Math.floor(i/3)][(i%3+round)%3]
+   if(kind==='speak'){
+    const item=scene.item.slice()
+    item[3]=i<3&&round===0?'read':'speak'
+    tasks.push({item,situation:scene.cue})
+   }else tasks.push({...scene,kind})
+  }
+ }
+ // A final listening and reading pass, excluding exact duplicates of a previous reading.
+ for(const ref of review.slice().sort((a,b)=>cards.findIndex(x=>x.item[0]===a[0])-cards.findIndex(x=>x.item[0]===b[0]))){
+  const item=ref.slice();item[3]=tasks.some(t=>t.item[0]===ref[0]&&!t.kind&&t.item[3]==='read')?'speak':'read'
+  tasks.push({item})
+ }
+ return tasks
 }
 function extendPlaza(j,symbol,example,quiz,goal){
  const l=lessons[j-1],banks=dailyBanks.get(j),original=banks.flat()
@@ -96,6 +123,14 @@ function extendPlaza(j,symbol,example,quiz,goal){
   if(w&&!sources.some(x=>x[0]===t[0]))sources.push(asEntry(t[0],w,'read'))
  }
  while(sources.length<9&&picks.length){const {line,w}=picks.shift();sources.push(asEntry(line,w,'read'))}
+ // Select a focused example for each distinct rule when a previous lesson's
+ // word or a function word would otherwise crowd out the main pattern.
+ const additional={41:['A fish can swim.','My frog can hop.','Watch the frog.'],49:['A shell is on the ship.','The twig is thin.','A fish hides by a shell.']}
+ for(const line of additional[j]||[]){
+  if(!lineBook[line]||sources.some(t=>t[0]===line)||seen.has(line))continue
+  const w=l.study.find(t=>plazaTokens(line).includes(t.en))
+  if(w)sources.push(asEntry(line,w,'read'))
+ }
  for(const [i,item] of sources.entries()){
   const alternatives=sources.filter(t=>t[0]!==item[0]&&t[1]!==item[1])
   alternatives.sort((a,b)=>Number(b[2]===item[2])-Number(a[2]===item[2]))
@@ -134,7 +169,7 @@ function extendPlaza(j,symbol,example,quiz,goal){
    add('根据意思「'+w.cn+'」补全 '+missing+'，选出完整单词。',w,w.en+' · '+group+'。留意 '+pieces.join(' … ').toLowerCase()+' 的写法。',near)
   }
  }
- pilots.set(j,{basic,puzzles,challenges,goal})
+ pilots.set(j,{basic,puzzles,challenges,goal,transferDeck:()=>mixedMissions(challenges,review)})
  pilotDemos[j]=[quiz,example,goal]
 }
 extendPlaza(2,"🗺️","mat","把 map 最后的 p 换成 t，会得到什么？","map → mat。双唇闭合发 /m/，再试着听 am 末尾的 /m/。")
