@@ -149,3 +149,4 @@ extendPlaza(10,"🧳","pin","把 pan 的短 a 换成短 i。","pan → pin。开
 extendPlaza(11,"🍓","jam","哪个词表示果酱，末尾要闭上双唇？","jam 末尾是 am，fan 末尾是 an。比较双唇和舌尖。")
 extendPlaza(12,"🍲","pot","和 hot 押韵，能用来煮汤的是什么？","hot → pot，保留短 o 和末尾的 t。")
 extendPlaza(13,"🐕","dog","哪个词表示小狗，开头发音时喉咙会振动？","dog 开头的 d 和 red 末尾的 d 都读 /d/。")
+extendPlaza(14,"🧢","cap","把 cat 最后一个音换成 /p/，得到什么？","cap 和 cat 开头的 c 都读 /k/。")
