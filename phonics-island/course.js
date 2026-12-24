@@ -226,3 +226,4 @@ extendPlaza(87,"💡","light","把 night 的首音换成 /l/，什么能照亮�
 extendPlaza(88,"🔑","key","哪个词表示钥匙，和 see 押韵却不用 ee？","key 词尾的 ey 和 see 的 ee 都读 /iː/。")
 extendPlaza(89,"📚","book","哪个词表示书，元音和 look 相同？","book 里的 oo 是较短的 /ʊ/，与 moon 对比。")
 extendPlaza(90,"🌙","moon","天上哪样东西的元音和 food 相同？","moon 和 food 里的 oo 都读 /uː/，比 book 里的音更长。")
+extendPlaza(91,"🍇","fruit","哪类食物用 ui 表示与 grew 相同的元音？","fruit 里的 ui 和 grew 里的 ew 都能读 /uː/。")
