@@ -247,3 +247,4 @@ extendPlaza(108,"🐘","bigger","两个箱子中更大的一个，给 big 加 er
 extendPlaza(109,"🛠️","making","正在做手工，把 make 变成 ing 形式。","make 去掉不发音的 e 再加 ing。")
 extendPlaza(110,"👶","babies","婴儿不止一个时，baby 的结尾怎样变？","辅音字母加 y 结尾，变复数时把 y 换成 i 再加 es。")
 extendPlaza(111,"🩺","doctor","哪种职业名称以 or 结尾，能帮人看病？","doctor 末尾的 or 是弱读，比较 dollar 末尾的 ar。")
+extendPlaza(112,"🪑","chair","哪个词表示椅子，元音和 hair 相同？","chair 里的 air 和 care 里的 are 可以读成同一个音。")
