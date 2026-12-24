@@ -705,3 +705,11 @@ book 里的 oo 是较短的 /ʊ/，与 moon 对比。 四项 7 / 6 / 6 / 7，拓
 检查通过 · 每题有图和示范录音，拓展词已纳入四项，进阶目标句与日常不重复。
 
 下一步 · 第 90 关 · oo　天上哪样东西的元音和 food 相同？
+
+### 第 90 关 · oo
+
+moon 和 food 里的 oo 都读 /uː/，比 book 里的音更长。 四项 7 / 7 / 6 / 6，拓展 zoo、noon、school、bedroom、rooftop、afternoon、cartoon、toothbrush。基础 64，进阶 33 个题位。
+
+检查通过 · 每题有图和示范录音，拓展词已纳入四项，进阶目标句与日常不重复。
+
+下一步 · 第 91 关 · ew、ui、ue　哪类食物用 ui 表示与 grew 相同的元音？
