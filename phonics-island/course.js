@@ -192,3 +192,4 @@ extendPlaza(53,"🪑","bench","公园里可以坐的长椅，哪个词末尾有 
 extendPlaza(54,"🦸","cape","给 cap 加一个不发音的 e，帽子变成什么？","cape 里 a 读字母名，末尾 e 不用读。")
 extendPlaza(55,"🪁","kite","给 kit 加一个不发音的 e，什么能飞起来？","kit 中的短 i 变成 kite 中的 /aɪ/。")
 extendPlaza(56,"📝","note","给 not 加一个不发音的 e，变成便条。","note 里的 o 读 /oʊ/，与 not 的元音对比。")
+extendPlaza(57,"🎂","cake","蛋糕这个词中，哪个元音靠末尾的 e 读出长音？","cake 里的 a 读 /eɪ/，再比较 kite 里的 i。")
