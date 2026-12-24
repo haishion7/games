@@ -204,3 +204,4 @@ extendPlaza(65,"📖","reading","正在看书，用 read 的哪一种形式？",
 extendPlaza(66,"🚦","go","哪个表示走的词以元音结尾，读出字母名？","go 是开音节，和闭音节 hop 的 o 比较。")
 extendPlaza(67,"🌅","sunset","太阳落山时，把 sun 和 set 合成什么词？","sunset 可以拆成两个熟悉的小词，再合起来读。")
 extendPlaza(68,"🤖","robot","哪个机器人的英文可以拆成 ro 和 bot？","robot 的第一个音节是开音节，第二个是闭音节。")
+extendPlaza(69,"⚾","catch","接住球的动作，短 a 后面用三个字母表示 /tʃ/。","catch 末尾的 tch 只读一个音。")
