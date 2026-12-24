@@ -250,3 +250,4 @@ extendPlaza(111,"🩺","doctor","哪种职业名称以 or 结尾，能帮人看�
 extendPlaza(112,"🪑","chair","哪个词表示椅子，元音和 hair 相同？","chair 里的 air 和 care 里的 are 可以读成同一个音。")
 extendPlaza(113,"👂","hear","哪个动作要用到耳朵？在 ear 前面加 h。","hear 里的 ear 和 near 相同，比较 bear 的不同读音。")
 extendPlaza(114,"⚖️","vein","叶脉和 receive 都写 ei，哪个词的 ei 读长 a？","vein 里的 ei 读 /eɪ/，receive 里的 ei 读 /iː/。")
+extendPlaza(115,"🪁","flew","昨天风筝飞起来了，哪个词中 ew 和 grew 同音？","flew 里的 ew 读 /uː/，和 few 里的 /juː/ 比较。")
