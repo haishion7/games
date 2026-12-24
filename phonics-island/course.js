@@ -164,3 +164,4 @@ extendPlaza(25,"🐸","frog","青蛙这个词开头有两个辅音，先发 f �
 extendPlaza(26,"🪵","log","把 dog 的开头换成 l，得到一截木头。","log 开头的 l 要让舌尖碰到上齿龈。")
 extendPlaza(27,"🔔","bell","什么词以两个 l 结尾，摇一摇会响？","bell 结尾的 ll 只表示一个 /l/。")
 extendPlaza(28,"🕸️","web","把 wet 的尾音换成 /b/，变成蜘蛛结的东西。","web 和 wet 都要先把嘴唇收圆，再滑向短 e。")
+extendPlaza(29,"🍓","jam","面包上涂什么？开头的声音和 jet 一样。","jam 里的 j 读 /dʒ/，先堵住气流再放开。")
