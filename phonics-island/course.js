@@ -212,3 +212,4 @@ extendPlaza(73,"🪰","fly","表示飞，哪个单音节词把 y 读成 /aɪ/？
 extendPlaza(74,"🐶","puppy","小狗这个词，最后的 y 和 happy 结尾相同。","puppy 有两个音节，末尾的 y 读 /i/。")
 extendPlaza(75,"🍎","apple","哪个水果的最后一个音节含有 ple？","apple 可以按 ap 和 ple 分开读，再连起来。")
 extendPlaza(76,"🕯️","badge","佩戴的徽章，哪个词以 dge 结尾？","badge 的 dge 表示 /dʒ/，和 cage 末尾的 ge 比较。")
+extendPlaza(77,"🚗","car","在 ar 前加 c，什么能开上路？","car 里的 ar 连读，和 farm 里的 ar 对比。")
