@@ -180,3 +180,4 @@ extendPlaza(41,"🖐️","hand","哪个身体部位和 flag 中的元音一样�
 extendPlaza(42,"🧗","cliff","哪个词指悬崖，词尾两个字母只发一个摩擦音？","cliff 末尾的 ff 只读一次 /f/。")
 extendPlaza(43,"⚽","ball","在 all 前面加 b，会得到哪件玩具？","ball 和 call 共享 all，比较 roll 中的 oll。")
 extendPlaza(44,"🎒","pack","收拾行李时用哪个动词？短 a 后面听见 /k/。","pack 的 ck 一起表示一个 /k/。")
+extendPlaza(45,"🚢","ship","哪个词表示轮船，开头是让人安静的声音？","ship 开头的 sh 和 fish 末尾的 sh 都读 /ʃ/。")
