@@ -159,3 +159,4 @@ extendPlaza(20,"🐈","cats","把一只 cat 变成多只，词尾听起来像漏
 extendPlaza(21,"🐶","dogs","一只 dog 变成多只，哪个词读到最后喉咙还在振动？","dog 的尾音是浊音，dogs 的 s 读 /z/。")
 extendPlaza(22,"🧒","kid","表示小孩，开头发音和 cat 一样，后面跟 i。","kid 用 k 表示 /k/，比较 cat 里的 c。")
 extendPlaza(23,"🐔","hen","先轻轻哈气，再读 en，哪只动物出现了？","hen 的 h 读 /h/，开头轻轻呼气。")
+extendPlaza(24,"🐀","rat","把 cat 的开头换成 /r/，得到一种小动物。","rat 和 cat 只换了开头，舌头不要碰上齿龈。")
