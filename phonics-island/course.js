@@ -175,3 +175,4 @@ extendPlaza(36,"🏊","swim","哪个动作能在水里做，元音和 sit 相同
 extendPlaza(37,"🛑","stop","看见红灯要做什么？元音和 hot 一样。","stop 保留短 o，开头两个音都要读清。")
 extendPlaza(38,"🦀","crab","哪个海边小动物的元音和 bag 相同？","crab 中的 a 是短音，和 fish、hot 的元音不同。")
 extendPlaza(39,"🥁","drum","乐队里哪件乐器的元音和 cup 一样？","drum 把 d、r 连起来，再读短 u 和 m。")
+extendPlaza(40,"⛺","tent","露营时住的东西，哪个词的元音和 pen 相同？","tent 中间读短 e，尾部的 n 和 t 都要保留。")
