@@ -263,3 +263,4 @@ extendPlaza(124,"❤️","happiness","把 happy 变成表示幸福的名词。",
 extendPlaza(125,"💳","payment","给商店付的钱或付款这个行为，用哪个名词？","pay 加 ment 变成 payment，表示行为或结果。")
 extendPlaza(126,"🚰","washable","衣服标签上写着可以水洗，用哪个单词？","wash 加 able 表示能洗的，和 readable 的构词方式相同。")
 extendPlaza(127,"🚲","bicycle","哪种车的前缀告诉你它有两个轮子？","bi- 表示二，uni- 表示一，tri- 表示三。")
+extendPlaza(128,"🧑‍🏫","teacher","哪个词从 teach 变来，表示做这件事的人？","teach 加 er 是 teacher，比较 act 加 or 的 actor。")
