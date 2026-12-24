@@ -873,3 +873,11 @@ make 去掉不发音的 e 再加 ing。 四项 7 / 7 / 6 / 6，拓展 taking、g
 检查通过 · 每题有图和示范录音，拓展词已纳入四项，进阶目标句与日常不重复。
 
 下一步 · 第 111 关 · -ar和-or　哪种职业名称以 or 结尾，能帮人看病？
+
+### 第 111 关 · -ar和-or
+
+doctor 末尾的 or 是弱读，比较 dollar 末尾的 ar。 四项 7 / 7 / 6 / 6，拓展 mirror、tractor、collector、solar、regular、popular、editor。基础 41，进阶 33 个题位。
+
+检查通过 · 每题有图和示范录音，拓展词已纳入四项，进阶目标句与日常不重复。
+
+下一步 · 第 112 关 · air、are、ear　哪个词表示椅子，元音和 hair 相同？
