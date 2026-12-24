@@ -157,3 +157,4 @@ extendPlaza(18,"🖊️","pen","哪个词和 bed 中间的音相同，能用来�
 extendPlaza(19,"🍟","bed","把 bud 中间的 u 换成 e，读哪个词？","bud → bed，先听清短元音，再拼出首尾音。")
 extendPlaza(20,"🐈","cats","把一只 cat 变成多只，词尾听起来像漏气声。","cat 末尾的 /t/ 是清音，cats 的 s 读 /s/。")
 extendPlaza(21,"🐶","dogs","一只 dog 变成多只，哪个词读到最后喉咙还在振动？","dog 的尾音是浊音，dogs 的 s 读 /z/。")
+extendPlaza(22,"🧒","kid","表示小孩，开头发音和 cat 一样，后面跟 i。","kid 用 k 表示 /k/，比较 cat 里的 c。")
