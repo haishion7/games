@@ -139,3 +139,4 @@ function extendPlaza(j,symbol,example,quiz,goal){
 }
 extendPlaza(2,"🗺️","mat","把 map 最后的 p 换成 t，会得到什么？","map → mat。双唇闭合发 /m/，再试着听 am 末尾的 /m/。")
 extendPlaza(3,"☀️","bus","哪个词表示公交车，末尾有蛇吐气一样的声音？","bus 的 s 在末尾，sit 的 s 在开头，都是 /s/。")
+extendPlaza(4,"⛺","mat","哪个词表示垫子，读完时舌尖要碰到上齿龈？","mat 末尾的 t 发 /t/，top 把这个音放在开头。")
