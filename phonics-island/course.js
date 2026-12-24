@@ -156,3 +156,4 @@ extendPlaza(17,"📦","web","哪个词表示网，读完时双唇合上发出 /b
 extendPlaza(18,"🖊️","pen","哪个词和 bed 中间的音相同，能用来写字？","pen 里的 e 和 egg 开头一样读 /ɛ/。")
 extendPlaza(19,"🍟","bed","把 bud 中间的 u 换成 e，读哪个词？","bud → bed，先听清短元音，再拼出首尾音。")
 extendPlaza(20,"🐈","cats","把一只 cat 变成多只，词尾听起来像漏气声。","cat 末尾的 /t/ 是清音，cats 的 s 读 /s/。")
+extendPlaza(21,"🐶","dogs","一只 dog 变成多只，哪个词读到最后喉咙还在振动？","dog 的尾音是浊音，dogs 的 s 读 /z/。")
