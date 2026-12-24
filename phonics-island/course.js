@@ -222,3 +222,4 @@ extendPlaza(83,"🚜","farm","哪个词指农场，元音和 star 相同？","fa
 extendPlaza(84,"🌧️","rain","下雨时用哪个词？听到长 a 在词中。","rain 把 ai 放在 n 前，play 在词尾用 ay。")
 extendPlaza(85,"🌳","tree","选出表示树的词，结尾两个相同的元音只读一个长音。","tree 里的 ee 读 /iː/，再和 team 中的 ea 比较。")
 extendPlaza(86,"⛵","boat","把 goat 的首音换成 /b/，得到哪种交通工具？","boat 和 goat 都用 oa 表示长 o。")
+extendPlaza(87,"💡","light","把 night 的首音换成 /l/，什么能照亮房间？","light 用 igh 表示长 i，gh 不另发音。")
