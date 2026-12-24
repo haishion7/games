@@ -189,3 +189,4 @@ extendPlaza(50,"📱","phone","哪件物品能用来打电话？开头听到 /f/
 extendPlaza(51,"💍","ring","在 ing 前加 r，变成戴在手指上的东西。","ring 末尾的 ng 是一个鼻音 /ŋ/。")
 extendPlaza(52,"🩷","pink","哪个词表示粉色，最后能听见鼻音再接 /k/？","pink 末尾的 nk 读 /ŋk/，和 ring 的结尾比较。")
 extendPlaza(53,"🪑","bench","公园里可以坐的长椅，哪个词末尾有 ch？","bench 里 n 后接 ch，末尾读 /ntʃ/。")
+extendPlaza(54,"🦸","cape","给 cap 加一个不发音的 e，帽子变成什么？","cape 里 a 读字母名，末尾 e 不用读。")
