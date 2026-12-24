@@ -195,3 +195,4 @@ extendPlaza(56,"📝","note","给 not 加一个不发音的 e，变成便条。"
 extendPlaza(57,"🎂","cake","蛋糕这个词中，哪个元音靠末尾的 e 读出长音？","cake 里的 a 读 /eɪ/，再比较 kite 里的 i。")
 extendPlaza(58,"🎵","flute","哪件乐器有 u e，却没有开头的 /j/ 滑音？","flute 里的 u e 读 /uː/，与 cube 中的 /juː/ 比较。")
 extendPlaza(59,"🪢","rope","跳绳时用的东西，哪个词中有 o e？","rope 里的 o 读长音，末尾的 e 不发音。")
+extendPlaza(60,"🧊","rice","在 ice 前加 r，得到什么主食？","rice 和 ice 都以 /aɪs/ 结尾，ce 读 /s/。")
