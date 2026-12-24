@@ -929,3 +929,11 @@ city 的 c 在 i 前读 /s/，cat 的 c 在 a 前读 /k/。 四项 7 / 7 / 6 / 6
 检查通过 · 每题有图和示范录音，拓展词已纳入四项，进阶目标句与日常不重复。
 
 下一步 · 第 118 关 · 特别辅音　哪种职业在厨房工作？开头的 ch 读得像 sh。
+
+### 第 118 关 · 特别辅音
+
+chef 读 /ʃ/ 开头，比较 chin 的 /tʃ/ 和 school 里的 /k/。 四项 7 / 7 / 7 / 7，拓展 chicken、scheme、sign、brochure、parachute、character、chemistry、design、ghastly、ghetto、fasten、soften。基础 75，进阶 33 个题位。
+
+检查通过 · 每题有图和示范录音，拓展词已纳入四项，进阶目标句与日常不重复。
+
+下一步 · 第 119 关 · -sion和-tion　等火车要去哪里？词尾和 nation 押韵。

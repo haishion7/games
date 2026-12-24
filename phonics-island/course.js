@@ -253,3 +253,4 @@ extendPlaza(114,"⚖️","vein","叶脉和 receive 都写 ei，哪个词的 ei �
 extendPlaza(115,"🪁","flew","昨天风筝飞起来了，哪个词中 ew 和 grew 同音？","flew 里的 ew 读 /uː/，和 few 里的 /juː/ 比较。")
 extendPlaza(116,"🍞","dough","做面包前先揉什么？末尾 ough 和 though 同音。","dough 中的 ough 读 /oʊ/，through 中的 ough 读 /uː/。")
 extendPlaza(117,"🏙️","city","哪个词表示城市，开头的 c 和 cat 不同音？","city 的 c 在 i 前读 /s/，cat 的 c 在 a 前读 /k/。")
+extendPlaza(118,"🧑‍🍳","chef","哪种职业在厨房工作？开头的 ch 读得像 sh。","chef 读 /ʃ/ 开头，比较 chin 的 /tʃ/ 和 school 里的 /k/。")
