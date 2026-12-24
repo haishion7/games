@@ -241,3 +241,4 @@ extendPlaza(102,"🧩","careless","哪个词表示不小心，和 careful 意思
 extendPlaza(103,"🔓","unlock","门已经锁上，要做相反的动作，用哪个词？","un- 接 lock 表示解锁，指反向的动作。")
 extendPlaza(104,"📖","reread","这页没看懂，再读一遍用哪个词？","re- 表示再次，reread 就是再读。pre- 则表示预先。")
 extendPlaza(105,"💬","disagree","你和同伴意见不一样，给 agree 加什么前缀？","dis- 可以表示否定，disagree 就是不同意。")
+extendPlaza(106,"🎲","unfair","分玩具时有人多拿了，给 fair 加什么表示不公平？","un- 加在 fair 前表示否定，注意和 re- 的意思区分。")
