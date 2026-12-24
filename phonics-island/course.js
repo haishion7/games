@@ -196,3 +196,4 @@ extendPlaza(57,"🎂","cake","蛋糕这个词中，哪个元音靠末尾的 e �
 extendPlaza(58,"🎵","flute","哪件乐器有 u e，却没有开头的 /j/ 滑音？","flute 里的 u e 读 /uː/，与 cube 中的 /juː/ 比较。")
 extendPlaza(59,"🪢","rope","跳绳时用的东西，哪个词中有 o e？","rope 里的 o 读长音，末尾的 e 不发音。")
 extendPlaza(60,"🧊","rice","在 ice 前加 r，得到什么主食？","rice 和 ice 都以 /aɪs/ 结尾，ce 读 /s/。")
+extendPlaza(61,"📖","page","把 cage 的开头换成 p，得到书里的一页。","page 末尾的 ge 读 /dʒ/，与 cage 押韵。")
