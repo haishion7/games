@@ -154,3 +154,4 @@ extendPlaza(15,"🐞","sun","哪个词中间的元音和 up 开头一样，在�
 extendPlaza(16,"🎁","bag","哪个词表示包，最后的音和 gum 开头一样？","bag 的 g 在末尾，gum 的 g 在开头，都读 /ɡ/。")
 extendPlaza(17,"📦","web","哪个词表示网，读完时双唇合上发出 /b/？","web 尾音与 bed 开头都是 /b/，不要在词尾加元音。")
 extendPlaza(18,"🖊️","pen","哪个词和 bed 中间的音相同，能用来写字？","pen 里的 e 和 egg 开头一样读 /ɛ/。")
+extendPlaza(19,"🍟","bed","把 bud 中间的 u 换成 e，读哪个词？","bud → bed，先听清短元音，再拼出首尾音。")
