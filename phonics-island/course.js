@@ -239,3 +239,4 @@ extendPlaza(100,"📏","taller","只比较两个人的身高，较高的那位�
 extendPlaza(101,"🐢","slowly","请同伴走得慢一点，用哪个词描述走的方式？","slow 加 ly 变成 slowly，说明动作是怎样完成的。")
 extendPlaza(102,"🧩","careless","哪个词表示不小心，和 careful 意思相反？","care 加 less 表示缺少小心，和 ful 比较。")
 extendPlaza(103,"🔓","unlock","门已经锁上，要做相反的动作，用哪个词？","un- 接 lock 表示解锁，指反向的动作。")
+extendPlaza(104,"📖","reread","这页没看懂，再读一遍用哪个词？","re- 表示再次，reread 就是再读。pre- 则表示预先。")
