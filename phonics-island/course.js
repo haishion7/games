@@ -224,3 +224,4 @@ extendPlaza(85,"🌳","tree","选出表示树的词，结尾两个相同的元�
 extendPlaza(86,"⛵","boat","把 goat 的首音换成 /b/，得到哪种交通工具？","boat 和 goat 都用 oa 表示长 o。")
 extendPlaza(87,"💡","light","把 night 的首音换成 /l/，什么能照亮房间？","light 用 igh 表示长 i，gh 不另发音。")
 extendPlaza(88,"🔑","key","哪个词表示钥匙，和 see 押韵却不用 ee？","key 词尾的 ey 和 see 的 ee 都读 /iː/。")
+extendPlaza(89,"📚","book","哪个词表示书，元音和 look 相同？","book 里的 oo 是较短的 /ʊ/，与 moon 对比。")
