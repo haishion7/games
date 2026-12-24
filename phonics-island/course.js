@@ -179,3 +179,4 @@ extendPlaza(40,"⛺","tent","露营时住的东西，哪个词的元音和 pen �
 extendPlaza(41,"🖐️","hand","哪个身体部位和 flag 中的元音一样？","hand 中间是短 a，注意鼻音 n 和末尾 d。")
 extendPlaza(42,"🧗","cliff","哪个词指悬崖，词尾两个字母只发一个摩擦音？","cliff 末尾的 ff 只读一次 /f/。")
 extendPlaza(43,"⚽","ball","在 all 前面加 b，会得到哪件玩具？","ball 和 call 共享 all，比较 roll 中的 oll。")
+extendPlaza(44,"🎒","pack","收拾行李时用哪个动词？短 a 后面听见 /k/。","pack 的 ck 一起表示一个 /k/。")
