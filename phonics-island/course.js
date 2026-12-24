@@ -185,3 +185,4 @@ extendPlaza(46,"👇","this","指手边的一件东西，哪个词以浊 th 开�
 extendPlaza(47,"🛁","bath","哪个词表示洗澡，尾音与 thin 开头相同？","bath 末尾的 th 读清音 /θ/，与 this 的浊音不同。")
 extendPlaza(48,"🍟","chip","把 ship 开头的 sh 换成 ch，得到什么词？","chip 开头读 /tʃ/，先阻住气流，再放开。")
 extendPlaza(49,"🐝","buzz","蜜蜂的嗡嗡声，结尾有两个相同的字母。","buzz 结尾的 zz 表示一个 /z/，和 miss 的清音比较。")
+extendPlaza(50,"📱","phone","哪件物品能用来打电话？开头听到 /f/。","phone 的 ph 读 /f/，不要拆成两个音。")
