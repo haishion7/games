@@ -221,3 +221,4 @@ extendPlaza(82,"👕","shirt","哪件上衣把带 r 元音拼成 ir？","shirt �
 extendPlaza(83,"🚜","farm","哪个词指农场，元音和 star 相同？","farm 里是 ar，和 corn 里的 or 区别开。")
 extendPlaza(84,"🌧️","rain","下雨时用哪个词？听到长 a 在词中。","rain 把 ai 放在 n 前，play 在词尾用 ay。")
 extendPlaza(85,"🌳","tree","选出表示树的词，结尾两个相同的元音只读一个长音。","tree 里的 ee 读 /iː/，再和 team 中的 ea 比较。")
+extendPlaza(86,"⛵","boat","把 goat 的首音换成 /b/，得到哪种交通工具？","boat 和 goat 都用 oa 表示长 o。")
