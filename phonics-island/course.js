@@ -148,3 +148,4 @@ extendPlaza(9,"🪺","net","哪个词以鼻音 /n/ 开头，可以用来捕鱼�
 extendPlaza(10,"🧳","pin","把 pan 的短 a 换成短 i。","pan → pin。开头和结尾不变，只换中间的元音。")
 extendPlaza(11,"🍓","jam","哪个词表示果酱，末尾要闭上双唇？","jam 末尾是 am，fan 末尾是 an。比较双唇和舌尖。")
 extendPlaza(12,"🍲","pot","和 hot 押韵，能用来煮汤的是什么？","hot → pot，保留短 o 和末尾的 t。")
+extendPlaza(13,"🐕","dog","哪个词表示小狗，开头发音时喉咙会振动？","dog 开头的 d 和 red 末尾的 d 都读 /d/。")
