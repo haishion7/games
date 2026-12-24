@@ -217,3 +217,4 @@ extendPlaza(78,"🌽","corn","哪个词表示玉米，和 fork 有相同的带 r
 extendPlaza(79,"⭐","star","哪个词表示星星，带 r 的部分和 car 相同？","star 用 ar，storm 用 or，先听元音再拼写。")
 extendPlaza(80,"🌿","fern","哪种植物的元音和 her 相同？","fern 里的 er 要合成一个带 r 元音。")
 extendPlaza(81,"🐦","bird","哪个词表示鸟，用 ir 拼出与 turn 相同的元音？","bird 用 ir，turn 用 ur，听起来相同但拼写不同。")
+extendPlaza(82,"👕","shirt","哪件上衣把带 r 元音拼成 ir？","shirt 和 her 的元音相近，记住各自的拼写。")
