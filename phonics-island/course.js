@@ -158,3 +158,4 @@ extendPlaza(19,"🍟","bed","把 bud 中间的 u 换成 e，读哪个词？","bu
 extendPlaza(20,"🐈","cats","把一只 cat 变成多只，词尾听起来像漏气声。","cat 末尾的 /t/ 是清音，cats 的 s 读 /s/。")
 extendPlaza(21,"🐶","dogs","一只 dog 变成多只，哪个词读到最后喉咙还在振动？","dog 的尾音是浊音，dogs 的 s 读 /z/。")
 extendPlaza(22,"🧒","kid","表示小孩，开头发音和 cat 一样，后面跟 i。","kid 用 k 表示 /k/，比较 cat 里的 c。")
+extendPlaza(23,"🐔","hen","先轻轻哈气，再读 en，哪只动物出现了？","hen 的 h 读 /h/，开头轻轻呼气。")
