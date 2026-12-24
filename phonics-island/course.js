@@ -166,3 +166,4 @@ extendPlaza(27,"🔔","bell","什么词以两个 l 结尾，摇一摇会响？",
 extendPlaza(28,"🕸️","web","把 wet 的尾音换成 /b/，变成蜘蛛结的东西。","web 和 wet 都要先把嘴唇收圆，再滑向短 e。")
 extendPlaza(29,"🍓","jam","面包上涂什么？开头的声音和 jet 一样。","jam 里的 j 读 /dʒ/，先堵住气流再放开。")
 extendPlaza(30,"🍠","yam","哪种食物以 yes 的第一个音开头？","yam 里的 y 是辅音 /j/，紧接着读 am。")
+extendPlaza(31,"🦊","fox","哪个词表示狐狸，最后一个字母发两个音？","fox 的 x 连读 /k/ 和 /s/，别漏掉最后的气声。")
