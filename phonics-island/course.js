@@ -258,3 +258,4 @@ extendPlaza(119,"🚉","station","等火车要去哪里？词尾和 nation 押�
 extendPlaza(120,"🖼️","picture","哪个词表示图片，和 nature 结尾的读音一样？","picture 里的 ture 在美式英语中常读 /tʃər/。")
 extendPlaza(121,"🎭","actor","在舞台上表演的人，把 act 变成职业名称。","act 加 or 是 actor，比较 teach 加 er 的 teacher。")
 extendPlaza(122,"🟢","greenish","这片叶子有点绿，但不是纯绿色。","green 加 ish 表示略带绿色，不表示更绿。")
+extendPlaza(123,"🌞","sunny","太阳出来了，把 sun 变成描述天气的形容词。","sun 双写 n 再加 y，比较 rain 直接加 y。")
