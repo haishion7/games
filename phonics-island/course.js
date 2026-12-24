@@ -202,3 +202,4 @@ extendPlaza(63,"📦","boxes","不止一个 box，要加什么词尾？","box �
 extendPlaza(64,"🦘","jumped","昨天跳过，哪个词的 ed 听起来是 /t/？","jump 末尾是清音 /p/，所以 jumped 的 ed 读 /t/。")
 extendPlaza(65,"📖","reading","正在看书，用 read 的哪一种形式？","read 保留原来的拼写，后面加 ing。")
 extendPlaza(66,"🚦","go","哪个表示走的词以元音结尾，读出字母名？","go 是开音节，和闭音节 hop 的 o 比较。")
+extendPlaza(67,"🌅","sunset","太阳落山时，把 sun 和 set 合成什么词？","sunset 可以拆成两个熟悉的小词，再合起来读。")
