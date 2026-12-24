@@ -228,3 +228,4 @@ extendPlaza(89,"📚","book","哪个词表示书，元音和 look 相同？","bo
 extendPlaza(90,"🌙","moon","天上哪样东西的元音和 food 相同？","moon 和 food 里的 oo 都读 /uː/，比 book 里的音更长。")
 extendPlaza(91,"🍇","fruit","哪类食物用 ui 表示与 grew 相同的元音？","fruit 里的 ui 和 grew 里的 ew 都能读 /uː/。")
 extendPlaza(92,"🍲","food","book 和 food 都写 oo，哪个词指食物？","food 中的 oo 读 /uː/，book 中的 oo 读 /ʊ/。")
+extendPlaza(93,"⏸️","pause","需要暂停视频，哪个词和 sauce 用相同的元音组合？","pause 和 sauce 都有 au，比较 saw 的 aw。")
