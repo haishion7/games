@@ -199,3 +199,4 @@ extendPlaza(60,"🧊","rice","在 ice 前加 r，得到什么主食？","rice �
 extendPlaza(61,"📖","page","把 cage 的开头换成 p，得到书里的一页。","page 末尾的 ge 读 /dʒ/，与 cage 押韵。")
 extendPlaza(62,"🏠","home","哪个词表示家，元音和 rope 相同？","home 里的 o 读 /oʊ/，再听听 love 的例外读音。")
 extendPlaza(63,"📦","boxes","不止一个 box，要加什么词尾？","box 末尾有咝音，boxes 要多读一个音节 /ɪz/。")
+extendPlaza(64,"🦘","jumped","昨天跳过，哪个词的 ed 听起来是 /t/？","jump 末尾是清音 /p/，所以 jumped 的 ed 读 /t/。")
