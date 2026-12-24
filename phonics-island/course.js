@@ -245,3 +245,4 @@ extendPlaza(106,"🎲","unfair","分玩具时有人多拿了，给 fair 加什�
 extendPlaza(107,"🛑","stopped","昨天停了下来，把 stop 变成过去式。","stop 末尾短元音后只有一个辅音字母，先双写 p 再加 ed。")
 extendPlaza(108,"🐘","bigger","两个箱子中更大的一个，给 big 加 er 怎么写？","big 先双写末尾的 g，再加 er。")
 extendPlaza(109,"🛠️","making","正在做手工，把 make 变成 ing 形式。","make 去掉不发音的 e 再加 ing。")
+extendPlaza(110,"👶","babies","婴儿不止一个时，baby 的结尾怎样变？","辅音字母加 y 结尾，变复数时把 y 换成 i 再加 es。")
