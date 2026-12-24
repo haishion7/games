@@ -945,3 +945,11 @@ station 里的 tion 读 /ʃən/，和 vision 的 sion 比较。 四项 7 / 7 / 6
 检查通过 · 每题有图和示范录音，拓展词已纳入四项，进阶目标句与日常不重复。
 
 下一步 · 第 120 关 · -ture　哪个词表示图片，和 nature 结尾的读音一样？
+
+### 第 120 关 · -ture
+
+picture 里的 ture 在美式英语中常读 /tʃər/。 四项 7 / 7 / 6 / 6，拓展 moisture、feature、lecture、signature、agriculture、architecture、manufacture、fracture、departure、sculpture。基础 59，进阶 33 个题位。
+
+检查通过 · 每题有图和示范录音，拓展词已纳入四项，进阶目标句与日常不重复。
+
+下一步 · 第 121 关 · -er、-or、-ist　在舞台上表演的人，把 act 变成职业名称。
