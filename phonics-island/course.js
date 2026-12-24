@@ -244,3 +244,4 @@ extendPlaza(105,"💬","disagree","你和同伴意见不一样，给 agree 加�
 extendPlaza(106,"🎲","unfair","分玩具时有人多拿了，给 fair 加什么表示不公平？","un- 加在 fair 前表示否定，注意和 re- 的意思区分。")
 extendPlaza(107,"🛑","stopped","昨天停了下来，把 stop 变成过去式。","stop 末尾短元音后只有一个辅音字母，先双写 p 再加 ed。")
 extendPlaza(108,"🐘","bigger","两个箱子中更大的一个，给 big 加 er 怎么写？","big 先双写末尾的 g，再加 er。")
+extendPlaza(109,"🛠️","making","正在做手工，把 make 变成 ing 形式。","make 去掉不发音的 e 再加 ing。")
