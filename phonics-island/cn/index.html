@@ -1058,7 +1058,7 @@ const profiles={
    let id=$('username').value.trim(),msg=$('msg')
    if(!/^[\p{L}\p{N}_-]{1,12}$/u.test(id)){msg.textContent='请输入 1 至 12 个汉字、字母、数字、横线或下划线。';return}
    let pin=$('pin').value
-   if(!/^\d{6}$/.test(pin)){msg.textContent='请输入 6 位数字 PIN。';return}
+   if(!/^\d{6}$/.test(pin)){msg.textContent='请输入 6 位数字登陆密码。';return}
    this.busy=true
    msg.textContent='正在打开进度…'
    try{
@@ -1084,7 +1084,7 @@ const profiles={
      await this.pending
      await cacheLocal()
      profiles.busy=false;closeBox()
-   }catch{msg.textContent='请检查账户名、PIN 和进度文件是否匹配。'}
+   }catch{msg.textContent='请检查账户名、登陆密码和进度文件是否匹配。'}
    finally{this.busy=false}
  }
 }
@@ -1144,7 +1144,7 @@ const cloudSave={
   const payload=JSON.stringify(body)
   const res=await islandFetch(progressURL,{method:'POST',headers:{'Content-Type':'application/json'},body:payload,keepalive:payload.length<60000,signal:deadline(30000)})
   if(res.status===423&&body.session&&body.session===this.session)frozenScreen(profiles.id)
-  if(!res.ok)throw Object.assign(Error(({401:'昵称或 PIN 不正确，或登录已过期。',423:'账户已冻结，请联系管理员（抖音：海泩）。',422:'邀请码无效、已使用或已过期，请联系管理员获取新码。',409:body.action==='save'?'其他设备已更新进度，请重新登录。':'昵称已使用，请登录或换一个昵称。',429:'操作太快，请稍等一分钟。',507:'云存档已满，请联系管理员。'})[res.status]||'云存档暂时不可用。'),{status:res.status})
+  if(!res.ok)throw Object.assign(Error(({401:'昵称或登陆密码不正确，或登录已过期。',423:'账户已冻结，请联系管理员（抖音：海泩）。',422:'邀请码无效、已使用或已过期，请联系管理员获取新码。',409:body.action==='save'?'其他设备已更新进度，请重新登录。':'昵称已使用，请登录或换一个昵称。',429:'操作太快，请稍等一分钟。',507:'云存档已满，请联系管理员。'})[res.status]||'云存档暂时不可用。'),{status:res.status})
   return res.json()
  },
  status(message,badge){
@@ -1158,7 +1158,7 @@ const cloudSave={
   const id=$('username').value.trim().normalize('NFC'),pin=$('pin').value,msg=$('msg')
   const invite=create?$('invite')?.value.trim():undefined
   if(create&&!invite){msg.textContent='新用户需要管理员提供的完整邀请码。已有账户请点登录继续。';msg.scrollIntoView({block:'nearest'});return}
-  if(!/^[\p{L}\p{N}_-]{1,12}$/u.test(id)||!/^\d{6}$/.test(pin)){msg.textContent='请输入 1–12 个字的昵称和 6 位数字 PIN。';msg.scrollIntoView({block:'nearest'});return}
+  if(!/^[\p{L}\p{N}_-]{1,12}$/u.test(id)||!/^\d{6}$/.test(pin)){msg.textContent='请输入 1–12 个字的昵称和 6 位数字登陆密码。';msg.scrollIntoView({block:'nearest'});return}
   profiles.busy=true
   msg.textContent='正在连接云存档…'
   try{
@@ -1192,13 +1192,13 @@ const cloudSave={
    $('pin').value=''
    if($('invite'))$('invite').value=''
    profiles.busy=false;closeBox()
-   if(migrate)show('☁️ 进度已保存到云端','<p>'+id+' · 第 '+n+' 关</p><p>换设备时，勾选保存学习进度，选择 GitHub 云端，用刚才的昵称和 PIN 登录继续。</p><p class="note">本机原存档已保留，之后的进度只更新到云端。</p>'+btn('继续学习','closeBox()','primary'))
+   if(migrate)show('☁️ 进度已保存到云端','<p>'+id+' · 第 '+n+' 关</p><p>换设备时，勾选保存学习进度，选择 GitHub 云端，用刚才的昵称和登陆密码登录继续。</p><p class="note">本机原存档已保留，之后的进度只更新到云端。</p>'+btn('继续学习','closeBox()','primary'))
   }catch(e){
    msg.textContent=e instanceof TypeError||['TimeoutError','AbortError'].includes(e.name)?'云端连接失败，请检查网络后重试。如果已提交过注册，请先尝试登录。':e.message
    msg.scrollIntoView({block:'nearest'})
    if(!create&&e.status===401&&localStorage.getItem(profiles.path(id))){
     msg.textContent='云端登录失败。本机有同名存档，可先登录本机，再从账户页转存到云端。'
-    msg.insertAdjacentHTML('beforeend',btn('用此 PIN 登录本机','profiles.enter(false)'))
+    msg.insertAdjacentHTML('beforeend',btn('用此登陆密码登录本机','profiles.enter(false)'))
    }
   }
   finally{profiles.busy=false}
@@ -1285,8 +1285,8 @@ function migrateProfile(){
  <p>第 ${n} 关 · 已通关 ${Object.values(db.data).filter(v=>v.win).length} 关</p>
  <strong>用户名（自己取昵称，请勿填写邀请码）</strong><input id="username" oninput="const o=document.getElementById('nameState');if(o)o.textContent=''" aria-label="云端昵称" maxlength="12" autocomplete="off" placeholder="云端昵称">
  ${nameCheckUI()}${inviteField()}
- <p><input id="pin" aria-label="云端 PIN" type="password" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="设置 6 位 PIN，可沿用原 PIN"></p>
- <p class="note">请家长确认。登录玩家可在排行榜看到注册昵称。匿名学习进度和奖励会公开保存在 GitHub，包括历史记录。昵称、PIN 和录音不会写入。请勿使用真名。</p>
+ <p><input id="pin" aria-label="云端登陆密码" type="password" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="设置登陆密码（6 位数字，可沿用原密码）"></p>
+ <p class="note">请家长确认。登录玩家可在排行榜看到注册昵称。匿名学习进度和奖励会公开保存在 GitHub，包括历史记录。昵称、登陆密码和录音不会写入。请勿使用真名。</p>
  <p class="note">原本机存档会保留。已有同名云存档时不会覆盖。</p>
  <div id="availability" class="note" role="status"></div><div id="migrateButton">${btn('创建云账户并同步','cloudSave.enter(true)','primary')}</div>
  <div id="msg" role="status"></div></div>`)
@@ -1304,8 +1304,8 @@ function accounts(){
  <div id="availability" class="note" role="status"></div>
  ${progressURL?'<select id="destination" aria-label="保存位置" onchange="syncDestination();document.getElementById(&quot;nameState&quot;).textContent=&quot;&quot;"><option value="cloud">GitHub 云端 · 换设备可继续</option><option value="local">登录已有本机账户</option></select>':''}
  ${nameCheckUI()}
- <input aria-label="PIN" id="pin" type="password" maxlength="6" inputmode="numeric" autocomplete="off" placeholder="自选或输入 6 位数字 PIN">
- ${progressURL?'<p class="note" id="cloudNotice">请家长确认。登录玩家可在排行榜看到注册昵称。连接不稳时可通过腾讯云上海中转，匿名进度会公开保存在 GitHub，历史版本也会保留。管理员可查看昵称和学习进度。公开存档不包含昵称、PIN 或录音。</p>':''}
+ <input aria-label="登陆密码" id="pin" type="password" maxlength="6" inputmode="numeric" autocomplete="off" placeholder="登陆密码（6 位数字）">
+ ${progressURL?'<p class="note" id="cloudNotice">请家长确认。登录玩家可在排行榜看到注册昵称。连接不稳时可通过腾讯云上海中转，匿名进度会公开保存在 GitHub，历史版本也会保留。管理员可查看昵称和学习进度。公开存档不包含昵称、登陆密码或录音。</p>':''}
  <p class="note">本标签页登录有效期最长 12 小时，共用手机请记得退出。</p>
  ${btn('登录继续','beginAccount(false)','primary')}
  ${progressURL?inviteField()+'<div id="registerNow">'+btn('使用邀请码注册','beginAccount(true)')+'</div>':'<p>离线版仅支持试玩或登录已有本机账户。注册请打开在线版。</p>'}
@@ -1504,7 +1504,7 @@ function cloudOption(){
  if(speechHost&&profiles.mode!=='cloud'){
   message='<p class="note">请先登录云账户。'+permissionNotice+' 普通跟读仍可使用浏览器。</p>'+btn('我的账户','accounts()')
  }else if(speechHost&&iseState==='denied'){
-  message='<p class="note">云账户「'+profiles.id+'」尚未开通讯飞评测。</p><p>'+permissionNotice+'</p><p class="note">只需提供云用户名，请勿提供登录 PIN。</p>'+btn('刷新权限','checkISE()')
+  message='<p class="note">云账户「'+profiles.id+'」尚未开通讯飞评测。</p><p>'+permissionNotice+'</p><p class="note">只需提供云用户名，请勿提供登陆密码。</p>'+btn('刷新权限','checkISE()')
  }else if(speechHost&&iseState==='expired'){
   message='<p>登录已过期，请重新登录云账户。</p>'+btn('我的账户','accounts()')
  }else if(readyISE){
