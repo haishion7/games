@@ -260,3 +260,4 @@ extendPlaza(121,"🎭","actor","在舞台上表演的人，把 act 变成职业�
 extendPlaza(122,"🟢","greenish","这片叶子有点绿，但不是纯绿色。","green 加 ish 表示略带绿色，不表示更绿。")
 extendPlaza(123,"🌞","sunny","太阳出来了，把 sun 变成描述天气的形容词。","sun 双写 n 再加 y，比较 rain 直接加 y。")
 extendPlaza(124,"❤️","happiness","把 happy 变成表示幸福的名词。","happy 把 y 变成 i 再加 ness，表示一种状态。")
+extendPlaza(125,"💳","payment","给商店付的钱或付款这个行为，用哪个名词？","pay 加 ment 变成 payment，表示行为或结果。")

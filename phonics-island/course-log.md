@@ -985,3 +985,11 @@ happy 把 y 变成 i 再加 ness，表示一种状态。 四项 7 / 7 / 6 / 6，
 检查通过 · 每题有图和示范录音，拓展词已纳入四项，进阶目标句与日常不重复。
 
 下一步 · 第 125 关 · -ment　给商店付的钱或付款这个行为，用哪个名词？
+
+### 第 125 关 · -ment
+
+pay 加 ment 变成 payment，表示行为或结果。 四项 7 / 7 / 6 / 6，拓展 improvement、excitement、equipment、employment、requirement、development、treatment。基础 47，进阶 33 个题位。
+
+检查通过 · 每题有图和示范录音，拓展词已纳入四项，进阶目标句与日常不重复。
+
+下一步 · 第 126 关 · -able和-ible　衣服标签上写着可以水洗，用哪个单词？
