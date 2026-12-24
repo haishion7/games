@@ -214,3 +214,4 @@ extendPlaza(75,"🍎","apple","哪个水果的最后一个音节含有 ple？","
 extendPlaza(76,"🕯️","badge","佩戴的徽章，哪个词以 dge 结尾？","badge 的 dge 表示 /dʒ/，和 cage 末尾的 ge 比较。")
 extendPlaza(77,"🚗","car","在 ar 前加 c，什么能开上路？","car 里的 ar 连读，和 farm 里的 ar 对比。")
 extendPlaza(78,"🌽","corn","哪个词表示玉米，和 fork 有相同的带 r 元音？","corn 里的 or 和 more 里的 ore 可以发相同的音。")
+extendPlaza(79,"⭐","star","哪个词表示星星，带 r 的部分和 car 相同？","star 用 ar，storm 用 or，先听元音再拼写。")
