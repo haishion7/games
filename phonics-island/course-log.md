@@ -977,3 +977,11 @@ sun 双写 n 再加 y，比较 rain 直接加 y。 四项 7 / 7 / 6 / 6，拓展
 检查通过 · 每题有图和示范录音，拓展词已纳入四项，进阶目标句与日常不重复。
 
 下一步 · 第 124 关 · -ness　把 happy 变成表示幸福的名词。
+
+### 第 124 关 · -ness
+
+happy 把 y 变成 i 再加 ness，表示一种状态。 四项 7 / 7 / 6 / 6，拓展 brightness、quietness、politeness、fairness、sickness、goodness、hardness、emptiness。基础 55，进阶 33 个题位。
+
+检查通过 · 每题有图和示范录音，拓展词已纳入四项，进阶目标句与日常不重复。
+
+下一步 · 第 125 关 · -ment　给商店付的钱或付款这个行为，用哪个名词？
