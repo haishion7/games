@@ -209,3 +209,4 @@ extendPlaza(70,"🌉","bridge","哪个词表示桥，短 i 后接 /dʒ/？","bri
 extendPlaza(71,"🥪","lunch","中午吃的那一餐，为什么结尾不用 tch？","lunch 在 ch 前有辅音 n，不是短元音直接接 /tʃ/。")
 extendPlaza(72,"🥶","cold","哪个词表示冷，o 被辅音挡住却仍读长音？","cold 里的 old 常读 /oʊld/，可以和 gold 对比。")
 extendPlaza(73,"🪰","fly","表示飞，哪个单音节词把 y 读成 /aɪ/？","fly 和 dry 都以 y 表示长 i。")
+extendPlaza(74,"🐶","puppy","小狗这个词，最后的 y 和 happy 结尾相同。","puppy 有两个音节，末尾的 y 读 /i/。")
