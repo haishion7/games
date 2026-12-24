@@ -937,3 +937,11 @@ chef 读 /ʃ/ 开头，比较 chin 的 /tʃ/ 和 school 里的 /k/。 四项 7 /
 检查通过 · 每题有图和示范录音，拓展词已纳入四项，进阶目标句与日常不重复。
 
 下一步 · 第 119 关 · -sion和-tion　等火车要去哪里？词尾和 nation 押韵。
+
+### 第 119 关 · -sion和-tion
+
+station 里的 tion 读 /ʃən/，和 vision 的 sion 比较。 四项 7 / 7 / 6 / 6，拓展 information、direction、relation、division、mission。基础 58，进阶 33 个题位。
+
+检查通过 · 每题有图和示范录音，拓展词已纳入四项，进阶目标句与日常不重复。
+
+下一步 · 第 120 关 · -ture　哪个词表示图片，和 nature 结尾的读音一样？
