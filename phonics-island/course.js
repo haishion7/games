@@ -207,3 +207,4 @@ extendPlaza(68,"🤖","robot","哪个机器人的英文可以拆成 ro 和 bot�
 extendPlaza(69,"⚾","catch","接住球的动作，短 a 后面用三个字母表示 /tʃ/。","catch 末尾的 tch 只读一个音。")
 extendPlaza(70,"🌉","bridge","哪个词表示桥，短 i 后接 /dʒ/？","bridge 末尾 dge 一起读，和 badge 的结尾对比。")
 extendPlaza(71,"🥪","lunch","中午吃的那一餐，为什么结尾不用 tch？","lunch 在 ch 前有辅音 n，不是短元音直接接 /tʃ/。")
+extendPlaza(72,"🥶","cold","哪个词表示冷，o 被辅音挡住却仍读长音？","cold 里的 old 常读 /oʊld/，可以和 gold 对比。")
