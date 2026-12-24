@@ -191,3 +191,4 @@ extendPlaza(52,"🩷","pink","哪个词表示粉色，最后能听见鼻音再�
 extendPlaza(53,"🪑","bench","公园里可以坐的长椅，哪个词末尾有 ch？","bench 里 n 后接 ch，末尾读 /ntʃ/。")
 extendPlaza(54,"🦸","cape","给 cap 加一个不发音的 e，帽子变成什么？","cape 里 a 读字母名，末尾 e 不用读。")
 extendPlaza(55,"🪁","kite","给 kit 加一个不发音的 e，什么能飞起来？","kit 中的短 i 变成 kite 中的 /aɪ/。")
+extendPlaza(56,"📝","note","给 not 加一个不发音的 e，变成便条。","note 里的 o 读 /oʊ/，与 not 的元音对比。")
