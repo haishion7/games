@@ -234,3 +234,4 @@ extendPlaza(95,"🪙","coin","哪个词表示硬币，双元音放在两个辅�
 extendPlaza(96,"🐭","mouse","把 house 开头的 h 换成 m，哪种小动物出现了？","mouse 和 house 用 ou 表示滑动的 /aʊ/。")
 extendPlaza(97,"👥","team","哪个词表示队伍，元音和 see 相同？","team 用 ea 表示长 e。听清元音，再选择拼法。")
 extendPlaza(98,"🦵","knee","哪个身体部位开头写 k 却不读它？","knee 以 kn 开头，发音从 /n/ 开始。")
+extendPlaza(99,"🐶","dogs","哪个复数词指多只狗，末尾读 /z/？","dog 末尾是浊音，所以 dogs 的 s 读 /z/，和 cats 对比。")
