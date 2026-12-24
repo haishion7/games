@@ -142,3 +142,4 @@ extendPlaza(3,"☀️","bus","哪个词表示公交车，末尾有蛇吐气一�
 extendPlaza(4,"⛺","mat","哪个词表示垫子，读完时舌尖要碰到上齿龈？","mat 末尾的 t 发 /t/，top 把这个音放在开头。")
 extendPlaza(5,"🧩","mat","在 at 前加上 /m/，得到什么词？","at 是元音加辅音，mat 在前面多了一个辅音。")
 extendPlaza(6,"🍳","pan","把 pat 最后一个音换成 /n/，选出锅。","pan 的开头要闭唇送气，和 tap 结尾的 p 比较。")
+extendPlaza(7,"🐟","fin","和 fan 开头相同，表示鱼鳍的是哪个词？","fin 和 fan 以 /f/ 开头，上牙轻触下唇。")
