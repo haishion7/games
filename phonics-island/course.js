@@ -201,3 +201,4 @@ extendPlaza(62,"🏠","home","哪个词表示家，元音和 rope 相同？","ho
 extendPlaza(63,"📦","boxes","不止一个 box，要加什么词尾？","box 末尾有咝音，boxes 要多读一个音节 /ɪz/。")
 extendPlaza(64,"🦘","jumped","昨天跳过，哪个词的 ed 听起来是 /t/？","jump 末尾是清音 /p/，所以 jumped 的 ed 读 /t/。")
 extendPlaza(65,"📖","reading","正在看书，用 read 的哪一种形式？","read 保留原来的拼写，后面加 ing。")
+extendPlaza(66,"🚦","go","哪个表示走的词以元音结尾，读出字母名？","go 是开音节，和闭音节 hop 的 o 比较。")
