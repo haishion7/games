@@ -251,3 +251,4 @@ extendPlaza(112,"🪑","chair","哪个词表示椅子，元音和 hair 相同？
 extendPlaza(113,"👂","hear","哪个动作要用到耳朵？在 ear 前面加 h。","hear 里的 ear 和 near 相同，比较 bear 的不同读音。")
 extendPlaza(114,"⚖️","vein","叶脉和 receive 都写 ei，哪个词的 ei 读长 a？","vein 里的 ei 读 /eɪ/，receive 里的 ei 读 /iː/。")
 extendPlaza(115,"🪁","flew","昨天风筝飞起来了，哪个词中 ew 和 grew 同音？","flew 里的 ew 读 /uː/，和 few 里的 /juː/ 比较。")
+extendPlaza(116,"🍞","dough","做面包前先揉什么？末尾 ough 和 though 同音。","dough 中的 ough 读 /oʊ/，through 中的 ough 读 /uː/。")
