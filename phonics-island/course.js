@@ -152,3 +152,4 @@ extendPlaza(13,"🐕","dog","哪个词表示小狗，开头发音时喉咙会振
 extendPlaza(14,"🧢","cap","把 cat 最后一个音换成 /p/，得到什么？","cap 和 cat 开头的 c 都读 /k/。")
 extendPlaza(15,"🐞","sun","哪个词中间的元音和 up 开头一样，在天上发光？","sun 的 u 读短音 /ʌ/，对照 up 和 mud。")
 extendPlaza(16,"🎁","bag","哪个词表示包，最后的音和 gum 开头一样？","bag 的 g 在末尾，gum 的 g 在开头，都读 /ɡ/。")
+extendPlaza(17,"📦","web","哪个词表示网，读完时双唇合上发出 /b/？","web 尾音与 bed 开头都是 /b/，不要在词尾加元音。")
