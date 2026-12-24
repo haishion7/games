@@ -144,3 +144,4 @@ extendPlaza(5,"🧩","mat","在 at 前加上 /m/，得到什么词？","at 是�
 extendPlaza(6,"🍳","pan","把 pat 最后一个音换成 /n/，选出锅。","pan 的开头要闭唇送气，和 tap 结尾的 p 比较。")
 extendPlaza(7,"🐟","fin","和 fan 开头相同，表示鱼鳍的是哪个词？","fin 和 fan 以 /f/ 开头，上牙轻触下唇。")
 extendPlaza(8,"🐟","pin","哪个词中间的元音和 in 开头相同，意思是别针？","pin 和 in 都含短 i，试着去掉开头的 /p/。")
+extendPlaza(9,"🪺","net","哪个词以鼻音 /n/ 开头，可以用来捕鱼？","net 的 n 在词首，fan 的 n 在词尾。")
