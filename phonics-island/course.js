@@ -1,0 +1,140 @@
+// All additions are append-only so saved question IDs retain their meaning.
+const plazaLessons=new Map()
+const plazaSymbols={"mop": "🧹", "ram": "🐏", "sea": "🌊", "soap": "🧼", "sock": "🧦", "tip": "✏️", "tug": "🪢", "toes": "🦶", "ten": "🔟", "fan": "🌀", "cab": "🚕", "man": "👨", "mad": "😠", "sam": "👦", "mom": "👩", "dad": "👨", "pin": "📌", "fog": "🌫️", "fast": "⚡", "lip": "👄", "dig": "⛏️", "bib": "👶", "pit": "🕳️", "tan": "🟫", "clam": "🐚", "cot": "🛏️", "hop": "🐇", "dish": "🍽️", "damp": "💧", "drum": "🥁", "den": "🦊", "camp": "⛺", "cob": "🌽", "bun": "🥯", "tub": "🛁", "goat": "🐐", "gate": "🚪", "gift": "🎁", "gold": "🥇", "bus": "🚌", "pen": "🖊️", "egg": "🥚", "pig": "🐷", "dog": "🐶", "bat": "⚾", "rat": "🐀", "sad": "😢", "nap": "💤", "jam": "🍓", "hat": "🧢", "cup": "🥤", "milk": "🥛", "mud": "🐾", "pad": "📝", "hen": "🐔", "kitten": "🐱", "moon": "🌙", "key": "🔑", "sun": "☀️", "rain": "🌧️", "bed": "🛏️", "pot": "🍲", "hot": "🌡️", "cat": "🐱", "van": "🚐", "bag": "🎒", "mat": "🟨", "ant": "🐜", "tag": "🏷️", "pan": "🍳", "map": "🗺️", "hug": "🤗", "mug": "☕", "apple": "🍎", "hill": "⛰️", "yard": "🏡", "train": "🚂", "kit": "🧰", "tooth": "🦷", "peach": "🍑", "snow": "❄️", "king": "👑", "queen": "👑", "soup": "🍲", "help": "🤝", "hand": "🖐️", "tree": "🌳", "duck": "🦆", "rabbit": "🐇", "water": "💧", "juice": "🧃", "ham": "🍖", "tent": "⛺", "boy": "👦", "girl": "👧", "flower": "🌷", "cake": "🎂", "pizza": "🍕", "play": "🛝", "toy": "🧸", "car": "🚗", "kitchen": "🍳", "bird": "🐦", "fries": "🍟", "run": "🏃", "jump": "🤾", "sit": "🪑", "bicycle": "🚲", "unicycle": "🎪", "tricycle": "🛺", "rainbow": "🌈", "unicorn": "🦄", "feet": "🦶", "shoe": "👟", "sand": "🏖️", "pear": "🍐", "lamp": "💡", "fish": "🐟", "foot": "🦶", "frog": "🐸", "nest": "🪺", "nut": "🥜", "cow": "🐄", "red": "🔴", "grapes": "🍇", "turtle": "🐢", "pink": "🩷", "wet": "💦", "robot": "🤖", "clock": "🕒", "crab": "🦀", "ship": "🚢", "horse": "🐴", "coin": "🪙", "pencil": "✏️", "orange": "🍊", "table": "🍽️", "playground": "🛝", "sky": "🌤️", "ear": "👂", "star": "⭐", "kite": "🪁", "phone": "📱", "park": "🏞️", "ball": "⚽", "home": "🏠", "house": "🏠", "garden": "🌻", "store": "🏪", "farm": "🚜", "sandwich": "🥪", "teeth": "🦷", "tiger": "🐅", "smile": "😊", "baby": "👶", "zoo": "🦒", "fox": "🦊", "door": "🚪", "room": "🛋️", "me": "🙋", "you": "👉", "cap": "🧢", "sunset": "🌅", "chair": "🪑", "raincoat": "🧥"}
+Object.assign(plazaSymbols,{am:'🙋',here:'📍',cold:'🥶',chase:'🏃',sat:'🪑',feet:'🦶',at:'📍',an:'1️⃣',in:'📥',on:'⬆️',it:'👉',up:'⬆️',yes:'👍',no:'👎',and:'➕',us:'👫',his:'👦',her:'👧',is:'👉',he:'👦',was:'⏮️',are:'👫',these:'👇',those:'👉',us:'👫',bye:'👋',hi:'👋',said:'💬'})
+Object.assign(islandProps,{
+ map:'<path d="M6 21L36 8L64 20L94 7V81L64 94L36 82L6 94Z" fill="#fff0ab"/><path d="M36 9V82M64 20V94" stroke="#dabe71"/><path d="M6 61Q23 51 40 60T94 38" fill="none" stroke="#48c7e2" stroke-width="9"/><path d="M18 72Q70 81 44 42T77 30" fill="none" stroke-dasharray="4 5"/><path d="M68 20L82 34M82 20L68 34" stroke="#dd463b" stroke-width="6"/>',
+ mug:'<path d="M64 31C105 12 104 80 65 72" fill="none" stroke-width="11"/><path d="M8 19H74V74Q74 92 41 92T8 74Z" fill="#299ed4"/><ellipse cx="41" cy="19" rx="33" ry="9" fill="#ebfcff"/><path d="M35 52Q18 30 17 52Q20 60 35 70Q60 52 49 47Q40 42 35 52" fill="#fff4ca"/>',
+ moon:'<path d="M71 12A43 43 0 1 0 87 74A40 40 0 0 1 71 12Z" fill="#ffe270"/><path d="M73 33L77 43L87 46L77 51L73 62L69 51L57 46L69 43Z" fill="#fffcdf"/>',
+ mud:'<path d="M9 52Q0 32 25 35Q43 9 55 34Q92 18 85 51Q111 70 73 73Q61 94 35 76Q-6 80 9 52Z" fill="#985b37"/><path d="M21 54Q51 36 73 50M37 63L59 62" stroke="#da9966" fill="none"/>',
+ milk:'<path d="M30 9H70V25L83 42V93H17V42L30 25Z" fill="#fff"/><path d="M30 9H70V25H30ZM18 43H82V79H18Z" fill="#59b8e9"/><path d="M50 48Q24 73 50 73Q75 73 50 48Z" fill="white"/>'
+})
+const plazaTokens=line=>line.toLowerCase().match(/[a-z]+(?:'[a-z]+)?/g)||[]
+const plazaVoiceIndex=new Map()
+for(const line of Object.keys(lineBook)){
+ if(!sentenceSource(line)||/\ba [aeiou]\w*\b/i.test(line)||/["“”]|I can read |card says|word is |Can you spell /i.test(line))continue
+ const tokens=plazaTokens(line)
+ for(const en of new Set(tokens)){
+  if(!plazaVoiceIndex.has(en))plazaVoiceIndex.set(en,[])
+  plazaVoiceIndex.get(en).push({line,tokens})
+ }
+}
+const futureExtension=new Map(lessons.flatMap((l,k)=>l.bonus.map(w=>[w.en,k+1])))
+const plazaIcon=en=>plazaSymbols[en]||taskArt[en]||plazaSymbols[en.replace(/s$/,'')]||taskArt[en.replace(/s$/,'')]
+const originalTaskArt=taskPicture
+taskPicture=function(item,j){
+ if(!plazaLessons.has(j)||item[2]==='dip'&&j===19)return originalTaskArt(item,j)
+ const line=item[0],words=plazaTokens(line),keys=item[3]==='spell'?item[4]:[item[2]]
+ const scene=plazaLessons.get(j)
+ const others=words.filter(w=>!keys.includes(w)&&plazaIcon(w)&&!['me','you','my','this','that','these','they','at','day'].includes(w))
+ const props=keys.slice()
+ if(props.length===1&&others.length)props.push(others.at(-1))
+ const night=/\b(night|moon|dark|star|sleep|bed|evening)\b/i.test(line)
+ const sea=/\b(sea|boat|ocean|fish|swim|ship|pond|shore|fin|wave|river)\b/i.test(line)
+ const room=/\b(bed|room|desk|table|book|cup|plate|pot|lamp|cook|bag|box|mug|pen|class|kitchen)\b/i.test(line)
+ const head='<svg viewBox="0 0 320 155" aria-hidden="true"><rect width="320" height="155" fill="'+(night?'#41527f':room?'#ffeac8':'#bce9ff')+'"/>'
+ const wall=room?'<rect x="21" y="13" width="69" height="68" rx="6" fill="#b3e6ff" stroke="white" stroke-width="6"/><path d="M54 12v70M21 46h69" stroke="white" stroke-width="4"/>':
+ '<circle cx="36" cy="28" r="17" fill="'+(night?'#fff4cb':'#ffce52')+'"/><path d="M195 37q10-19 26-10q17-30 39 1q23-2 26 13H195Z" fill="#fff" opacity=".8"/>'
+ const floor='<path d="M0 104 Q75 88 155 104T320 99V155H0Z" fill="'+(sea?'#45bade':room?'#ecb580':night?'#6874a4':'#a9d974')+'"/>'+ (sea?'<path d="M0 132q24 12 48 0t48 0t48 0t48 0t48 0t48 0" fill="none" stroke="#d1fbff" stroke-width="5"/>':'')
+ function draw(en,cx,size,k){
+
+  const art=islandProps[en]
+  let glyph=plazaIcon(en)||item.icon||scene.symbol
+  if(!plazaIcon(en)&&Array.from(glyph).length>3)size=Math.min(45,size)
+  const shade='<ellipse cx="'+cx+'" cy="130" rx="'+size*.43+'" ry="9" fill="#44332b" opacity=".13"/>'
+  const eyes=en==='cat'?'<path d="M34 36v4M66 36v4" stroke-width="6"/>':''
+  return shade+(art?'<g transform="translate('+(cx-size/2)+' '+(133-size*.9)+') scale('+size/100+')" stroke="#523832" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">'+art+eyes+'</g>':'<text x="'+cx+'" y="119" text-anchor="middle" font-family="Apple Color Emoji,Segoe UI Emoji,Noto Color Emoji,sans-serif" font-size="'+Math.round(size*.79)+'">'+glyph+'</text>')
+ }
+ return head+wall+floor+props.map((en,k)=>draw(en,props.length===1?160:k?228:98,props.length===1?125:k?89:115,k)).join('')+'</svg>'
+}
+function extendPlaza(j,symbol,example,quiz,goal){
+ const l=lessons[j-1],banks=dailyBanks.get(j),original=banks.flat()
+ plazaLessons.set(j,{symbol,goal})
+
+ const all=new Map([...l.words,...l.study,...l.bonus,...heartList[j]].map(w=>[w.en,w]))
+ for(const t of original){
+  for(const w of t[6]||[t[5]])if(w&&!all.has(w.en))all.set(w.en,w)
+ }
+ if(pilots.has(j)){
+  // Preserve the hand-written missions, add a specific worked transfer example.
+  pilotDemos[j]=[quiz,example,goal]
+  return
+ }
+ const basic=[...all.values()].filter(w=>voicePack[w.en]&&pronunciations[w.en]&&w.raw&&w.cn)
+ const seen=new Set(original.map(t=>t[0]))
+ const review=challengeGroups(j).flat().filter(t=>!seen.has(t[0]))
+ const taken=new Set([...seen,...review.map(t=>t[0])])
+ const picks=[],pool=new Map()
+ function gather(w,rank){
+  if(!w||!w.cn||!w.raw||!voicePack[w.en])return
+  for(const {line,tokens} of plazaVoiceIndex.get(w.en)||[]){
+   if(taken.has(line)||tokens.length>(j<=18?6:j<=41?8:12))continue
+   if(j<19&&tokens.some(t=>t.length>6))continue
+   const score=rank+tokens.length+(line.endsWith('?')?-2:0)
+   if(!pool.has(line)||pool.get(line).score>score)pool.set(line,{line,w,score})
+  }
+ }
+ const active=new Set(original.flatMap(t=>t[3]==='spell'?t[4]:[t[2]]))
+ for(const w of basic)gather(w,active.has(w.en)?4:0)
+ for(const t of original)if(t.icon&&!plazaIcon(t[2])&&!t[6])plazaSymbols[t[2]]=t.icon
+ const prior=[j-1,j-4,j-10,1].filter(x=>x>0&&x<j)
+ for(const [k,num] of prior.entries())for(const w of lessons[num-1].study)gather(w,20+k*10)
+ const used=new Map()
+ while(pool.size&&picks.length<22){
+  const score=x=>x.score+(used.get(x.w.en)||0)*7
+  const next=[...pool.values()].reduce((a,b)=>score(a)<=score(b)?a:b)
+  picks.push(next);pool.delete(next.line);used.set(next.w.en,(used.get(next.w.en)||0)+1)
+ }
+ const challenges=[]
+ const asEntry=(line,w,type)=>entry(line,lineBook[line][1],w,type)
+ // An unfamiliar frame plus a changed response format. Retain the lesson's own audio.
+ const sources=[]
+ for(const {line,w} of picks.splice(0,3))sources.push(asEntry(line,w,'read'))
+ for(const t of review){
+  const tokens=plazaTokens(t[0])
+  const w=all.get(t[2])&&tokens.includes(t[2])?all.get(t[2]):basic.find(x=>tokens.includes(x.en))
+  if(w&&!sources.some(x=>x[0]===t[0]))sources.push(asEntry(t[0],w,'read'))
+ }
+ while(sources.length<9&&picks.length){const {line,w}=picks.shift();sources.push(asEntry(line,w,'read'))}
+ for(const [i,item] of sources.entries()){
+  const alternatives=sources.filter(t=>t[0]!==item[0]&&t[1]!==item[1])
+  alternatives.sort((a,b)=>Number(b[2]===item[2])-Number(a[2]===item[2]))
+  const cue=(item[0].endsWith('?')?'想一想该怎么问。':'找出符合情境的一句。')+item[1]
+  challenges.push({item,cue,choices:[item[0],...alternatives.slice(0,2).map(t=>t[0])]})
+ }
+ for(const {line,w} of picks){
+  if(banks.flat().length>=Math.max(26,original.length+6))break
+  if((futureExtension.get(w.en)||0)>j)continue
+  const types=['letter','read','speak','spell']
+  const ks=[0,1,2,3].filter(k=>k!==0||/[A-Z]/.test(w.raw))
+  const rank=k=>banks[k].length+Number(banks[k].some(x=>x[2]===w.en))*6
+  const k=ks.sort((a,b)=>rank(a)-rank(b))[0]
+  const item=k===3?doubleTask(line,lineBook[line][1],[w]):asEntry(line,w,types[k])
+  item.icon=plazaIcon(w.en)||plazaTokens(line).map(plazaIcon).find(Boolean)||symbol
+  if(!all.has(w.en))item.spaced=true
+  banks[k].push(item)
+ }
+ const puzzles=[]
+ const answer=all.get(example)
+ const add=(cue,w,why,others)=>{
+  const choices=[w.en,...others.filter(x=>x.en!==w.en&&x.cn!==w.cn).slice(0,2).map(x=>x.en)]
+  puzzles.push({cue,choices,why,item:entry(w.en,w.cn,w,'pick')})
+ }
+ add(quiz,answer,goal,basic)
+ for(const [i,w] of l.study.entries()){
+  const near=basic.filter(a=>a.en!==w.en&&a.cn!==w.cn)
+  const pieces=w.raw.match(/[A-Z]+/g)||[]
+  const missing=w.raw.replace(/[A-Z]+/g,'＿')
+  const other=near.find(x=>x.en.length===w.en.length&&[...w.en].filter((c,k)=>c!==x.en[k]).length===1)
+  const group=l.groups[w.key]?.label||l.topic
+  if(other){
+   const k=[...w.en].findIndex((c,i)=>c!==other.en[i])
+   add('把 '+other.en+' 的第 '+(k+1)+' 个字母换成 '+w.en[k]+'，找出新词。',w,other.en+' → '+w.en+'（'+w.cn+'）。再读一遍，留意'+group+'。',[other,...near.filter(x=>x!==other)])
+  }else{
+   add('根据意思「'+w.cn+'」补全 '+missing+'，选出完整单词。',w,w.en+' · '+group+'。留意 '+pieces.join(' … ').toLowerCase()+' 的写法。',near)
+  }
+ }
+ pilots.set(j,{basic,puzzles,challenges,goal})
+ pilotDemos[j]=[quiz,example,goal]
+}
+extendPlaza(2,"🗺️","mat","把 map 最后的 p 换成 t，会得到什么？","map → mat。双唇闭合发 /m/，再试着听 am 末尾的 /m/。")
