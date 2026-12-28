@@ -299,3 +299,82 @@ extendPlaza(125,"💳","payment","给商店付的钱或付款这个行为，用�
 extendPlaza(126,"🚰","washable","衣服标签上写着可以水洗，用哪个单词？","wash 加 able 表示能洗的，和 readable 的构词方式相同。")
 extendPlaza(127,"🚲","bicycle","哪种车的前缀告诉你它有两个轮子？","bi- 表示二，uni- 表示一，tri- 表示三。")
 extendPlaza(128,"🧑‍🏫","teacher","哪个词从 teach 变来，表示做这件事的人？","teach 加 er 是 teacher，比较 act 加 or 的 actor。")
+
+// Lesson 26: only the new initial-l word is scored in exploration.
+// Advanced rounds reuse the complete context, including a familiar word.
+const contexts26=[
+ ['lift','Lift one leg.','抬起一条腿。','⬆️'],
+ ['lamp','The lamp is on the log.','灯在原木上。','💡'],
+ ['lost','I lost the lid.','我把盖子弄丢了。','🔍'],
+ ['left','My left leg hurts.','我的左腿疼。','⬅️'],
+ ['list','Let me see your list.','让我看看你的清单。','📋'],
+ ['lock','Let me lock the door.','让我来锁门。','🔒'],
+
+ ['leaf','A leaf fell on my lap.','一片叶子落在我的膝上。','🍃'],
+ ['lift','Can you lift the lid?','你能把盖子揭起来吗？','⬆️'],
+ ['lamp','Put the lamp by the log.','把灯放在原木旁。','💡'],
+ ['lost','Help me find the lost lid.','帮我找找丢失的盖子。','🔍'],
+ ['left','Lift your left leg.','抬起你的左腿。','⬅️'],
+ ['lion','The lion sits on a log.','狮子坐在一根原木上。','🦁'],
+
+ ['lump','I have a lump on my lip.','我的嘴唇上起了个包。','👄'],
+ ['lion','Let the lion out.','把狮子放出来。','🦁'],
+ ['leaf','A leaf is on the lid.','盖子上有一片叶子。','🍃'],
+ ['list','The list is on my lap.','清单在我的膝上。','📋'],
+ ['lock','The lid has a lock.','盖子上有一把锁。','🔒'],
+ ['lamp','Let me turn on the lamp.','让我来开灯。','💡'],
+
+ ['lost list','I lost the list on my lap.','我把放在膝上的清单弄丢了。','🔍'],
+ ['lift','Let us lift the log.','我们一起抬起这根原木吧。','⬆️'],
+ ['left','The log is on the left.','原木在左边。','⬅️'],
+ ['leaf','Look at the leaf on the log.','看看原木上的叶子。','🍃'],
+ ['lamp','Let me turn off the lamp.','让我来关灯。','💡'],
+ ['lion','The lion has a cut on its leg.','狮子的腿上有一道伤口。','🦁']
+]
+function installContexts26(){
+ const words=new Map(lessons[25].bonus.map(w=>[w.en,w]))
+ for(const [en,cn] of Object.entries({lift:'抬起',left:'左边',lock:'锁'}))words.set(en,{en,cn,raw:'L'+en.slice(1)})
+ const banks=[[],[],[],[]]
+ const challenges=contexts26.map(([keys,line,cn,icon],i)=>{
+  const k=Math.floor(i/6),targets=keys.split(' ').map(key=>words.get(key)),w=targets[0]
+  lineBook[line]??=[3000+i,cn]
+  const item=k===3?doubleTask(line,cn,targets):entry(line,cn,w,['letter','read','speak'][k])
+  item.icon=icon
+  banks[k].push(item)
+  return {item:entry(line,cn,w,'read'),cue:cn,choices:[line,...[1,2].map(d=>contexts26[(i+d)%contexts26.length][1])]}
+ })
+ dailyBanks.set(26,banks)
+ Object.assign(pilots.get(26),{challenges,transferDeck:()=>mixedMissions(challenges,[])})
+}
+installContexts26()
+
+// Keep the assessed word separate from its spoken sentence, even on retries.
+const basicScenes26={
+ leg:['Touch your leg.','Lift one leg.','My left leg hurts.'],
+ lamp:['Turn on the lamp.','Let me turn off the lamp.'],
+ lip:['My lip hurts.','I have a lump on my lip.','I bit my lip.'],
+ log:['Hop over the log.','The bug is on a log.','The lion sits on a log.','Let us lift the log.'],
+ lap:['The cat is on my lap.','A leaf fell on my lap.','The list is on my lap.'],
+ let:['Let us run.','Let me see your list.','Let me lock the door.'],
+ lot:['I see a lot of cats.','We have a lot of fun.','I read a lot of books.'],
+ lid:['Put the lid on.','I lost the lid.','Can you lift the lid?'],
+ lump:['Add a lump of sugar.','I have a lump on my lip.'],
+ lost:['I lost my red pen.','I lost the lid.'],
+ list:['I lost my shopping list.','Let me see your list.'],
+ lion:['What does a lion eat?','The lion sits on a log.'],
+ leaf:['The frog is on a leaf.','A leaf fell on my lap.'],
+ look:['Look at the cat.','Look at the leaf on the log.']
+}
+for(const [i,[line,cn]] of [...lines26,['I bit my lip.','我咬到了嘴唇。'],['We have a lot of fun.','我们玩得很开心。'],['I read a lot of books.','我读很多书。']].entries()){
+ lineBook[line]??=[3030+i,cn]
+}
+function contextualDeck26(deck){
+ const used=new Set()
+ return deck.map(t=>{
+  const [original,,en]=t.item
+  const options=basicScenes26[en].filter(line=>!used.has(line))
+  const line=original!==en?original:shuffle(options.length?options:[...basicScenes26[en]])[0]
+  used.add(line)
+  return {...t,item:[line,lineBook[line][1],...t.item.slice(2)]}
+ })
+}
