@@ -368,13 +368,86 @@ const basicScenes26={
 for(const [i,[line,cn]] of [...lines26,['I bit my lip.','我咬到了嘴唇。'],['We have a lot of fun.','我们玩得很开心。'],['I read a lot of books.','我读很多书。']].entries()){
  lineBook[line]??=[3030+i,cn]
 }
-function contextualDeck26(deck){
+function contextualDeck26(deck,j){
+ const scenes=guidedUnits.get(j).scenes
  const used=new Set()
  return deck.map(t=>{
   const [original,,en]=t.item
-  const options=basicScenes26[en].filter(line=>!used.has(line))
-  const line=original!==en?original:shuffle(options.length?options:[...basicScenes26[en]])[0]
+  const options=(scenes[en]||[]).filter(line=>!used.has(line))
+  const line=original!==en?original:shuffle(options.length?options:[...scenes[en]])[0]
   used.add(line)
   return {...t,item:[line,lineBook[line][1],...t.item.slice(2)]}
  })
 }
+
+// Lesson 1 starts with a familiar object and changes a single detail at a time.
+const unit1={
+ goal:'找出 apple 和 cat 里的短音 /æ/。先听词首，再听词中，最后读一读 a cat 里的 a。',
+ question:'哪个词里有短音 /æ/？',
+ hint:'发 /æ/ 时嘴角轻轻展开，下巴放低。比较两个词里的元音。',
+ pairs:[['up','向上'],['end','末尾'],['cut','剪'],['bug','小虫'],['met','遇见过'],['it','它'],['red','红色的'],['pen','钢笔'],['sit','坐']],
+ heart:['a','an','i'],
+ title:'鹿<ruby>蜀<rt>shǔ</rt></ruby>',
+ lore:'<b>鹿<ruby>蜀<rt>shǔ</rt></ruby> · <ruby>杻<rt>niǔ</rt></ruby>阳之山</b><small>《山海经·南山经》</small><span>鹿蜀长得像马，头是白色的，尾巴是红色的。身上的花纹像老虎，叫声像有人在唱歌。</span><span>“其状如马而白首，其文如虎而赤尾，其音如<ruby>谣<rt>yáo</rt></ruby>。”</span>',
+ lines:[
+ ['Eat an apple.','吃个苹果吧。'],['An ant can run.','蚂蚁会跑。'],['This is a cat.','这是一只猫。'],['My bag is red.','我的包是红色的。'],['Sit on the mat.','坐在垫子上。'],['I am at home.','我在家。'],['I see a rat.','我看见一只老鼠。'],['Wash the pan.','洗一洗平底锅。'],['I feel sad.','我感到难过。'],['I have a cat.','我有一只猫。']
+ ],
+ rows:[
+ ['hat','The cat has a hat.','小猫有一顶帽子。'],
+ ['tag','The bag has a tag.','包上有个标签。'],
+ ['jam','The jam is in the pan.','果酱在平底锅里。'],
+ ['bat','The bat is on the mat.','球棒在垫子上。'],
+ ['van','The cat is in a van.','猫在面包车里。'],
+ ['nap','A cat can nap.','猫会打盹。'],
+ ['nap','My cat can nap.','我的猫会打盹。'],
+ ['van','My bag is in the van.','我的包在面包车里。'],
+ ['hat','My cat sits on a hat.','我的猫坐在一顶帽子上。'],
+ ['jam','Put the jam in the pan.','把果酱放进平底锅里。'],
+ ['tag','Look at the tag.','看看这个标签。'],
+ ['bat','Put the bat on the mat.','把球棒放在垫子上。'],
+ ['hat','The cat is in a hat.','小猫戴着一顶帽子。'],
+ ['bat','My bat is by the bag.','我的球棒在包旁边。'],
+ ['tag','My bag has a tag.','我的包上有个标签。'],
+ ['nap','The cat takes a nap.','小猫打了个盹。'],
+ ['van','Look at the van.','看看这辆面包车。'],
+ ['jam','I like apple jam.','我喜欢苹果酱。'],
+ ['hat','The hat is on the mat.','帽子在垫子上。'],
+ ['van','A bag is in the van.','面包车里有个包。'],
+ ['jam','Sam has jam in a pan.','山姆的平底锅里有果酱。'],
+ ['tag','A tag is on my bag.','我的包上有个标签。'],
+ ['nap','My cat needs a nap.','我的猫需要打个盹。'],
+ ['bat','My bat is on the mat.','我的球棒在垫子上。']
+ ],
+ scenes:{apple:['Pick an apple.'],ant:['An ant is on the bag.'],cat:['I like the cat.'],bag:['I pack my bag.'],mat:['The cat sits on a mat.'],at:['Look at the cat.'],rat:['The rat is on the mat.'],pan:['I need a pan.'],sad:['The cat is sad.']},
+ extra:[['The rat is on the mat.','老鼠在垫子上。'],['The cat is sad.','小猫很难过。']]
+}
+
+const guidedUnits=new Map([[26,{lines:lines26,pairs:pairs26,heart:['look','book','cook'],scenes:basicScenes26,
+ goal:'听出词首的 /l/，把它和后面的音拼起来，再读一读特殊词 look。',
+ question:'哪个词以 /l/ 开头？',hint:'两个词的结尾一样。注意第一个音，发 /l/ 时舌尖轻抵上牙龈。'}]])
+function installGuided(j,u){
+ const l=lessons[j-1],banks=[[],[],[],[]]
+ const words=new Map([...l.bonus,...(u.extensions||[])].map(w=>[w.en,w]))
+ const remember=(line,cn,i)=>{lineBook[line]??=[3200+180*(j-1)+i,cn]}
+ for(const [i,[line,cn]] of [...u.lines,...u.extra].entries())remember(line,cn,i)
+ function add(en,line){
+  const pool=u.scenes[en]??=[]
+  if(!pool.includes(line))pool.push(line)
+ }
+ l.study.forEach((w,i)=>add(w.en,u.lines[i][0]))
+ const challenges=u.rows.map(([key,line,cn,icon],i)=>{
+  const k=Math.floor(i*4/u.rows.length),w=words.get(key)
+  remember(line,cn,80+i)
+  const item=k===3?doubleTask(line,cn,[w]):entry(line,cn,w,['letter','read','speak'][k])
+  item.icon=icon||plazaIcon(key)||'🌟'
+  banks[k].push(item)
+  add(key,line)
+  const alternatives=u.rows.filter(([en])=>en!==key)
+  return {item:entry(line,cn,w,'read'),cue:cn,choices:[line,...[0,1].map(d=>alternatives[(i+d)%alternatives.length][1])]}
+ })
+ dailyBanks.set(j,banks)
+ const pilot=pilots.get(j)
+ Object.assign(pilot,{challenges,transferDeck:()=>mixedMissions(challenges,[])})
+ guidedUnits.set(j,u)
+}
+installGuided(1,unit1)
