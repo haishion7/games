@@ -48,6 +48,7 @@ taskPicture=function(item,j){
   const eyes=en==='cat'?'<path d="M34 36v4M66 36v4" stroke-width="6"/>':''
   return shade+(art?'<g transform="translate('+(cx-size/2)+' '+(133-size*.9)+') scale('+size/100+')" stroke="#523832" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">'+art+eyes+'</g>':'<text x="'+cx+'" y="119" text-anchor="middle" font-family="Apple Color Emoji,Segoe UI Emoji,Noto Color Emoji,sans-serif" font-size="'+Math.round(size*.79)+'">'+glyph+'</text>')
  }
+ if(j===6)return head+wall+floor+picture6(keys[0],words)+"</svg>"
  if(j===5)return head+wall+floor+picture5(keys[0],words)+"</svg>"
  if(j===4){
   const detail=campScene4(keys[0],words)
@@ -617,7 +618,7 @@ function campScene4(key,words){
 }
 
 // Keep word keys lowercase for recording and progress.
-function lessonLabel(en){return n===5&&['i','sam'].includes(en)?en[0].toUpperCase()+en.slice(1):en}
+function lessonLabel(en){return (n===6&&['pam','sam'].includes(en)||n===5&&['i','sam'].includes(en))?en[0].toUpperCase()+en.slice(1):en}
 const extra5=[{raw:'cAp',en:'cap',cn:'鸭舌帽'},{raw:'hAm',en:'ham',cn:'火腿'}]
 lessons[4].bonus.find(w=>w.en==='pat').raw='pAt'
 lessons[4].bonus.push(...extra5)
@@ -683,4 +684,72 @@ function picture5(key,words){
  if(key==='man')return (words.includes('tree')?icon('🌳',100,134,130):'')+icon('👨',words.includes('tree')?202:x,125,99)
  if(key==='cab')return icon('🚕',160,133,125)+(sam?icon('👦',163,83,33):'')
  return background+icon('🧢',x,115,98)
+}
+
+// Lesson 6: hear the lip closure at either edge of a short word.
+const cup6={raw:'cuP',en:'cup',cn:'杯子'}
+lessons[5].bonus.push(cup6)
+pilots.get(6).basic.push(cup6)
+for(const [en,cue,choices,why] of [
+ ['map','把 mat 最后的 /t/ 换成 /p/。',['map','mat','pan'],'开头和短 a 不变。读到结尾，双唇合上，读 map。'],
+ ['tap','把 pat 的首尾音交换。哪个词的 /p/ 跑到了最后？',['tap','pat','pad'],'先用舌尖发 /t/，读短 a，再闭唇收尾。'],
+ ['cup','哪个词只有结尾有 /p/？',['cup','pup','pot'],'cup 只在最后闭唇发 /p/。pup 的开头和结尾都有 /p/。']
+]){
+ const w=pilots.get(6).basic.find(v=>v.en===en)
+ pilots.get(6).puzzles.push({cue,choices,why,item:entry(en,w.cn,w,'pick')})
+}
+installGuided(6,{
+ goal:'还记得 pat 和 tap 吗？手掌放在嘴前，读 pat 时感受开头的一小股气。读 tap 时，等到最后才合上嘴唇。再听 pup，数数嘴唇合了几次。',
+ question:'听一听，/p/ 在哪里？',
+ pairHints:['pat 开头送气，mat 开头闭唇哼 /m/。','开头变了，后面的 /æ/ 和 /n/ 保持不变。','tap 最后闭唇，pat 开头闭唇。试着对调两个音。','听结尾，map 用双唇收住，mat 用舌尖收住。','Pam 开头用嘴唇短促送气，Sam 开头从牙缝送气。','pad 的开头要闭唇，dad 的开头用舌尖。','nap 只在结尾读 /p/，pup 的开头和结尾都有 /p/。'],
+ hint:'听到 /p/ 就用两根手指碰一下，模仿嘴唇合拢。留意有的词没有 /p/，有的词首尾都有。',
+ pairs:[['mat','垫子'],['man','男人'],['pat','轻拍'],['mat','垫子'],['sam','山姆'],['dad','爸爸'],['pup','小狗']],
+ heart:['put','pot','pat'],
+ title:'<ruby>猼<rt>bó</rt>訑<rt>yí</rt></ruby>',
+ lore:'<b><ruby>猼<rt>bó</rt>訑<rt>yí</rt></ruby> · 基山</b><small>《山海经·南山经》</small><span>离开“类”的家，往东三百里就是基山。山里有一种像羊的怪兽，长着九条尾巴、四只耳朵。找找它的眼睛，竟然长在背上！</span><span>“其状如羊，九尾四耳，其目在背。”</span>',
+ lines:[
+ ['Pat the dog.','轻拍小狗。'],['Look at the pan.','看看这口平底锅。'],['Tap the lid.','轻拍盖子。'],['I have a map.','我有一张地图。'],
+ ['Pam has a cap.','帕姆有一顶鸭舌帽。'],['Sit on the pad.','坐在软垫上。'],['I need a nap.','我需要小睡一会儿。'],['Put the map in the bag.','把地图放进包里。']
+ ],
+ rows:[
+ ['pin','Pam has a pin.','帕姆有一枚别针。'],
+ ['cup','Tap the cup.','轻敲杯子。'],
+ ['pup','I can pat the pup.','我可以轻拍小狗。'],
+ ['pen','Put the pen on the map.','把钢笔放在地图上。'],
+ ['pig','The pig needs a nap.','这只猪需要小睡一会儿。'],
+ ['pot','I see a pan and a pot.','我看见一口平底锅和一口深锅。'],
+ ['pen','Pam has a pen.','帕姆有一支钢笔。'],
+ ['pup','The pup is on the pad.','小狗在软垫上。'],
+ ['pot','Tap the pot with a spoon.','用勺子轻敲深锅。'],
+ ['cup','Put the cup on the mat.','把杯子放在垫子上。'],
+ ['pin','The pin is on the map.','别针在地图上。'],
+ ['pig','Pam can pat the pig.','帕姆可以轻拍小猪。'],
+ ['pot','Pam has a pot.','帕姆有一口深锅。'],
+ ['pig','Can I pat the pig?','我能轻拍小猪吗？'],
+ ['pen','Can you put the pen in the bag?','你能把钢笔放进包里吗？'],
+ ['pin','Pam can see a pin.','帕姆能看见一枚别针。'],
+ ['cup','Pam has a red cup.','帕姆有一个红杯子。'],
+ ['pup','The pup takes a nap.','小狗睡了一小觉。'],
+ ['pup','Pam has a pup.','帕姆有一只小狗。'],
+ ['cup','Can you put the cup on the mat?','你能把杯子放在垫子上吗？'],
+ ['pig','Pam can see a pig.','帕姆能看见一只猪。'],
+ ['pot','Put the lid on the pot.','把盖子盖在深锅上。'],
+ ['pen','Tap the map with a pen.','用钢笔轻点地图。'],
+ ['pin','Pam has a big pin.','帕姆有一枚大别针。']
+ ],
+ scenes:{put:['Put the map in the bag.','Put the cap on the mat.'],pan:['I see a pan and a pot.'],pot:['The pot is hot.'],tap:['Tap the mat.'],pat:['I can pat the dog.'],map:['Put the map in the bag.'],nap:['The pup takes a nap.'],pam:['Pam has a pen.'],pad:['The pup is on the pad.']},
+ extra:[['The pot is hot.','这口深锅很烫。']]
+})
+
+function picture6(key,words){
+ const has=w=>words.includes(w)
+ const icon=(ch,x,y,size)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" font-size="'+size+'">'+ch+'</text>'
+ const side=has('pam')||has('pan')||has('bag')||has('spoon')
+ const x=side?209:160
+ const base=has('map')?icon('🗺️',160,139,140):has('pad')||has('mat')?'<ellipse cx="160" cy="119" rx="114" ry="24" fill="#ffb947" stroke="#8e5826" stroke-width="4"/>':''
+ const prop=has('bag')?'🎒':has('pan')?'🍳':has('spoon')?'🥄':has('pam')?'👧':''
+ const cup='<g transform="translate('+x+' 78)" stroke="#802e2a" stroke-width="4"><circle cx="35" cy="0" r="22" fill="none" stroke-width="10"/><path d="M-41 -37H41L34 37Q0 50 -34 37Z" fill="#ee4841"/><ellipse cy="-37" rx="41" ry="9" fill="#ffc9ac"/></g>'
+ const main=key==='cup'?cup:icon(({pig:'🐷',pup:'🐶',pin:'🧷',pen:'🖊️',pot:'🍲'})[key],x,116,has('map')?74:100)
+ const lid=has('lid')?'<path d="M109 52Q160 13 211 52Z" fill="#83beca" stroke="#395069" stroke-width="4"/><circle cx="160" cy="28" r="7" fill="#395069"/>':''
+ return base+(prop?icon(prop,75,121,80):'')+main+lid+(has('nap')?icon('💤',238,52,45):has('pat')?icon('🫳',x,46,52):has('tap')&&!side?icon('👆',235,100,49):'')
 }
