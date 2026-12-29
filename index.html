@@ -1,1 +1,24 @@
-<!doctype html><meta charset="utf-8"><title>游戏入口</title><a href="./phonics-island/">进入游戏</a><script>location.replace("./phonics-island/"+location.search+location.hash)</script>
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>学习游戏</title>
+<script>
+if (location.search || location.hash) location.replace('./phonics-island/' + location.search + location.hash)
+</script>
+<style>
+*{box-sizing:border-box}
+body{background:#faf6e9;color:#214f4b;font:18px/1.6 system-ui;margin:0}
+main{max-width:650px;margin:9vh auto;padding:20px}
+a{color:inherit;text-decoration:none;display:block;border:1px solid #dcd9c9;background:#fffdf7;border-radius:18px;margin:16px 0;padding:20px;font-weight:bold}
+a::after{content:"→";float:right}
+a:hover{border-color:currentColor}
+a:last-child{background:#dcefe4}
+</style>
+<main>
+<h1>学习游戏</h1>
+<a href="./phonics-island/">拼读奇遇岛</a>
+<a href="./moxia/">墨小侠 · 汉字江湖</a>
+<a href="./yueyu/">粵語小天地</a>
+</main>
+</html>

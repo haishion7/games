@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 304" fill="#fff5d9" stroke="#526453" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+<defs>
+ <g id="house">
+  <path fill="currentColor" d="M0 257V83H110V257"/>
+  <path d="M-4 84H114V75H85Q55 41 25 75H-4Z"/>
+  <path d="M48 70q7-10 14 0Z" fill="#cc8063"/>
+  <path d="M12 145v-39a11 11 0 0 1 22 0v39m10 0v-39a11 11 0 0 1 22 0v39m10 0v-39a11 11 0 0 1 22 0v39" fill="#679889"/>
+  <path d="M23 99v45m32-45v45m32-45v45M10 113h90" stroke="#ffeabf"/>
+  <path d="M-3 142h116v10H-3zM0 173h110v80H0" fill="#fff0c9"/>
+  <path d="M11 255v-40a18 21 0 0 1 36 0v40m16 0v-40a18 21 0 0 1 36 0v40" fill="#598075"/>
+  <path d="M-4 180H114l-6-9H2Z" fill="#ac5a48"/>
+ </g>
+ <g id="lamp" fill="#e76949"><path d="M0 0v39"/><ellipse cy="18" rx="12" ry="14"/><ellipse cy="18" rx="5" ry="14" stroke="#ffb973"/></g>
+ <g id="eyes" fill="#543c33" stroke="none">
+  <ellipse cx="-16" rx="3" ry="5"/><ellipse cx="16" rx="3" ry="5"/>
+  <path d="M-5 7q5 7 10 0" stroke="#633d32" fill="none" stroke-width="3"/>
+  <path d="M-29 7h7m44 0h7" stroke="#f39b7b" stroke-width="6"/>
+ </g>
+</defs>
+<g stroke="none">
+ <circle cx="408" cy="77" r="40" fill="#ffcb82"/>
+ <path d="M0 237Q109 62 160 130Q213 42 300 126Q341 96 408 135L585 244Z" fill="#bbd8c7"/>
+ <ellipse cx="322" cy="259" rx="277" ry="24" fill="#e6cc99"/>
+ <path d="M81 65q5-18 23-12q23-41 46 1q22-4 26 11zm183 26q7-14 16-12q14-28 34 1q15-2 18 11Z"/>
+</g>
+<g opacity=".86">
+ <use href="#house" x="454" color="#a6cfbd"/>
+ <use href="#house" transform="translate(345 58) scale(.77)" color="#f0b794"/>
+ <use href="#house" transform="translate(263 86) scale(.66)" color="#ffdc90"/>
+ <text x="509" y="168" font-size="16" text-anchor="middle" fill="#754337" stroke="none" font-weight="bold">如 意 茶 樓</text>
+ <use href="#lamp" x="463" y="181"/><use href="#lamp" x="554" y="181"/>
+</g>
+<path d="M61 264l231-10m-177 18 235-15M82 33q206 42 464-5M142 89l63-42" fill="none"/>
+<g transform="rotate(-4 144 185)">
+ <rect x="94" y="92" width="106" height="161" rx="14" fill="#40967f"/>
+ <rect x="88" y="86" width="117" height="12" rx="6"/>
+ <path d="M102 120h90v33h-90zm0 55h90v33h-90z" fill="#d9f1e7"/>
+ <path d="M132 120v33m30-33v33m-30 22v33m30-33v33" stroke-width="5"/>
+ <path d="M94 161h106v7H94zm0 76h106v7H94z"/>
+ <circle cx="147" cy="223" r="9" fill="#ffdb80"/>
+ <text x="147" y="114" text-anchor="middle" font-size="15" stroke="none" font-weight="bold">叮 叮</text>
+</g>
+<g stroke="#5d4334" stroke-width="3">
+ <path d="M195 287q4-65 43-64t44 64" fill="#4ca69a"/>
+ <path d="M220 231l20 18 16-18m-16 18v37m-7-20h14"/>
+ <circle cx="238" cy="188" r="48" fill="#ffdbad"/>
+ <path d="M192 201q-25-63 30-66l-6-9 25 7q58-2 43 65l-16-29-15 8 3-12q-18 16-51 15Z" fill="#473e37"/>
+ <use href="#eyes" x="239" y="201"/>
+ <path d="M338 280q3-61 43-61t44 61" fill="#e97859"/>
+ <path d="M367 228q13 29 29 0m-14 17v32" fill="none"/>
+ <g fill="#463938"><circle cx="382" cy="181" r="53"/><circle cx="345" cy="141" r="20"/><circle cx="424" cy="145" r="20"/></g>
+ <path d="M338 187q15-2 25-28 12 23 62 27 0 46-43 46t-44-45Z" fill="#ffdbad"/>
+ <use href="#eyes" x="382" y="197"/>
+ <path d="M343 154q-19-23-18 1t18-1q17-19 17 2t-17-2" fill="#ffac42"/>
+ <g transform="translate(305 248)">
+  <path d="M-48 0q-16-25 3-36l-6-15 26 6q25-18 50 0l26-6-6 15q19 11 3 36l-5 28q-43 31-86 0Z" fill="#ee7042"/>
+  <circle cy="-40" r="11" fill="#ffcb50"/><circle cy="-40" r="5" fill="#73bda8"/>
+  <circle cx="-27" cy="-14" r="23"/><circle cx="27" cy="-14" r="23"/>
+  <g fill="#493731"><circle cx="-24" cy="-13" r="12"/><circle cx="24" cy="-13" r="12"/></g>
+  <circle cx="-27" cy="-17" r="4"/><circle cx="21" cy="-17" r="4"/>
+  <rect x="-36" y="9" width="72" height="21" rx="10"/>
+  <path d="M-12 11v17m24-17v17"/>
+  <ellipse rx="15" ry="9" fill="#ffc14d"/>
+ </g>
+</g>
+</svg>
