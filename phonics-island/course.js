@@ -48,6 +48,7 @@ taskPicture=function(item,j){
   const eyes=en==='cat'?'<path d="M34 36v4M66 36v4" stroke-width="6"/>':''
   return shade+(art?'<g transform="translate('+(cx-size/2)+' '+(133-size*.9)+') scale('+size/100+')" stroke="#523832" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">'+art+eyes+'</g>':'<text x="'+cx+'" y="119" text-anchor="middle" font-family="Apple Color Emoji,Segoe UI Emoji,Noto Color Emoji,sans-serif" font-size="'+Math.round(size*.79)+'">'+glyph+'</text>')
  }
+ if(j===7)return head+wall+floor+picture7(keys[0],words)+"</svg>"
  if(j===6)return head+wall+floor+picture6(keys[0],words)+"</svg>"
  if(j===5)return head+wall+floor+picture5(keys[0],words)+"</svg>"
  if(j===4){
@@ -752,4 +753,78 @@ function picture6(key,words){
  const main=key==='cup'?cup:icon(({pig:'🐷',pup:'🐶',pin:'🧷',pen:'🖊️',pot:'🍲'})[key],x,116,has('map')?74:100)
  const lid=has('lid')?'<path d="M109 52Q160 13 211 52Z" fill="#83beca" stroke="#395069" stroke-width="4"/><circle cx="160" cy="28" r="7" fill="#395069"/>':''
  return base+(prop?icon(prop,75,121,80):'')+main+lid+(has('nap')?icon('💤',238,52,45):has('pat')?icon('🫳',x,46,52):has('tap')&&!side?icon('👆',235,100,49):'')
+}
+
+// Lesson 7: sustain /f/, contrast /p/ and hear the voiced ending of "of".
+const puff7={raw:'puFF',en:'puff',cn:'一小股气或烟'},finger7={raw:'Finger',en:'finger',cn:'手指'}
+const pilot7=pilots.get(7)
+lessons[6].bonus.push(finger7,puff7)
+pilot7.basic.push(puff7,finger7)
+for(const [en,cue,choices,why] of [
+ ['fan','把 pan 的开头换成可以拉长的 /f/。',['fan','pan','fin'],'保留 an，只把双唇换成上牙轻碰下唇。'],
+ ['fin','把 pin 的第一个音换成 /f/。',['fin','pin','fan'],'中间仍读短音 /ɪ/，结尾仍读 /n/。'],
+ ['puff','哪个词只有结尾发 /f/？',['puff','fish','of'],'puff 的 /f/ 在最后。fish 的 /f/ 在开头，of 的 f 读 /v/。'],
+ ['of','哪个词结尾的 f 要让喉咙振动？',['of','off','if'],'of 结尾读 /v/。off 和 if 都以 /f/ 收尾。']
+]){
+ const w=pilot7.basic.find(v=>v.en===en)
+ pilot7.puzzles.push({cue,choices,why,item:entry(en,w.cn,w,'pick')})
+}
+installGuided(7,{
+ goal:'还记得第 6 关的 pan 和 pin 吗？把开头短促的 /p/ 换成可以拉长的 /f/，读成 fan 和 fin。再听 if，找找 /f/ 跑到了哪里。',
+ question:'听听气流在哪里变了。',
+ pairHints:['fat 的开头可以一直吹气，pat 先闭唇再放开。','fit 和 pit 只换开头。试着把 fit 的第一个音拉长。','if 结尾是牙齿轻碰下唇，it 结尾用舌尖收住。','fan 和 pan 都以 an 结尾。只有 fan 开头可以持续吹气。','听 fin 和 pin 的开头，注意是唇齿相碰还是双唇相碰。','手指轻放在喉咙上。off 结尾的 /f/ 不振动，of 结尾的 /v/ 会振动。'],
+ pairs:[['pat','轻拍'],['pit','坑'],['it','它'],['pan','平底锅'],['pin','别针'],['of','……的']],
+ heart:['of','off','if'],
+ title:'虎<ruby>蛟<rt>jiāo</rt></ruby>',
+ lore:'<b>虎<ruby>蛟<rt>jiāo</rt></ruby> · <ruby>垠<rt>yín</rt></ruby>水</b><small>《山海经·南山经》</small><span>名字里有个“虎”，它会像老虎一样吼叫吗？传说它住在流向大海的河里，身子像鱼，尾巴像蛇，叫声却像<ruby>鸳<rt>yuān</rt>鸯<rt>yāng</rt></ruby>。</span><span>“其状鱼身而蛇尾，其音如<ruby>鸳<rt>yuān</rt>鸯<rt>yāng</rt></ruby>。”</span>',
+ lines:[
+ ['The cat is fat.','小猫胖乎乎的。'],['These shoes fit me.','这双鞋我穿着正合适。'],['Clap if you can hear me.','如果你能听见我说话，就拍拍手。'],
+ ['I have a fan.','我有一把扇子。'],['I see a fin.','我看见一片鱼鳍。'],['Turn off the light.','把灯关掉。'],['I have a cup of milk.','我有一杯牛奶。']
+ ],
+ rows:[
+ ['fish','The fish has a fin.','这条鱼有一片鱼鳍。'],
+ ['frog','I see a fat frog.','我看见一只胖乎乎的青蛙。'],
+ ['finger','Take the ring off your finger.','把戒指从手指上摘下来。'],
+ ['puff','I see a puff of smoke.','我看见一小股烟。'],
+ ['fog','I see a lot of fog.','我看见了浓雾。'],
+ ['fast','Wave the fan fast.','快速摇动扇子。'],
+ ['fun','It is fun to make a fan.','做扇子很有趣。'],
+ ['puff','I feel a puff of air.','我感觉到一股气流。'],
+ ['finger','Does the ring fit your finger?','这枚戒指戴在你的手指上合适吗？'],
+ ['fun','It is fun to draw a fat cat.','画一只胖猫很有趣。'],
+ ['fish','Look at the fin of the fish.','看看这条鱼的鱼鳍。'],
+ ['fast','The fat cat can run fast.','这只胖猫跑得很快。'],
+ ['frog','The frog jumps off the log.','青蛙从木头上跳下来。'],
+ ['fog','Slow down if you see fog.','如果看见雾，就慢下来。'],
+ ['frog','Wave if you see a frog.','如果看见青蛙，就挥挥手。'],
+ ['fish','Can you draw a fat fish?','你能画一条胖乎乎的鱼吗？'],
+ ['puff','Can you blow out a puff of air?','你能吹一口气吗？'],
+ ['fun','Is it fun to wave a fan?','摇扇子好玩吗？'],
+ ['fast','Clap fast if you can.','试试能不能快速拍手。'],
+ ['fog','What a lot of fog!','好大的雾呀！'],
+ ['finger','Can you point to the fin with one finger?','你能用一根手指指向鱼鳍吗？'],
+ ['fast','Run fast if you hear the bell.','如果听到铃声，就快跑。'],
+ ['fog','The car came out of the fog.','汽车从雾中开了出来。'],
+ ['fish','Draw a picture of a fish.','画一幅鱼的画。'],
+ ['fun','It is fun to jump off the mat.','从垫子上跳下来很有趣。'],
+ ['finger','Lift your finger off the map.','把手指从地图上抬起来。'],
+ ['puff','A puff of wind blew my hat off.','一阵风吹掉了我的帽子。'],
+ ['frog','Can you draw a picture of a frog?','你能画一幅青蛙的画吗？']
+ ],
+ scenes:{foot:['Lift your foot off the mat.'],of:['I have a cup of milk.','Draw a picture of a fish.'],fish:['A fish can swim.'],fin:['The fish has a fin.'],fat:['I see a fat frog.'],if:['Wave if you see a frog.'],off:['Turn off the fan.'],fit:['Does the shoe fit your foot?'],fan:['Sam has a fan.']},
+ extra:[['Lift your foot off the mat.','把脚从垫子上抬起来。'],['Does the shoe fit your foot?','这只鞋合你的脚吗？'],['A fish can swim.','鱼会游泳。'],['Turn off the fan.','关掉风扇。']]
+})
+function picture7(key,words){
+ const has=w=>words.includes(w)
+ const icon=(ch,x,y,size)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" font-size="'+size+'">'+ch+'</text>'
+ if(key==='fog')return icon(has('car')?'🚗':'🌳',162,126,111)+[40,65,90,115].map((y,i)=>'<path d="M'+(i%2?27:60)+' '+y+'h225" stroke="#eef5fa" stroke-width="16" stroke-linecap="round" opacity=".8"/>').join('')
+ if(key==='puff')return icon(has('hat')?'🧢':has('smoke')?'🏠':'😗',has('hat')?225:87,116,88)+icon('💨',has('hat')?90:212,94,83)
+ if(key==='finger')return icon(has('map')?'🗺️':has('fin')?'🐟':'💍',108,122,102)+icon('👈',227,94,78)
+ const fan='<path d="M90 116L22 57Q90 -14 158 57Z" fill="#ff8765" stroke="#773414" stroke-width="3"/><path d="M90 116L55 34M90 116V23M90 116L125 34" stroke="#773414" stroke-width="3"/>'
+ const draw=has('draw')||has('picture')
+ const obj=has('cat')?'🐈':has('clap')?'👏':has('mat')?'🤸':has('shoe')?'👟':has('sock')?'🧦':has('log')?'🪵':has('bell')?'🔔':has('tree')?'🌳':has('box')?'📦':draw?'🖍️':has('wave')?'👋':''
+ const side=has('fan')?fan:obj?icon(obj,77,118,72):''
+ if(key==='fast')return (has('fan')?'<g transform="translate(104 0)">'+fan+'</g>':has('cat')||has('clap')?icon(obj,191,118,100):icon('🏃',192,122,110))+icon('💨',78,103,58)
+ const ch=({fish:'🐟',frog:'🐸',fun:'😄'})[key]
+ return side+icon(ch,side?219:160,121,side?94:115)
 }
