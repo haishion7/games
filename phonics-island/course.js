@@ -29,8 +29,8 @@ taskPicture=function(item,j){
  const scene=plazaLessons.get(j)
  const others=words.filter(w=>!keys.includes(w)&&plazaIcon(w)&&!['me','you','my','this','that','these','they','at','day'].includes(w))
  const props=keys.slice()
- const context=others.reverse().find(other=>!['at','in','on','up','from','my','it','am','is','and','so','you','me','go','not','get'].includes(other)&&plazaIcon(other)!==(plazaIcon(keys[0])||item.icon))
- if(props.length===1&&context)props.push(context)
+ const context=(j===3&&words.includes('sam')?'sam':null)||others.reverse().find(other=>!['at','in','on','up','from','my','it','am','is','and','so','you','me','go','not','get'].includes(other)&&plazaIcon(other)!==(plazaIcon(keys[0])||item.icon))
+ if(props.length===1&&context&&!(j===3&&keys[0]==='star'&&context==='bright'))props.push(context)
  const night=/\b(night|moon|dark|star|sleep|bed|evening)\b/i.test(line)
  const sea=/\b(sea|boat|ocean|fish|swim|ship|pond|shore|fin|wave|river)\b/i.test(line)
  const room=/\b(bed|room|desk|table|book|cup|plate|pot|lamp|cook|bag|box|mug|pen|class|kitchen)\b/i.test(line)
@@ -47,6 +47,11 @@ taskPicture=function(item,j){
   const shade='<ellipse cx="'+cx+'" cy="130" rx="'+size*.43+'" ry="9" fill="#44332b" opacity=".13"/>'
   const eyes=en==='cat'?'<path d="M34 36v4M66 36v4" stroke-width="6"/>':''
   return shade+(art?'<g transform="translate('+(cx-size/2)+' '+(133-size*.9)+') scale('+size/100+')" stroke="#523832" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">'+art+eyes+'</g>':'<text x="'+cx+'" y="119" text-anchor="middle" font-family="Apple Color Emoji,Segoe UI Emoji,Noto Color Emoji,sans-serif" font-size="'+Math.round(size*.79)+'">'+glyph+'</text>')
+ }
+ if(j===3&&words.includes('bag')&&['star','sock'].includes(keys[0])){
+  const bag='<g transform="translate(86 1) scale(1.45)" stroke="#523832" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">'+islandProps.bag+'</g>'
+  const detail=keys[0]==='star'?'<text x="158" y="115" font-size="46" text-anchor="middle">⭐</text>':'<text x="160" y="80" font-size="66" text-anchor="middle">🧦</text><path d="M104 69Q157 84 214 69L214 114Q155 130 104 114Z" fill="#e94945" stroke="#582d25" stroke-width="3"/>'
+  return head+wall+floor+bag+detail+'</svg>'
  }
  return head+wall+floor+props.map((en,k)=>draw(en,props.length===1?160:k?228:98,props.length===1?125:k?89:115,k)).join('')+'</svg>'
 }
@@ -493,4 +498,51 @@ installGuided(2,{
  ],
  scenes:{map:['I see a map.'],mat:['Sit on the mat.'],am:['I am here.'],mad:['Sam is mad.'],man:['A man is in the cab.'],sam:['Sam has a red bag.'],me:['Look at me.','Pass me the mug.']},
  extra:[['Sam is mad.','山姆生气了。']]
+})
+
+// Lesson 3: hear /s/ at both ends, then contrast the voiced s of "is".
+const newWords3=[{en:'sand',raw:'Sand',cn:'沙子'},{en:'us',raw:'uS',cn:'我们（作宾语）'}]
+lessons[2].bonus.push(...newWords3)
+pilots.get(3).basic.push(newWords3[1])
+installGuided(3,{
+ goal:'把第 2 关 mat 开头的 /m/ 换成 /s/，读 sat。再听 bus，找找 /s/ 跑到了哪里。',
+ question:'哪个词有轻轻送气的 /s/？',
+ hint:'听 sat 和 mat 时注意开头，听 bus 和 buzz 时注意结尾。手指轻放在喉咙上，/s/ 不振动，/z/ 会振动。',
+ pairs:[['jam','果酱'],['mat','垫子'],['hit','击打'],['gap','缝隙'],['buzz','嗡嗡声'],['mad','生气的'],['lip','嘴唇'],['yet','还（没）']],
+ heart:['is','it','at'],
+ title:'<ruby>旋<rt>xuán</rt>龟<rt>guī</rt></ruby>',
+ lore:'<b><ruby>旋<rt>xuán</rt>龟<rt>guī</rt></ruby> · 怪水</b><small>《山海经·南山经》</small><span>还记得鹿蜀住的<ruby>杻<rt>niǔ</rt></ruby>阳山吗？怪水从那里流出。传说水里住着一种龟，头像鸟，尾巴像蛇，叫声像劈开木头。</span><span>“其状如龟而鸟首<ruby>虺<rt>huǐ</rt></ruby>尾，其名曰旋龟，其音如判木。”</span>',
+ lines:[
+ ['I am Sam.','我是山姆。'],['Sam sat on a mat.','山姆坐在了垫子上。'],['Sit on the mat.','坐在垫子上。'],
+ ['Steam is a gas.','水蒸气是一种气体。'],['We can go by bus.','我们可以坐公交车去。'],['I feel sad.','我感到难过。'],
+ ['Sip your milk.','小口喝牛奶。'],['Yes, I do.','是的，我愿意。'],['This is my map.','这是我的地图。']
+ ],
+ rows:[
+ ['sun','The sun is up.','太阳升起来了。'],
+ ['sock','Sam has a sock.','山姆有一只袜子。'],
+ ['soap','Sam needs soap.','山姆需要肥皂。'],
+ ['sand','We sit on the sand.','我们坐在沙子上。'],
+ ['star','Sam can draw a star.','山姆会画星星。'],
+ ['us','Sit with us.','和我们一起坐吧。'],
+ ['sea','We sit by the sea.','我们坐在海边。'],
+ ['star','Sam sees a star.','山姆看到了一颗星星。'],
+ ['sun','We sit in the sun.','我们坐在阳光下。'],
+ ['soap','Pass Sam the soap.','把肥皂递给山姆。'],
+ ['sock','Where is my sock?','我的袜子在哪里？'],
+ ['us','Sam sat with us.','山姆和我们坐在了一起。'],
+ ['sand','The sand is hot.','沙子很烫。'],
+ ['sock','My sock is wet.','我的袜子湿了。'],
+ ['sea','Sam sees the sea.','山姆看见了大海。'],
+ ['soap','The soap is by the sink.','肥皂在洗手池旁边。'],
+ ['star','The star is bright.','这颗星星很亮。'],
+ ['sun','The sun is warm.','阳光暖洋洋的。'],
+ ['us','Sam is with us.','山姆和我们在一起。'],
+ ['sand','Sam sat on the sand.','山姆坐在了沙子上。'],
+ ['sea','The bus is by the sea.','公交车在海边。'],
+ ['sun','Sam sat in the sun.','山姆坐在阳光下。'],
+ ['sock','My sock is in the bag.','我的袜子在包里。'],
+ ['star','A star is on my bag.','我的包上有一颗星星图案。']
+ ],
+ scenes:{sam:['Sam has a red bag.'],sat:['Dad sat down.'],sit:['Please sit down.'],gas:['Water can be a gas.'],bus:['I read a book on the bus.'],sad:['The cat is sad.'],sip:['Take a sip of water.'],yes:['Say yes.'],is:['My bag is red.','This is a cat.']},
+ extra:[['Water can be a gas.','水也可以是气体。'],['Take a sip of water.','喝一小口水。']]
 })
