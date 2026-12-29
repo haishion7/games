@@ -334,9 +334,9 @@ body>header{display:none}
 .brookPic p{margin:6px auto}
 .brookPic progress{width:90%;accent-color:#44796d}
 .brookSteps{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin:8px auto 20px}
-.brookSteps span{font-size:17px;padding:7px 14px;background:#eee3c7;border-radius:5px}
-.brookSteps .passed{background:#d4e7cf}
-.brookSteps .here{background:#28574d;color:#fff9e4}
+.village .brookSteps button{margin:0;border:0;font-size:17px;padding:7px 14px;background:#eee3c7;border-radius:5px}
+.village .brookSteps button.passed{background:#d4e7cf}
+.village .brookSteps button.here{background:#28574d;color:#fff9e4}
 .brookCost{border-block:1px solid #bfa875;color:#854226;margin:16px auto}
 .brookCost p{font-weight:bold;margin:10px}
 .brookQuiz .prompt h2,.brookWalk .prompt h2{font-size:clamp(19px,2vw,25px)}
@@ -361,7 +361,7 @@ body>header{display:none}
  .brookWalk{grid-template-columns:1fr;gap:6px}
  .brookPic img{max-height:145px;object-fit:cover;object-position:center 50%}
  .brookSteps{display:grid;grid-template-columns:repeat(3,1fr);margin-bottom:8px}
- .brookSteps span{font-size:15px;padding:5px 2px}
+ .village .brookSteps button{font-size:15px;padding:7px 1px}
  .brookPic p{margin:0}
  .brookOptions{gap:5px}
  .village .panel button.brookAnswer{font-size:18px}
@@ -381,6 +381,20 @@ body>header{display:none}
  .brookWalk .prompt h2{font-size:18px}
  .brookWalk .prompt .read-question{padding:7px 10px}
 }
+body,body *{font-family:MoKai,"Kaiti SC",STKaiti,KaiTi,"楷体",serif!important}
+.brook .tonePair{display:grid;gap:3px;min-width:0}
+.village .panel .brook .reviewRead{margin:0;padding:7px 10px;background:#faeacc;color:#853619;font-size:17px}
+.village .panel .brook .tonePair .reviewRead{padding:5px 0}
+.village .panel .brook .reviewRead:disabled{opacity:.65}
+.village .panel button.brookPrize{display:flex;flex-direction:column;align-items:stretch;gap:8px;width:min(100%,350px);max-width:100%;padding:12px 14px;margin:0 auto;background:radial-gradient(ellipse,#fffefa,#fbefd4);border:5px double #ac7940;color:#204940;box-shadow:0 5px 14px #76461428;white-space:normal}
+.brookPrize .prizeCaption{padding-bottom:6px;border-bottom:1px solid #b08950;color:#9d4225;font-size:17px}
+.brookPrize .prizeFront,.brookPrize .prizeBack{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:clamp(226px,38svh,310px)}
+.brookPrize .prizeFront .sprite,.brookPrize .prizeFront .relicArt{width:min(95%,28svh,230px);margin:0 auto}
+.brookPrize strong{font-size:24px}
+.brookPrize .prizeBack span{font-size:18px;text-align:left;line-height:1.6;font-weight:400}
+.brookPrize .prizeBack span:last-child{color:#883a22}
+.brookPrize .prizeFlip{font-size:16px;color:#815326;border-top:1px solid #b08950;padding-top:6px}
+.brookPrize[aria-pressed=false] .prizeBack,.brookPrize[aria-pressed=true] .prizeFront{display:none}
 .art0{background-image:url(./views0.jpg)}
 .sprite.foe0{background-image:url(./foes0.png);aspect-ratio:1.6}
 .art1{background-image:url(./views1.jpg)}
@@ -416,7 +430,103 @@ body[data-volume="1"],body[data-volume="2"]{--land:url(./lands0.jpg)}body[data-v
 .relicArt.moves5{background-image:url(./moves5.jpg)}
 .relicArt.moves6{background-image:url(./moves6.jpg)}
 .relicArt.moves7{background-image:url(./moves7.jpg)}
-.relicArt.moves8{background-image:url(./moves8.jpg)}</style>
+.relicArt.moves8{background-image:url(./moves8.jpg)}/* Copyright 2021-2026 LXGW (https://github.com/lxgw/LxgwWenKai), with Reserved Font Name '霞鹜', '霞鶩', '落霞孤鹜', '落霞孤鶩' and 'LXGW'. [ADDITIONAL PERMISSION] The Reserved Font Names '霞鹜', '霞鶩', '落霞孤鹜', '落霞孤鶩' and 'LXGW' may continue to be used in Modified Versions recompiled from the Original Version, without modifications to the font source code; or in Modified Versions subsetted or converted to other formats (e.g., WOFF/WOFF2) solely for web font delivery, provided such Modified Versions are not made available as installable desktop fonts (e.g., on mainstream platforms like Google Fonts, or third-party non-commercial platforms recognized by the author @lxgw; other web font platforms please contact the author @lxgw for confirmation).
+Copyright 2020 The Klee Project Authors (https://github.com/fontworks-fonts/Klee)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://openfontlicense.org
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+ */
+@font-face{font-family:MoKai;src:url("./wenkai.woff2") format("woff2");font-display:swap}
+</style>
 <header><button onclick="home()"><b><span class="seal">墨</span> 小侠</b>　汉字江湖</button><div><button onclick="book()">功夫秘籍</button> · <button onclick="settings()">侠客与家长</button></div></header><main></main>
 <script>
 // Race read-only health checks only. Never resend a PIN proof, a save or an audio clip.
@@ -929,7 +1039,7 @@ function villagePage(content){
 function village(){
  const nextSpot=v.task!==null?1:v.weapon?2:(i?v.silver>=3:brookUnlocked()&&v.silver>=4)?1:0
  villagePage('<div class="map">'+['学习广场','日常任务','决斗台'].map((a,j)=>
- `<button class="spot ${j===nextSpot?'next':''}" style="--x:${18+j*32}%" onclick="${['teach()','mission()','arena()'][j]}">${a} ›<small>${[i?'学功法 · 得 6 两':'每式一块 · 共四块',v.task!==null?'继续 · '+((v.pack?.at||0)+v.task+1)+'/'+taskTotal():!i?(brookUnlocked()&&v.silver>=4?'领任务 · 4 块':'练完四式解锁'):v.weapon?(!modern()?'已获武器':'换题重练'):v.silver<3?'需 3 两':'领任务 · 3 两',v.weapon?(v.stage===3?'三阶已通关':'挑战'+lions[v.stage]):'需装备武器'][j]}</small></button>`).join('')+'</div>')
+ `<button class="spot ${j===nextSpot?'next':''}" style="--x:${18+j*32}%" onclick="${['teach()','mission()','arena()'][j]}">${a} ›<small>${[i?'学功法 · 得 6 两':'每式一块 · 共四块',v.task!==null?'继续 · '+(v.pack?.checked?.length??((v.pack?.at||0)+v.task+1))+'/'+taskTotal():!i?(brookUnlocked()&&v.silver>=4?'领任务 · 4 块':'练完四式解锁'):v.weapon?(!modern()?'已获武器':'换题重练'):v.silver<3?'需 3 两':'领任务 · 3 两',v.weapon?(v.stage===3?'三阶已通关':'挑战'+lions[v.stage]):'需装备武器'][j]}</small></button>`).join('')+'</div>')
 }
 function panel(title,body){
  villagePage('<div class="panel"><small>' + levels[i][2]+'　／　'+levels[i][1]+'</small><h2>'+title+'</h2>'+body+'<div id="msg" role="status"></div></div>')
@@ -946,6 +1056,7 @@ function quiz(item,act){
 let lessonStep=0
 function teach(step=0){
  if(i===0){
+  if(!v.brook?.review&&!v.weapon&&v.completed&&v.silver<4&&v.task===null)brookReturn()
   lessonStep=Math.max(0,Math.min(3,step))
   return primer(lessonStep)
  }
@@ -979,6 +1090,10 @@ function taskPage(){
   if(old.items.length>5)v.pack.items.push(old.items.at(-1))
   v.pack.at=old.at
  }
+ if(v.pack?.brook){
+  brookChecked()
+  wrong=!!v.pack.missed?.includes(brookPosition())
+ }
  if(v.pack&&v.pack.at<v.pack.items.length)return bonusPage()
  const j=v.task
  if(v.pack?.brook)return brookTask(j)
@@ -988,11 +1103,20 @@ function taskPage(){
 }
 function taskAnswer(ok,el){
  if(v.task===null)return
+ if(v.pack?.brook){
+  const pos=brookPosition()
+  if(ok&&brookChecked().includes(pos))return brookAdvance()
+  if(!ok&&!(v.pack.missed??=[]).includes(pos))v.pack.missed.push(pos)
+ }
  if(q?.bonus&&v.pack&&v.pack.at<v.pack.items.length)return finishBonus(ok,el)
  if(!ok){wrong=true;if(el)el.disabled=true;$('#msg').textContent='听一遍示范，再试一次。';if(q?.brookId!=null)brookHint(q.brookId);return}
  const s=data.skills['听说读写'[v.task]]??=[0,0];s[1]++;if(!wrong)s[0]++
  markExercise(v.task)
+ if(v.pack?.brook)return brookAdvance()
  if(++v.task<4)return taskPage()
+ return finishTask()
+}
+function finishTask(){
  v.task=null;v.completed=(v.completed||0)+1
  if(v.pack){v.cursor=v.pack.next;v.cycles=v.pack.cycle;delete v.pack}
  v.spare=swordCount()
@@ -1000,7 +1124,7 @@ function taskAnswer(ok,el){
  return panel('任务完成 · 桃木剑 +1','<p>本关共有 '+swordCount()+' 把，损坏时自动换剑。</p>'+btn('再练一轮','mission()')+btn('前往决斗台','arena()','go'))
 }
 
-function toneScore(samples,word){
+function toneScore(samples,word,trace=false){
  const pitch=[]
  for(let pos=0;pos+800<samples.length;pos+=240){
  let energy=0
@@ -1020,6 +1144,7 @@ function toneScore(samples,word){
  if(best>.7)pitch.push(12*Math.log2(16000/lag))
  }
  if(pitch.length<12)return null
+ if(trace)return pitch
  if(word==='马'||word==='鹅'||word==='鱼')return contour(pitch,word)
  pitch.sort((a,b)=>a-b)
  return Math.max(0,Math.round(100-10*(pitch[Math.floor(pitch.length*.9)]-pitch[Math.floor(pitch.length*.1)])))
@@ -1081,6 +1206,7 @@ function strike(ok,el){
  }
  v.battle=null
  if(modern())b.history?.forEach(x=>logDrill(...x))
+ if(!i&&v.silver<4&&v.task===null)brookReturn()
  return panel('武器已损坏','<p>正确答案是 '+drills[b.order[b.at]][1]+'。重新完成任务就能领剑。</p>'+btn(v.silver>=(i?3:4)?'重领任务':'回炉学习赚银子',v.silver>=(i?3:4)?'mission()':'teach()','go'))
  }
  b.retry=false
@@ -1090,6 +1216,7 @@ function strike(ok,el){
  if(b.k===1)data.cards[i+':1']=true
  v.stage=Math.max(v.stage,b.k+1)
  if(b.k===2)data.cards[i+':2']=true
+ if(!i)return brookPrize(b.k)
  panel('收获'+['妖兽','武器','功夫卡'][b.k]+' · '+gifts[b.k],relicArt(i,b.k)+(b.k===2?completionLink():'')+'<p>'+btn('查看图鉴','collection('+b.k+')')+' '+btn(b.k<2?'下一阶':'回到村庄',b.k<2?'arena()':'village()','go')+'</p>')
 }
 
@@ -1731,7 +1858,7 @@ function riverDaily(j){
 }
 
 const brook={"intro":"把“妈”读慢一点。开头双唇轻轻一碰，后面张开嘴巴，声音可以拉长。一个音节里，声母后面的部分叫韵母。","toneIntro":"说话时，一个音有高低，也会升降，这就是声调。普通话有四个基本声调。听一听，妈、麻、马、骂，声调变了，意思也变了。","tones":["第一声，高高平平。","第二声，从低往高扬。","第三声，先降下来，再拐上去。","第四声，从高处快快落下。"],"chars":["妈麻马骂","波伯跛破","车鹅扯饿"],"syllables":[["mā","má","mǎ","mà"],["bō","bó","bǒ","pò"],["chē","é","chě","è"]],"examples":["妈妈","芝麻","小马","责骂","波纹","伯伯","跛脚","破洞","小车","白鹅","拉扯","饥饿"],"lines":["[妈妈]牵着我的手，来到小溪边。","[小马]竖起耳朵，听见了什么？","哦，是一只[白鹅]在唱歌！","它一拍翅膀，水面就荡起一圈圈[波纹]。"],"words":[["妈妈","mā ma","妈","妈妈是我们对母亲的称呼。第一个妈，张大嘴，读第一声。第二个妈读得轻又短。"],["小马","xiǎo mǎ","马","小马是还没长大的马。马和妈的韵母相同，马读第三声，先降再升。"],["白鹅","bái é","鹅","羽毛雪白，脖子长长，会游水的鹅，叫白鹅。鹅的读音往上扬，是第二声。"],["波纹","bō wén","波","水面一圈一圈的小波浪，叫波纹。读波的时候，嘴唇拢圆，声音高高平平，是第一声。"]],"oral":["妈妈笑了。","小马跑来了。","白鹅在游水。","河里有波纹。","我和妈妈一起走。","小马在吃草。","白鹅拍拍翅膀。","水面上有一圈波纹。","妈妈牵着我。","小马竖起耳朵。","白鹅在唱歌。","波纹慢慢散开了。"],"tasks":["听一听，选出听到的韵母。","听一听，选出韵母和声调。","听一听，选出对应的汉字。","听一听，这是第几声？","看口形说明，选出韵母。","哪个字和示范音的声调一样？","选出这个字的韵母和声调。","读一读，选词填空。","按顺序选出两个韵母和它们的声调。","听一听，跟读这个词。","从左往右，写一个一。","一横，从左边的红点起笔，向右写，收笔时轻轻停一下。"],"gaps":[["今天，（　）牵着我的手去上学。","我帮（　）梳头，她夸我是个好孩子。","母亲节，我送给（　）一朵花。","我给（　）画了张像，画的是我的母亲。"],["（　）甩着尾巴，低头吃草。","马妈妈带着（　）在草地上奔跑。","（　）跑过小桥，马蹄哒哒响。","这匹（　）还没长大。"],["一只（　）伸着长脖子，游过小溪。","（　）拍打着雪白的翅膀。","（　）一摇一摆地走进水里。","水里游来一只雪白的（　）。"],["小石子落进水里，荡起一圈圈（　）。","风一吹，湖面就起了（　）。","小鱼游走了，水面还留着（　）。","水面上细细的小波浪叫（　）。"]],"scenes":{"prompts":["听句子，选出金色字的韵母。","听一听，金色的字读第几声？","听一听，哪个字不见了？","听句子，选出金色字的韵母和声调。","听一听，选出少了的词。","跟着读，只读金色的词。","听金色的字，帮小石狮选一条声调小路。","听谜语，猜一猜。","听一听，帮小石狮接话。","听金色的字，找一个声调相同的朋友。"],"tips":["声音高高平平，像走平路。","声音向上扬，像爬山坡。","先往下走，再拐上来。","声音从高处落下来，像滑滑梯。"],"words":[["妈妈","mā ma","妈","ā","妈妈，早上好！","我和妈妈去买菜。","妈妈，抱抱我！","她是我的母亲，我平时叫她什么？","今天是母亲节，你想把花送给谁？"],["小马","xiǎo mǎ","马","ǎ","我看见一匹小马。","小马在吃草。","小马，跑快点！","谁长着四条腿，跑起来哒哒响？","马妈妈在找宝宝，你看见谁了？"],["白鹅","bái é","鹅","é","我看见一只白鹅。","白鹅在水里游。","白鹅，来洗澡啦！","谁有长脖子，穿着白羽毛衣？","水里有只大白鸟，伸着脖子，鹅鹅鹅地叫。它是谁？"],["波纹","bō wén","波","ō","水面上有波纹。","我看见一圈圈波纹。","瞧，风吹出了波纹！","小石子落进水里，水面上出现了一圈圈什么？","小鱼摆摆尾巴，水面上一圈圈的细浪叫什么？"],["爸爸","bà ba","爸","à","爸爸，早上好！","我和爸爸去公园。","爸爸，等等我！","今天是父亲节，你想给谁送贺卡？","我喊了一声爸，门口有人答应了。你猜是谁？"],["打球","dǎ qiú","打","ǎ","放学了，我们去打球。","我和爸爸去打球。","一起去打球吧！","你拍一下，我投一下，我们在做什么？","我带了篮球，一起去操场吧！你想做什么？"],["菠萝","bō luó","菠","ō","我想吃菠萝。","桌上有一个菠萝。","菠萝，酸酸甜甜的！","哪种水果头顶绿叶，身上长着小刺？","妈妈切开一种水果，它头顶绿叶，果肉金黄。是哪一种？"],["伯伯","bó bo","伯","ó","伯伯，您好！","我和伯伯下棋。","伯伯，请喝茶！","爸爸的哥哥，我叫他什么？","爸爸说，这是我的哥哥。你该叫他什么？"],["破了","pò le","破","ò","我的气球破了。","袋子破了，米漏了出来。","哎呀，袜子破了！","气球碰到针，啪的一声，怎么了？","袜子上多了一个洞，你会怎么告诉妈妈？"],["小车","xiǎo chē","车","ē","我有一辆小车。","小车停在门口。","嘀嘀，小车来了！","什么有四个轮子，能在路上跑？","我想玩有四个轮子的玩具，你能拿给我吗？"],["饿了","è le","饿","è","我饿了，想吃饭。","小猫饿了，喵喵叫。","肚子咕咕叫，我饿了！","肚子咕咕叫，想吃饭。你怎么了？","小猫的饭碗空了，它一直喵喵叫，怎么了？"],["可乐","kě lè","可","ě","我喝了一口可乐。","杯子里有可乐。","快看，可乐冒泡了！","哪种饮料是棕色的，还冒着小泡泡？","打开瓶盖，嘶的一声，倒出一杯棕色的汽水。猜猜是什么？"]],"answers":["送给妈妈。","我看见小马了。","是白鹅。","叫波纹。","是爸爸。","我想打球。","是菠萝。","伯伯好！","袜子破了。","给你小车。","它饿了。","是可乐。"]}}
-const brookClips={"把“妈”读慢一点。开头双唇轻轻一碰，后面张开嘴巴，声音可以拉长。一个音节里，声母后面的部分叫韵母。":"./voice/peach1d506f695b53.mp3","说话时，一个音有高低，也会升降，这就是声调。普通话有四个基本声调。听一听，妈、麻、马、骂，声调变了，意思也变了。":"./voice/peach8085bdbe6e64.mp3","第一声，高高平平。":"./voice/peach791bdccb9cd5.mp3","第二声，从低往高扬。":"./voice/peach10e79e34d824.mp3","第三声，先降下来，再拐上去。":"./voice/peach2fd29d1d6151.mp3","第四声，从高处快快落下。":"./voice/peachf664e0f471d8.mp3","妈":"./voice/brook-char-22920.mp3","麻":"./voice/brook-char-40635.mp3","马":"./voice/brook-char-39532.mp3","骂":"./voice/brook-char-39554.mp3","波":"./voice/brook-char-27874.mp3","伯":"./voice/brook-char-20271.mp3","跛":"./voice/brook-char-36315.mp3","破":"./voice/brook-char-30772.mp3","车":"./voice/brook-char-36710.mp3","鹅":"./voice/brook-char-40517.mp3","扯":"./voice/brook-char-25199.mp3","饿":"./voice/brook-char-39295.mp3","妈妈牵着我的手，来到小溪边。":"./voice/peachcdedfa4c8ff5.mp3","小马竖起耳朵，听见了什么？":"./voice/peach86c613fef09f.mp3","哦，是一只白鹅在唱歌！":"./voice/peach4d4b1ffcff5a.mp3","它一拍翅膀，水面就荡起一圈圈波纹。":"./voice/peachf673fd2ba40d.mp3","妈妈牵着我的手，来到小溪边。小马竖起耳朵，听见了什么？哦，是一只白鹅在唱歌！它一拍翅膀，水面就荡起一圈圈波纹。":"./voice/peachb86e364e5686.mp3","妈妈是我们对母亲的称呼。第一个妈，张大嘴，读第一声。第二个妈读得轻又短。":"./voice/peachde9ab7e6f302.mp3","小马是还没长大的马。马和妈的韵母相同，马读第三声，先降再升。":"./voice/peach0906fbf72333.mp3","羽毛雪白，脖子长长，会游水的鹅，叫白鹅。鹅的读音往上扬，是第二声。":"./voice/peach18a4cba7116b.mp3","水面一圈一圈的小波浪，叫波纹。读波的时候，嘴唇拢圆，声音高高平平，是第一声。":"./voice/peachf27f7de7441f.mp3","听一听，选出听到的韵母。":"./voice/peach2c4879bf232a.mp3","听一听，选出韵母和声调。":"./voice/peachf993f1dc250e.mp3","听一听，选出对应的汉字。":"./voice/peachc12635096f64.mp3","听一听，这是第几声？":"./voice/peachd35b590ab02e.mp3","看口形说明，选出韵母。":"./voice/peachc793491bb4fc.mp3","哪个字和示范音的声调一样？":"./voice/peachb06c17244185.mp3","选出这个字的韵母和声调。":"./voice/peachb7cc223bbc95.mp3","读一读，选词填空。":"./voice/peachac25f636c177.mp3","按顺序选出两个韵母和它们的声调。":"./voice/peachbf1e22394f23.mp3","从左往右，写一个一。":"./voice/peachb8116f7d5075.mp3","一横，从左边的红点起笔，向右写，收笔时轻轻停一下。":"./voice/peachd21d4a9e53ee.mp3","天":"./voice/peach47423edf011d.mp3","地":"./voice/peach341df37304dd.mp3","人":"./voice/peach44a7272ea26a.mp3","你":"./voice/peach551559309f14.mp3","我":"./voice/peacha526263bc3ef.mp3","他":"./voice/peachd8b27593339a.mp3","一":"./voice/peach1ab02a448efb.mp3","白色":"./voice/peach8c189d72c456.mp3","水里":"./voice/peach60b9eeceaea8.mp3","叫声":"./voice/peachab5d57dd49ed.mp3","大鹅":"./voice/peachacd9168d702c.mp3","一只":"./voice/peachcd237aa77896.mp3","听示范，选出听到的字词。":"./voice/peachc326a72c4fd9.mp3","小":"./voice/peach9a5e7955a946.mp3","只":"./voice/peache5776d2a727f.mp3","色":"./voice/peachd00804d3fc8e.mp3","水":"./voice/peachb0d4826dcc69.mp3","叫":"./voice/peachecf0cd9ded80.mp3","声":"./voice/peach86c85f9a0025.mp3","大":"./voice/peach5c74e457eac8.mp3","纹":"./voice/peach96541136f62a.mp3","球":"./voice/peach8a16a140b06c.mp3","萝":"./voice/peach5c0b4d815703.mp3","了":"./voice/peach1617e9dc7e9f.mp3","乐":"./voice/peach78373e494683.mp3","听一听，补全句子。":"./voice/peach295899630f94.mp3","天空":"./voice/peachc357fc51ab14.mp3","看字，选本题示范的读音。":"./voice/peach4a51f53ab1d4.mp3","地点":"./voice/peach83a460204298.mp3","行人":"./voice/peach52ebd54fcce0.mp3","我家":"./voice/peach9d9f0e36afa1.mp3","他们":"./voice/peach752e32aff7f2.mp3","见":"./voice/peached2b7ff5a03e.mp3","看见":"./voice/peachd720aa5fc74e.mp3","看":"./voice/peachda82ee4e5946.mp3","足":"./voice/peachbc5ffdaab2f7.mp3","足球":"./voice/peach3c551cc1c0fa.mp3","站":"./voice/peach97ab3a742888.mp3","车站":"./voice/peach8632f24aec4e.mp3","火":"./voice/peachba2299dfdd51.mp3","火苗":"./voice/peachf07488a3aca3.mp3","禾":"./voice/peachd5bc974fb658.mp3","虫":"./voice/peach49a4ad96eff9.mp3","九点":"./voice/peach71e35ac36ac3.mp3","送给妈妈。":"./voice/peach9aba55801c0f.mp3","我看见小马了。":"./voice/peach3b8332cd46ff.mp3","是白鹅。":"./voice/peachfa0e8dde925b.mp3","叫波纹。":"./voice/peach6af0fd4527e5.mp3","是爸爸。":"./voice/peachb1225f2aaec2.mp3","我想打球。":"./voice/peach2dfa7ba97f7f.mp3","是菠萝。":"./voice/peach5f5ea9d521dc.mp3","伯伯好！":"./voice/peach755501a1f8f4.mp3","袜子破了。":"./voice/peach71a9dc36f404.mp3","给你小车。":"./voice/peach6c01dfc8475c.mp3","它饿了。":"./voice/peach2a6594ec3a67.mp3","是可乐。":"./voice/peachfda31fdfb711.mp3","听句子，选出金色字的韵母。":"./voice/peacheb0a2d091414.mp3","听一听，金色的字读第几声？":"./voice/peach301abb764514.mp3","听一听，哪个字不见了？":"./voice/peachb62d5f8ce549.mp3","听句子，选出金色字的韵母和声调。":"./voice/peachddb3c0edb959.mp3","听一听，选出少了的词。":"./voice/peachec462899d3d4.mp3","跟着读，只读金色的词。":"./voice/peachfbc5e72c2b95.mp3","听金色的字，帮小石狮选一条声调小路。":"./voice/peach3ae39ac0af4c.mp3","听谜语，猜一猜。":"./voice/peachda996346fe91.mp3","听一听，帮小石狮接话。":"./voice/peach65af8a97a2f7.mp3","听金色的字，找一个声调相同的朋友。":"./voice/peach055c6a4b6017.mp3","声音高高平平，像走平路。":"./voice/peach98b0d3e8ded2.mp3","声音向上扬，像爬山坡。":"./voice/peach242db85b4d51.mp3","先往下走，再拐上来。":"./voice/peachded7e2e8beec.mp3","声音从高处落下来，像滑滑梯。":"./voice/peach11d3daa84d61.mp3","妈妈":"./voice/peachb1b586ab2f51.mp3","妈妈，早上好！":"./voice/peach49ab0f2bb54b.mp3","我和妈妈去买菜。":"./voice/peach73c360e1f1a9.mp3","妈妈，抱抱我！":"./voice/peachcf7f762f6265.mp3","她是我的母亲，我平时叫她什么？":"./voice/peachf39cf9cdb8a5.mp3","今天是母亲节，你想把花送给谁？":"./voice/peachfbc27fd86822.mp3","小马":"./voice/peachc74c4c55f060.mp3","我看见一匹小马。":"./voice/peachd56d73ad87f0.mp3","小马在吃草。":"./voice/peach6bfe3e060170.mp3","小马，跑快点！":"./voice/peacha74be012c99a.mp3","谁长着四条腿，跑起来哒哒响？":"./voice/peachbfbb4a72e358.mp3","马妈妈在找宝宝，你看见谁了？":"./voice/peachd6b96452ed29.mp3","白鹅":"./voice/peach9494cbe9aaeb.mp3","我看见一只白鹅。":"./voice/peach496b40fb30c2.mp3","白鹅在水里游。":"./voice/peach3a83b2ce9b0d.mp3","白鹅，来洗澡啦！":"./voice/peach2b7c759f2858.mp3","谁有长脖子，穿着白羽毛衣？":"./voice/peach0bf384278b42.mp3","水里有只大白鸟，伸着脖子，鹅鹅鹅地叫。它是谁？":"./voice/peach40c9cbd93d63.mp3","波纹":"./voice/peach032b6f73254c.mp3","水面上有波纹。":"./voice/peach69b2a90a5558.mp3","我看见一圈圈波纹。":"./voice/peachc64b24aba04e.mp3","瞧，风吹出了波纹！":"./voice/peachc0b5a7f23965.mp3","小石子落进水里，水面上出现了一圈圈什么？":"./voice/peach262abc2a549e.mp3","小鱼摆摆尾巴，水面上一圈圈的细浪叫什么？":"./voice/peach6d87b45c4351.mp3","爸爸":"./voice/peach9ca14b48c38b.mp3","爸":"./voice/peach6ae6181d1ec7.mp3","爸爸，早上好！":"./voice/peachd2143b62485f.mp3","我和爸爸去公园。":"./voice/peache256d3b6fd6d.mp3","爸爸，等等我！":"./voice/peache8075673647d.mp3","今天是父亲节，你想给谁送贺卡？":"./voice/peach1c8445d6bf22.mp3","我喊了一声爸，门口有人答应了。你猜是谁？":"./voice/peacha96df9327aff.mp3","打球":"./voice/peach573936603577.mp3","打":"./voice/peach6dfc58f72876.mp3","放学了，我们去打球。":"./voice/peach1bee0320a9a1.mp3","我和爸爸去打球。":"./voice/peachf6a6bd0dbadf.mp3","一起去打球吧！":"./voice/peach1a2dbf6416b5.mp3","你拍一下，我投一下，我们在做什么？":"./voice/peach8690827bd05f.mp3","我带了篮球，一起去操场吧！你想做什么？":"./voice/peachf09e1be73d80.mp3","菠萝":"./voice/peach8ee124be4bd4.mp3","菠":"./voice/peach90001cd301f7.mp3","我想吃菠萝。":"./voice/peacha1b67cf76752.mp3","桌上有一个菠萝。":"./voice/peach14580a563271.mp3","菠萝，酸酸甜甜的！":"./voice/peach23f0503a5322.mp3","哪种水果头顶绿叶，身上长着小刺？":"./voice/peach3129e3b76903.mp3","妈妈切开一种水果，它头顶绿叶，果肉金黄。是哪一种？":"./voice/peach26ec509b079b.mp3","伯伯":"./voice/peach42a8f7a1daa0.mp3","伯伯，您好！":"./voice/peachc17e119ef2af.mp3","我和伯伯下棋。":"./voice/peachaa16a1038ae7.mp3","伯伯，请喝茶！":"./voice/peachebcb73e30060.mp3","爸爸的哥哥，我叫他什么？":"./voice/peach5395ca247ef2.mp3","爸爸说，这是我的哥哥。你该叫他什么？":"./voice/peach4adbdaa8981f.mp3","破了":"./voice/peache166122a1853.mp3","我的气球破了。":"./voice/peach7bc1108dab2d.mp3","袋子破了，米漏了出来。":"./voice/peach0e08671ef67b.mp3","哎呀，袜子破了！":"./voice/peachde59826cbec9.mp3","气球碰到针，啪的一声，怎么了？":"./voice/peach455732b9df8c.mp3","袜子上多了一个洞，你会怎么告诉妈妈？":"./voice/peach0b1c56dbb7c8.mp3","小车":"./voice/peach872c8bb03284.mp3","我有一辆小车。":"./voice/peach2f84ff992811.mp3","小车停在门口。":"./voice/peach1391b085c669.mp3","嘀嘀，小车来了！":"./voice/peach1c25ccb90a7f.mp3","什么有四个轮子，能在路上跑？":"./voice/peachbf3cc6f34489.mp3","我想玩有四个轮子的玩具，你能拿给我吗？":"./voice/peach9542f5d152e2.mp3","饿了":"./voice/peach963ed1c5531a.mp3","我饿了，想吃饭。":"./voice/peach2026b9a96ea5.mp3","小猫饿了，喵喵叫。":"./voice/peach09575287c81c.mp3","肚子咕咕叫，我饿了！":"./voice/peach85562d7e8f1d.mp3","肚子咕咕叫，想吃饭。你怎么了？":"./voice/peach45ceaaf406be.mp3","小猫的饭碗空了，它一直喵喵叫，怎么了？":"./voice/peachee3c56f4c709.mp3","可乐":"./voice/peache16deacb7412.mp3","可":"./voice/peache54cf4128060.mp3","我喝了一口可乐。":"./voice/peach3e2ecb6db37c.mp3","杯子里有可乐。":"./voice/peach16784d6144b6.mp3","快看，可乐冒泡了！":"./voice/peachdea171c330a5.mp3","哪种饮料是棕色的，还冒着小泡泡？":"./voice/peachadc763498eb2.mp3","打开瓶盖，嘶的一声，倒出一杯棕色的汽水。猜猜是什么？":"./voice/peach515f9ad7e97e.mp3","ā":"./voice/peacha1.mp3","á":"./voice/peacha2.mp3","ǎ":"./voice/peacha3.mp3","à":"./voice/peacha4.mp3","a":"./voice/peacha1.mp3","ō":"./voice/peacho1.mp3","ó":"./voice/peacho2.mp3","ǒ":"./voice/peacho3.mp3","ò":"./voice/peacho4.mp3","o":"./voice/peacho1.mp3","ē":"./voice/peache1.mp3","é":"./voice/peache2.mp3","ě":"./voice/peache3.mp3","è":"./voice/peache4.mp3","e":"./voice/peache1.mp3"}
+const brookClips={"把“妈”读慢一点。开头双唇轻轻一碰，后面张开嘴巴，声音可以拉长。一个音节里，声母后面的部分叫韵母。":"./voice/peach1d506f695b53.mp3","说话时，一个音有高低，也会升降，这就是声调。普通话有四个基本声调。听一听，妈、麻、马、骂，声调变了，意思也变了。":"./voice/peach8085bdbe6e64.mp3","第一声，高高平平。":"./voice/peach791bdccb9cd5.mp3","第二声，从低往高扬。":"./voice/peach10e79e34d824.mp3","第三声，先降下来，再拐上去。":"./voice/peach2fd29d1d6151.mp3","第四声，从高处快快落下。":"./voice/peachf664e0f471d8.mp3","妈":"./voice/brook-char-22920.mp3","麻":"./voice/brook-char-40635.mp3","马":"./voice/brook-char-39532.mp3","骂":"./voice/brook-char-39554.mp3","波":"./voice/brook-char-27874.mp3","伯":"./voice/brook-char-20271.mp3","跛":"./voice/brook-char-36315.mp3","破":"./voice/brook-char-30772.mp3","车":"./voice/brook-char-36710.mp3","鹅":"./voice/brook-char-40517.mp3","扯":"./voice/brook-char-25199.mp3","饿":"./voice/brook-char-39295.mp3","妈妈牵着我的手，来到小溪边。":"./voice/peachcdedfa4c8ff5.mp3","小马竖起耳朵，听见了什么？":"./voice/peach86c613fef09f.mp3","哦，是一只白鹅在唱歌！":"./voice/peach4d4b1ffcff5a.mp3","它一拍翅膀，水面就荡起一圈圈波纹。":"./voice/peachf673fd2ba40d.mp3","妈妈牵着我的手，来到小溪边。小马竖起耳朵，听见了什么？哦，是一只白鹅在唱歌！它一拍翅膀，水面就荡起一圈圈波纹。":"./voice/peachb86e364e5686.mp3","妈妈是我们对母亲的称呼。第一个妈，张大嘴，读第一声。第二个妈读得轻又短。":"./voice/peachde9ab7e6f302.mp3","小马是还没长大的马。马和妈的韵母相同，马读第三声，先降再升。":"./voice/peach0906fbf72333.mp3","羽毛雪白，脖子长长，会游水的鹅，叫白鹅。鹅的读音往上扬，是第二声。":"./voice/peach18a4cba7116b.mp3","水面一圈一圈的小波浪，叫波纹。读波的时候，嘴唇拢圆，声音高高平平，是第一声。":"./voice/peachf27f7de7441f.mp3","听一听，选出听到的韵母。":"./voice/peach2c4879bf232a.mp3","听一听，选出韵母和声调。":"./voice/peachf993f1dc250e.mp3","听一听，选出对应的汉字。":"./voice/peachc12635096f64.mp3","听一听，这是第几声？":"./voice/peachd35b590ab02e.mp3","看口形说明，选出韵母。":"./voice/peachc793491bb4fc.mp3","哪个字和示范音的声调一样？":"./voice/peachb06c17244185.mp3","选出这个字的韵母和声调。":"./voice/peachb7cc223bbc95.mp3","读一读，选词填空。":"./voice/peachac25f636c177.mp3","按顺序选出两个韵母和它们的声调。":"./voice/peachbf1e22394f23.mp3","从左往右，写一个一。":"./voice/peachb8116f7d5075.mp3","一横，从左边的红点起笔，向右写，收笔时轻轻停一下。":"./voice/peachd21d4a9e53ee.mp3","天":"./voice/peach47423edf011d.mp3","地":"./voice/peach341df37304dd.mp3","人":"./voice/peach44a7272ea26a.mp3","你":"./voice/peach551559309f14.mp3","我":"./voice/peacha526263bc3ef.mp3","他":"./voice/peachd8b27593339a.mp3","一":"./voice/peach1ab02a448efb.mp3","白色":"./voice/peach8c189d72c456.mp3","水里":"./voice/peach60b9eeceaea8.mp3","叫声":"./voice/peachab5d57dd49ed.mp3","大鹅":"./voice/peachacd9168d702c.mp3","一只":"./voice/peachcd237aa77896.mp3","听示范，选出听到的字词。":"./voice/peachc326a72c4fd9.mp3","小":"./voice/peach9a5e7955a946.mp3","只":"./voice/peache5776d2a727f.mp3","色":"./voice/peachd00804d3fc8e.mp3","水":"./voice/peachb0d4826dcc69.mp3","叫":"./voice/peachecf0cd9ded80.mp3","声":"./voice/peach86c85f9a0025.mp3","大":"./voice/peach5c74e457eac8.mp3","纹":"./voice/peach96541136f62a.mp3","球":"./voice/peach8a16a140b06c.mp3","萝":"./voice/peach5c0b4d815703.mp3","了":"./voice/peach1617e9dc7e9f.mp3","乐":"./voice/peach78373e494683.mp3","听一听，补全句子。":"./voice/peach295899630f94.mp3","天空":"./voice/peachc357fc51ab14.mp3","看字，选本题示范的读音。":"./voice/peach4a51f53ab1d4.mp3","地点":"./voice/peach83a460204298.mp3","行人":"./voice/peach52ebd54fcce0.mp3","我家":"./voice/peach9d9f0e36afa1.mp3","他们":"./voice/peach752e32aff7f2.mp3","见":"./voice/peached2b7ff5a03e.mp3","看见":"./voice/peachd720aa5fc74e.mp3","看":"./voice/peachda82ee4e5946.mp3","足":"./voice/peachbc5ffdaab2f7.mp3","足球":"./voice/peach3c551cc1c0fa.mp3","站":"./voice/peach97ab3a742888.mp3","车站":"./voice/peach8632f24aec4e.mp3","火":"./voice/peachba2299dfdd51.mp3","火苗":"./voice/peachf07488a3aca3.mp3","禾":"./voice/peachd5bc974fb658.mp3","虫":"./voice/peach49a4ad96eff9.mp3","九点":"./voice/peach71e35ac36ac3.mp3","送给妈妈。":"./voice/peach9aba55801c0f.mp3","我看见小马了。":"./voice/peach3b8332cd46ff.mp3","是白鹅。":"./voice/peachfa0e8dde925b.mp3","叫波纹。":"./voice/peach6af0fd4527e5.mp3","是爸爸。":"./voice/peachb1225f2aaec2.mp3","我想打球。":"./voice/peach2dfa7ba97f7f.mp3","是菠萝。":"./voice/peach5f5ea9d521dc.mp3","伯伯好！":"./voice/peach755501a1f8f4.mp3","袜子破了。":"./voice/peach71a9dc36f404.mp3","给你小车。":"./voice/peach6c01dfc8475c.mp3","它饿了。":"./voice/peach2a6594ec3a67.mp3","是可乐。":"./voice/peachfda31fdfb711.mp3","听句子，选出金色字的韵母。":"./voice/peacheb0a2d091414.mp3","听一听，金色的字读第几声？":"./voice/peach301abb764514.mp3","听一听，哪个字不见了？":"./voice/peachb62d5f8ce549.mp3","听句子，选出金色字的韵母和声调。":"./voice/peachddb3c0edb959.mp3","听一听，选出少了的词。":"./voice/peachec462899d3d4.mp3","跟着读，只读金色的词。":"./voice/peachfbc5e72c2b95.mp3","听金色的字，帮小石狮选一条声调小路。":"./voice/peach3ae39ac0af4c.mp3","听谜语，猜一猜。":"./voice/peachda996346fe91.mp3","听一听，帮小石狮接话。":"./voice/peach65af8a97a2f7.mp3","听金色的字，找一个声调相同的朋友。":"./voice/peach055c6a4b6017.mp3","声音高高平平，像走平路。":"./voice/peach98b0d3e8ded2.mp3","声音向上扬，像爬山坡。":"./voice/peach242db85b4d51.mp3","先往下走，再拐上来。":"./voice/peachded7e2e8beec.mp3","声音从高处落下来，像滑滑梯。":"./voice/peach11d3daa84d61.mp3","妈妈":"./voice/peachb1b586ab2f51.mp3","妈妈，早上好！":"./voice/peach49ab0f2bb54b.mp3","我和妈妈去买菜。":"./voice/peach73c360e1f1a9.mp3","妈妈，抱抱我！":"./voice/peachcf7f762f6265.mp3","她是我的母亲，我平时叫她什么？":"./voice/peachf39cf9cdb8a5.mp3","今天是母亲节，你想把花送给谁？":"./voice/peachfbc27fd86822.mp3","小马":"./voice/peachc74c4c55f060.mp3","我看见一匹小马。":"./voice/peachd56d73ad87f0.mp3","小马在吃草。":"./voice/peach6bfe3e060170.mp3","小马，跑快点！":"./voice/peacha74be012c99a.mp3","谁长着四条腿，跑起来哒哒响？":"./voice/peachbfbb4a72e358.mp3","马妈妈在找宝宝，你看见谁了？":"./voice/peachd6b96452ed29.mp3","白鹅":"./voice/peach9494cbe9aaeb.mp3","我看见一只白鹅。":"./voice/peach496b40fb30c2.mp3","白鹅在水里游。":"./voice/peach3a83b2ce9b0d.mp3","白鹅，来洗澡啦！":"./voice/peach2b7c759f2858.mp3","谁有长脖子，穿着白羽毛衣？":"./voice/peach0bf384278b42.mp3","水里有只大白鸟，伸着脖子，鹅鹅鹅地叫。它是谁？":"./voice/peach40c9cbd93d63.mp3","波纹":"./voice/peach032b6f73254c.mp3","水面上有波纹。":"./voice/peach69b2a90a5558.mp3","我看见一圈圈波纹。":"./voice/peachc64b24aba04e.mp3","瞧，风吹出了波纹！":"./voice/peachc0b5a7f23965.mp3","小石子落进水里，水面上出现了一圈圈什么？":"./voice/peach262abc2a549e.mp3","小鱼摆摆尾巴，水面上一圈圈的细浪叫什么？":"./voice/peach6d87b45c4351.mp3","爸爸":"./voice/peach9ca14b48c38b.mp3","爸":"./voice/peach6ae6181d1ec7.mp3","爸爸，早上好！":"./voice/peachd2143b62485f.mp3","我和爸爸去公园。":"./voice/peache256d3b6fd6d.mp3","爸爸，等等我！":"./voice/peache8075673647d.mp3","今天是父亲节，你想给谁送贺卡？":"./voice/peach1c8445d6bf22.mp3","我喊了一声爸，门口有人答应了。你猜是谁？":"./voice/peacha96df9327aff.mp3","打球":"./voice/peach573936603577.mp3","打":"./voice/peach6dfc58f72876.mp3","放学了，我们去打球。":"./voice/peach1bee0320a9a1.mp3","我和爸爸去打球。":"./voice/peachf6a6bd0dbadf.mp3","一起去打球吧！":"./voice/peach1a2dbf6416b5.mp3","你拍一下，我投一下，我们在做什么？":"./voice/peach8690827bd05f.mp3","我带了篮球，一起去操场吧！你想做什么？":"./voice/peachf09e1be73d80.mp3","菠萝":"./voice/peach8ee124be4bd4.mp3","菠":"./voice/peach90001cd301f7.mp3","我想吃菠萝。":"./voice/peacha1b67cf76752.mp3","桌上有一个菠萝。":"./voice/peach14580a563271.mp3","菠萝，酸酸甜甜的！":"./voice/peach23f0503a5322.mp3","哪种水果头顶绿叶，身上长着小刺？":"./voice/peach3129e3b76903.mp3","妈妈切开一种水果，它头顶绿叶，果肉金黄。是哪一种？":"./voice/peach26ec509b079b.mp3","伯伯":"./voice/peach42a8f7a1daa0.mp3","伯伯，您好！":"./voice/peachc17e119ef2af.mp3","我和伯伯下棋。":"./voice/peachaa16a1038ae7.mp3","伯伯，请喝茶！":"./voice/peachebcb73e30060.mp3","爸爸的哥哥，我叫他什么？":"./voice/peach5395ca247ef2.mp3","爸爸说，这是我的哥哥。你该叫他什么？":"./voice/peach4adbdaa8981f.mp3","破了":"./voice/peache166122a1853.mp3","我的气球破了。":"./voice/peach7bc1108dab2d.mp3","袋子破了，米漏了出来。":"./voice/peach0e08671ef67b.mp3","哎呀，袜子破了！":"./voice/peachde59826cbec9.mp3","气球碰到针，啪的一声，怎么了？":"./voice/peach455732b9df8c.mp3","袜子上多了一个洞，你会怎么告诉妈妈？":"./voice/peach0b1c56dbb7c8.mp3","小车":"./voice/peach872c8bb03284.mp3","我有一辆小车。":"./voice/peach2f84ff992811.mp3","小车停在门口。":"./voice/peach1391b085c669.mp3","嘀嘀，小车来了！":"./voice/peach1c25ccb90a7f.mp3","什么有四个轮子，能在路上跑？":"./voice/peachbf3cc6f34489.mp3","我想玩有四个轮子的玩具，你能拿给我吗？":"./voice/peach9542f5d152e2.mp3","饿了":"./voice/peach963ed1c5531a.mp3","我饿了，想吃饭。":"./voice/peach2026b9a96ea5.mp3","小猫饿了，喵喵叫。":"./voice/peach09575287c81c.mp3","肚子咕咕叫，我饿了！":"./voice/peach85562d7e8f1d.mp3","肚子咕咕叫，想吃饭。你怎么了？":"./voice/peach45ceaaf406be.mp3","小猫的饭碗空了，它一直喵喵叫，怎么了？":"./voice/peachee3c56f4c709.mp3","可乐":"./voice/peache16deacb7412.mp3","可":"./voice/peache54cf4128060.mp3","我喝了一口可乐。":"./voice/peach3e2ecb6db37c.mp3","杯子里有可乐。":"./voice/peach16784d6144b6.mp3","快看，可乐冒泡了！":"./voice/peach092d18c9bb9c.mp3","哪种饮料是棕色的，还冒着小泡泡？":"./voice/peachadc763498eb2.mp3","打开瓶盖，嘶的一声，倒出一杯棕色的汽水。猜猜是什么？":"./voice/peach515f9ad7e97e.mp3","ā":"./voice/peacha1.mp3","á":"./voice/peacha2.mp3","ǎ":"./voice/peacha3.mp3","à":"./voice/peacha4.mp3","a":"./voice/peacha1.mp3","ō":"./voice/peacho1.mp3","ó":"./voice/peacho2.mp3","ǒ":"./voice/peacho3.mp3","ò":"./voice/peacho4.mp3","o":"./voice/peacho1.mp3","ē":"./voice/peache1.mp3","é":"./voice/peache2.mp3","ě":"./voice/peache3.mp3","è":"./voice/peache4.mp3","e":"./voice/peache1.mp3"}
 // Local first lesson. Only completed playback, accepted recordings and a full stroke earn credit.
 const brookTabs=['a o e 韵母','声调','词汇积累','写「一」']
 const brookMarks=['āáǎà','ōóǒò','ēéěè']
@@ -1750,11 +1877,24 @@ const brookLessons=[
 const brookState=()=>v.brook??={done:[],paid:[]}
 const brookComplete=()=>v.brook?.paid.length===4
 const brookUnlocked=()=>!!v.brook?.opened||brookComplete()
+const brookRepeat=[brookLessons[0],brookNames.map((_,j)=>'readTone'+j),brook.words.map((_,j)=>'readWord'+j),brookLessons[3]]
+const brookGoals=()=>brookState().review?brookRepeat:brookLessons
+function brookHeard(){
+ const s=brookState()
+ const required=s.opened||v.completed?[...brookLessons[1],...brookLessons[2]]:[]
+ return [...new Set([...(s.heard||[]),...required,...s.done.filter(k=>!k.startsWith('read')&&k!=='stroke')])]
+}
+function brookReturn(){
+ const s=brookState()
+ s.done=[...new Set([...s.done,...brookHeard()])]
+ s.review=true
+}
 function brookCredit(key){
  const state=brookState()
  if(!state.done.includes(key))state.done.push(key)
- const n=brookLessons.findIndex(keys=>keys.includes(key))
- if(n>=0&&!state.paid.includes(n)&&brookLessons[n].every(id=>state.done.includes(id))){
+ const goals=brookGoals()
+ const n=goals.findIndex(keys=>keys.includes(key))
+ if(n>=0&&!state.paid.includes(n)&&goals[n].every(id=>state.done.includes(id))){
   state.paid.push(n);v.silver++
   if(brookComplete())state.opened=true
   $('#brookNotice').textContent=brookComplete()?'四式练成！可以领取日常任务了。':'这一式练成了！获得一块银子。'
@@ -1765,10 +1905,11 @@ function brookCredit(key){
 }
 function brookRefresh(){
  const {done,paid}=brookState()
- const keys=brookLessons[lessonStep]
+ const keys=brookGoals()[lessonStep]
  $('#brookCount').textContent=keys.filter(k=>done.includes(k)).length+' / '+keys.length
  document.querySelectorAll('[data-brook]').forEach(el=>{
-  const checked=done.includes(el.dataset.brook)
+  const key=el.dataset.brook
+  const checked=done.includes(key)&&(!el.dataset.mark||brookState().spoken?.[key]===el.dataset.mark)
   el.classList.toggle('learned',checked)
   el.setAttribute('aria-pressed',String(checked))
  })
@@ -1865,20 +2006,35 @@ function brookMic(c,el){
  $('#msg').textContent='对着麦克风读「'+c+'」，保持半秒，再点结束录音。'
  record(el).finally(()=>{if(q?.v===c&&!rec?.stream?.active){q.recording=false;el.textContent='重新授权'}})
 }
+function brookRecButton(text,key){
+ return '<button class="reviewRead" data-brook="'+key+'" data-mark="'+text+'" onclick="brookRepeatMic(this)" aria-label="跟读'+text+'">跟读</button>'
+}
+function brookRepeatMic(el){
+ if(rec?.state==='recording'){rec.stop();return}
+ if(q.recording)return
+ const {mark,brook:key}=el.dataset
+ ++brookPlayId
+ document.querySelectorAll('[data-brook]').forEach(b=>b.classList.remove('playing'))
+ q={pitch:q.pitch,v:mark,reviewKey:key,brookVowel:key.startsWith('readTone'),brookWord:key.startsWith('readWord')}
+ brookRecordWord(el)
+}
 function brookReader(){
  const words=brook.words.map(([w,py,c,desc],k)=>{
   const n=brook.chars.join('').indexOf(c),mark=brookMarks[n>>2][n%4]
-  return '<div class="brookWord"><div>'+brookAudio('word'+k,'<ruby>'+w+'<rt>'+py+'</rt></ruby> ▷','rubyWord')+'<b>'+c+' · '+mark+' · '+brookNames[n%4]+'</b></div><p>'+desc+'</p></div>'
+  return '<div class="brookWord"><div>'+brookAudio('word'+k,'<ruby>'+w+'<rt>'+py+'</rt></ruby> ▷','rubyWord')+'<b>'+c+' · '+mark+' · '+brookNames[n%4]+'</b>'+(brookState().review?brookRecButton(w,'readWord'+k):'')+'</div><p>'+desc+'</p></div>'
  }).join('')
  const sentences=brook.lines.map((s,n)=>'<div>'+s.replace(/\[([^\]]+)\]/g,(_,w)=>brookAudio('word'+n,w,'hotWord'))+brookAudio('line'+n,'▷','shortPlay')+'</div>').join('')
- return '<h3>溪边听歌</h3><div class="brookStory">'+creek+'<div>'+sentences+brookAudio('story','▷ 听整篇','go')+'</div></div><p>点文中的词语，听读音和意思。</p><div class="brookWords">'+words+'</div>'+brookMore()
+ return '<h3>溪边听歌</h3><div class="brookStory">'+creek+'<div>'+sentences+brookAudio('story','▷ 听整篇','go')+'</div></div><p>'+(brookState().review?'点下方的跟读按钮，读出四个词。':'点文中的词语，听读音和意思。')+'</p><div class="brookWords">'+words+'</div>'+(brookState().review?'<div id="play"></div>':'')+brookMore()
 }
 function brookTonePage(){
- return '<div class="brookIntro">'+brook.toneIntro+brookAudio('toneIntro','▷ 听讲解（选听）')+'</div><p>先听每一声的走向，再点带调韵母，听一听，跟着读。</p><div class="toneBoard">'+brookNames.map((name,j)=>{
+ return '<div class="brookIntro">'+brook.toneIntro+brookAudio('toneIntro','▷ 听讲解（选听）')+'</div><p>'+(brookState().review?'绿色表示听过。只读韵母，不用读例字。':'先听每一声的走向，再点带调韵母，听一听，跟着读。')+'</p><div class="toneBoard">'+brookNames.map((name,j)=>{
  const curve=['M3 6H45','M3 23L45 4','M3 13Q17 42 45 4','M3 4L45 25'][j]
  return brookAudio('guide'+j,'<svg viewBox="0 0 48 32"><path d="'+curve+'"/></svg>'+name+' ▷<small>'+['高而平','向上扬','先降再升','快快落下'][j]+'</small>','tonePath')+
- brookMarks.map((row,k)=>brookAudio(row[j],'<strong>'+row[j]+'</strong><span>'+brook.chars[k][j]+' · '+brook.syllables[k][j]+'</span>','toneNote')).join('')
- }).join('')+'</div><button data-brook="practice" onclick="brookTry()">听音小练习（选做）</button><div id="toneTry"></div>'
+ brookMarks.map((row,k)=>{
+  const note=brookAudio(row[j],'<strong>'+row[j]+'</strong><span>'+brook.chars[k][j]+' · '+brook.syllables[k][j]+'</span>','toneNote')
+  return brookState().review?'<div class="tonePair">'+note+brookRecButton(row[j],'readTone'+j)+'</div>':note
+ }).join('')
+ }).join('')+'</div>'+(brookState().review?'<div id="play"></div>':'')+'<button data-brook="practice" onclick="brookTry()">听音小练习（选做）</button><div id="toneTry"></div>'
 }
 function brookTry(){
  if(!brookState().done.includes('practice'))brookCredit('practice')
@@ -1903,13 +2059,13 @@ function primer(step){
  q={}
  const state=brookState()
  const tabs=brookTabs.map((t,k)=>btn('<span data-piece="'+k+'">'+brookIngot+'</span>'+t,'teach('+k+')',step===k?'selected':'')).join('')
- const instructions=['三个韵母都跟读通过','点听四种走向和十二个示范','听完整篇，点听四个词，每词至少两秒','从左向右完成一横']
+ const instructions=state.review?['跟读 a、o、e，各通过一次','每行任选一个带声调的韵母跟读，共四声','跟读妈妈、小马、白鹅、波纹','从左向右写好一横']:['三个韵母都跟读通过','点听四种走向和十二个示范','听完整篇，点听四个词，每词至少两秒','从左向右完成一横']
  const body=step===0?'<div class="brookIntro">'+brook.intro+brookAudio('intro','▷ 听讲解')+'</div><p>点字母听示范。点跟读，把声音拉长一点，再点结束录音。</p>'+
  brookMouths.map((text,k)=>{const c='aoe'[k];return '<div class="mouth brookMouth">'+brookAudio(c,c+' ▷','vowelKey')+'<span>'+text+'</span>'+brookAudio('mouth'+k,'听讲解')+'<button data-brook="read'+c+'" onclick="brookMic(\''+c+'\',this)">跟读</button></div>'}).join('')+
  '<div id="play"></div><small>录音在本机核对发音，先读准口形，再把音拉长。</small>':
  step===1?brookTonePage():step===2?brookReader():
  '<div class="brookIntro">'+brook.tasks[11]+brookAudio('write','▷ 听讲解')+'</div><div id="pad"></div>'
- panel('第'+['一','二','三','四'][step]+'式 · '+brookTabs[step],'<section class="brook"><div class="brookTabs">'+tabs+'</div><div class="brookGoal">'+instructions[step]+'　<b id="brookCount"></b>　奖 '+brookIngot+' 1 块</div>'+body+'<p id="brookNotice" role="status">'+(state.paid.includes(step)?'本式银子已领取。':'')+'</p><div id="brookNext"></div>'+btn('本关汇总 · 字词与句子','showWords()','brookSummary')+'</section>')
+ panel((state.review?'回炉 · ':'')+'第'+['一','二','三','四'][step]+'式 · '+brookTabs[step],'<section class="brook"><div class="brookTabs">'+tabs+'</div><div class="brookGoal">'+instructions[step]+'　<b id="brookCount"></b>　奖 '+brookIngot+' 1 块</div>'+body+'<p id="brookNotice" role="status">'+(state.paid.includes(step)?'本式银子已领取。':'')+'</p><div id="brookNext"></div>'+btn('本关汇总 · 字词与句子','showWords()','brookSummary')+'</section>')
  brookRefresh()
  if(step===3){q={char:'一',done:()=>brookCredit('stroke')};pad('一')}
 }
@@ -2082,13 +2238,49 @@ function brookSwap(){
  }
  taskPage()
 }
+// The original cursor still points to the displayed question. Completed
+// positions are independent so switching modules cannot skip a requirement.
+const brookPosition=()=>v.pack.at+v.task
+function brookChecked(){
+ return v.pack.checked??=Array.from({length:brookPosition()},(_,j)=>j)
+}
+function brookSection(pos){
+ return pos<2?0:pos<4?1:Math.max(2,pos-taskTotal()+6)
+}
+function brookVisit(pos){
+ const end=v.pack.items.length
+ v.pack.at=Math.min(pos,end)
+ v.task=Math.max(0,pos-end)
+ taskPage()
+}
+function brookJump(section){
+ if(!v.pack?.brook||v.task===null)return
+ const checked=brookChecked()
+ const group=Array.from({length:taskTotal()},(_,j)=>j).filter(j=>brookSection(j)===section)
+ if(!group.length||brookSection(brookPosition())===section)return
+ brookVisit(group.find(j=>!checked.includes(j))??group[0])
+}
+function brookAdvance(){
+ const pos=brookPosition(),checked=brookChecked(),total=taskTotal()
+ if(!checked.includes(pos))checked.push(pos)
+ if(checked.length===total)return finishTask()
+ for(let k=1;k<=total;k++){
+  const next=(pos+k)%total
+  if(!checked.includes(next))return brookVisit(next)
+ }
+}
 function brookPlaza(content,sound){
- const total=taskTotal(),at=v.pack.at+v.task
+ const total=taskTotal(),at=brookPosition(),checked=brookChecked()
  const groups=['听韵母','辨声调','认字音','跟读词','补词语','写一']
- const step=at<2?0:at<4?1:Math.max(2,at-total+6)
- const tabs=groups.map((x,j)=>'<span class="'+(j===step?'here':j<step?'passed':'')+'">'+(j<step?'✓ ':'')+x+'</span>').join('')
+ const step=brookSection(at)
+ const tabs=groups.map((x,j)=>{
+  const all=Array.from({length:total},(_,k)=>k).filter(k=>brookSection(k)===j)
+  const done=all.filter(k=>checked.includes(k)).length
+  const complete=done===all.length
+  return '<button type="button" aria-pressed="'+(j===step)+'" class="'+(j===step?'here':complete?'passed':'')+'" onclick="brookJump('+j+')">'+(complete?'✓ ':'')+x+(all.length>1&&!complete?' '+done+'/'+all.length:'')+'</button>'
+ }).join('')
  const swap=v.pack.walk&&at<total-1&&!q.bonusChar?btn('换一题','brookSwap()'):''
- panel('桃花溪 · 日常任务','<div class="brookSteps">'+tabs+'</div><div class="brookWalk"><div class="brookPic">'+creek+'<p>第 '+(at+1)+' / '+total+' 题　'+swap+'</p><progress value="'+at+'" max="'+total+'"></progress></div><div>'+content+'</div></div>')
+ panel('桃花溪 · 日常任务','<div class="brookSteps">'+tabs+'</div><div class="brookWalk"><div class="brookPic">'+creek+'<p>第 '+(at+1)+' / '+total+' 题　'+swap+'</p><progress value="'+checked.length+'" max="'+total+'"></progress></div><div>'+content+'</div></div>')
  if(window.matchMedia?.('(max-width:720px)').matches)document.querySelector('.brookSteps')?.scrollIntoView?.({block:'start'})
  brookAuto(sound)
 }
@@ -2190,9 +2382,12 @@ function brookRecordWord(el){
 function brookResult(passed,text){
  $('#msg').textContent=''
  $('#brookScore').innerHTML='<p>'+text+'</p>'+btn('家长评分','brookParent()')+
-  (passed&&q.brookWord?btn('下一题 →','taskAnswer(true)','go'):'')
+  (passed&&q.brookWord&&!q.reviewKey?btn('下一题 →','taskAnswer(true)','go'):'')
  $('#brookScore').scrollIntoView?.({block:'nearest'})
- if(passed&&q.brookVowel)brookCredit('read'+q.v)
+ if(passed&&q.reviewKey){
+  ;(brookState().spoken??={})[q.reviewKey]=q.v
+  brookCredit(q.reviewKey)
+ }else if(passed&&q.brookVowel)brookCredit('read'+q.v)
 }
 function brookParent(){
  if(!q.recorded)return
@@ -2202,21 +2397,33 @@ function brookGrade(score){
  if(!q.recorded)return
  brookResult(score>=80,score?'家长评分 '+score+' 分 · '+(score===100?'清晰流利！':'读对了！'):'再听听示范，试一次吧。')
 }
+function brookToneMatch(samples,mark){
+ const pitch=toneScore(samples,null,true)
+ if(!pitch||!brookVowel(samples,brookFinal(mark)))return false
+ function median(from,to){
+  const part=pitch.slice(Math.floor(pitch.length*from),Math.ceil(pitch.length*to)).sort((a,b)=>a-b)
+  return part[Math.floor(part.length/2)]
+ }
+ const start=median(.03,.23),mid=median(.34,.62),end=median(.78,.97)
+ const rise=end-start
+ return [Math.max(start,mid,end)-Math.min(start,mid,end)<2.6,
+  rise>2.5&&start-mid<2.5,start-mid>=2.5&&end-mid>2,rise< -2.5&&end<=mid][brookPitch(mark)]
+}
 async function brookAssess(blob,page,el){
  const task=q,c=task.v
  let good=false
  try{
   const samples=new Int16Array(await pcm16(blob))
-  good=task.brookVowel?brookVowel(samples,c):await brookWordMatch(samples,c)
+  good=task.brookWord?await brookWordMatch(samples,c):task.reviewKey?brookToneMatch(samples,c):brookVowel(samples,c)
  }catch{}
  if(page!==version||q!==task)return
  q.recording=false
- el.disabled=false;el.textContent=good&&task.brookVowel?'已通过':'再跟读'
+ el.disabled=false;el.textContent=task.reviewKey?'跟读':good&&task.brookVowel?'已通过':'再跟读'
  task.recorded=blob.size>0
  if(!task.recorded){$('#msg').textContent='录音为空，请重新跟读。';return}
  if(task.brookWord)recordAttempt()
  $('#play').insertAdjacentHTML('beforeend','<div id="brookScore" aria-live="polite"></div>')
- const tips=task.brookVowel?brookMouths[brookLetters.indexOf(c)]:'两个字慢慢读，也可以请家长回听。'
+ const tips=task.reviewKey&&task.brookVowel?brook.scenes.tips[brookPitch(c)]:task.brookVowel?brookMouths[brookLetters.indexOf(c)]:'两个字慢慢读，也可以请家长回听。'
  brookResult(good,good?'「'+c+'」跟读通过！':'还没听清「'+c+'」。'+tips)
 }
 
@@ -2707,6 +2914,22 @@ function inspectRelic(j,type,only){
  document.body.append(dialog)
  dialog.showModal()
 }
+function brookPrize(type){
+ const [label,story,tip]=brookNotes[type]
+ const name=gifts[type],category=['妖兽','武器','功夫卡'][type]
+ const card='<button class="brookPrize" aria-label="翻转'+name+'图鉴卡" aria-pressed="false" onclick="flipPrize(this)">'+
+  '<span class="prizeCaption">桃花村　·　第 1 关　／　'+category+'</span>'+
+  '<span class="prizeFront">'+relicArt(0,type)+'<strong>'+name+'</strong><small>初闻天音　·　'+levels[0][3]+'</small></span>'+
+  '<span class="prizeBack"><strong>'+label+'</strong><span>'+story+'</span><span>'+tip+'</span></span>'+
+  '<span class="prizeFlip">↻ 翻面看注释</span></button>'
+ panel('已收录 · '+category,card+(type===2?completionLink():'')+'<p>'+btn('查看图鉴','collection('+type+')')+btn(type<2?'下一阶':'回到村庄',type<2?'arena()':'village()','go')+'</p>')
+}
+function flipPrize(el){
+ const back=el.getAttribute('aria-pressed')!=='true'
+ el.setAttribute('aria-pressed',String(back))
+ el.querySelector('.prizeFlip').textContent=back?'↻ 返回正面':'↻ 翻面看注释'
+ if(!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)el.animate?.([{transform:'perspective(700px) rotateY(-65deg)'},{transform:'perspective(700px) rotateY(0)'}],{duration:280,easing:'ease-out'})
+}
 
 // Spare swords and the rotating practice cursor belong to the current level.
 // Old saves contain one equipped weapon or an empty string.
@@ -2759,7 +2982,7 @@ function mission(){
 }
 function acceptTask(){
  if(v.task!==null||v.silver<(i?3:4)||(!i&&!brookUnlocked()))return mission()
- if(!i&&brookComplete())v.brook={paid:[],done:[],opened:true}
+ if(!i&&brookComplete())v.brook={paid:[],done:[],opened:true,heard:brookHeard()}
  v.round=((v.round??-1)+1)%(i===valleyId?roundPool().length:3)
  v.pack=newPack();delete v.priority
  v.silver-=i?3:4;v.task=0;taskPage()
@@ -2805,6 +3028,7 @@ function bonusPage(){
   panel(title,questionTitle('跟着红点写一写。')+guide+'<div id="pad"></div>')
   return pad(c)
  }
+ if(pack.brook)return brookPlaza(quiz(letterItem(entry,mode),'taskAnswer')+guide,c)
  panel(title,quiz(row&&mode<2?shortQuiz(p,index,1-mode):letterItem(entry,mode),'taskAnswer')+'<details><summary>先学一学 · 看字听音</summary>'+guide+btn('试写笔顺',"pad('"+c+"')")+'<div id="pad"></div></details>')
 }
 function finishBonus(ok,el){
@@ -2821,6 +3045,7 @@ function finishBonus(ok,el){
  if(q.brookId!=null)brookMark(q.brookId)
  if(q.riverId!=null)markRiver(q.riverId)
  if(q.bonusChar)markEntry(q.bonusChar,4)
+ if(v.pack.brook)return brookAdvance()
  v.pack.at++
  taskPage()
 }
@@ -2847,6 +3072,10 @@ else if(route==='#read-1'){
   v.silver=4;brookState().opened=true
   if(part==='daily')mission()
   else{v.silver=0;v.pack=brookPack();v.pack.at=v.pack.items.length;v.task=1;taskPage()}
+ }else if(part==='return'){
+  v.completed=1;brookState().opened=true;brookReturn();teach(0)
+ }else if(/^prize[123]$/.test(part)){
+  v.weapon='桃木剑';v.stage=Number(part.at(-1));brookPrize(v.stage-1)
  }else if(/^duel[123]$/.test(part)){
   v.weapon='桃木剑';v.stage=Number(part.at(-1))-1;startBattle()
  }else if(part==='cards'){v.stage=3;collection(0)}
