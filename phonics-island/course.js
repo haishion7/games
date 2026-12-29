@@ -48,6 +48,7 @@ taskPicture=function(item,j){
   const eyes=en==='cat'?'<path d="M34 36v4M66 36v4" stroke-width="6"/>':''
   return shade+(art?'<g transform="translate('+(cx-size/2)+' '+(133-size*.9)+') scale('+size/100+')" stroke="#523832" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">'+art+eyes+'</g>':'<text x="'+cx+'" y="119" text-anchor="middle" font-family="Apple Color Emoji,Segoe UI Emoji,Noto Color Emoji,sans-serif" font-size="'+Math.round(size*.79)+'">'+glyph+'</text>')
  }
+ if(j===8)return head+wall+floor+picture8(keys[0],words)+"</svg>"
  if(j===7)return head+wall+floor+picture7(keys[0],words)+"</svg>"
  if(j===6)return head+wall+floor+picture6(keys[0],words)+"</svg>"
  if(j===5)return head+wall+floor+picture5(keys[0],words)+"</svg>"
@@ -619,7 +620,7 @@ function campScene4(key,words){
 }
 
 // Keep word keys lowercase for recording and progress.
-function lessonLabel(en){return (n===6&&['pam','sam'].includes(en)||n===5&&['i','sam'].includes(en))?en[0].toUpperCase()+en.slice(1):en}
+function lessonLabel(en){return (n===8&&en==='i'||n===6&&['pam','sam'].includes(en)||n===5&&['i','sam'].includes(en))?en[0].toUpperCase()+en.slice(1):en}
 const extra5=[{raw:'cAp',en:'cap',cn:'鸭舌帽'},{raw:'hAm',en:'ham',cn:'火腿'}]
 lessons[4].bonus.find(w=>w.en==='pat').raw='pAt'
 lessons[4].bonus.push(...extra5)
@@ -827,4 +828,76 @@ function picture7(key,words){
  if(key==='fast')return (has('fan')?'<g transform="translate(104 0)">'+fan+'</g>':has('cat')||has('clap')?icon(obj,191,118,100):icon('🏃',192,122,110))+icon('💨',78,103,58)
  const ch=({fish:'🐟',frog:'🐸',fun:'😄'})[key]
  return side+icon(ch,side?219:160,121,side?94:115)
+}
+
+// Lesson 8: keep the consonants and change the vowel.
+const extra8=[{en:'lid',raw:'lId',cn:'盖子'},{en:'bin',raw:'bIn',cn:'收纳箱'}]
+lessons[7].bonus.push(...extra8)
+const pilot8=pilots.get(8)
+pilot8.basic.push(...extra8)
+for(const [en,cue,choices,why] of [
+ ['fin','把 fan 的中间音换成 /ɪ/。',['fin','fan','fit'],'保留 /f/ 和 /n/，只换元音。鱼鳍就是 fin。'],
+ ['pit','把 pat 的 /æ/ 换成短音 /ɪ/。',['pit','pat','pin'],'开头闭唇，结尾舌尖收住。中间嘴张小一点，读 pit。'],
+ ['sit','给 it 前面加一个 /s/，读哪个词？',['sit','sip','it'],'把 /s/ 和 /ɪ/、/t/ 连起来，读 sit。'],
+ ['in','把 pin 的第一个音拿走，还剩什么？',['in','pin','it'],'去掉 /p/，再把 /ɪ/ 和 /n/ 连起来。']
+]){
+ const w=pilot8.basic.find(v=>v.en===en)
+ pilot8.puzzles.push({cue,choices,why,item:entry(en,w.cn,w,'pick')})
+}
+installGuided(8,{
+ goal:'还记得上关的 fan 和 fin 吗？开头和结尾不变，只换中间的音。先读 sat，再把嘴张小一点，读 sit。试试看，pat 能变成什么？',
+ question:'短音 /ɪ/ 藏在哪里？',
+ pairHints:['ink 和 in 开头都有 /ɪ/。ink 的最后还要用舌根收住 /k/。','听开头，读 in 时嘴比读 an 时张得小。','sat 和 sit 两头一样。短 i 比短 a 的舌位高。','把 pan 的短 a 换成短 i，平底锅就变成别针。','先吹气发 /f/，再听中间是 /ɪ/ 还是 /æ/。','it 和 at 只换开头的元音，最后都是 /t/。','if 和 it 都以短 i 开头。听结尾是吹气还是舌尖收住。','从 pat 到 pit，只把中间的音换成 /ɪ/。','sip 和 sit 都有 /ɪ/。sip 结尾要闭唇。','tin 和 tan 都有 /t/ 和 /n/，听中间的元音。','tap 变成 tip 时，嘴张小一点，舌头放松。'],
+ pairs:[['in','在里面'],['an','一个'],['sat','坐了'],['pan','平底锅'],['fat','胖的'],['at','在'],['it','它'],['pat','轻拍'],['sit','坐'],['tan','棕褐色的'],['tap','轻拍']],
+ heart:['i','it','in'],
+ title:'<ruby>灌<rt>guàn</rt>灌<rt>guàn</rt></ruby>',
+ lore:'<b><ruby>灌<rt>guàn</rt>灌<rt>guàn</rt></ruby> · 青丘山</b><small>《山海经·南山经》</small><span>上一关的虎<ruby>蛟<rt>jiāo</rt></ruby>叫起来像水鸟。青丘山上也有一种声音特别的鸟，长得像<ruby>斑鸠<rt>bān jiū</rt></ruby>，叫起来却像有人在大声喝止。</span><span>“其状如<ruby>鸠<rt>jiū</rt></ruby>，其音若<ruby>呵<rt>hē</rt></ruby>，名曰灌灌。”</span>',
+ lines:[
+ ['My pen has blue ink.','我的钢笔里有蓝墨水。'],['The cat is in the box.','小猫在盒子里。'],['Sit on the mat.','坐在垫子上。'],
+ ['I see a pin.','我看见一枚别针。'],['Will it fit in my bag?','我的包里装得下它吗？'],['It is a fish.','它是一条鱼。'],
+ ['Wave if you see a frog.','如果看见青蛙，就挥挥手。'],['The pup is in a pit.','小狗在坑里。'],['Sip the milk.','小口喝牛奶。'],
+ ['Open the tin can.','打开锡罐。'],['Touch the tip of your nose.','摸摸你的鼻尖。'],['I can sit here.','我可以坐在这里。']
+ ],
+ rows:[
+ ['lip','I have milk on my lip.','我的嘴唇上沾了牛奶。'],
+ ['dig','I can dig a pit.','我会挖坑。'],
+ ['bib','The bib is in the bag.','围嘴在包里。'],
+ ['kit','I have an art kit.','我有一套画具。'],
+ ['lid','Put the lid on the tin can.','盖上锡罐的盖子。'],
+ ['bin','The ball is in the bin.','球在收纳箱里。'],
+ ['lid','Can you lift the lid of the tin can?','你能掀起锡罐的盖子吗？'],
+ ['bin','Will the toy fit in the bin?','这个玩具放得进收纳箱吗？'],
+ ['lip','I can touch my lip.','我能摸到自己的嘴唇。'],
+ ['kit','My pen is in the art kit.','我的钢笔在画具套装里。'],
+ ['dig','The pup can dig in the sand.','小狗会在沙子里挖洞。'],
+ ['bib','I see milk on the bib.','我看见围嘴上沾了牛奶。'],
+ ['bib','Can you put the bib in the bag?','你能把围嘴放进包里吗？'],
+ ['lip','Wipe your lip if it is wet.','如果嘴唇湿了，就擦一擦。'],
+ ['bin','Put the block in the bin.','把这块积木放进收纳箱里。'],
+ ['dig','Can you dig a pit in the sand?','你能在沙子里挖个坑吗？'],
+ ['lid','I see a red lid.','我看见一个红盖子。'],
+ ['kit','Can you find the art kit in the box?','你能找到盒子里的画具套装吗？'],
+ ['kit','Put the art kit in the bag.','把画具套装放进包里。'],
+ ['bib','Is it a blue bib?','这是一条蓝色的围嘴吗？'],
+ ['dig','I like to dig in the sand.','我喜欢在沙子里挖洞。'],
+ ['bin','I sit next to the bin.','我坐在收纳箱旁边。'],
+ ['lip','I wipe my lip after a sip.','我喝了一小口后擦了擦嘴唇。'],
+ ['lid','Will this lid fit the tin can?','这个盖子能盖上这个锡罐吗？']
+ ],
+ scenes:{i:['I can sit here.','I see a pin.'],six:['I see six fish.'],fin:['Look at the fin.','I see a fin on the fish.'],fish:['A fish can swim.','I see a fin on the fish.'],tin:['Put the lid on the tin can.'],in:['The ball is in the bin.'],if:['Wipe your lip if it is wet.'],sit:['I sit next to the bin.'],fit:['Will this lid fit the tin can?'],pit:['I can dig a pit.'],it:['Will it fit in my bag?'],sip:['I wipe my lip after a sip.']},
+ extra:[['I see six fish.','我看见六条鱼。'],['Look at the fin.','看看鱼鳍。'],['I see a fin on the fish.','我看见鱼身上有一片鱼鳍。']]
+})
+
+function picture8(key,words){
+ const has=w=>words.includes(w)
+ const icon=(ch,x,y,size)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" font-size="'+size+'">'+ch+'</text>'
+ const item=has('bag')?'🎒':has('milk')?'🥛':has('sip')?'🥤':has('wet')?'💧':has('touch')?'👉':has('pen')?'🖊️':has('box')?'📦':''
+ const side=item?icon(item,66,116,69):''
+ const x=side?201:160
+ if(key==='lip')return side+icon('👄',x,110,102)
+ if(key==='kit')return side+icon('🎨',x,120,100)+icon('🖌️',x+40,75,53)
+ if(key==='bib')return side+icon('👶',x,75,73)+'<path d="M'+(x-44)+' 69q44 30 88 0v35q0 36 -44 36t-44 -36Z" fill="#5bc9ee" stroke="#1b6889" stroke-width="4"/>'+icon('⭐',x,123,31)
+ if(key==='dig')return '<ellipse cx="161" cy="115" rx="122" ry="30" fill="#efbf75"/><ellipse cx="171" cy="114" rx="58" ry="19" fill="#844628"/><g transform="translate(166 105) rotate(27)" stroke="#613719" stroke-width="4"><rect x="-6" y="-88" width="12" height="67" fill="#ffae31"/><path d="M-25 -30H25V-9L0 6L-25 -9Z" fill="#57c3e6"/></g>'+icon(has('pup')?'🐶':'🏖️',85,109,62)
+ if(key==='lid')return '<path d="M100 75V126Q160 150 220 126V75Z" fill="#89bdd0" stroke="#295572" stroke-width="3"/><ellipse cx="160" cy="75" rx="60" ry="12" fill="#315469"/><g transform="rotate(-12 160 37)" stroke="#83312c" stroke-width="3"><rect x="96" y="27" width="128" height="17" rx="8" fill="#de473f"/><ellipse cx="160" cy="28" rx="64" ry="12" fill="#ff7962"/></g>'
+ return (has('sit')?icon('🧒',60,122,65):'')+icon(has('ball')?'⚽':has('toy')?'🧸':'🧱',169,91,77)+'<path d="M85 66H255L243 135H97Z" fill="#65cfbd" stroke="#26776f" stroke-width="4"/><rect x="140" y="82" width="60" height="12" rx="5" fill="#26776f"/>'
 }
