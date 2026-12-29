@@ -48,6 +48,7 @@ taskPicture=function(item,j){
   const eyes=en==='cat'?'<path d="M34 36v4M66 36v4" stroke-width="6"/>':''
   return shade+(art?'<g transform="translate('+(cx-size/2)+' '+(133-size*.9)+') scale('+size/100+')" stroke="#523832" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">'+art+eyes+'</g>':'<text x="'+cx+'" y="119" text-anchor="middle" font-family="Apple Color Emoji,Segoe UI Emoji,Noto Color Emoji,sans-serif" font-size="'+Math.round(size*.79)+'">'+glyph+'</text>')
  }
+ if(j===10)return head+wall+floor+picture10(keys[0],words)+"</svg>"
  if(j===9)return head+wall+floor+picture9(keys[0],words)+"</svg>"
  if(j===8)return head+wall+floor+picture8(keys[0],words)+"</svg>"
  if(j===7)return head+wall+floor+picture7(keys[0],words)+"</svg>"
@@ -975,4 +976,75 @@ function picture9(key,words){
  if(key==='name')return left+'<rect x="138" y="43" width="158" height="75" rx="12" fill="white" stroke="#147b91" stroke-width="6"/><text x="217" y="95" font-size="40" text-anchor="middle" fill="#14566c">Sam</text>'+icon('✏️',273,57,38)
  if(key==='nest')return left+'<path d="M125 104H298" stroke="#8f5728" stroke-width="15"/>'+icon('🥚',211,85,60)+'<path d="M151 68Q211 86 271 68Q211 155 151 68Z" fill="#c58b40" stroke="#75411e" stroke-width="6"/>'
  return left+icon(({now:'⏰',nut:'🌰',nose:'👃'})[key],211,120,99)
+}
+
+// Lesson 10: move one sound at a time, then transfer short a and i to new words.
+const extra10=[{en:'rat',raw:'rAt',cn:'老鼠'},{en:'rag',raw:'rAg',cn:'抹布'},{en:'gap',raw:'gAp',cn:'空隙'},{en:'rip',raw:'rIp',cn:'撕破'}]
+lessons[9].bonus.push(...extra10)
+const pilot10=pilots.get(10)
+pilot10.basic.push(...extra10)
+for(const [en,cue,choices,why] of [
+ ['fit','从 pan 到 pin，再到 fin。最后把 /n/ 换成 /t/。',['fit','fin','fan'],'保留 /f/ 和 /ɪ/，只换尾音。fit 的意思是合适、装得下。'],
+ ['pit','把 pin 的最后一个音换成 /t/。',['pit','pat','pin'],'中间的 /ɪ/ 不变，结尾不再用鼻音。'],
+ ['rag','只换 rat 的最后一个音，找出抹布。',['rag','rat','rip'],'保留 /r/ 和 /æ/，最后用舌根发 /ɡ/。'],
+ ['gap','把 map 的开头换成 /ɡ/。',['gap','map','nap'],'只换开头，仍然读短 a，结尾闭唇发 /p/。'],
+ ['sip','把 sit 的尾音换成 /p/。',['sip','sit','tap'],'开头的 /s/ 和中间的 /ɪ/ 不变，结尾双唇合拢。']
+]){
+ const w=pilot10.basic.find(v=>v.en===en)
+ pilot10.puzzles.push({cue,choices,why,item:entry(en,w.cn,w,'pick')})
+}
+installGuided(10,{
+ goal:'还记得上关的 pan 和 pin 吗？先换中间的音，再换开头，最后换结尾。每次只动一个音，试着把平底锅 pan 变成合适的 fit。',
+ question:'比较两个词，哪个音变了？',
+ pairHints:['map 和 mat 只换最后的音。先闭唇读 /p/，再用舌尖读 /t/。','从 fan 到 fin，开头和结尾不动，中间嘴张小一点。','tap 和 tip 只换中间音。短 a 张口大，短 i 张口小。','sit 和 sat 只换元音。听听短 i 和短 a。','pin 和 pan 的开头都闭唇，结尾都用舌尖。听中间音。','tin 和 tan 都用 /t/ 开头、/n/ 收尾，听元音。','pan 和 fan 只换开头。双唇放开读 /p/，上牙碰下唇读 /f/。','nap 和 map 只换开头。/n/ 抬起舌尖，/m/ 合起双唇。','fin 和 fit 只换结尾。/n/ 能哼出来，/t/ 短促收住。','sip 和 sit 的尾音不同。前者闭唇，后者用舌尖。'],
+ pairs:[['mat','垫子'],['fin','鱼鳍'],['tip','尖端'],['sat','坐了'],['pan','平底锅'],['tan','棕褐色的'],['fan','扇子'],['map','地图'],['fit','合适'],['sit','坐']],
+ heart:['said','sat','sit'],
+ title:'<ruby>鴸<rt>zhū</rt></ruby>',
+ lore:'<b><ruby>鴸<rt>zhū</rt></ruby> · <ruby>柜<rt>jǔ</rt></ruby>山</b><small>《山海经·南山经》南次二经</small><span>还记得上关叫声像狗的<ruby>狸<rt>lí</rt></ruby>力吗？同一座山上还住着一种像老鹰的鸟。仔细看它的脚，竟然像人的手！传说它一叫，就像在喊自己的名字。</span><span>“其状如<ruby>鸱<rt>chī</rt></ruby>而人手。”</span>',
+ lines:[
+ ['Can you find the park on the map?','你能在地图上找到公园吗？'],['Pass me the fan.','请把扇子递给我。'],['Tap the map.','轻点地图。'],['Sit next to me.','坐在我旁边。'],
+ ['The pin is on the map.','别针在地图上。'],['Open the tin can.','打开锡罐。'],['The egg is in the pan.','鸡蛋在平底锅里。'],['I need a nap.','我需要小睡一会儿。'],
+ ['Look at the fin of the fish.','看看这条鱼的鱼鳍。'],['Take a sip of water.','喝一小口水。'],['Mom said yes.','妈妈说可以。']
+ ],
+ rows:[
+ ['rat','A rat ran past the fan.','一只老鼠从扇子旁跑了过去。'],
+ ['pit','The man said to dig a pit.','那个男人说要挖一个坑。'],
+ ['rag','Wipe the pan with a rag.','用抹布擦平底锅。'],
+ ['fit','Will the fan fit in my bag?','我的包里装得下这把扇子吗？'],
+ ['gap','I see a gap in the fan.','我看见扇子上有一道缝。'],
+ ['rip','Do not rip the map.','别把地图撕破了。'],
+ ['fit','Will the pin fit in the box?','盒子里放得下这枚别针吗？'],
+ ['gap','The pin fell into a gap.','别针掉进了一道缝里。'],
+ ['rat','The rat takes a nap.','老鼠睡了一小觉。'],
+ ['rip','The pin can rip the bag.','别针可能会把包划破。'],
+ ['pit','Sit by the sand pit.','坐在沙坑旁边。'],
+ ['rag','The rag is next to the pan.','抹布就在平底锅旁边。'],
+ ['rag','Can you wipe the tin can with a rag?','你能用抹布擦擦锡罐吗？'],
+ ['rat','Tap the rat on the map.','点一下地图上的老鼠。'],
+ ['fit','Can the map fit in this bag?','这个包能装下地图吗？'],
+ ['pit','Can you find the pit on the map?','你能在地图上找到那个坑吗？'],
+ ['rip','Did you rip the fan?','你把扇子撕破了吗？'],
+ ['gap','Can the pin fit in the gap?','别针能放进这道缝里吗？'],
+ ['gap','Mom said to leave a gap.','妈妈说要留一道空隙。'],
+ ['rip','Did the pin rip the map?','是别针把地图划破了吗？'],
+ ['pit','Dad said to fill the pit.','爸爸说要把坑填上。'],
+ ['rat','I see a rat by the pan.','我看见一只老鼠在平底锅旁边。'],
+ ['rag','Dad said to get a rag.','爸爸说去拿一块抹布。'],
+ ['fit','Will this lid fit the pan?','这个盖子能盖上平底锅吗？']
+ ],
+ scenes:{said:['Mom said yes.','Dad said no.'],bag:['Will the fan fit in my bag?'],mat:['Get the mat.','I sit on a mat.'],sit:['I can sit.','I sit on a mat.'],pin:['Will the pin fit in the box?'],map:['Tap the map.'],fan:['Will the fan fit in my bag?'],pan:['Will this lid fit the pan?'],tin:['Can you wipe the tin can with a rag?'],nap:['The rat takes a nap.'],tap:['Tap the rat on the map.']},
+ extra:[['Dad said no.','爸爸说不行。'],['Get the mat.','把垫子拿来。'],['I can sit.','我会坐。'],['I sit on a mat.','我坐在一张垫子上。']]
+})
+function picture10(key,words){
+ const has=w=>words.includes(w)
+ const icon=(ch,x,y,size)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" font-size="'+size+'">'+ch+'</text>'
+ const fan='<path d="M78 116L16 61Q78 -9 140 61Z" fill="#ff9d52" stroke="#773414" stroke-width="3"/><path d="M78 116L50 39M78 116V28M78 116L106 39" stroke="#773414" stroke-width="3"/>'
+ const prop=has('fan')?fan:icon(has('map')?'🗺️':has('tin')?'🥫':has('pan')?'🍳':has('nap')?'💤':has('sand')?'🏖️':has('dig')||has('fill')?'👷':has('said')?has('mom')?'👩':'👨':'🧷',78,118,82)
+ const arrow='<path d="M211 23V62L199 50M211 62L223 50" stroke="#ba2a26" stroke-width="6" stroke-linecap="round" fill="none"/>'
+ if(key==='rat')return prop+icon('🐀',208,120,98)
+ if(key==='pit')return prop+arrow+'<ellipse cx="212" cy="96" rx="64" ry="28" fill="#d5a265"/><ellipse cx="212" cy="96" rx="50" ry="21" fill="#5e3927"/>'
+ if(key==='rag')return prop+'<path d="M158 45Q206 25 261 47L276 120Q224 102 169 128Z" fill="#69d4c6" stroke="#277978" stroke-width="4"/><path d="M162 63Q206 43 266 65M166 105Q217 83 272 101" stroke="white" fill="none" stroke-width="6"/>'+icon('✨',258,59,38)
+ if(key==='fit')return (has('lid')?icon('🍳',212,117,94)+'<ellipse cx="78" cy="82" rx="56" ry="15" fill="#95c5d0" stroke="#34536a" stroke-width="4"/><circle cx="78" cy="65" r="11" fill="#34536a"/>':prop+icon(has('box')?'📦':'🎒',212,123,100)) +icon('✅',273,56,41)
+ if(key==='gap')return prop+arrow+'<path d="M139 72h56v48h-56ZM228 72h56v48h-56Z" fill="#ce8c4e" stroke="#73452c" stroke-width="4"/>'
+ return prop+'<path d="M144 39H202L181 78L205 76L172 130H144ZM224 39H278V130H196L229 64L207 65Z" fill="#fff2c0" stroke="#82412e" stroke-width="4"/>'
 }
