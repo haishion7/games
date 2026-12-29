@@ -48,6 +48,10 @@ taskPicture=function(item,j){
   const eyes=en==='cat'?'<path d="M34 36v4M66 36v4" stroke-width="6"/>':''
   return shade+(art?'<g transform="translate('+(cx-size/2)+' '+(133-size*.9)+') scale('+size/100+')" stroke="#523832" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">'+art+eyes+'</g>':'<text x="'+cx+'" y="119" text-anchor="middle" font-family="Apple Color Emoji,Segoe UI Emoji,Noto Color Emoji,sans-serif" font-size="'+Math.round(size*.79)+'">'+glyph+'</text>')
  }
+ if(j===4){
+  const detail=campScene4(keys[0],words)
+  if(detail)return head+wall+floor+detail+'</svg>'
+ }
  if(j===3&&words.includes('bag')&&['star','sock'].includes(keys[0])){
   const bag='<g transform="translate(86 1) scale(1.45)" stroke="#523832" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">'+islandProps.bag+'</g>'
   const detail=keys[0]==='star'?'<text x="158" y="115" font-size="46" text-anchor="middle">⭐</text>':'<text x="160" y="80" font-size="66" text-anchor="middle">🧦</text><path d="M104 69Q157 84 214 69L214 114Q155 130 104 114Z" fill="#e94945" stroke="#582d25" stroke-width="3"/>'
@@ -546,3 +550,67 @@ installGuided(3,{
  scenes:{sam:['Sam has a red bag.'],sat:['Dad sat down.'],sit:['Please sit down.'],gas:['Water can be a gas.'],bus:['I read a book on the bus.'],sad:['The cat is sad.'],sip:['Take a sip of water.'],yes:['Say yes.'],is:['My bag is red.','This is a cat.']},
  extra:[['Water can be a gas.','水也可以是气体。'],['Take a sip of water.','喝一小口水。']]
 })
+
+// Lesson 4: keep the final stop in at/sat/mat, then move /t/ to the start.
+const extra4=[{raw:'neT',en:'net',cn:'球网'},{raw:'weT',en:'wet',cn:'湿的'}]
+lessons[3].bonus.push(...extra4,pilots.get(4).basic.find(w=>w.en==='tree'))
+pilots.get(4).basic.push(...extra4)
+heartList[4][0].tip='t 照常读 /t/，单读 to 时 o 读 /uː/。在 go to 里，to 也常轻读成 /tə/'
+installGuided(4,{
+ goal:'读一读前几关的 at、mat、sat，听听最后的 /t/。再把 /t/ 放到开头，用手指轻拍桌面，读 tap。',
+ question:'哪个词有短促的 /t/？',
+ hint:'听 sat 和 Sam 时，注意最后舌尖有没有抵住上牙龈。听 tap 和 map 时，留意开头是舌尖动，还是双唇合上。',
+ pairs:[['am','是'],['sam','山姆'],['map','地图'],['mop','拖把'],['map','地图'],['fan','扇子'],['man','男人'],['pin','大头针']],
+ heart:['to','go','no'],
+ title:'<ruby>鯥<rt>lù</rt></ruby>',
+ lore:'<b><ruby>鯥<rt>lù</rt></ruby> · <ruby>柢<rt>dǐ</rt></ruby>山</b><small>《山海经·南山经》</small><span>还记得旋龟的蛇尾巴吗？柢山也有一条长着蛇尾巴的怪鱼。它像牛，长着翅膀，传说还住在山坡上。</span><span>“有鱼<ruby>焉<rt>yān</rt></ruby>，其状如牛，陵居，蛇尾有翼。”</span><span>“陵居”就是住在山丘上。</span>',
+ lines:[
+ ['I am at home.','我在家。'],['Sam sat on a mat.','山姆坐在了垫子上。'],['Sit on the mat.','坐在垫子上。'],
+ ['Touch the top of the box.','摸摸盒子顶部。'],['Tap the lid.','轻拍盖子。'],['The hen is fat.','这只母鸡胖乎乎的。'],
+ ['My bag is tan.','我的包是棕褐色的。'],['Open the tin.','打开锡罐。'],['Run to the hut.','跑到小屋那里去。']
+ ],
+ rows:[
+ ['tent','A mat is in the tent.','帐篷里有一张垫子。'],
+ ['wet','The mat is wet.','垫子湿了。'],
+ ['toy','My toy is on the mat.','我的玩具在垫子上。'],
+ ['toes','Tap your toes.','用脚尖轻点地面。'],
+ ['net','Look at the net.','看看球网。'],
+ ['ten','Count to ten.','数到十。'],
+ ['tree','Put the mat under the tree.','把垫子放到树下。'],
+ ['tip','Look at the tip of the pencil.','看看铅笔尖。'],
+ ['tent','Sam sat in the tent.','山姆坐在帐篷里。'],
+ ['wet','My mat is wet, too.','我的垫子也湿了。'],
+ ['tug','I like to tug on the rope.','我喜欢用力拉绳子。'],
+ ['toy','Look at my toy.','看看我的玩具。'],
+ ['ten','I can count to ten.','我能数到十。'],
+ ['toes','Look at your toes.','看看你的脚趾。'],
+ ['net','Sam sat by the net.','山姆坐在球网旁。'],
+ ['tree','Look at the tall tree.','看看那棵高高的树。'],
+ ['tip','Point to the tip of the pencil.','指一指铅笔尖。'],
+ ['tent','Run to the tent.','跑到帐篷那里去。'],
+ ['toy','My toy is in the tin.','我的玩具在锡罐里。'],
+ ['tree','Sam sat under a tree.','山姆坐在一棵树下。'],
+ ['net','Run to the net.','跑到球网那里去。'],
+ ['tug','Use two hands to tug on the rope.','用双手用力拉绳子。'],
+ ['wet','The tan bag is wet.','棕褐色的包湿了。'],
+ ['tent','Put the mat in the tent.','把垫子放进帐篷里。']
+ ],
+ scenes:{at:['Look at the cat.'],sat:['Dad sat down.'],mat:['Where is my mat?'],top:['The cat is at the top of the tree.'],tap:['Tap the tin.'],fat:['The cat is fat.'],tan:['My hat is tan.'],tin:['Tap the tin.'],to:['Count to six.']},
+ extra:[['The cat is at the top of the tree.','猫在树顶上。'],['Tap the tin.','轻拍锡罐。'],['The cat is fat.','小猫胖乎乎的。'],['My hat is tan.','我的帽子是棕褐色的。']]
+})
+
+function campScene4(key,words){
+ const has=w=>words.includes(w)
+ const icon=(ch,x,y,size)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" font-size="'+size+'">'+ch+'</text>'
+ const mat=(x,y,k)=>'<g transform="translate('+x+' '+y+') scale('+k+')" stroke="#6e3a23" stroke-width="2">'+islandProps.mat+'</g>'
+ const arrow='<path d="M188 37L226 65M207 66L226 65L222 47" stroke="#bf3724" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>'
+ if(key==='tip')return '<g stroke="#6d3e22" stroke-width="3"><rect x="46" y="69" width="153" height="34" rx="6" fill="#ffc448"/><path fill="#ffdeb0" d="M199 69L248 86L199 103Z"/><path fill="#333" d="M230 80L248 86L230 92Z"/><rect x="44" y="69" width="26" height="34" rx="5" fill="#ff8f73"/></g>'+arrow
+ if(key==='tug')return '<path d="M63 81H257" stroke="#69391b" stroke-width="17"/><path d="M63 81H257" stroke="#fbb852" stroke-width="13" stroke-dasharray="9 3"/>'+icon('✊',112,104,58)+icon('✊',178,104,58)+'<path d="M164 33H77l15 -13M77 33l15 13" fill="none" stroke="#bb381b" stroke-width="6"/>'
+ if(key==='toy'&&has('tin'))return '<ellipse cx="160" cy="78" rx="59" ry="15" fill="#394c65"/>'+icon('🧸',160,95,85)+'<path d="M101 78Q160 103 219 78V130Q160 150 101 130Z" fill="#86cadc" stroke="#395069" stroke-width="4"/>'+icon('⭐',160,125,27)
+ if(key==='toy'&&has('mat'))return mat(68,-6,1.84)+icon('🧸',160,106,93)
+ if(key==='wet')return (has('bag')?'<g transform="translate(91 0) scale(1.4)" stroke="#633f2b" stroke-width="3">'+islandProps.bag.replace(/#[a-f0-9]{6}/gi,'#d8ad7e')+'</g>':mat(66,-6,1.85))+icon('💦',156,93,68)
+ if(key==='tent'&&!has('run'))return '<path fill="#ef783b" stroke="#8a3f26" stroke-width="4" d="M48 134L157 15L268 134Z"/><path fill="#443a52" d="M86 132L157 38L231 132Z"/>'+(has('mat')?mat(108,55,1):icon('👦',158,131,58))
+ if(key==='tree'&&(has('mat')||has('sam')))return icon('🌳',123,133,134)+(has('mat')?mat(146,53,1.1):icon('👦',180,130,52))
+ if(key==='net'&&has('sam'))return icon('🥅',116,130,118)+icon('👦',220,130,65)
+ return ''
+}
