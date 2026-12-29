@@ -48,6 +48,7 @@ taskPicture=function(item,j){
   const eyes=en==='cat'?'<path d="M34 36v4M66 36v4" stroke-width="6"/>':''
   return shade+(art?'<g transform="translate('+(cx-size/2)+' '+(133-size*.9)+') scale('+size/100+')" stroke="#523832" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">'+art+eyes+'</g>':'<text x="'+cx+'" y="119" text-anchor="middle" font-family="Apple Color Emoji,Segoe UI Emoji,Noto Color Emoji,sans-serif" font-size="'+Math.round(size*.79)+'">'+glyph+'</text>')
  }
+ if(j===9)return head+wall+floor+picture9(keys[0],words)+"</svg>"
  if(j===8)return head+wall+floor+picture8(keys[0],words)+"</svg>"
  if(j===7)return head+wall+floor+picture7(keys[0],words)+"</svg>"
  if(j===6)return head+wall+floor+picture6(keys[0],words)+"</svg>"
@@ -620,7 +621,7 @@ function campScene4(key,words){
 }
 
 // Keep word keys lowercase for recording and progress.
-function lessonLabel(en){return (n===8&&en==='i'||n===6&&['pam','sam'].includes(en)||n===5&&['i','sam'].includes(en))?en[0].toUpperCase()+en.slice(1):en}
+function lessonLabel(en){return (n===9&&['nan','tim','pam'].includes(en)||n===8&&en==='i'||n===6&&['pam','sam'].includes(en)||n===5&&['i','sam'].includes(en))?en[0].toUpperCase()+en.slice(1):en}
 const extra5=[{raw:'cAp',en:'cap',cn:'鸭舌帽'},{raw:'hAm',en:'ham',cn:'火腿'}]
 lessons[4].bonus.find(w=>w.en==='pat').raw='pAt'
 lessons[4].bonus.push(...extra5)
@@ -900,4 +901,78 @@ function picture8(key,words){
  if(key==='dig')return '<ellipse cx="161" cy="115" rx="122" ry="30" fill="#efbf75"/><ellipse cx="171" cy="114" rx="58" ry="19" fill="#844628"/><g transform="translate(166 105) rotate(27)" stroke="#613719" stroke-width="4"><rect x="-6" y="-88" width="12" height="67" fill="#ffae31"/><path d="M-25 -30H25V-9L0 6L-25 -9Z" fill="#57c3e6"/></g>'+icon(has('pup')?'🐶':'🏖️',85,109,62)
  if(key==='lid')return '<path d="M100 75V126Q160 150 220 126V75Z" fill="#89bdd0" stroke="#295572" stroke-width="3"/><ellipse cx="160" cy="75" rx="60" ry="12" fill="#315469"/><g transform="rotate(-12 160 37)" stroke="#83312c" stroke-width="3"><rect x="96" y="27" width="128" height="17" rx="8" fill="#de473f"/><ellipse cx="160" cy="28" rx="64" ry="12" fill="#ff7962"/></g>'
  return (has('sit')?icon('🧒',60,122,65):'')+icon(has('ball')?'⚽':has('toy')?'🧸':'🧱',169,91,77)+'<path d="M85 66H255L243 135H97Z" fill="#65cfbd" stroke="#26776f" stroke-width="4"/><rect x="140" y="82" width="60" height="12" rx="5" fill="#26776f"/>'
+}
+
+// Lesson 9: compare the tongue and lip closures, then transfer /n/ to both edges.
+const chin9={en:'chin',raw:'chiN',cn:'下巴'}
+lessons[8].bonus.push(chin9)
+const pilot9=pilots.get(9)
+pilot9.basic.push(chin9)
+for(const [en,cue,choices,why] of [
+ ['nap','把 map 开头的 /m/ 换成 /n/。',['nap','map','nip'],'保持短 a 和结尾的 /p/，先让舌尖抵住上牙龈。'],
+ ['pin','在 in 前加 /p/，读哪个词？',['pin','pit','in'],'先双唇轻轻放气，再接上 /ɪ/ 和 /n/。'],
+ ['pan','把 Pam 最后的 /m/ 换成 /n/。',['pan','pam','pin'],'中间仍是短 a。收尾时嘴唇分开，舌尖抵住上牙龈。'],
+ ['nan','哪个词开头和结尾都能听见 /n/？',['nan','man','nap'],'读 Nan 时，舌尖抬起两次，中间读短 a。']
+]){
+ const w=pilot9.basic.find(v=>v.en===en)
+ pilot9.puzzles.push({cue,choices,why,item:entry(en,w.cn,w,'pick')})
+}
+installGuided(9,{
+ goal:'从第 8 关的 in 开始，听听 pin 和 tin 最后相同的鼻音。再把 /n/ 放到开头，读 nap。试着找出一个开头和结尾都有 /n/ 的词。',
+ question:'听听 /n/ 在开头还是结尾。',
+ pairHints:['nap 和 map 只换开头。读 nap 时嘴唇分开，读 map 时先闭唇。','net 开头舌尖抬起，met 开头双唇合拢。','pin 用鼻音收尾，pit 最后短促收住气流。','fan 和 fat 都以 /f/ 开头。只有 fan 最后能用鼻子哼出声。','Nan 和 man 结尾相同。Nan 的开头还要再发一次 /n/。','nip 开头抬起舌尖，sip 开头让气流穿过牙缝。','man 先闭唇，再用舌尖收尾。mat 最后没有鼻音。','听完短 i，tin 用舌尖收尾，Tim 用双唇收尾。','pan 最后嘴唇分开，Pam 最后双唇合拢。'],
+ pairs:[['map','地图'],['met','遇见了'],['pit','坑'],['fat','胖的'],['man','男人'],['sip','小口喝'],['mat','垫子'],['tim','蒂姆'],['pam','帕姆']],
+ heart:['no','go','now'],
+ title:'<ruby>狸<rt>lí</rt></ruby>力',
+ lore:'<b><ruby>狸<rt>lí</rt></ruby>力 · <ruby>柜<rt>jǔ</rt></ruby>山</b><small>《山海经·南山经》南次二经</small><span>听见汪汪声，你会猜是小狗吗？柜山的狸力长得像小猪，脚上还有突起的硬刺，叫起来却像狗。传说它出现的地方常有人动土修建房屋。</span><span>“其状如<ruby>豚<rt>tún</rt></ruby>，有距，其音如狗<ruby>吠<rt>fèi</rt></ruby>。”</span>',
+ lines:[
+ ['I need a nap.','我需要小睡一会儿。'],['I have a net.','我有一张网。'],['The pin is on the map.','别针在地图上。'],
+ ['I like my fan.','我喜欢我的扇子。'],['Nan is in the garden.','奶奶在花园里。'],['The pup may nip my sock.','小狗可能会轻咬我的袜子。'],
+ ['The man sat down.','那个男人坐了下来。'],['Open the tin can.','打开锡罐。'],['The pan is hot.','平底锅很烫。'],['No, thank you.','不用了，谢谢你。']
+ ],
+ rows:[
+ ['nod','Nod if you see a fan.','如果你看见扇子，就点点头。'],
+ ['now','I need a nap now.','我现在需要小睡一会儿。'],
+ ['name','Write your name on the fan.','在扇子上写下你的名字。'],
+ ['nose','The man has a red nose.','那个男人有个红鼻子。'],
+ ['nest','Nan can see a nest.','奶奶能看见一个鸟巢。'],
+ ['nut','Put the nut in the tin can.','把坚果放进锡罐里。'],
+ ['chin','The man has milk on his chin.','那个男人的下巴上沾了牛奶。'],
+ ['nest','The net is near the nest.','网在鸟巢附近。'],
+ ['chin','Nan can touch her chin.','奶奶能摸到自己的下巴。'],
+ ['nut','Nan has a nut.','奶奶有一颗坚果。'],
+ ['now','Can I use the net now?','我现在可以用这张网吗？'],
+ ['nose','Nan can touch her nose.','奶奶能摸到自己的鼻子。'],
+ ['nod','Nod if you need a nap.','如果你想小睡一会儿，就点点头。'],
+ ['name','The man can spell his name.','那个男人会拼写自己的名字。'],
+ ['name','Can you tell Nan your name?','你能告诉奶奶你的名字吗？'],
+ ['nut','Will the nut fit in the tin can?','锡罐里能放得下这颗坚果吗？'],
+ ['nod','Nod if you see a pin.','如果你看见别针，就点点头。'],
+ ['chin','Can you put the fan under your chin?','你能把扇子放在下巴下面吗？'],
+ ['nest','Can you show Nan the nest?','你能把鸟巢指给奶奶看吗？'],
+ ['now','Can we see Nan now?','我们现在能去看奶奶吗？'],
+ ['nose','Can you hide your nose with a fan?','你能用扇子遮住鼻子吗？'],
+ ['now','Put the fan away now.','现在把扇子收起来。'],
+ ['nose','The man can wiggle his nose.','那个男人会动鼻子。'],
+ ['nest','Nan found a nest in the tree.','奶奶在树上发现了一个鸟巢。'],
+ ['name','My name is on the net.','网上写着我的名字。'],
+ ['chin','The man can touch his chin.','那个男人能摸到自己的下巴。'],
+ ['nut','I see a nut in the pan.','我看见平底锅里有一颗坚果。'],
+ ['nod','Nod if you see a net.','如果你看见网，就点点头。']
+ ],
+ scenes:{no:['No, thank you.'],net:['My net is by the nest.'],nest:['Look at the nest.','My net is by the nest.'],nan:['Nan has a nut.'],pin:['Nod if you see a pin.'],fan:['Write your name on the fan.'],man:['The man has a red nose.'],pan:['I see a nut in the pan.'],tin:['Put the nut in the tin can.'],nap:['I need a nap now.']},
+ extra:[['My net is by the nest.','我的网在鸟巢旁边。'],['Look at the nest.','看看鸟巢。']]
+})
+function picture9(key,words){
+ const has=w=>words.includes(w)
+ const icon=(ch,x,y,size)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" font-size="'+size+'">'+ch+'</text>'
+ const side=has('nan')?'👵':has('net')?'🥅':has('pin')?'🧷':has('nap')?'💤':has('pan')?'🍳':has('tin')?'🥫':has('man')?'👨':''
+ const fan='<path d="M73 117L14 57Q73 -4 132 57Z" fill="#ff9166" stroke="#773414" stroke-width="3"/><path d="M73 117L45 38M73 117V28M73 117L102 38" stroke="#773414" stroke-width="3"/>'
+ const left=has('fan')?fan:icon(side,72,113,75)
+ const arrow='<path d="M276 47V98M261 82L276 98L291 82" fill="none" stroke="#cf4720" stroke-width="7" stroke-linecap="round"/>'
+ if(key==='nod')return left+icon('🙂',207,116,91)+arrow+'<path d="M261 62L276 46L291 62" fill="none" stroke="#cf4720" stroke-width="7"/>'
+ if(key==='chin')return left+icon('🙂',210,116,100)+'<path d="M211 146V118M198 131L211 118L224 131" fill="none" stroke="#ce3422" stroke-width="6"/>'
+ if(key==='name')return left+'<rect x="138" y="43" width="158" height="75" rx="12" fill="white" stroke="#147b91" stroke-width="6"/><text x="217" y="95" font-size="40" text-anchor="middle" fill="#14566c">Sam</text>'+icon('✏️',273,57,38)
+ if(key==='nest')return left+'<path d="M125 104H298" stroke="#8f5728" stroke-width="15"/>'+icon('🥚',211,85,60)+'<path d="M151 68Q211 86 271 68Q211 155 151 68Z" fill="#c58b40" stroke="#75411e" stroke-width="6"/>'
+ return left+icon(({now:'⏰',nut:'🌰',nose:'👃'})[key],211,120,99)
 }
