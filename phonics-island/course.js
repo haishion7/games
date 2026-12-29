@@ -48,6 +48,7 @@ taskPicture=function(item,j){
   const eyes=en==='cat'?'<path d="M34 36v4M66 36v4" stroke-width="6"/>':''
   return shade+(art?'<g transform="translate('+(cx-size/2)+' '+(133-size*.9)+') scale('+size/100+')" stroke="#523832" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">'+art+eyes+'</g>':'<text x="'+cx+'" y="119" text-anchor="middle" font-family="Apple Color Emoji,Segoe UI Emoji,Noto Color Emoji,sans-serif" font-size="'+Math.round(size*.79)+'">'+glyph+'</text>')
  }
+ if(j===5)return head+wall+floor+picture5(keys[0],words)+"</svg>"
  if(j===4){
   const detail=campScene4(keys[0],words)
   if(detail)return head+wall+floor+detail+'</svg>'
@@ -613,4 +614,73 @@ function campScene4(key,words){
  if(key==='tree'&&(has('mat')||has('sam')))return icon('🌳',123,133,134)+(has('mat')?mat(146,53,1.1):icon('👦',180,130,52))
  if(key==='net'&&has('sam'))return icon('🥅',116,130,118)+icon('👦',220,130,65)
  return ''
+}
+
+// Keep word keys lowercase for recording and progress.
+function lessonLabel(en){return n===5&&['i','sam'].includes(en)?en[0].toUpperCase()+en.slice(1):en}
+const extra5=[{raw:'cAp',en:'cap',cn:'鸭舌帽'},{raw:'hAm',en:'ham',cn:'火腿'}]
+lessons[4].bonus.find(w=>w.en==='pat').raw='pAt'
+lessons[4].bonus.push(...extra5)
+pilots.get(5).basic.push(...extra5)
+for(const [en,cue,choices,why] of [
+ ['at','从 mat 去掉开头的 /m/，还剩什么？',['at','am','mat'],'留下 /æ/ 和 /t/，合起来就是 at。'],
+ ['pat','把 tap 的首尾两个音交换，读哪个词？',['pat','tap','cap'],'短 a 留在中间，/p/ 在前，/t/ 在后。'],
+ ['ham','把 /h/、/æ/、/m/ 连起来读。',['ham','am','man'],'先轻轻呼气，最后闭唇哼 /m/。']
+]){
+ const w=pilots.get(5).basic.find(v=>v.en===en)
+ pilots.get(5).puzzles.push({cue,choices,why,item:entry(en,w.cn,w,'pick')})
+}
+installGuided(5,{
+ goal:'把第 4 关的 at 拆成 /æ/ 和 /t/。前面添 /m/ 就是 mat，换成 /s/ 就是 sat。再去掉 /s/，读回 at。每听到一个音，就点一下手指。',
+ question:'听一听，哪个音变了？',
+ hint:'先数一数有几个音。两个音变成三个音时，听听开头多了什么。音的个数相同时，分别比一比开头和结尾。',
+ pairs:[['sam','山姆'],['mat','垫子'],['sat','坐了'],['sam','山姆'],['am','是'],['pat','轻拍'],['ham','火腿']],
+ heart:['i','it','in'],
+ title:'<ruby>类<rt>lèi</rt></ruby>',
+ lore:'<b><ruby>类<rt>lèi</rt></ruby> · <ruby>亶<rt>dǎn</rt>爰<rt>yuán</rt></ruby>之山</b><small>《山海经·南山经》</small><span>从上一关的<ruby>柢<rt>dǐ</rt></ruby>山向东走四百里，山上有很多水，却不长草木。这里的“类”像一只野猫，脖子上还长着一圈长毛。</span><span>“其状如<ruby>狸<rt>lí</rt></ruby>而有<ruby>髦<rt>máo</rt></ruby>，其名曰类。”</span>',
+ lines:[
+ ['I am Sam.','我是山姆。'],['Look at the mat.','看看垫子。'],['The cat is on the mat.','小猫在垫子上。'],['Sam sat on the mat.','山姆坐在了垫子上。'],
+ ['I see an ant.','我看见一只蚂蚁。'],['Tap the mat.','轻拍垫子。'],['Sam has a bag.','山姆有一个包。'],['I like my bag.','我喜欢我的包。']
+ ],
+ rows:[
+ ['cap','Sam has a cap.','山姆有一顶鸭舌帽。'],
+ ['man','Look at the man.','看看那个男人。'],
+ ['cab','I see a cab.','我看见一辆出租车。'],
+ ['pat','I can pat the dog.','我可以轻拍小狗。'],
+ ['ham','I like ham.','我喜欢吃火腿。'],
+ ['fan','Sam has a fan.','山姆有一把扇子。'],
+ ['man','The man sat down.','那个男人坐了下来。'],
+ ['fan','Look at my fan.','看看我的扇子。'],
+ ['cap','My cap is on the mat.','我的鸭舌帽在垫子上。'],
+ ['cab','Sam sat in a cab.','山姆坐进了一辆出租车。'],
+ ['ham','Sam likes ham.','山姆喜欢吃火腿。'],
+ ['pat','I pat my cat.','我轻拍我的小猫。'],
+ ['cab','Look at the cab.','看看那辆出租车。'],
+ ['ham','I see ham on the plate.','我看见盘子里有火腿。'],
+ ['fan','I have a fan.','我有一把扇子。'],
+ ['pat','Can I pat the dog?','我能轻拍一下小狗吗？'],
+ ['man','I see a man.','我看见一个男人。'],
+ ['cap','I like my cap.','我喜欢我的鸭舌帽。'],
+ ['pat','Sam can pat the cat.','山姆可以轻拍小猫。'],
+ ['cap','Put the cap on the mat.','把鸭舌帽放在垫子上。'],
+ ['ham','I have ham and an egg.','我有火腿和一个鸡蛋。'],
+ ['fan','Put the fan on the mat.','把扇子放在垫子上。'],
+ ['cab','I am in a cab.','我在出租车里。'],
+ ['man','The man sat under a tree.','那个男人坐在了一棵树下。']
+ ],
+ scenes:{i:['I like my bag.'],mat:['It is a mat.'],sat:['Sam sat.','Sam sat on a mat.','Dad sat down.'],at:['I am at home.'],sam:['Sam sat in the tent.'],an:['I have an apple.'],tap:['Tap the tin.'],am:['I am at home.']},
+ extra:[['It is a mat.','这是一张垫子。'],['Sam sat.','山姆坐下了。'],['I have an apple.','我有一个苹果。']]
+})
+
+function picture5(key,words){
+ const icon=(ch,x,y,size)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" font-size="'+size+'">'+ch+'</text>'
+ const mat=words.includes('mat'),sam=words.includes('sam')
+ const background=mat?'<g transform="translate(50 -24) scale(2.2)" stroke="#664125" stroke-width="2">'+islandProps.mat+'</g>':sam?icon('👦',66,122,68):''
+ const x=sam?193:160
+ if(key==='pat')return background+icon(words.includes('dog')?'🐶':'🐱',x,137,92)+icon('🫳',x,56,61)
+ if(key==='fan')return background+'<g transform="translate('+x+' 123)" stroke="#763926" stroke-width="3"><path d="M0 0L-83 -56A100 100 0 0 1 83 -56Z" fill="#ff896c"/>'+[-56,-28,0,28,56].map(a=>'<path transform="rotate('+a+')" d="M0 0V-96"/>').join('')+'<circle r="6" fill="gold"/></g>'
+ if(key==='ham')return background+'<ellipse cx="'+x+'" cy="106" rx="89" ry="28" fill="white" stroke="#518eaf" stroke-width="4"/><ellipse cx="'+x+'" cy="88" rx="59" ry="34" fill="#ff958b" stroke="#ab433b" stroke-width="6"/><ellipse cx="'+(x+19)+'" cy="87" rx="11" ry="8" fill="ivory"/>'+(words.includes('egg')?icon('🍳',87,116,62):'')
+ if(key==='man')return (words.includes('tree')?icon('🌳',100,134,130):'')+icon('👨',words.includes('tree')?202:x,125,99)
+ if(key==='cab')return icon('🚕',160,133,125)+(sam?icon('👦',163,83,33):'')
+ return background+icon('🧢',x,115,98)
 }
