@@ -48,6 +48,7 @@ taskPicture=function(item,j){
   const eyes=en==='cat'?'<path d="M34 36v4M66 36v4" stroke-width="6"/>':''
   return shade+(art?'<g transform="translate('+(cx-size/2)+' '+(133-size*.9)+') scale('+size/100+')" stroke="#523832" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">'+art+eyes+'</g>':'<text x="'+cx+'" y="119" text-anchor="middle" font-family="Apple Color Emoji,Segoe UI Emoji,Noto Color Emoji,sans-serif" font-size="'+Math.round(size*.79)+'">'+glyph+'</text>')
  }
+ if(j===11)return head+wall+floor+picture11(keys[0],words)+"</svg>"
  if(j===10)return head+wall+floor+picture10(keys[0],words)+"</svg>"
  if(j===9)return head+wall+floor+picture9(keys[0],words)+"</svg>"
  if(j===8)return head+wall+floor+picture8(keys[0],words)+"</svg>"
@@ -622,7 +623,7 @@ function campScene4(key,words){
 }
 
 // Keep word keys lowercase for recording and progress.
-function lessonLabel(en){return (n===9&&['nan','tim','pam'].includes(en)||n===8&&en==='i'||n===6&&['pam','sam'].includes(en)||n===5&&['i','sam'].includes(en))?en[0].toUpperCase()+en.slice(1):en}
+function lessonLabel(en){return (n===11&&['sam','pam'].includes(en)||n===9&&['nan','tim','pam'].includes(en)||n===8&&en==='i'||n===6&&['pam','sam'].includes(en)||n===5&&['i','sam'].includes(en))?en[0].toUpperCase()+en.slice(1):en}
 const extra5=[{raw:'cAp',en:'cap',cn:'鸭舌帽'},{raw:'hAm',en:'ham',cn:'火腿'}]
 lessons[4].bonus.find(w=>w.en==='pat').raw='pAt'
 lessons[4].bonus.push(...extra5)
@@ -1047,4 +1048,80 @@ function picture10(key,words){
  if(key==='fit')return (has('lid')?icon('🍳',212,117,94)+'<ellipse cx="78" cy="82" rx="56" ry="15" fill="#95c5d0" stroke="#34536a" stroke-width="4"/><circle cx="78" cy="65" r="11" fill="#34536a"/>':prop+icon(has('box')?'📦':'🎒',212,123,100)) +icon('✅',273,56,41)
  if(key==='gap')return prop+arrow+'<path d="M139 72h56v48h-56ZM228 72h56v48h-56Z" fill="#ce8c4e" stroke="#73452c" stroke-width="4"/>'
  return prop+'<path d="M144 39H202L181 78L205 76L172 130H144ZM224 39H278V130H196L229 64L207 65Z" fill="#fff2c0" stroke="#82412e" stroke-width="4"/>'
+}
+
+// Lesson 11: compare the nasal endings before changing the onset.
+const candy11={en:'candy',raw:'cANdy',cn:'糖果'}
+lessons[10].bonus.push(candy11)
+const pilot11=pilots.get(11)
+pilot11.basic.push(candy11)
+for(const [en,cue,choices,why] of [
+ ['an','从 fan 去掉开头的 /f/，留下哪两个音？',['an','am','fan'],'留下 /æ/ 和 /n/。舌尖抬起，双唇分开。'],
+ ['am','从 ham 去掉开头的 /h/，还剩哪个词？',['am','an','ham'],'先读短 a，再闭唇哼 /m/。'],
+ ['pan','把 Pam 最后的 /m/ 换成 /n/。',['pan','pam','pin'],'保留 /p/ 和短 a，最后舌尖抵住上牙龈。'],
+ ['clam','哪个词和 jam 一样，最后要合起双唇？',['clam','plan','tan'],'clam 和 jam 都以 /æm/ 结尾。plan 和 tan 以 /æn/ 结尾。'],
+ ['plan','给 pan 的 /p/ 后面加上 /l/，读哪个词？',['plan','pan','clam'],'先连读 /p/ 和 /l/，再接上 an，读 plan。']
+]){
+ const w=pilot11.basic.find(v=>v.en===en)
+ pilot11.puzzles.push({cue,choices,why,item:entry(en,w.cn,w,'pick')})
+}
+installGuided(11,{
+ goal:'拿一面小镜子，慢慢读 am 和 an。哪一次最后合上嘴唇？给它们都加上 /p/，听听人名 Pam 怎么变成平底锅 pan。',
+ question:'听开头和结尾，哪里换了音？',
+ pairHints:['am 最后双唇合拢，an 最后舌尖抬起。','jam 和 ham 都以 am 结尾。听听开头是 /dʒ/ 还是 /h/。','ham 开头轻轻呼气，ram 开头舌头往后缩。','读完 an，双唇仍分开。读完 am，双唇合拢。','man 和 fan 末尾都是 an。先闭唇发 /m/，再试试上牙碰下唇发 /f/。','fan 和 pan 只换开头。/f/ 可以拉长，/p/ 很短。','ram 和 Sam 只换开头。听听有没有 /s/ 的气流。','Sam 开头有 /s/，am 直接从短 a 开始。','pan 和 Pam 只换结尾。听到 /m/ 就把双唇合上。','can 和 fan 的结尾都是 an，开头分别是 /k/ 和 /f/。'],
+ pairs:[['an','一个'],['ham','火腿'],['ram','公羊'],['am','是'],['fan','扇子'],['pan','平底锅'],['sam','山姆'],['am','是'],['pam','帕姆'],['fan','扇子']],
+ heart:['any','an','many'],
+ title:'<ruby>猾<rt>huá</rt>褢<rt>huái</rt></ruby>',
+ lore:'<b><ruby>猾<rt>huá</rt>褢<rt>huái</rt></ruby> · <ruby>尧<rt>yáo</rt></ruby>光山</b><small>《山海经·南山经》南次二经</small><span>上关的<ruby>鴸<rt>zhū</rt></ruby>叫起来像在喊自己的名字。这次听见咚咚的砍木头声，会是谁呢？传说这种怪兽长得像人，身上有像猪一样的硬毛，住在洞里，冬天会冬眠。</span><span>“穴居而冬<ruby>蛰<rt>zhé</rt></ruby>，其名曰<ruby>猾<rt>huá</rt>褢<rt>huái</rt></ruby>。”</span>',
+ lines:[
+ ['I am Sam.','我是山姆。'],['I like jam.','我喜欢果酱。'],['Put the ham in the pan.','把火腿放进平底锅里。'],
+ ['I see an egg.','我看见一个鸡蛋。'],['The man has a map.','那个男人有一张地图。'],['Pass me the fan.','请把扇子递给我。'],
+ ['The ram is on the hill.','公羊在山坡上。'],['Sam said yes.','山姆说可以。'],['Here is a pan.','这里有一口平底锅。'],
+ ['Open the tin can.','打开锡罐。'],['Is there any jam left?','还有果酱吗？']
+ ],
+ rows:[
+ ['tan','Sam has a tan hat.','山姆有一顶棕褐色的帽子。'],
+ ['swam','Sam swam in the pool.','山姆在泳池里游了泳。'],
+ ['plan','Sam has a plan.','山姆有个计划。'],
+ ['clam','Sam found a clam.','山姆找到了一只蛤蜊。'],
+ ['hand','Hold the fan in your hand.','把扇子拿在手里。'],
+ ['candy','Is there any candy left?','还有糖果吗？'],
+ ['clam','The man found a clam in the sand.','那个男人在沙子里找到了一只蛤蜊。'],
+ ['tan','The man has a tan bag.','那个男人有一个棕褐色的包。'],
+ ['hand','Sam has jam on his hand.','山姆手上沾了果酱。'],
+ ['candy','Sam put the candy in a tin can.','山姆把糖果放进了锡罐。'],
+ ['swam','The man swam past the boat.','那个男人从船旁游了过去。'],
+ ['plan','Sam said it was a good plan.','山姆说这是个好计划。'],
+ ['plan','Does Sam have a plan?','山姆有计划吗？'],
+ ['hand','Will the fan fit in my hand?','我的手能握住这把扇子吗？'],
+ ['candy','Does Sam have any candy?','山姆有糖果吗？'],
+ ['swam','Who swam with Sam?','谁和山姆一起游了泳？'],
+ ['clam','Did Sam find a clam on the beach?','山姆在海滩上找到蛤蜊了吗？'],
+ ['tan','Is the ram tan?','这只公羊是棕褐色的吗？'],
+ ['swam','Sam swam to the boat.','山姆游到了船边。'],
+ ['candy','The candy is in the can.','糖果在罐子里。'],
+ ['tan','Sam put on a tan cap.','山姆戴上了一顶棕褐色的鸭舌帽。'],
+ ['hand','Sam will hold my hand.','山姆会牵着我的手。'],
+ ['plan','The man made a plan.','那个男人制订了一个计划。'],
+ ['clam','Sam drew a clam shell.','山姆画了一个蛤蜊壳。']
+ ],
+ scenes:{any:['Is there any jam left?','Is there any candy left?'],pan:['Put the jam in the pan.','Put the ham in the pan.'],jam:['Sam has jam on his hand.'],sam:['Sam said it was a good plan.'],fan:['Hold the fan in your hand.'],can:['The candy is in the can.'],man:['The man made a plan.'],ram:['Is the ram tan?'],an:['I see an ant.'],am:['I am at home.']},
+ extra:[['Put the jam in the pan.','把果酱放进平底锅里。'],['I see an ant.','我看见一只蚂蚁。'],['I am at home.','我在家。']]
+})
+function picture11(key,words){
+ const has=w=>words.includes(w)
+ const icon=(ch,x,y,size)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" font-size="'+size+'">'+ch+'</text>'
+ const person=has('man')?'👨':'👦'
+ if(key==='tan'){
+  const shape=has('ram')?'<ellipse cx="163" cy="78" rx="73" ry="46"/><path d="M122 102v31M188 102v31" stroke-width="14"/>':has('bag')?'<rect x="99" y="53" width="123" height="81" rx="14"/><path d="M136 53V39Q160 6 184 39V53" fill="none" stroke-width="9"/>':'<path d="M97 97Q95 29 160 29T223 97Z"/><path d="M'+(has('cap')?150:67)+' 97H251Q256 117 204 117H125Z"/>'
+  return '<g fill="#d4a574" stroke="#835132" stroke-width="4">'+shape+'</g>'+(has('ram')?icon('🐏',216,107,70):'')
+ }
+ if(key==='swam')return '<path d="M0 98Q40 83 80 98T160 98T240 98T320 98V155H0Z" fill="#44b9e7"/>'+icon('🏊',125,122,106)+icon(has('boat')?'⛵':has('who')?'❓':'💦',243,93,58)
+ if(key==='plan')return icon(person,76,117,72)+'<rect x="133" y="19" width="121" height="119" rx="10" fill="ivory" stroke="#89512e" stroke-width="5"/>'+[48,78,108].map(y=>'<path d="M148 '+y+'l7 7 12 -16" stroke="#14865d" stroke-width="5" fill="none"/><path d="M180 '+y+'h57" stroke="#33628e" stroke-width="5"/>').join('')+icon('✏️',256,109,46)
+ if(key==='clam')return icon(has('drew')?'🖍️':has('beach')||has('sand')?'🏖️':person,76,120,76)+'<path d="M137 105Q115 19 212 22T288 105Q222 142 137 105Z" fill="#ffcdbd" stroke="#964b5c" stroke-width="4"/>'+[153,182,213,244,271].map(x=>'<path d="M211 118L'+x+' '+(32+Math.abs(x-213)*.45)+'" stroke="#cf7e78" stroke-width="4"/>').join('')
+ if(key==='candy')return icon(has('can')?'🥫':person,79,123,78)+icon('🍬',207,116,95)
+ const palm=icon('🖐️',170,128,109)
+ if(has('jam'))return palm+'<ellipse cx="171" cy="96" rx="19" ry="12" fill="#ba1648"/>'
+ if(has('fan'))return palm+'<path d="M190 115L195 28Q268 28 277 73Z" fill="#fa9451" stroke="#773414" stroke-width="3"/><path d="M190 115L226 33M190 115L253 45" stroke="#773414" stroke-width="3"/>'
+ return icon('🤝',160,120,106)
 }
