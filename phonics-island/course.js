@@ -40,7 +40,7 @@ taskPicture=function(item,j){
  const floor='<path d="M0 104 Q75 88 155 104T320 99V155H0Z" fill="'+(sea?'#45bade':room?'#ecb580':night?'#6874a4':'#a9d974')+'"/>'+ (sea?'<path d="M0 132q24 12 48 0t48 0t48 0t48 0t48 0t48 0" fill="none" stroke="#d1fbff" stroke-width="5"/>':'')
  function draw(en,cx,size,k){
 
-  const art=islandProps[en]
+  const art=j===2&&en==='mop'?'<path d="M64 6L47 66" stroke="#195b7c" stroke-width="9" stroke-linecap="round"/><path d="M37 61Q9 66 8 90Q32 101 90 90Q80 63 58 61Z" fill="#f8fcff" stroke="#589ab2" stroke-width="3"/><path d="M34 71L25 90M46 71L44 94M57 71L64 91M65 71L79 88" stroke="#96cbd6" stroke-width="4"/><rect x="32" y="54" width="33" height="14" rx="5" fill="#ed6830"/>' :islandProps[en]
   const phrase=plazaIcon(en)||item.icon||scene.symbol
   let glyph=phrase
   if(!plazaIcon(en)&&Array.from(glyph).length>3)size=Math.min(45,size)
@@ -451,3 +451,46 @@ function installGuided(j,u){
  guidedUnits.set(j,u)
 }
 installGuided(1,unit1)
+
+// Lesson 2 reuses short a and changes who owns, sees or asks for an object.
+installGuided(2,{
+ goal:'第 1 关读过 mat 和 at。闭唇哼 /m/，把它放在 at 前面读 mat，再放在短 a 后面读 am。',
+ question:'哪个词里有闭唇哼出的 /m/？',
+ hint:'听开头还是结尾要闭唇。读 mat 先合唇再张开；读 am 先张开，最后合唇，不加“呃”。',
+ pairs:[['cap','鸭舌帽'],['cat','猫'],['at','在'],['sad','难过的'],['fan','扇子'],['sat','坐过']],
+ heart:['me','he','we'],
+ title:'<ruby>狌<rt>xīng</rt>狌<rt>xīng</rt></ruby>',
+ lore:'<b><ruby>狌<rt>xīng</rt>狌<rt>xīng</rt></ruby> · 招摇之山</b><small>《山海经·南山经》</small><span>招摇山上有一种像大猴子的动物，最显眼的是一对白耳朵。它能趴着走，也能像人一样站起来跑。</span><span>“其状如<ruby>禺<rt>yú</rt></ruby>而白耳，伏行人走。”</span><span>这里的“走”是跑的意思。</span>',
+ lines:[
+ ['This is my map.','这是我的地图。'],['The cat sits on a mat.','小猫坐在垫子上。'],['I am Sam.','我是山姆。'],
+ ['I am mad.','我生气了。'],['A man has a map.','一位男士有一张地图。'],['Sam has a cat.','山姆有一只猫。'],['Look at me.','看看我。']
+ ],
+ rows:[
+ ['mop','The man has a mop.','这位男士有一把拖把。'],
+ ['mug','Sam has a mug.','山姆有一个杯子。'],
+ ['mud','Mud is on the mat.','垫子上有泥。'],
+ ['milk','Sam likes milk.','山姆喜欢牛奶。'],
+ ['moon','Sam sees the moon.','山姆看见了月亮。'],
+ ['ram','The man sees a ram.','这位男士看见了一只公羊。'],
+ ['mug','The mug is on my mat.','杯子在我的垫子上。'],
+ ['ram','Sam sees a ram.','山姆看到一只公羊。'],
+ ['mop','Sam has a mop.','山姆有一把拖把。'],
+ ['moon','I am looking at the moon.','我正在看月亮。'],
+ ['milk','Give me some milk, please.','请给我一些牛奶。'],
+ ['mud','Sam is in the mud.','山姆站在泥里。'],
+ ['moon','Show me the moon.','指给我看月亮。'],
+ ['mud','My mat has mud on it.','我的垫子沾了泥。'],
+ ['mug','Pass me the mug.','请把杯子递给我。'],
+ ['mop','Get me a mop.','帮我拿一把拖把。'],
+ ['ram','A ram is by the man.','一只公羊在那位男士旁边。'],
+ ['milk','Sam has some milk.','山姆有一些牛奶。'],
+ ['mug','I put a map by the mug.','我把地图放在杯子旁。'],
+ ['ram','Sam, look at the ram!','山姆，看看那只公羊！'],
+ ['moon','Sam, look at the moon!','山姆，看看月亮！'],
+ ['mop','The mop is by the mat.','拖把在垫子旁。'],
+ ['mud','I am in the mud.','我站在泥里。'],
+ ['milk','Pass me the milk.','请把牛奶递给我。']
+ ],
+ scenes:{map:['I see a map.'],mat:['Sit on the mat.'],am:['I am here.'],mad:['Sam is mad.'],man:['A man is in the cab.'],sam:['Sam has a red bag.'],me:['Look at me.','Pass me the mug.']},
+ extra:[['Sam is mad.','山姆生气了。']]
+})
