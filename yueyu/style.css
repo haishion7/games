@@ -48,3 +48,45 @@ select{min-width:45%}
  article{padding:1rem}
  nav{font-size:.88rem}
 }
+.volumes,.cards,.tones{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.volumes h2,.course h2{font-size:1.3rem;margin-top:1.6rem}
+.volumes a,.entry,.steps{display:flex;align-items:center;gap:.65rem}
+.volumes a,.entry,.panel,.contrast{border:1px solid #e2dac8;background:#fffdf6;border-radius:16px;padding:.9rem;margin-bottom:.55rem;overflow-wrap:anywhere}
+.volumes strong{font-size:1rem;flex:1}
+.volumes span,.course small{color:#98452c}
+.volumes a:hover{background:#eef7ed}
+.go,.correct{display:inline-block;border-radius:14px;padding:.5rem .9rem;background:#216757;color:white}
+.go:hover{background:#153e37;color:white}
+.shelf h1,.course h1{font-size:clamp(1.6rem,4vw,2.2rem);margin:.3rem 0 .7rem}
+.shelf img{width:42%}
+.course{margin:1rem auto;max-width:790px;line-height:1.85}
+.contrast{background:#e3f0e5;border-color:#c8dece}
+.tags{display:flex;gap:.4rem;flex-wrap:wrap;margin:.8rem 0}
+.tags span{background:#f6eedc;padding:.1rem .5rem;border-radius:8px}
+summary{cursor:pointer;color:#a14a30;margin:.5rem 0}
+.tones{grid-template-columns:repeat(6,1fr);text-align:center;gap:.4rem;margin:1rem 0}
+.tones svg{display:block;width:100%;padding:0;border-radius:0;background:transparent}
+.entry,.steps{justify-content:space-between}
+.entry button{flex:none;padding:.3rem .65rem}
+.entry [lang=yue]{font-size:1.28rem;color:#163934}
+ruby{ruby-align:center;display:inline ruby;margin:.1em;line-height:2.2}
+rt{font:normal .65em/1.35 system-ui;color:#286e62;padding:0 .1em}
+.cards{gap:.4rem}
+.panel p{margin:.25rem 0}
+.panel button{margin:.2rem .4rem .2rem 0}
+button:disabled:not(.correct){opacity:.65;cursor:default}
+audio{width:100%}
+#voice,#mediaStatus,#record+p{font-size:.87rem;color:#675d4d}
+.steps{margin:1rem 0}
+@media(max-width:760px){
+ .volumes,.cards{grid-template-columns:minmax(0,1fr);gap:0}
+ .tones{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .shelf img{width:78%}
+ .steps{flex-wrap:wrap}
+ .entry{padding:.6rem}
+}
+nav{flex-wrap:wrap}
+#account{margin-left:auto}
+#identity input{width:58%;min-width:0;padding:.5rem;font:inherit;border:1px solid #c7d7c9;border-radius:8px}
+#identity button{margin:.2rem}
+#identity strong{overflow-wrap:anywhere}

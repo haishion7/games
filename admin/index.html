@@ -1,7 +1,7 @@
 <!doctype html><html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
-<title>拼读奇遇岛与墨小侠 · 管理后台</title>
+<title>学习游戏 · 管理后台</title>
 <style>
 #sources{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 8px}
 #sources button{flex:1;white-space:nowrap;padding:9px 6px;font-size:14px;border-radius:12px}
@@ -59,7 +59,7 @@ article.frozen{background:#fff7e6;border-color:#deb472}
 #newPin{max-width:350px}#newPin strong{display:block;font-size:32px;letter-spacing:5px;margin:15px 0}
 </style></head>
 <body><main>
-<header><b>拼读奇遇岛与墨小侠 · 管理后台</b><div class="row"><a href="../phonics-island/">拼读奇遇岛</a><a href="../moxia/">墨小侠</a><button id="exit" hidden>退出</button></div></header>
+<header><b>学习游戏 · 管理后台</b><div class="row"><a href="../phonics-island/">拼读奇遇岛</a><a href="../moxia/">墨小侠</a><a href="../yueyu/">粤语小天地</a><button id="exit" hidden>退出</button></div></header>
 <div id="notice" role="status" aria-live="polite"></div>
 <form id="login">
 <h1>管理员登录</h1><p class="hint">请使用已开通管理权限的云账户。</p>
@@ -71,7 +71,7 @@ article.frozen{background:#fff7e6;border-color:#deb472}
 <div id="summary"></div>
 <div id="reportLinks" class="row"><b>课程内容汇总</b><button data-report="0">拼读奇遇岛 · 128 关</button><button data-report="1">墨小侠 · 180 关</button></div>
 <label>查看学习进度 <select id="game"><option value="island">拼读奇遇岛 · 128 关</option><option value="moxia">墨小侠 · 180 关</option></select></label>
-<p class="hint">两款游戏共用邀请码、管理员及讯飞权限。更改权限会同时生效。调试墨小侠请在游戏中用管理员账户登录。</p>
+<p class="hint">三款游戏共用云账户、邀请码和账户管理。粤语进度仅在本机保存，不接入讯飞。更改权限会同时生效。调试墨小侠请在游戏中用管理员账户登录。</p>
 <details id="invites"><summary>🎟 注册邀请码 <span id="remaining"></span></summary>
 <p class="hint">每个邀请码自生成起 24 小时内有效，仅限注册一个云账户。已有账户直接登录。请私下发给受邀家庭。</p>
 <label style="display:block">收件人备注（可选） <input id="inviteName" maxlength="12" placeholder="例如 Ana"></label>
@@ -325,7 +325,7 @@ async function change(u,field,box){
 async function manage(u,action,months=0){
  if(busy||!session||(u.admin&&action!=='unfreeze')||u.self||u.owner)return
  const who=label(u),target=u.id
- const messages={freeze:'冻结后仍可登录查看账户状态，无法使用两款游戏、同步进度或进行讯飞评测。已有进度保留。',unfreeze:'从现在起解冻，有效期为'+duration(months)+'。用户需要重新登录。',reset:'将生成新的 6 位数字登陆密码，原登陆密码和旧登录立即失效。请先核实家长身份。'}
+ const messages={freeze:'冻结后仍可登录查看账户状态，无法使用三个游戏的云账户、同步进度或进行讯飞评测。已有进度保留。',unfreeze:'从现在起解冻，有效期为'+duration(months)+'。用户需要重新登录。',reset:'将生成新的 6 位数字登陆密码，原登陆密码和旧登录立即失效。请先核实家长身份。'}
  if(action==='delete'){
   if(prompt('永久删除「'+who+'」的账号及拼读奇遇岛、墨小侠两款游戏当前的云进度？无法撤销。GitHub 历史和本地副本仍会保留。请输入「'+who+'」确认。')!==who)return
  }else if(!confirm('「'+who+'」'+messages[action]))return

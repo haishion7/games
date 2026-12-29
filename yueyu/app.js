@@ -1,7 +1,12 @@
+import { account } from './account.js'
+import { study, validIds } from './study.js'
 import { catalog, audioSource } from './data.js'
 
 const $ = selector => document.querySelector(selector)
-const storageKey = 'yueyu-v1'
+const identity = await account()
+if (identity!==null) startGame()
+function startGame() {
+const storageKey = 'yueyu-v1' + identity
 const choices = {
   script: [['文字','文字'], ['hant','繁體','繁体'], ['hans','簡體','简体']],
   spelling: [['粵拼','粤拼'], ['show','顯示','显示'], ['hide','隱藏','隐藏']],
@@ -24,11 +29,15 @@ for (const [key, [, ...options]] of Object.entries(choices)) {
 const sentenceId = catalog.lessons['lesson-tea'].sentences[0]
 const progress = {seen: Array.isArray(saved.progress?.seen)
   ? Object.keys(catalog.sentences).filter(id => saved.progress.seen.includes(id)) : []}
+progress.completed = validIds.filter(id => Array.isArray(saved.progress?.completed) && saved.progress.completed.includes(id))
+let dispose
+const solved = new Set()
 function save() {
   try {
     localStorage.setItem(storageKey, JSON.stringify({version:1, settings, progress}))
   } catch {
     unavailable = true
+    $('#warning').textContent = t('無法在本機保存。','无法在本机保存。')
   }
 }
 const t = (traditional, simplified) => settings.script === 'hant' ? traditional : simplified
@@ -49,10 +58,13 @@ let audio
 let source
 const sentence = catalog.sentences[sentenceId]
 function render() {
+  dispose?.()
+  dispose = null
   audio?.pause()
   document.documentElement.lang = t('zh-Hant','zh-Hans')
   document.documentElement.style.fontSize = settings.size + 'px'
-  const route = location.hash.slice(1)
+  const match = location.hash.match(/^#(lesson|review)([1-9]|1[0-2])$/)
+  const route = match ? (match[1]==='review'?'practice':'learn') : location.hash.slice(1)
   const page = Object.hasOwn(routes, route) && routes[route]
   const title = t('粵語小天地','粤语小天地')
   const pending = t('開發中','开发中')
@@ -66,6 +78,14 @@ function render() {
     `<label>${t(...label)}<select name="${key}">${items.map(([value,...name]) =>
       `<option value="${value}" ${settings[key]===value?'selected':''}>${t(...name)}</option>`).join('')}</select></label>`).join('')
   $('#warning').textContent = unavailable ? t('無法在本機保存。','无法在本机保存。') : ''
+  if (route==='learn' || route==='practice') {
+    if (match) {
+      $('#back').href = '#' + route
+      $('#back').textContent = '‹　' + t(...page[0])
+    }
+    dispose = study({n: Number(match?.[2]),review:route==='practice',settings,progress,save,t,solved})
+    return
+  }
   const icon = paths => `<svg aria-hidden="true" viewBox="0 0 48 48">${paths}</svg>`
   const seen = progress.seen.includes(sentenceId)
   $('main').innerHTML = `
@@ -76,16 +96,16 @@ function render() {
       <img src="./street.svg" alt="${t('阿樂、阿晴和小醒獅在茶樓前','阿乐、阿晴和小醒狮在茶楼前')}">
     </header>
     ${page ? '' : `<section>${Object.entries(routes).map(([key,[name,description,paths]]) =>
-      `<a href="#${key}">${icon(paths)}<div><strong>${t(...name)}</strong><small>${pending}</small>
+      `<a href="#${key}">${icon(paths)}<div><strong>${t(...name)}</strong><small>${key==='learn'?progress.completed.length+' / 12':key==='practice'?t('複習','复习'):pending}</small>
       <div>${t(...description)}</div></div><b>›</b></a>`).join('')}</section>`}
-    ${!page || route==='learn' ? `<article>
+    ${!page ? `<article>
       <div><small>${t('茶樓一句','茶楼一句')}</small>
       <h2>${sentence[settings.script]}</h2>
       ${settings.spelling==='show' ? `<div class="sound">${sentence.jyutping}</div>` : ''}
       ${settings.meaning==='show' ? `<div class="meaning" lang="zh-Hans">普通话 · ${sentence.meaning}</div>` : ''}</div>
       <aside><button id="read" aria-pressed="${seen}">${seen ? t('✓ 已讀','✓ 已读') : t('標為已讀','标为已读')}</button>
       <span id="clip">${t('音頻待生成','音频待生成')}</span></aside>
-    </article>` : `<article>${route==='practice' ? t('練習題準備中。','练习题准备中。') : t('歌詞內容準備中。','歌词内容准备中。')}</article>`}
+    </article>` : `<article>${t('歌詞內容準備中。','歌词内容准备中。')}</article>`}
     ${page ? `<a class="return" href="./">← ${t('返回粵語首頁','返回粤语首页')}</a>` : ''}`
   if ($('#read')) $('#read').onclick = () => {
     progress.seen = seen ? progress.seen.filter(id => id !== sentenceId) : [...progress.seen, sentenceId]
@@ -103,8 +123,15 @@ function render() {
     }
   }
 }
-window.onhashchange = render
+window.onhashchange = () => {
+  solved.clear()
+  render()
+  window.scrollTo(0,0)
+}
+window.onpagehide = () => dispose?.()
+window.onpageshow = e => { if (e.persisted) render() }
 render()
 audioSource(sentence.audio).then(url => {
-  if (url) { source = url; render() }
+  if (url) { source = url; if (!location.hash) render() }
 }).catch(() => {}) // 清單離線時保留待生成提示
+}
