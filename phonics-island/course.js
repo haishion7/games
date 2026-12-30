@@ -48,6 +48,7 @@ taskPicture=function(item,j){
   const eyes=en==='cat'?'<path d="M34 36v4M66 36v4" stroke-width="6"/>':''
   return shade+(art?'<g transform="translate('+(cx-size/2)+' '+(133-size*.9)+') scale('+size/100+')" stroke="#523832" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">'+art+eyes+'</g>':'<text x="'+cx+'" y="119" text-anchor="middle" font-family="Apple Color Emoji,Segoe UI Emoji,Noto Color Emoji,sans-serif" font-size="'+Math.round(size*.79)+'">'+glyph+'</text>')
  }
+ if(j===12)return head+wall+floor+picture12(keys[0],words)+"</svg>"
  if(j===11)return head+wall+floor+picture11(keys[0],words)+"</svg>"
  if(j===10)return head+wall+floor+picture10(keys[0],words)+"</svg>"
  if(j===9)return head+wall+floor+picture9(keys[0],words)+"</svg>"
@@ -1124,4 +1125,78 @@ function picture11(key,words){
  if(has('jam'))return palm+'<ellipse cx="171" cy="96" rx="19" ry="12" fill="#ba1648"/>'
  if(has('fan'))return palm+'<path d="M190 115L195 28Q268 28 277 73Z" fill="#fa9451" stroke="#773414" stroke-width="3"/><path d="M190 115L226 33M190 115L253 45" stroke="#773414" stroke-width="3"/>'
  return icon('🤝',160,120,106)
+}
+
+// Lesson 12: keep /ɑ/ consistent in all transfer targets. Review off separately.
+const extra12=[{en:'jog',raw:'jOg',cn:'慢跑'},{en:'job',raw:'jOb',cn:'工作；任务'},{en:'rod',raw:'rOd',cn:'杆；钓竿'}]
+const pilot12=pilots.get(12)
+lessons[11].bonus=lessons[11].bonus.filter(w=>w.en!=='log').concat(extra12)
+pilot12.basic=pilot12.basic.filter(w=>w.en!=='log').concat(extra12)
+for(const [en,cue,choices,why] of [
+ ['pot','把 pat 的短 a 换成短 o。',['pot','pat','pit'],'开头闭唇，最后舌尖收住。中间下巴放低，读 /ɑ/。'],
+ ['top','从 tap 到 tip，再把中间音换成 /ɑ/。',['top','tip','tap'],'只换中间的音，开头和结尾不变。'],
+ ['hop','把 hot 最后的 /t/ 换成 /p/。',['hop','hot','pop'],'保留 /h/ 和短 o，最后双唇合上，读 hop。'],
+ ['job','把 jog 的尾音换成 /b/。',['job','jog','sob'],'开头仍是 /dʒ/，最后闭唇发 /b/，表示一项任务。']
+]){
+ const w=pilot12.basic.find(v=>v.en===en)
+ pilot12.puzzles.push({cue,choices,why,item:entry(en,w.cn,w,'pick')})
+}
+installGuided(12,{
+ soundWords:['pat','pit','pot','tap','tip','top'],
+ goal:'上关用 pan 煎火腿，今天换一口深锅 pot。先读 pat、pit、pot，再试着读 tap、tip、top。用手指点三下，找出每次变的是哪个音。',
+ question:'听一听，哪里换了音？',
+ pairHints:['ox 开头就是短 o。box 前面多了一个 /b/。','hat 的 /æ/ 舌头靠前，hot 的 /ɑ/ 舌头稍靠后。','pit 嘴张得小，pot 要放低下巴。','dot 和 hot 都以 ot 结尾。听开头是舌尖抵住牙龈，还是轻轻呼气。','in 和 on 都以鼻音 /n/ 结束，先听开头的元音。','复习第 7 关。if 和 off 都以 /f/ 收尾，off 在本课音标中标作 /ɔ/，嘴唇可以稍圆。','map 和 mop 开头闭唇，结尾也闭唇。只改变中间的音。','pop 和 pot 的开头都要闭唇。听最后是双唇还是舌尖收住。','tip 和 top 的开头与结尾都一样。读 top 时下巴放低。','not 和 hot 都有短 o。not 先用鼻子哼 /n/，hot 先呼气。'],
+ pairs:[['box','盒子'],['hat','帽子'],['pit','坑'],['hot','热的'],['in','在里面'],['if','如果'],['map','地图'],['pot','锅'],['tip','尖端'],['hot','热的']],
+ heart:['do','go','no'],
+ title:'<ruby>彘<rt>zhì</rt></ruby>',
+ lore:'<b><ruby>彘<rt>zhì</rt></ruby> · 浮玉山</b><small>《山海经·南山经》南次二经</small><span>还记得第 9 关叫起来像狗的<ruby>狸<rt>lí</rt></ruby>力吗？浮玉山上也有一种会这样叫的怪兽。它身子像老虎，却拖着一条牛尾巴。</span><span>“其状如虎而牛尾，其音如<ruby>吠<rt>fèi</rt></ruby>犬，其名曰<ruby>彘<rt>zhì</rt></ruby>。”</span>',
+ lines:[
+ ['I see an ox.','我看见一头公牛。'],['The pot is hot.','锅很烫。'],['Put the lid on the pot.','把盖子盖在锅上。'],['Put a dot on the map.','在地图上点一个点。'],
+ ['The fan is on the table.','扇子在桌上。'],['Turn off the light.','把灯关掉。'],['Get the mop.','把拖把拿来。'],['The bubble went pop.','泡泡啪的一声破了。'],
+ ['Put the lid on top.','把盖子盖在上面。'],['It is not hot.','它不烫。'],['What do you see?','你看见了什么？']
+ ],
+ rows:[
+ ['cot','The cat is on the cot.','小猫在小床上。'],
+ ['hop','Hop on one foot.','单脚跳。'],
+ ['sob','I hear a sob on the bus.','我在公交车上听到一声抽泣。'],
+ ['jog','We jog on the path.','我们在小路上慢跑。'],
+ ['job','My job is to mop the floor.','我的任务是拖地。'],
+ ['rod','The fishing rod is on the boat.','钓竿在船上。'],
+ ['job','I did a good job with the mop.','我把地拖得很干净。'],
+ ['rod','Put the fishing rod on the grass.','把钓竿放在草地上。'],
+ ['hop','The frog can hop off the rock.','青蛙能从石头上跳下来。'],
+ ['cot','Put the blanket on the cot.','把毯子放在小床上。'],
+ ['jog','We do not jog in the hot sun.','我们不在烈日下慢跑。'],
+ ['sob','Do you hear a sob?','你听见抽泣声了吗？'],
+ ['hop','Can you hop on the dot?','你能跳到圆点上吗？'],
+ ['cot','Do you see a cot in the tent?','你看见帐篷里的小床了吗？'],
+ ['rod','Do you see my fishing rod?','你看见我的钓竿了吗？'],
+ ['sob','Did you hear a sob on the train?','你在火车上听到抽泣声了吗？'],
+ ['job','What job do you do at home?','你在家做什么家务？'],
+ ['jog','Do you like to jog?','你喜欢慢跑吗？'],
+ ['jog','I jog on the beach.','我在沙滩上慢跑。'],
+ ['sob','The baby began to sob on the plane.','宝宝在飞机上开始抽泣。'],
+ ['job','We can do the job together.','我们可以一起完成任务。'],
+ ['rod','My rod is on the sand.','我的钓竿在沙子上。'],
+ ['cot','The dog is not on the cot.','小狗不在小床上。'],
+ ['hop','Hop off the mat.','从垫子上跳下来。']
+ ],
+ scenes:{do:['What do you see?','Do you like to jog?'],pot:['Get the pot.','The pot is hot.'],hot:['It is hot.','We do not jog in the hot sun.'],on:['The cat is on the cot.'],off:['Hop off the mat.'],dot:['Can you hop on the dot?'],not:['The dog is not on the cot.'],mop:['My job is to mop the floor.']},
+ extra:[['Get the pot.','把锅拿来。'],['It is hot.','它很烫。']]
+})
+function picture12(key,words){
+ const has=w=>words.includes(w)
+ const icon=(ch,x,y,size)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" font-size="'+size+'">'+ch+'</text>'
+ if(key==='cot'){
+  const bed='<g stroke="#7d4925" stroke-width="7" stroke-linejoin="round"><path d="M67 71V139M254 71V139"/><rect x="67" y="88" width="187" height="28" rx="8" fill="#fffcef"/></g><rect x="76" y="74" width="58" height="17" rx="8" fill="white"/>'
+  return (has('tent')?icon('⛺',160,126,121):'')+bed+(has('blanket')?'<rect x="138" y="75" width="110" height="47" rx="8" fill="#38a89f"/>':has('cat')?icon('🐱',168,88,70):has('dog')?icon('🐶',31,133,46):'')
+ }
+ if(key==='hop'){
+  const base=has('dot')?'<ellipse cx="210" cy="131" rx="47" ry="12" fill="#ed4436"/>':has('rock')?icon('🪨',71,134,63):has('mat')?'<ellipse cx="70" cy="129" rx="63" ry="13" fill="#2cb9a6"/>':''
+  return base+'<path d="M85 101Q131 4 203 91l-17 -5M203 91l-2 -19" fill="none" stroke="#245e85" stroke-width="5" stroke-dasharray="8 4"/>'+icon(has('frog')?'🐸':has('foot')?'🦶':'🐰',204,72,63)
+ }
+ if(key==='rod')return icon(has('boat')?'⛵':has('sand')?'🏖️':has('grass')?'🌱':'🐟',77,126,72)+'<path d="M120 130Q170 7 251 23" stroke="#713c23" stroke-width="8" fill="none"/><path d="M250 24V120q-15 20 -20 -4" fill="none" stroke="#265479" stroke-width="3"/><circle cx="145" cy="104" r="13" fill="#fdaf27" stroke="#693918" stroke-width="3"/>'
+ if(key==='sob')return icon(has('bus')?'🚌':has('train')?'🚆':has('plane')?'✈️':'👂',76,111,72)+icon('😢',209,121,104)
+ if(key==='job')return icon(has('together')?'🤝':'📋',76,116,78)+'<g transform="rotate(19 212 81)"><path d="M209 14V99" stroke="#83461e" stroke-width="10"/><path d="M174 97H244L255 133H163Z" fill="#69d4db" stroke="#24608a" stroke-width="4"/><path d="M193 99L186 132M210 99V132M227 99L234 132" stroke="#24608a" stroke-width="4"/></g>'
+ return icon(has('sun')?'☀️':has('beach')?'🏖️':'🌳',76,122,84)+icon('🏃',201,128,108)+(has('not')?icon('🚫',201,128,107):'')
 }
