@@ -48,6 +48,7 @@ taskPicture=function(item,j){
   const eyes=en==='cat'?'<path d="M34 36v4M66 36v4" stroke-width="6"/>':''
   return shade+(art?'<g transform="translate('+(cx-size/2)+' '+(133-size*.9)+') scale('+size/100+')" stroke="#523832" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">'+art+eyes+'</g>':'<text x="'+cx+'" y="119" text-anchor="middle" font-family="Apple Color Emoji,Segoe UI Emoji,Noto Color Emoji,sans-serif" font-size="'+Math.round(size*.79)+'">'+glyph+'</text>')
  }
+ if(j===17)return head+wall+floor+picture17(keys[0],words)+"</svg>"
  if(j===16)return head+wall+floor+picture16(keys[0],words)+"</svg>"
  if(j===15)return head+wall+floor+picture15(keys[0],words)+"</svg>"
  if(j===14)return head+wall+floor+picture14(keys[0],words)+"</svg>"
@@ -1480,4 +1481,78 @@ function picture16(key,words){
  if(key==='get')return (has('ball')?icon('🐕',56,120,72):icon('🫴',63,116,63))+'<path d="M148 82H106l12 -9M106 82l12 9" fill="none" stroke="#177ca0" stroke-width="5"/>'+(has('gum')?gum:icon(has('ball')?'🎾':has('tag')?'🏷️':'🎒',218,120,79))
  if(key==='wag')return icon(has('pig')?'🐖':'🐕',135,132,106)+'<path d="M210 51q26 20 4 49M224 37q41 31 8 77" stroke="#008a97" stroke-width="6" fill="none" stroke-linecap="round"/>'
  return (has('bag')?bag:icon(has('pig')?'🐷':has('snack')?'🍽️':'🤲',69,119,72))+'<path d="M204 26Q200 49 171 72C120 144 278 149 236 77Q207 47 212 26Z" fill="#753e86"/><path d="M208 44Q202 65 181 83C149 130 256 134 226 84Z" fill="#ee756d" stroke="#ffefc7" stroke-width="6"/><path d="M196 94h5m9 -8h5m-7 21h5" stroke="#ffe7ac" stroke-width="5"/>'
+}
+
+// Lesson 17: initial and final b, with /p/ as a contrast.
+const pilot17=pilots.get(17),extra17=[{raw:'riB',en:'rib',cn:'肋骨；排骨'},{raw:'Bit',en:'bit',cn:'一点儿'}]
+lessons[16].bonus.push(...extra17)
+pilot17.basic.push(...extra17)
+heartList[17]=heartList[17].map(w=>({...w,tip:'be 开头合唇发 /b/，末尾的 e 读字母名 /iː/。听 be、me、he，换开头，保留相同的长音。'}))
+for(const [en,cue,choices,why] of [
+ ['big','把上关 pig 开头的清音换成同位置的浊音。',['big','pig','bag'],'先合上双唇发 /b/，保留短 i 和 /ɡ/。'],
+ ['cub','把 cup 最后的 /p/ 换成 /b/。',['cub','cup','cab'],'开头和短 u 不动，双唇合上，用 /b/ 收尾。'],
+ ['cab','把 cap 最后的清音换成同位置的浊音，找出一种车。',['cab','cap','cub'],'短 a 保持不变，最后换成 /b/。'],
+ ['rib','把 bib 开头的 /b/ 换成 /r/，保留末尾的 /b/。',['rib','bib','bit'],'先读 /r/，接上短 i，再闭唇收尾，读 rib。']
+]){
+ const w=pilot17.basic.find(v=>v.en===en)
+ pilot17.puzzles.push({cue,choices,why,item:entry(en,w.cn,w,'pick')})
+}
+installGuided(17,{
+ soundWords:['pig','big','cup','cub','cap','cab'],
+ goal:'上关读 bag 和 bug 时找的是尾音，今天听它们开头的 /b/。把 pig 变成 big，再把 cup 变成 cub。读 bib 时，数一数双唇合上几次。bed 和 web 里还能提前听到下关的短 e。',
+ question:'听一听，换了开头还是结尾？',
+ pairHints:['pat 开头的气比较强，bat 轻轻打开双唇，后面都是短 a 和 /t/。','big 和 pig 都有短 i，听听开头哪个送气更明显。','bag 的中间是短 a，bug 的中间是短 u，开头和结尾都一样。','bed 开头双唇合上，red 开头舌头往后收。','tub 开头用舌尖，cub 开头用舌头后部。两个词最后都闭唇。','web 末尾合上双唇，wet 末尾用舌尖抵住上牙龈。','bin 和 pin 都用鼻音 /n/ 收尾。听开头的 /b/ 和 /p/。','bug 的短 u 嘴巴放松，bag 的短 a 嘴张得更宽。','cub 和 cup 的嘴唇动作相似，听最后是浊音 /b/ 还是清音 /p/。','bib 两头都闭唇，big 最后用舌头后部收住。','cab 和 cap 中间都是短 a。cab 的尾音和 bat 的开头一样。'],
+ pairs:[['pat','轻拍'],['pig','猪'],['bug','小虫'],['red','红色'],['cub','幼兽'],['wet','湿的'],['pin','别针'],['bag','包'],['cup','杯子'],['big','大的'],['cap','帽子']],
+ heart:['be','me','he'],
+ title:'<ruby>颙<rt>yóng</rt></ruby>',
+ lore:'<b><ruby>颙<rt>yóng</rt></ruby> · 令丘之山</b><small>《山海经·南山经》南次三经</small><span>上关的凤皇能唱歌跳舞。这只像猫头鹰的鸟却会喊自己的名字。看看它像人的脸，数数看，竟然有四只眼睛！</span><span>“其状如<ruby>枭<rt>xiāo</rt></ruby>，人面四目而有耳，其名曰<ruby>颙<rt>yóng</rt></ruby>。”</span>',
+ lines:[
+ ['Hit the ball with the bat.','用球棒击球。'],['That pig is big.','那只猪很大。'],['This is my bag.','这是我的包。'],['My bag is on the bed.','我的包在床上。'],['The duck is in the tub.','小鸭子在浴盆里。'],['A bug is in the web.','一只小虫落在蜘蛛网上。'],['Put the toys in the bin.','把玩具放进收纳箱里。'],['I see a bug on a leaf.','我看到叶子上有一只小虫。'],['The cub can swim.','幼兽会游泳。'],['The baby has a bib.','宝宝有一条围嘴。'],['Dad got in a cab.','爸爸上了一辆出租车。'],['Be kind to the pup.','要善待小狗。']
+ ],
+ rows:[
+ ['book','Put the book in the bag.','把书放进包里。'],
+ ['box','The bat is in the box.','球棒在盒子里。'],
+ ['bus','The bus is big.','这辆公交车很大。'],
+ ['boat','The cub is in the boat.','小熊在船里。'],
+ ['bike','My bag is on the bike.','我的包在自行车上。'],
+ ['rib','Dad got a rib on a big plate.','爸爸拿到了一块用大盘子装的排骨。'],
+ ['bit','The bag is a bit big.','这个包有点大。'],
+ ['bit','Move the bed a bit.','把床稍微挪一下。'],
+ ['bike','Is the bike too big for me?','这辆自行车对我来说太大了吗？'],
+ ['book','Can you give me the book on the bed?','你能把床上的书递给我吗？'],
+ ['rib','Can I have a rib from that big plate?','我能从那个大盘子里拿一块排骨吗？'],
+ ['boat','The boat is in the tub.','小船在浴盆里。'],
+ ['bus','Did you leave your bag on the bus?','你把包落在公交车上了吗？'],
+ ['box','Put the box in the bin.','把盒子放进收纳箱里。'],
+ ['bus','A cab is behind the bus.','公交车后面有一辆出租车。'],
+ ['boat','Look at that big boat!','看那艘大船！'],
+ ['bit','The bib is a bit wet.','围嘴有点湿。'],
+ ['box','There is a bug in the box.','盒子里有一只小虫。'],
+ ['rib','This rib is too big for my plate.','这块排骨太大，我的盘子装不下。'],
+ ['book','The book is about a cub.','这本书讲的是一只小熊。'],
+ ['bike','I see a bug on my bike.','我看到我的自行车上有一只小虫。'],
+ ['box','The box is under the bed.','盒子在床底下。'],
+ ['book','Can you find the book in my bag?','你能找到我包里的书吗？'],
+ ['bike','Be careful on your bike.','骑自行车时要小心。'],
+ ['bit','The tub is a bit small.','这个浴盆有点小。'],
+ ['bus','We can take the bus or a cab.','我们可以坐公交车或打车。'],
+ ['rib','Cut the rib on the big plate.','把大盘子上的排骨切开。'],
+ ['boat','Can you see the bag in the boat?','你能看见船里的包吗？']
+ ],
+ scenes:{be:['Be kind to the pup.','Be careful on your bike.'],bed:['I see a bed.'],bag:['Put the book in the bag.'],bat:['The bat is in the box.'],bug:['There is a bug in the box.'],big:['Look at that big boat!'],bin:['Put the box in the bin.'],tub:['The boat is in the tub.'],cab:['A cab is behind the bus.'],cub:['The book is about a cub.'],bib:['The bib is a bit wet.']},
+ extra:[['I see a bed.','我看见一张床。']]
+})
+function picture17(key,words){
+ const has=w=>words.includes(w)
+ const icon=(ch,x,y,size)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" font-size="'+size+'">'+ch+'</text>'
+ const bag=icon('🎒',162,131,83)
+ const bed='<path d="M61 37V136M257 54V136M61 74H257" stroke="#804f30" stroke-width="9"/><rect x="65" y="55" width="189" height="24" rx="8" fill="#e9ffff" stroke="#4598bc" stroke-width="4"/>'
+ const tub='<path d="M55 82H267Q257 137 220 137H106Q67 137 55 82Z" fill="#edffff" stroke="#418699" stroke-width="5"/><path d="M51 84H270" stroke="#61cdea" stroke-width="13" stroke-linecap="round"/>'
+ if(key==='book')return has('bag')?bag+icon('📕',163,70,60):has('bed')?bed+icon('📕',162,56,52):icon('📖',161,127,124)+icon('🐻',131,93,37)
+ if(key==='boat')return has('tub')?icon('⛵',165,93,78)+tub:'<path d="M15 123Q160 100 305 123" stroke="#53cdef" stroke-width="24" fill="none"/>'+icon(has('cub')?'🐻':has('bag')?'🎒':'⛵',159,85,73)+'<path d="M51 82H271L233 121H88Z" fill="#ec703a" stroke="#894c28" stroke-width="4"/>'
+ if(key==='bus')return icon('🚌',has('cab')?206:165,130,has('big')?130:105)+(has('cab')?icon('🚕',62,131,71):has('bag')?icon('🎒',169,90,36):'')
+ if(key==='bike')return icon('🚲',167,132,120)+icon(has('bag')?'🎒':has('bug')?'🐞':has('careful')?'⛑️':'🧒',has('big')?55:121,has('big')?120:68,47)
+ if(key==='rib')return '<ellipse cx="185" cy="103" rx="110" ry="36" fill="white" stroke="#3281a1" stroke-width="4"/><path d="M122 108Q199 106 241 40" stroke="#fff3c8" fill="none" stroke-width="20" stroke-linecap="round"/><path d="M142 88Q195 85 211 53" stroke="#ad4b27" fill="none" stroke-width="46" stroke-linecap="round"/>'+(has('dad')?icon('👨',51,102,62):icon(has('cut')?'🔪':'🍴',52,109,53))
+ if(key==='box')return has('bed')?bed+icon('📦',162,141,60):icon('📦',158,134,89)+(has('bat')?'<path d="M101 110L202 23" stroke="#a8632c" stroke-width="18" stroke-linecap="round"/>':has('bin')?icon('🧺',242,136,72):icon('🐞',161,73,42))
+ return (has('bed')?bed:has('tub')?'<g transform="translate(42 23) scale(.72)">'+tub+'</g>':has('bib')?'<path d="M112 35H137Q155 85 176 35H203L211 100Q158 150 104 100Z" fill="#ffc466" stroke="#e09424" stroke-width="5"/>'+icon('💧',162,99,30):bag)+'<path d="M246 34h33m-32 0 8 -7m-8 7 8 7m23 -7 -8 -7m8 7 -8 7" fill="none" stroke="#197d98" stroke-width="4"/>'
 }
