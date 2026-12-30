@@ -48,6 +48,7 @@ taskPicture=function(item,j){
   const eyes=en==='cat'?'<path d="M34 36v4M66 36v4" stroke-width="6"/>':''
   return shade+(art?'<g transform="translate('+(cx-size/2)+' '+(133-size*.9)+') scale('+size/100+')" stroke="#523832" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">'+art+eyes+'</g>':'<text x="'+cx+'" y="119" text-anchor="middle" font-family="Apple Color Emoji,Segoe UI Emoji,Noto Color Emoji,sans-serif" font-size="'+Math.round(size*.79)+'">'+glyph+'</text>')
  }
+ if(j===14)return head+wall+floor+picture14(keys[0],words)+"</svg>"
  if(j===13)return head+wall+floor+picture13(keys[0],words)+"</svg>"
  if(j===12)return head+wall+floor+picture12(keys[0],words)+"</svg>"
  if(j===11)return head+wall+floor+picture11(keys[0],words)+"</svg>"
@@ -1268,4 +1269,72 @@ function picture13(key,words){
  if(key==='drum')return icon(friend||'🎵',68,101,68)+icon('🥁',199,126,109)+icon('🎶',259,46,35)
  if(key==='duck')return '<ellipse cx="190" cy="118" rx="113" ry="26" fill="#63ccec"/>'+icon(friend,52,121,64)+icon('🦆',192,125,100)
  return has('line')?'<path d="M38 97H233" stroke="#364762" stroke-width="5"/>'+dot+icon('👇',232,76,50):'<path d="M20 155L208 89H247L146 155" fill="#be8c57"/>'+icon('🌳',91,97,79)+icon(friend,229,90,73)
+}
+
+// Lesson 14: transfer the initial /k/ across three short vowels.
+const pilot14=pilots.get(14), extra14=[{en:'cub',raw:'Cub',cn:'幼兽'},{en:'clap',raw:'Clap',cn:'拍手'}]
+lessons[13].bonus.push(...extra14)
+pilot14.basic.push(...extra14)
+heartList[14]=heartList[14].map(w=>({...w,tip:'come 的 c 还是 /k/，特别记住 o 像 cup 中的 u，读 /ʌ/。闭唇发 /m/，末尾 e 不出声。'}))
+for(const [en,cue,choices,why] of [
+ ['cot','把上关 dot 的开头换成 /k/，找出小床。',['cot','dot','cod'],'舌头后部发 /k/，保留短 o 和 /t/。'],
+ ['cub','把 cup 最后的清音换成同位置的浊音。',['cub','cup','cut'],'最后双唇合上，/p/ 换成 /b/，读 cub。'],
+ ['clap','在 cap 的 /k/ 后加一个 /l/，变成拍手。',['clap','cap','camp'],'先发 /k/，舌尖马上抬起发 /l/，两个音之间不停顿。'],
+ ['camp','在 cap 的短 a 后面加一个闭唇鼻音。',['camp','clap','cap'],'先闭嘴哼 /m/，再松开双唇发 /p/。']
+]){
+ const w=pilot14.basic.find(v=>v.en===en)
+ pilot14.puzzles.push({cue,choices,why,item:entry(en,w.cn,w,'pick')})
+}
+installGuided(14,{
+ soundWords:['dot','cot','cat','cut'],
+ goal:'上关的圆点 dot，换掉开头就变成小床 cot。再把中间音换成短 a，读出第 1 关的小猫 cat。试着读 cut，提前听一听下关的短 u。以前见过表示罐子的 can，今天用 Can you …? 问“你能……吗？”',
+ question:'听一听，换的是开头、中间还是结尾？',
+ pairHints:['cat 的开头用舌头后部发 /k/，mat 要先闭唇。','cup 和 cap 的开头和结尾一样，听中间的 /ʌ/ 和 /æ/。','cot 用舌头后部起音，dot 用舌尖起音。','cap 末尾闭唇，cat 末尾用舌尖收住。','can 和 pan 都用 /n/ 收尾，听开头是 /k/ 还是 /p/。','复习上关的 /d/。cod 以浊音结尾，cot 以清音 /t/ 结尾。','cop 和 cup 都以 /p/ 收尾，读 cop 时下巴放低一些。','cut 和 cat 都有 /k/ 和 /t/，短 u 舌头放松，短 a 嘴张得更宽。'],
+ pairs:[['mat','垫子'],['cap','帽子'],['dot','圆点'],['cat','猫'],['pan','平底锅'],['cot','小床'],['cup','杯子'],['cat','猫']],
+ heart:['come','some','home'],
+ title:'<ruby>蛊<rt>gǔ</rt></ruby><ruby>雕<rt>diāo</rt></ruby>',
+ lore:'<b><ruby>蛊雕<rt>gǔ diāo</rt></ruby> · 鹿吴之山</b><small>《山海经·南山经》南次二经</small><span>上关的<ruby>䍺<rt>huàn</rt></ruby>没有嘴。这一回，泽更水里传来了像小宝宝一样的声音。仔细看，原来是一只头上长角、模样像大雕的怪兽！</span><span>“其状如雕而有角，其音如<ruby>婴<rt>yīng</rt></ruby>儿之音。”</span>',
+ lines:[
+ ['The cat sits on a mat.','小猫坐在垫子上。'],['My cup is red.','我的杯子是红色的。'],['The dog is on the cot.','小狗在小床上。'],['Dad has a red cap.','爸爸有一顶红帽子。'],['Can you see the cat?','你能看见小猫吗？'],['Does the cat like cod?','小猫喜欢吃鳕鱼吗？'],['The cop helps Dad.','警察帮助爸爸。'],['Cut the paper.','把纸剪开。'],['Come and see the cat.','过来看看小猫吧。']
+ ],
+ rows:[
+ ['cub','Can you see the cub?','你能看见那只幼兽吗？'],
+ ['camp','My cot is at camp.','我的小床在营地里。'],
+ ['clap','Can you clap?','你会拍手吗？'],
+ ['cost','How much does the cap cost?','这顶帽子多少钱？'],
+ ['cob','Dad cut the corn off the cob.','爸爸把玉米粒从玉米棒上切了下来。'],
+ ['club','Come to our art club.','来参加我们的美术社团吧。'],
+ ['club','Can I join the chess club?','我能加入国际象棋社团吗？'],
+ ['cub','Does the cub like cod?','这只幼兽喜欢吃鳕鱼吗？'],
+ ['camp','Did you take your cup to camp?','你把杯子带到营地去了吗？'],
+ ['clap','Can you clap twice?','你能拍两下手吗？'],
+ ['cost','How much does this cup cost?','这个杯子多少钱？'],
+ ['cob','Can you eat corn on the cob?','你能直接啃玉米棒吗？'],
+ ['cob','Can I have corn on the cob?','我能吃一根玉米棒吗？'],
+ ['club','Can we start a book club?','我们能办一个读书会吗？'],
+ ['cost','Does the red cap cost more?','红帽子更贵吗？'],
+ ['cub','The cub is on the cot.','幼兽在小床上。'],
+ ['camp','Come to camp with me.','和我一起来营地吧。'],
+ ['clap','I can clap to the music.','我能跟着音乐拍手。'],
+ ['clap','Can you clap with me?','你能和我一起拍手吗？'],
+ ['cost','Does the cup cost less?','这个杯子更便宜吗？'],
+ ['club','Come to our music club.','来参加我们的音乐社团吧。'],
+ ['cob','Can you see the corn on the cob?','你能看到玉米棒上的玉米粒吗？'],
+ ['camp','I left my cap at camp.','我把帽子落在营地了。'],
+ ['cub','The cub can swim.','幼兽会游泳。']
+ ],
+ scenes:{cat:['A cat sits.','Can you see the cat?'],cap:['It is a cap.','The cat has a cap.'],can:['Can you clap?'],come:['Come and see the cat.','Come to camp with me.'],cod:['Does the cub like cod?'],cup:['How much does this cup cost?'],cot:['My cot is at camp.'],cut:['Dad cut the corn off the cob.']},
+ extra:[['A cat sits.','一只猫坐着。'],['It is a cap.','这是一顶帽子。'],['The cat has a cap.','小猫有一顶帽子。']]
+})
+function picture14(key,words){
+ const has=w=>words.includes(w)
+ const icon=(ch,x,y,size)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" font-size="'+size+'">'+ch+'</text>'
+ const cot='<path d="M92 90V141M255 90V141M92 119H255" fill="none" stroke="#805031" stroke-width="9"/><rect x="97" y="97" width="153" height="19" rx="7" fill="#f7fffe" stroke="#4fa79e" stroke-width="3"/>'
+ const item=has('cup')?icon('☕',86,116,80):'<path d="M33 94a53 51 0 0 1 106 0h22v11H32Z" fill="#e44332"/>'
+ if(key==='camp')return icon('⛺',213,127,114)+(has('cot')?'<g transform="translate(-55 28) scale(.85)">'+cot+'</g>':has('cap')||has('cup')?item:icon('🙋',69,125,74))
+ if(key==='cub')return (has('cot')?cot:has('swim')?'<ellipse cx="160" cy="106" rx="139" ry="29" fill="#55cded"/>':has('cod')?icon('🐟',247,125,64):icon('🌲',72,121,78))+icon('🐻',170,has('cot')?96:110,72)+(!has('cot')?icon('🐾',146,134,26):'')
+ if(key==='cost')return item+icon('🏷️',222,99,72)+icon('🪙',204,137,37)+icon('🪙',244,137,37)+(has('less')?icon('⬇️',279,52,32):has('more')?icon('⬆️',279,52,32):'')
+ if(key==='club')return icon('🧒',51,118,66)+icon(has('book')?'📚':has('music')?'🎵':has('chess')?'♟️':'🎨',156,115,87)+icon('👧',263,118,66)
+ if(key==='clap')return has('twice')||has('with')?icon('👏',88,119,90)+icon('👏',228,119,90):icon('👏',159,127,112)+(has('music')?icon('🎵',258,73,49):'')
+ return icon('🌽',160,128,113)+(has('cut')?icon('👨',54,111,64)+icon('🔪',248,110,63):has('eat')?icon('😋',60,114,73):'')
 }
