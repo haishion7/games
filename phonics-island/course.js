@@ -48,6 +48,7 @@ taskPicture=function(item,j){
   const eyes=en==='cat'?'<path d="M34 36v4M66 36v4" stroke-width="6"/>':''
   return shade+(art?'<g transform="translate('+(cx-size/2)+' '+(133-size*.9)+') scale('+size/100+')" stroke="#523832" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">'+art+eyes+'</g>':'<text x="'+cx+'" y="119" text-anchor="middle" font-family="Apple Color Emoji,Segoe UI Emoji,Noto Color Emoji,sans-serif" font-size="'+Math.round(size*.79)+'">'+glyph+'</text>')
  }
+ if(j===16)return head+wall+floor+picture16(keys[0],words)+"</svg>"
  if(j===15)return head+wall+floor+picture15(keys[0],words)+"</svg>"
  if(j===14)return head+wall+floor+picture14(keys[0],words)+"</svg>"
  if(j===13)return head+wall+floor+picture13(keys[0],words)+"</svg>"
@@ -1405,4 +1406,78 @@ function picture15(key,words){
  if(key==='run')return (has('mud')?'<ellipse cx="180" cy="132" rx="107" ry="14" fill="#996537"/>':'')+icon(has('pup')?'🐕':'🏃',159,122,94)+(has('us')?icon('🏃‍♀️',257,122,65):'')+'<path d="M47 65h51M32 80h55M58 95h39" stroke="#3485a6" stroke-width="5" stroke-linecap="round"/>'
  if(key==='bug')return (has('sun')?icon('☀️',71,73,70):has('pup')?pup:icon(has('cup')?'☕':'🌰',174,144,83))+icon('🐞',177,has('sun')||has('pup')?121:73,has('sun')||has('pup')?78:50)
  return '<path d="M0 119H144Q191 '+(has('big')?'25':'62')+' 245 119H320V149H0Z" fill="#726d79"/><path d="M145 117Q191 '+(has('big')?'23':'60')+' 244 117" fill="none" stroke="#ffc63c" stroke-width="9"/>'+(has('pup')?pup:icon('🚌',has('hit')?104:190,has('hit')?111:has('big')?73:88,73))
+}
+
+// Lesson 16: initial and final hard g, contrasting with /k/.
+const pilot16=pilots.get(16),extra16=[{raw:'fiG',en:'fig',cn:'无花果'},{raw:'waG',en:'wag',cn:'摇摆（尾巴）'}]
+lessons[15].bonus.push(...extra16)
+pilot16.basic.push(...extra16)
+heartList[16]=heartList[16].map(w=>({...w,tip:'give 的 g 读 /ɡ/，i 还是 pig 里的短 /ɪ/。下唇轻碰上牙发 /v/，最后的 e 不出声。听听 give 和 five 中间哪里不同。'}))
+for(const [en,cue,choices,why] of [
+ ['gum','在上关 um 前加上 /ɡ/，变成可以嚼的东西。',['gum','um','gap'],'开头用舌头后部发 /ɡ/，再读短 u，最后闭唇哼 /m/。'],
+ ['gap','把 cap 开头的 /k/ 换成同位置的浊音。',['gap','cap','gas'],'保留短 a 和末尾的 /p/，把开头换成 /ɡ/。'],
+ ['fig','把 pig 开头的 /p/ 换成 /f/，找出一种水果。',['fig','pig','dig'],'上牙轻碰下唇吹气，保留短 i 和结尾的 /ɡ/。'],
+ ['tag','把 tap 末尾的 /p/ 换成 bug 最后的音。',['tag','tap','bag'],'最后用舌头后部收住，读 /ɡ/，得到 tag。']
+]){
+ const w=pilot16.basic.find(v=>v.en===en)
+ pilot16.puzzles.push({cue,choices,why,item:entry(en,w.cn,w,'pick')})
+}
+installGuided(16,{
+ soundWords:['um','gum','cap','gap','bug','bag'],
+ goal:'上关的 bug 在哪里发 /ɡ/？把中间的短 u 换成短 a，读 bag。再给 um 加个开头，变成 gum。听听 cap 和 gap，找找舌头在哪儿挡住气。',
+ question:'听听哪个音变了，/ɡ/ 在哪里？',
+ pairHints:['um 直接从短 u 开始，gum 在前面加了 /ɡ/。','gap 和 cap 的开头发音位置一样，cap 开头的气更明显。','dig 用舌头后部收尾，dip 用双唇收尾。','bag 的 g 发浊音 /ɡ/，back 最后的 ck 一起发清音 /k/。','got 和 cot 都有短 o，听词首是 /ɡ/ 还是 /k/。','gas 的末尾能听到气流声，gap 的末尾双唇合上。','pig 的尾音用舌头后部，pin 的尾音用舌尖抵住上牙龈，气从鼻子出来。','dog 和 dig 两头的音相同，中间分别是 /ɔ/ 和 /ɪ/。','tag 和 tap 都以 /t/ 开头。最后是舌头后部收住还是双唇收住？'],
+ pairs:[['um','嗯'],['cap','帽子'],['dip','蘸'],['back','背部'],['cot','小床'],['gap','缝隙'],['pin','别针'],['dig','挖'],['tap','轻拍']],
+ heart:['give','five','gave'],
+ title:'<ruby>凤皇<rt>fèng huáng</rt></ruby>',
+ lore:'<b><ruby>凤皇<rt>fèng huáng</rt></ruby> · 丹<ruby>穴<rt>xué</rt></ruby>之山</b><small>《山海经·南山经》南次三经</small><span>上关的<ruby>瞿<rt>qú</rt></ruby>如会喊自己的名字。这一关的神鸟却能边唱边跳。它的羽毛有五彩花纹，古书中也写作“凤<ruby>凰<rt>huáng</rt></ruby>”。传说它一出现，天下就会安宁。</span><span>“其状如鸡，五采而文，名曰凤凰。”</span>',
+ lines:[
+ ['Dad has some gum.','爸爸有一些口香糖。'],['I see a gap in the fence.','我看见围栏有一道缝。'],['Can the dog dig in the mud?','小狗能在泥里挖土吗？'],['Put the cup in the bag.','把杯子放进包里。'],['I got a red cap.','我得到了一顶红帽子。'],['The balloon is full of gas.','气球里充满了气体。'],['The pig is in the mud.','小猪在泥地里。'],['My dog can run.','我的狗会跑。'],['The tag is on the bag.','标签在包上。'],['Give me the bag, please.','请把包递给我。']
+ ],
+ rows:[
+ ['goat','The goat sees a pig.','山羊看见一只小猪。'],
+ ['gate','The dog is by the gate.','小狗在大门旁边。'],
+ ['gold','We dig for gold.','我们挖金子。'],
+ ['gift','I got a gift.','我收到了一份礼物。'],
+ ['get','Can you get my bag?','你能帮我把包拿来吗？'],
+ ['fig','A fig is in the bag.','包里有一颗无花果。'],
+ ['wag','Can the dog wag its tail?','小狗会摇尾巴吗？'],
+ ['fig','Give me a fig, please.','请给我一颗无花果。'],
+ ['get','Can the dog get the ball?','小狗能把球捡回来吗？'],
+ ['wag','Did the dog wag its tail?','小狗刚才摇尾巴了吗？'],
+ ['goat','The goat can see the gap.','山羊能看见那道缝。'],
+ ['gold','Is there gold in the bag?','包里有金子吗？'],
+ ['gate','Can the pig fit through the gate?','小猪能穿过大门吗？'],
+ ['gift','Put the tag on the gift.','把标签贴到礼物上。'],
+ ['gate','There is a gap under the gate.','大门下面有一道缝。'],
+ ['wag','Look at the dog wag its tail!','看，小狗在摇尾巴！'],
+ ['gift','The gift is in the bag.','礼物在包里。'],
+ ['fig','Does the pig like the fig?','小猪喜欢这颗无花果吗？'],
+ ['goat','The dog runs by the goat.','小狗从山羊旁边跑过。'],
+ ['get','Get the tag for the bag.','去拿那个包的标签。'],
+ ['gold','Dad and I dig for gold.','爸爸和我一起挖金子。'],
+ ['get','Can you get the gum?','你能把口香糖拿来吗？'],
+ ['gift','Can you give Dad a gift?','你能送给爸爸一份礼物吗？'],
+ ['gold','Put the gold in the bag.','把金子放进包里。'],
+ ['gate','Did the dog run to the gate?','小狗跑到大门那儿了吗？'],
+ ['wag','Does the pig wag its tail?','小猪会摇尾巴吗？'],
+ ['goat','Give the goat some grass.','给山羊喂点草。'],
+ ['fig','I got a fig for my snack.','我拿了一颗无花果当点心。']
+ ],
+ scenes:{give:['Give me the bag, please.','Can you give Dad a gift?'],get:['Can you get it?'],dog:['The dog can get it.','Can the dog wag its tail?'],gum:['Can you get the gum?','Can I get some gum?','Keep gum away from the dog.'],gap:['There is a gap under the gate.'],dig:['We dig for gold.','Can we dig here?'],bag:['Can you get my bag?'],got:['I got a gift.'],pig:['The goat sees a pig.'],tag:['Put the tag on the gift.']},
+ extra:[['Can you get it?','你能把它拿来吗？'],['The dog can get it.','小狗能把它拿回来。'],['Can I get some gum?','我能拿点口香糖吗？'],['Keep gum away from the dog.','把口香糖放到小狗碰不到的地方。'],['Can we dig here?','我们能在这里挖吗？']]
+})
+function picture16(key,words){
+ const has=w=>words.includes(w)
+ const icon=(ch,x,y,size)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" font-size="'+size+'">'+ch+'</text>'
+ const bag=icon('🎒',70,123,74)
+ const gum='<g transform="rotate(-15 183 84)"><rect x="134" y="60" width="110" height="48" rx="6" fill="#ec95ad" stroke="#b94c6b" stroke-width="3"/><path d="M150 61v46M225 61v46" stroke="white" stroke-width="6"/><circle cx="186" cy="84" r="17" fill="#fff2de"/></g>'
+ const gate='<g stroke="#734020" stroke-width="6" fill="#c48c4c"><path d="M128 137V33H142V137M276 137V33H290V137"/><path d="M144 47H274V103H144Z"/><path d="M144 47L274 103M274 47L144 103"/></g>'
+ if(key==='goat')return icon('🐐',213,128,107)+(has('gap')?'<path d="M12 120V55H47V120M85 120V55H119V120" fill="#b07d49"/><path d="M66 21V61l-9 -10M66 61l9 -10" stroke="#db5345" stroke-width="5" fill="none"/>':icon(has('pig')?'🐷':has('grass')?'🌱':'🐕',72,121,65))
+ if(key==='gate')return gate+(has('gap')?'<path d="M58 121H189l-14 -10M189 121l-14 10" stroke="#e95040" stroke-width="6" fill="none"/>':icon(has('pig')?'🐖':'🐕',66,131,78))
+ if(key==='gift')return icon('🎁',192,128,104)+(has('tag')?icon('🏷️',226,110,49):has('bag')?bag:icon(has('dad')?'👨':'🤲',67,115,70))
+ if(key==='gold')return (has('bag')?bag:icon('⛏️',95,117,84))+icon('🪙',192,132,57)+icon('🪙',243,130,52)+icon('🪙',215,86,55)+(has('dad')?icon('👨',42,75,49):'')
+ if(key==='get')return (has('ball')?icon('🐕',56,120,72):icon('🫴',63,116,63))+'<path d="M148 82H106l12 -9M106 82l12 9" fill="none" stroke="#177ca0" stroke-width="5"/>'+(has('gum')?gum:icon(has('ball')?'🎾':has('tag')?'🏷️':'🎒',218,120,79))
+ if(key==='wag')return icon(has('pig')?'🐖':'🐕',135,132,106)+'<path d="M210 51q26 20 4 49M224 37q41 31 8 77" stroke="#008a97" stroke-width="6" fill="none" stroke-linecap="round"/>'
+ return (has('bag')?bag:icon(has('pig')?'🐷':has('snack')?'🍽️':'🤲',69,119,72))+'<path d="M204 26Q200 49 171 72C120 144 278 149 236 77Q207 47 212 26Z" fill="#753e86"/><path d="M208 44Q202 65 181 83C149 130 256 134 226 84Z" fill="#ee756d" stroke="#ffefc7" stroke-width="6"/><path d="M196 94h5m9 -8h5m-7 21h5" stroke="#ffe7ac" stroke-width="5"/>'
 }
