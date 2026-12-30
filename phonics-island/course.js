@@ -48,6 +48,7 @@ taskPicture=function(item,j){
   const eyes=en==='cat'?'<path d="M34 36v4M66 36v4" stroke-width="6"/>':''
   return shade+(art?'<g transform="translate('+(cx-size/2)+' '+(133-size*.9)+') scale('+size/100+')" stroke="#523832" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">'+art+eyes+'</g>':'<text x="'+cx+'" y="119" text-anchor="middle" font-family="Apple Color Emoji,Segoe UI Emoji,Noto Color Emoji,sans-serif" font-size="'+Math.round(size*.79)+'">'+glyph+'</text>')
  }
+ if(j===18)return head+wall+floor+picture18(keys[0],words)+"</svg>"
  if(j===17)return head+wall+floor+picture17(keys[0],words)+"</svg>"
  if(j===16)return head+wall+floor+picture16(keys[0],words)+"</svg>"
  if(j===15)return head+wall+floor+picture15(keys[0],words)+"</svg>"
@@ -1555,4 +1556,71 @@ function picture17(key,words){
  if(key==='rib')return '<ellipse cx="185" cy="103" rx="110" ry="36" fill="white" stroke="#3281a1" stroke-width="4"/><path d="M122 108Q199 106 241 40" stroke="#fff3c8" fill="none" stroke-width="20" stroke-linecap="round"/><path d="M142 88Q195 85 211 53" stroke="#ad4b27" fill="none" stroke-width="46" stroke-linecap="round"/>'+(has('dad')?icon('👨',51,102,62):icon(has('cut')?'🔪':'🍴',52,109,53))
  if(key==='box')return has('bed')?bed+icon('📦',162,141,60):icon('📦',158,134,89)+(has('bat')?'<path d="M101 110L202 23" stroke="#a8632c" stroke-width="18" stroke-linecap="round"/>':has('bin')?icon('🧺',242,136,72):icon('🐞',161,73,42))
  return (has('bed')?bed:has('tub')?'<g transform="translate(42 23) scale(.72)">'+tub+'</g>':has('bib')?'<path d="M112 35H137Q155 85 176 35H203L211 100Q158 150 104 100Z" fill="#ffc466" stroke="#e09424" stroke-width="5"/>'+icon('💧',162,99,30):bag)+'<path d="M246 34h33m-32 0 8 -7m-8 7 8 7m23 -7 -8 -7m8 7 -8 7" fill="none" stroke="#197d98" stroke-width="4"/>'
+}
+
+// Lesson 18: keep the original study indices; compare short e with a and i.
+pronunciations.bad='b æ d'
+const pilot18=pilots.get(18)
+heartList[18]=heartList[18].map(w=>({...w,cn:'这个、那个（指特定的人或物）',tip:'the 开头的 th 要把舌尖轻放在上下牙之间，发出带振动的 /ð/。在 the bed 里 e 常轻读 /ə/，在 the egg 里常读 /i/。它们都不是 bed 中的短 e。'}))
+for(const [en,cue,choices,why] of [
+ ['bed','把 bad 的短 a 换成短 e。',['bed','bad','red'],'双唇合上发 /b/，嘴张小一些发 /ɛ/，最后用 /d/ 收尾。'],
+ ['pen','把 pin 的短 i 换成短 e。',['pen','pin','pet'],'嘴比读 pin 时稍微张大些，开头和鼻音结尾不变。'],
+ ['peg','把上关复习过的 pig 中间的音换成 /ɛ/。',['peg','pig','pen'],'保留 /p/ 和 /ɡ/，中间用 egg 开头的音。'],
+ ['met','把 mat 的短 a 换成短 e，找出表示遇见过的词。',['met','mat','net'],'先闭唇哼 /m/，接上 /ɛ/ 和 /t/。']
+]){
+ const w=pilot18.basic.find(v=>v.en===en)
+ pilot18.puzzles.push({cue,choices,why,item:entry(en,w.cn,w,'pick')})
+}
+installGuided(18,{
+ soundWords:['bad','bed','web','pan','pen','pin'],
+ goal:'上关学过 bed 和 web。听听它们中间的短 e，再听 egg、end 和人名 Ed 的开头。只换中间音，把 pan 变成 pen，再变成 pin。人名 Ed 的首字母要大写。',
+ question:'听听短 e 在开头还是中间。',
+ pairHints:['egg 和 Ed 都以 /ɛ/ 开头，egg 的两个 g 合起来只发一个 /ɡ/。','bed 的嘴比 bad 张得小。两头都是 /b/ 和 /d/。','pen 的下巴比 pin 稍低一些。','pet 和 pit 都用 /t/ 收尾，听中间是 /ɛ/ 还是 /ɪ/。','end 和 and 都以 /nd/ 结尾。听开头是短 e 还是短 a。','Ed 前面加上 /b/ 就是 bed。','bet 和 bat 的嘴形不一样，短 e 张口小一些。','den 开头用舌尖，pen 开头用双唇。','fed 开头上牙轻碰下唇，bed 开头合唇。','get 用舌头后部起音，pet 要先闭唇。','met 和 mat 的中间音不同，短 a 张口更大。','net 和 ten 把开头和结尾换了位置，短 e 没变。','peg 和 pig 都以 /ɡ/ 结尾，短 e 比短 i 张口稍大。','set 的中间是短 e，sit 是短 i。','ten 和 tin 都用鼻音收尾，听中间的元音。'],
+ pairs:[['ed','埃德'],['bad','不好的'],['pin','别针'],['pit','坑'],['and','和'],['bed','床'],['bat','球棒'],['pen','钢笔'],['bed','床'],['pet','宠物'],['mat','垫子'],['ten','十'],['pig','猪'],['sit','坐'],['tin','金属罐']],
+ heart:['the','he','be'],
+ title:'九尾狐',
+ lore:'<b>九尾狐 · 青<ruby>丘<rt>qiū</rt></ruby>之山</b><small>《山海经·南山经》</small><span>上关的<ruby>颙<rt>yóng</rt></ruby>有四只眼睛。这回要数尾巴了！青丘山上的小兽长得像狐狸，身后却有九条尾巴。听它一叫，你可能以为旁边有个小宝宝。</span><span>“其状如狐而九尾，其音如<ruby>婴<rt>yīng</rt></ruby>儿。”</span>',
+ lines:[
+ ['I had an egg for lunch.','我午饭吃了一个鸡蛋。'],['My bag is on the bed.','我的包在床上。'],['Get a pen.','拿一支钢笔。'],['My pet is a dog.','我的宠物是一只狗。'],['Stop at the end of the path.','在小路尽头停下。'],['Ed has a dog.','埃德养了一只狗。'],['I bet you can do it!','我敢说你能做到！'],['The fox is in its den.','狐狸在洞里。'],['I fed the dog.','我喂了狗。'],['Can you get my bag?','你能帮我把包拿来吗？'],['I met Ed at camp.','我在营地遇见了埃德。'],['The fish is in the net.','鱼在网里。'],['Hang the bag on the peg.','把包挂在木钉上。'],['I got a set of pens.','我得到了一套钢笔。'],['I can count to ten.','我能数到十。'],['The egg is in the cup.','鸡蛋在杯子里。']
+ ],
+ rows:[
+ ['red','My pen is red.','我的钢笔是红色的。'],
+ ['bent','The peg is bent.','木钉弯了。'],
+ ['best','Ed is my best friend.','埃德是我最好的朋友。'],
+ ['beg','Does your pet beg for food?','你的宠物会讨吃的吗？'],
+ ['pest','A pest is on the net.','网上有一只害虫。'],
+ ['sent','Ed sent me a card.','埃德寄给我一张卡片。'],
+ ['sent','Dad sent Ed a gift.','爸爸给埃德寄了一份礼物。'],
+ ['pest','Can you get that pest off the leaf?','你能把那只害虫从叶子上弄走吗？'],
+ ['beg','Did the dog beg for an egg?','小狗刚才讨鸡蛋吃了吗？'],
+ ['best','Which pen do you like best?','你最喜欢哪支钢笔？'],
+ ['bent','Can you see the bent peg?','你能看见那根弯曲的木钉吗？'],
+ ['red','Can you give me the red pen?','你能把那支红钢笔递给我吗？'],
+ ['best','My pet is my best friend.','我的宠物是我最好的朋友。'],
+ ['red','The red bag is on the bed.','红色的包在床上。'],
+ ['sent','Ed sent me a photo of his pet.','埃德发给我一张他家宠物的照片。'],
+ ['bent','One end of the stick is bent.','木棍的一端弯了。'],
+ ['pest','Ed found a pest on the plant.','埃德在植物上发现了一只害虫。'],
+ ['beg','My pet can beg for a treat.','我的宠物会讨零食吃。'],
+ ['bent','Get the bent stick.','把那根弯木棍拿来。'],
+ ['sent','I sent Ed a book.','我给埃德寄了一本书。'],
+ ['red','Ed has a red cap.','埃德有一顶红帽子。'],
+ ['pest','Ed caught a pest in the net.','埃德用网捉到了一只害虫。'],
+ ['beg','Did you see Ed teach the dog to beg?','你看到埃德教小狗讨食了吗？'],
+ ['best','Which pet do you like best?','你最喜欢哪种宠物？']
+ ],
+ scenes:{the:['The egg is in the cup.','The red bag is on the bed.'],desk:['The pen is on the desk.','I left my pen on the desk.'],den:['The den is damp.'],sent:['I sent my best friend a card.'],pest:['That fly is a pest!'],red:['It is red.'],bed:['The red bag is on the bed.'],pen:['My pen is red.'],pet:['My pet is my best friend.'],peg:['The peg is bent.'],ed:['Ed sent me a card.'],net:['A pest is on the net.'],egg:['The egg is in the cup.','Put the egg in the pan.'],end:['One end of the stick is bent.']},
+ extra:[['Put the egg in the pan.','把鸡蛋放进平底锅。'],['I left my pen on the desk.','我把钢笔落在了书桌上。'],['The den is damp.','兽穴里很潮湿。'],['I sent my best friend a card.','我给最好的朋友寄了一张卡片。'],['That fly is a pest!','那只苍蝇是害虫！'],['It is red.','它是红色的。'],['The pen is on the desk.','钢笔在书桌上。']]
+})
+function picture18(key,words){
+ const has=w=>words.includes(w)
+ const icon=(ch,x,y,size)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" font-size="'+size+'">'+ch+'</text>'
+ const pen=(x,y,color)=>'<g transform="translate('+x+' '+y+') rotate(34)"><rect x="-10" y="-54" width="20" height="92" rx="6" fill="'+color+'" stroke="#452f2a" stroke-width="2"/><path d="M-10 38L0 60L10 38Z" fill="#f0cb73" stroke="#493c25" stroke-width="2"/><path d="M0 48v10M-10 -28h20" stroke="#422721" stroke-width="3"/></g>'
+ if(key==='red')return has('bag')?icon('🛏️',157,130,123)+icon('🎒',176,84,62):has('cap')?icon('👦',159,128,86)+'<path d="M115 65a44 40 0 0 1 88 0h22v9H115Z" fill="#dc3029"/>':pen(166,73,'#ed3930')+(has('give')?icon('🤲',71,131,64):'')
+ if(key==='bent')return (has('peg')?'<rect x="61" y="21" width="37" height="118" rx="6" fill="#915331"/>':'')+'<path d="M95 95H168L239 37" stroke="#c88641" stroke-width="'+(has('peg')?26:13)+'" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M168 22V66l-10 -11m10 11 10 -11" fill="none" stroke="#b23f29" stroke-width="5"/>'
+ if(key==='best')return (has('pen')?pen(74,81,'#e45f46')+pen(160,81,'#4196dc')+pen(246,81,'#51b685'):icon(has('which')?'🐱':'🧒',79,118,76)+icon(has('pet')?'🐶':'👦',231,118,76))+icon('❤️',165,54,40)
+ if(key==='beg')return icon('🐶',92,120,88)+icon('🐾',141,135,34)+icon('🤲',239,113,69)+icon(has('egg')?'🥚':has('food')?'🥣':'🦴',238,65,49)
+ if(key==='sent')return icon(has('dad')?'👨':'👦',56,119,69)+'<path d="M103 89H192l-14 -11m14 11 -14 11" fill="none" stroke="#3489b0" stroke-width="6"/>'+icon(has('book')?'📕':has('gift')?'🎁':has('photo')?'🖼️':'💌',246,118,82)+(has('photo')?icon('🐶',247,96,37):'')
+ const mesh=Array.from({length:7},(_,i)=>'<path d="M'+(79+27*i)+' 26v108M79 '+(26+18*i)+'h162" stroke="#427d94" stroke-width="3"/>').join('')
+ return (has('net')?mesh:icon(has('leaf')?'🍃':'🪴',155,134,117))+icon('🐛',157,110,65)
 }
