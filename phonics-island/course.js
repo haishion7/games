@@ -48,6 +48,7 @@ taskPicture=function(item,j){
   const eyes=en==='cat'?'<path d="M34 36v4M66 36v4" stroke-width="6"/>':''
   return shade+(art?'<g transform="translate('+(cx-size/2)+' '+(133-size*.9)+') scale('+size/100+')" stroke="#523832" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">'+art+eyes+'</g>':'<text x="'+cx+'" y="119" text-anchor="middle" font-family="Apple Color Emoji,Segoe UI Emoji,Noto Color Emoji,sans-serif" font-size="'+Math.round(size*.79)+'">'+glyph+'</text>')
  }
+ if(j===13)return head+wall+floor+picture13(keys[0],words)+"</svg>"
  if(j===12)return head+wall+floor+picture12(keys[0],words)+"</svg>"
  if(j===11)return head+wall+floor+picture11(keys[0],words)+"</svg>"
  if(j===10)return head+wall+floor+picture10(keys[0],words)+"</svg>"
@@ -1199,4 +1200,72 @@ function picture12(key,words){
  if(key==='sob')return icon(has('bus')?'🚌':has('train')?'🚆':has('plane')?'✈️':'👂',76,111,72)+icon('😢',209,121,104)
  if(key==='job')return icon(has('together')?'🤝':'📋',76,116,78)+'<g transform="rotate(19 212 81)"><path d="M209 14V99" stroke="#83461e" stroke-width="10"/><path d="M174 97H244L255 133H163Z" fill="#69d4db" stroke="#24608a" stroke-width="4"/><path d="M193 99L186 132M210 99V132M227 99L234 132" stroke="#24608a" stroke-width="4"/></g>'
  return icon(has('sun')?'☀️':has('beach')?'🏖️':'🌳',76,122,84)+icon('🏃',201,128,108)+(has('not')?icon('🚫',201,128,107):'')
+}
+
+// Lesson 13: contrast initial and final /d/ with /t/.
+const pilot13=pilots.get(13), end13={en:'end',raw:'enD',cn:'末端；尽头'}
+lessons[12].bonus.push(end13)
+pilot13.basic.push(end13)
+heartList[13]=heartList[13].map(w=>({...w,cn:'做；也用来提问',tip:'开头 d 读 /d/，特别记住 oe 读 /ʌ/，s 读 /z/。问你用 Do you …?，问一只小狗用 Does the dog …?'}))
+for(const [en,cue,choices,why] of [
+ ['dip','把 tip 开头的清音换成同位置的浊音。',['dip','tip','did'],'舌尖位置不变，把 /t/ 换成 /d/，读 dip。'],
+ ['sad','把 sat 的尾音换成 /d/，表示难过。',['sad','sat','mad'],'保留 /s/ 和短 a，只换尾音。'],
+ ['mad','把 mat 最后的 /t/ 换成浊音。',['mad','mat','sad'],'开头闭唇发 /m/，末尾用 /d/ 收住。'],
+ ['end','哪个词以 /nd/ 收尾，表示尽头？',['end','den','bed'],'听 end 的最后两个音。先从鼻子出气发 /n/，再用 /d/ 收尾。']
+]){
+ const w=pilot13.basic.find(v=>v.en===en)
+ pilot13.puzzles.push({cue,choices,why,item:entry(en,w.cn,w,'pick')})
+}
+installGuided(13,{
+ soundWords:['tip','dip','sat','sad'],
+ goal:'还记得上关的 dot 吗？听听开头的 /d/，再到 red 的末尾找它。读 dad 和 did 时，听见几次 /d/？试试把 tip 变成 dip，再把 sat 变成 sad。',
+ question:'听一听，哪个音换了？',
+ pairHints:['dad 两头都是 /d/，mad 开头要闭唇。','did 末尾用舌尖收住，dip 末尾闭唇。','dog 和 log 的开头不同，读 log 时舌尖抵住，气从两侧出来。','red 和 bed 都以 /d/ 收尾，bed 开头先闭唇。','先听 bed 的 /b/，再听 red 的 /r/。','tip 开头有一股气，dip 开头是浊音。','dot 先用舌尖挡气，hot 开头直接呼气。','保留短 a，比较 mad 和 mat 的尾音。','sad 的尾音是 /d/，sat 的尾音是 /t/。'],
+ pairs:[['mad','生气的'],['dip','蘸'],['log','原木'],['bed','床'],['red','红色'],['tip','尖端'],['hot','热的'],['mat','垫子'],['sat','坐过']],
+ heart:['does','do','did'],
+ title:'<ruby>䍺<rt>huàn</rt></ruby>',
+ lore:'<b><ruby>䍺<rt>huàn</rt></ruby> · <ruby>洵<rt>xún</rt></ruby>山</b><small>《山海经·南山经》南次二经</small><span>上关的<ruby>彘<rt>zhì</rt></ruby>会像狗一样叫。这一回，看看这只像羊的小兽。古书里说，它连嘴巴都没有！</span><span>“其状如羊而无口，不可杀也，其名曰<ruby>䍺<rt>huàn</rt></ruby>。”</span>',
+ lines:[
+ ['Dad is home.','爸爸到家了。'],['Did you see Dad?','你看见爸爸了吗？'],['The dog runs.','小狗跑起来了。'],['My hat is red.','我的帽子是红色的。'],['It is time for bed.','该睡觉了。'],['Dip a fry in ketchup.','拿一根薯条蘸点番茄酱。'],['Draw a red dot.','画一个红点。'],['Are you mad at me?','你在生我的气吗？'],['The dog looks sad.','小狗看起来很难过。'],['Does the dog like to dig?','小狗喜欢挖土吗？']
+ ],
+ rows:[
+ ['den','The dog sees a fox in its den.','小狗看见一只狐狸在洞里。'],
+ ['dish','Dad has a dish.','爸爸拿着一个盘子。'],
+ ['damp','The dog is damp.','小狗身上湿湿的。'],
+ ['drum','Dad taps the drum.','爸爸轻轻敲鼓。'],
+ ['duck','Does the duck swim?','鸭子会游泳吗？'],
+ ['end','The dog is at the end of the path.','小狗在小路尽头。'],
+ ['duck','Did you see the duck in the pond?','你看见池塘里的鸭子了吗？'],
+ ['end','Draw a red dot at the end of the line.','在线的末端画个红点。'],
+ ['den','Did you see the fox in its den?','你看见洞里的狐狸了吗？'],
+ ['dish','Put the dish on the red mat.','把盘子放到红垫子上。'],
+ ['damp','My red hat is damp.','我的红帽子有点湿。'],
+ ['drum','Did you hear the drum?','你听见鼓声了吗？'],
+ ['drum','Dad has a red drum.','爸爸有一面红鼓。'],
+ ['duck','The dog sees a duck.','小狗看见一只鸭子。'],
+ ['end','Dad is at the end of the path.','爸爸在小路尽头。'],
+ ['den','Does the fox sleep in its den?','狐狸在洞里睡觉吗？'],
+ ['dish','The dish has a red dot.','盘子上有一个红点。'],
+ ['damp','The bed is damp.','床有点潮。'],
+ ['damp','Did you get your hat damp?','你把帽子弄湿了吗？'],
+ ['den','The dog is by the den.','小狗在兽穴旁边。'],
+ ['drum','Tap the red drum.','轻轻敲一敲红鼓。'],
+ ['end','Put a dot at the end of the line.','在线的末端点一个点。'],
+ ['dish','Dad put the dish on the mat.','爸爸把盘子放到了垫子上。'],
+ ['duck','Does the duck see the dog?','鸭子看见小狗了吗？']
+ ],
+ scenes:{does:['Does the dog like to dig?','Does the duck swim?'],dig:['I can dig.','A dog can dig.'],did:['Did you hear the drum?'],dad:['Dad taps the drum.'],dog:['The dog sees a duck.'],red:['Tap the red drum.'],dot:['The dish has a red dot.'],bed:['The bed is damp.']},
+ extra:[['I can dig.','我会挖土。'],['A dog can dig.','狗会挖土。']]
+})
+function picture13(key,words){
+ const has=w=>words.includes(w)
+ const icon=(ch,x,y,size)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" font-size="'+size+'">'+ch+'</text>'
+ const dot='<circle cx="233" cy="97" r="10" fill="#ed382e"/>'
+ const friend=has('dog')?'🐶':has('dad')?'👨':''
+ if(key==='den')return '<path d="M91 133Q169 -99 296 133Z" fill="#946342"/><path d="M134 133Q181 -34 252 133Z" fill="#462e25"/>'+icon(friend,55,132,61)+icon(has('fox')?'🦊':'',191,125,64)+icon(has('sleep')?'💤':'',238,65,38)
+ if(key==='dish')return (has('mat')?'<rect x="97" y="89" width="198" height="50" rx="9" fill="'+(has('red')?'#dc4532':'#49a998')+'"/>':'')+icon(friend,60,117,78)+'<ellipse cx="195" cy="97" rx="83" ry="31" fill="white" stroke="#5b9abb" stroke-width="6"/><ellipse cx="195" cy="97" rx="58" ry="20" fill="#d9f2fa"/>'+(has('dot')?dot:'')
+ if(key==='damp')return (has('hat')?'<path d="M90 106V91a61 60 0 0 1 122 0v15Z" fill="#df4433"/><rect x="89" y="98" width="157" height="13" rx="6" fill="#ac241c"/>':icon(has('bed')?'🛏️':'🐶',154,129,105))+icon('💧',93,122,35)+icon('💧',216,101,37)+icon('💧',202,134,24)
+ if(key==='drum')return icon(friend||'🎵',68,101,68)+icon('🥁',199,126,109)+icon('🎶',259,46,35)
+ if(key==='duck')return '<ellipse cx="190" cy="118" rx="113" ry="26" fill="#63ccec"/>'+icon(friend,52,121,64)+icon('🦆',192,125,100)
+ return has('line')?'<path d="M38 97H233" stroke="#364762" stroke-width="5"/>'+dot+icon('👇',232,76,50):'<path d="M20 155L208 89H247L146 155" fill="#be8c57"/>'+icon('🌳',91,97,79)+icon(friend,229,90,73)
 }
