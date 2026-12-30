@@ -48,6 +48,7 @@ taskPicture=function(item,j){
   const eyes=en==='cat'?'<path d="M34 36v4M66 36v4" stroke-width="6"/>':''
   return shade+(art?'<g transform="translate('+(cx-size/2)+' '+(133-size*.9)+') scale('+size/100+')" stroke="#523832" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">'+art+eyes+'</g>':'<text x="'+cx+'" y="119" text-anchor="middle" font-family="Apple Color Emoji,Segoe UI Emoji,Noto Color Emoji,sans-serif" font-size="'+Math.round(size*.79)+'">'+glyph+'</text>')
  }
+ if(j===15)return head+wall+floor+picture15(keys[0],words)+"</svg>"
  if(j===14)return head+wall+floor+picture14(keys[0],words)+"</svg>"
  if(j===13)return head+wall+floor+picture13(keys[0],words)+"</svg>"
  if(j===12)return head+wall+floor+picture12(keys[0],words)+"</svg>"
@@ -1337,4 +1338,71 @@ function picture14(key,words){
  if(key==='club')return icon('🧒',51,118,66)+icon(has('book')?'📚':has('music')?'🎵':has('chess')?'♟️':'🎨',156,115,87)+icon('👧',263,118,66)
  if(key==='clap')return has('twice')||has('with')?icon('👏',88,119,90)+icon('👏',228,119,90):icon('👏',159,127,112)+(has('music')?icon('🎵',258,73,49):'')
  return icon('🌽',160,128,113)+(has('cut')?icon('👨',54,111,64)+icon('🔪',248,110,63):has('eat')?icon('😋',60,114,73):'')
+}
+
+// Lesson 15: short u at the start and in the middle. Contrast push.
+const pilot15=pilots.get(15), bump15={en:'bump',raw:'bUmp',cn:'凸起；颠簸处'}
+lessons[14].bonus.push(bump15)
+pilot15.basic.push(bump15)
+heartList[15]=heartList[15].map(w=>({...w,tip:'读 push 时双唇稍圆，u 读短短的 /ʊ/，和 cup 里放松嘴唇的 /ʌ/ 不同。最后 sh 一起读 /ʃ/，像提醒大家安静。'}))
+for(const [en,cue,choices,why] of [
+ ['cup','把上关 cap 的短 a 换成短 u。',['cup','cap','cut'],'先发 /k/，放松嘴唇读 /ʌ/，最后双唇合上发 /p/。'],
+ ['fun','把 fan 中间的音换成 up 开头的音。',['fun','fan','sun'],'保留 /f/ 和 /n/，只把 /æ/ 换成 /ʌ/。'],
+ ['hut','把上关 cut 开头的 /k/ 换成 /h/。',['hut','cut','nut'],'开头轻轻呼气，后面仍读 /ʌ/、/t/。'],
+ ['bump','哪个词中间有短 u，结尾先闭唇哼 /m/ 再发 /p/？',['bump','bun','bus'],'听最后两个音。双唇合上哼 /m/，再松开读 /p/。']
+]){
+ const w=pilot15.basic.find(v=>v.en===en)
+ pilot15.puzzles.push({cue,choices,why,item:entry(en,w.cn,w,'pick')})
+}
+installGuided(15,{
+ soundWords:['cap','cup','cat','cut','cup','push'],
+ goal:'上关的帽子 cap 怎么变成杯子 cup？听完再试试 cat 和 cut。听 up 的开头和 pup 的中间，找到相同的短 u。最后听 push，它的 u 有什么不同？',
+ question:'短 u 在哪里？听听哪个音变了。',
+ pairHints:['up 和 pup 都有 /ʌ/ 和 /p/。pup 的开头还要先闭一次嘴唇。','sun 和 fun 都以 un 结尾。听开头是 /s/ 还是上牙轻碰下唇的 /f/。','mud 和 mad 都以 /d/ 收尾。读 mud 时嘴巴比 mad 放松。','bus 用 /s/ 收尾，bun 用鼻音 /n/ 收尾。','us 和 up 都以短 u 开头。听最后是气流声还是双唇收住。','um 结尾闭唇哼 /m/，us 结尾让气从牙缝出来。','上关的 cap 和 cup 只差中间音。读 cup 时嘴唇放松。','fan 的短 a 嘴张得更宽，fun 的短 u 嘴唇放松。','pop 的短 o 下巴放低，pup 的短 u 嘴巴自然张开。','复习第 12 关的 not。听中间是短 o 还是短 u。'],
+ pairs:[['pup','小狗'],['fun','有趣的'],['mad','生气的'],['bun','小面包'],['up','向上'],['us','我们'],['cap','帽子'],['fan','扇子'],['pop','啪的一声'],['not','不']],
+ heart:['push','pull','rush'],
+ title:'<ruby>瞿<rt>qú</rt></ruby>如',
+ lore:'<b><ruby>瞿<rt>qú</rt></ruby>如 · <ruby>祷<rt>dǎo</rt></ruby>过之山</b><small>《山海经·南山经》南次三经</small><span>上关的<ruby>蛊雕<rt>gǔ diāo</rt></ruby>叫起来像小宝宝。这只白头、人脸的鸟，叫起来却像在喊自己的名字。再数数它的脚，居然有三只！</span><span>“白首三足，人面，其名曰<ruby>瞿<rt>qú</rt></ruby>如。其鸣自号也。”</span>',
+ lines:[
+ ['Put your hands up.','把双手举起来。'],['The sun is up.','太阳升起来了。'],['The pup is in the mud.','小狗在泥里。'],['Here comes the bus.','公交车来了。'],['Come with us.','和我们一起来吧。'],['Um, let me think.','嗯，让我想想。'],['Can you fill my cup?','你能把我的杯子装满吗？'],['This is fun!','这真好玩！'],['The pup is wet.','小狗身上湿了。'],['I see a nut.','我看见一颗坚果。'],['Push the door open.','把门推开。']
+ ],
+ rows:[
+ ['bun','Put the bun by the cup.','把小面包放在杯子旁边。'],
+ ['hut','The pup is by the hut.','小狗在小屋旁边。'],
+ ['tub','The pup is in the tub.','小狗在浴盆里。'],
+ ['run','Can the pup run?','小狗会跑吗？'],
+ ['bug','A bug sits in the sun.','一只小虫在晒太阳。'],
+ ['bump','The bus goes over a bump.','公交车驶过一处凸起。'],
+ ['bug','Can you see the bug on the cup?','你能看见杯子上的小虫吗？'],
+ ['run','Come and run with us.','来和我们一起跑吧。'],
+ ['bump','Did the bus hit a bump?','公交车刚才颠了一下吗？'],
+ ['bun','Can you pass us a bun?','你能递给我们一个小面包吗？'],
+ ['hut','Does the bus stop by the hut?','公交车在小屋旁边停吗？'],
+ ['tub','Can you put the pup in the tub?','你能把小狗放进浴盆里吗？'],
+ ['tub','The cup is in the tub.','杯子在浴盆里。'],
+ ['bump','The pup sees a bump in the road.','小狗看见路上有一处凸起。'],
+ ['hut','The sun is above the hut.','太阳在小屋上方。'],
+ ['bug','A bug is on the nut.','坚果上有一只小虫。'],
+ ['run','The pup can run in the mud.','小狗能在泥地里跑。'],
+ ['bun','Pick up the bun.','拿起小面包。'],
+ ['run','It is fun to run.','跑步真好玩。'],
+ ['bun','Dad got us a bun.','爸爸给我们买了一个小面包。'],
+ ['bug','The pup sees a bug.','小狗看见一只小虫。'],
+ ['tub','Fill up the tub.','把浴盆装满水。'],
+ ['bump','The bus went over a big bump.','公交车驶过一处很高的凸起。'],
+ ['hut','We can see the hut from the bus.','我们从公交车上能看到小屋。']
+ ],
+ scenes:{push:['Push the door open.'],bug:['A bug hops.'],sun:['A bug sits in the sun.'],up:['The sun is up.','Pick up the bun.'],us:['Come and run with us.'],bus:['Did the bus hit a bump?'],cup:['Put the bun by the cup.'],pup:['The pup sees a bug.'],mud:['The pup can run in the mud.','My boots are in the mud.','The sun dries the mud.'],nut:['A bug is on the nut.','Find a nut.'],fun:['It is fun to run.']},
+ extra:[['A bug hops.','一只小虫跳起来。'],['My boots are in the mud.','我的靴子陷在泥里。'],['The sun dries the mud.','太阳晒干了泥土。'],['Find a nut.','找一颗坚果。']]
+})
+function picture15(key,words){
+ const has=w=>words.includes(w)
+ const icon=(ch,x,y,size)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" font-size="'+size+'">'+ch+'</text>'
+ const pup=icon('🐶',68,115,66)
+ if(key==='hut')return icon('🛖',211,133,104)+(has('sun')?icon('☀️',206,51,48):has('bus')?icon('🚌',75,123,75):pup)
+ if(key==='bun')return '<path d="M124 109C121 37 242 37 242 109Q238 133 183 133T124 109Z" fill="#efaa48" stroke="#a05b29" stroke-width="4"/><path d="M147 91l17 -22M171 89l17 -22M196 89l14 -17" stroke="#ffe6a6" stroke-width="7" stroke-linecap="round"/>'+(has('cup')?icon('☕',75,122,62):has('dad')?icon('👨',67,113,74):has('up')?icon('🖐️',174,58,48):icon('🤲',81,113,66))
+ if(key==='tub')return (has('pup')?icon('🐶',165,91,74):has('cup')?icon('☕',153,97,60):icon('💧',152,67,55))+'<path d="M57 83H264Q257 137 220 137H104Q67 137 57 83Z" fill="#eaffff" stroke="#427c98" stroke-width="5"/><path d="M54 84H266" stroke="#5ecdeb" stroke-width="13" stroke-linecap="round"/>'+icon('🫧',230,76,41)
+ if(key==='run')return (has('mud')?'<ellipse cx="180" cy="132" rx="107" ry="14" fill="#996537"/>':'')+icon(has('pup')?'🐕':'🏃',159,122,94)+(has('us')?icon('🏃‍♀️',257,122,65):'')+'<path d="M47 65h51M32 80h55M58 95h39" stroke="#3485a6" stroke-width="5" stroke-linecap="round"/>'
+ if(key==='bug')return (has('sun')?icon('☀️',71,73,70):has('pup')?pup:icon(has('cup')?'☕':'🌰',174,144,83))+icon('🐞',177,has('sun')||has('pup')?121:73,has('sun')||has('pup')?78:50)
+ return '<path d="M0 119H144Q191 '+(has('big')?'25':'62')+' 245 119H320V149H0Z" fill="#726d79"/><path d="M145 117Q191 '+(has('big')?'23':'60')+' 244 117" fill="none" stroke="#ffc63c" stroke-width="9"/>'+(has('pup')?pup:icon('🚌',has('hit')?104:190,has('hit')?111:has('big')?73:88,73))
 }
