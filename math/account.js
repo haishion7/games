@@ -135,6 +135,7 @@ function show(register){
  const nameLabel=T('Nickname','昵称'),passLabel=T('Six-digit PIN','六位数字密码')
  const action=register?T('Create account','确认注册'):T('Sign in','登录')
  box.className='identity'
+ box.setAttribute('aria-label',T('Shared game account','学习游戏共用账号'))
  box.innerHTML='<h2>'+T('Shared game account','学习游戏共用账号')+'</h2><p>'+T('Use your Phonics Island, Ink Hero or Cantonese account. Math progress stays on this device, separately for guests and each account.','与拼读奇遇岛、墨小侠、粤语小天地共用账号。数学进度仅存本机，游客和各账号分开保存。')+'</p>'+
  (signed()?'<h3></h3><button id="logout">'+T('Sign out','退出登录')+'</button>':
  '<form><label>'+nameLabel+'<input name="nickname" maxlength="12" autocomplete="username" required></label><label>'+passLabel+'<input name="pin" type="password" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" autocomplete="'+(register?'new':'current')+'-password" required></label>'+

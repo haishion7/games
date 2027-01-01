@@ -1,11 +1,13 @@
-"""Grade 1–2 manifest-driven authoring. Never reorder the six legacy bank IDs."""
+"""Grade 1–6 manifest-driven authoring. Never reorder the six legacy bank IDs."""
 import argparse, json, random, re
 from pathlib import Path
 from fractions import Fraction
 from jsonschema import Draft202012Validator
+from summit import summit
+from upper import quest
 from generate import bi, normalize
 ROOT=Path(__file__).parent
-BOOKS=('g1t1','g1t2','g2t1','g2t2')
+BOOKS=('g1t1','g1t2','g2t1','g2t2','g3t1','g3t2','g4t1','g4t2','g5t1','g5t2','g6t1','g6t2')
 SOURCE=json.loads((ROOT/'../docs/math/curriculum.json').read_text())
 SKILLS=[s for s in SOURCE['skills'] if s['book'] in BOOKS]
 LEGACY=json.loads((ROOT/'bank.json').read_text())
@@ -38,6 +40,8 @@ def make(code,i,r):
                     misconception=tags,explanation={k:reason[k]+'  ·  '+labels[0][k] for k in clue})
     def pick(p,h,items,j,why,model):
         return ask(p,h,items[j],why,model,[v for v in items if v!=items[j]])
+    if code>=900:return summit(code,i,r,ask,pick)
+    if code>=500:return quest(code,i,r,ask,pick)
     a,b=N(2,5+level),N(1,5+level)
     if code==102:
         vals=r.sample(range(1,11),3)
@@ -219,6 +223,7 @@ def build(seed=17):
         code=(BOOKS.index(skill['book'])+1)*100+int(sid[-2:])
         r=random.Random(f'{seed}.{sid}.v3')
         entry=chapters[sid]=dict(book=skill['book'],title=skill['title'],skill=skill['skill'],page=skill['printedStart'],pdf=skill['pdfStart'])
+        entry['prerequisites']=skill['prerequisites']
         if sid in LEGACY:continue
         rows=[]
         for i in range(65):
@@ -229,6 +234,9 @@ def build(seed=17):
             for field in ('labels','misconception'):
                 row[field].insert(idx,row[field].pop(0))
             row.update(answer=str(idx),seed=seed,id=f'{sid}.v3.{seed}.{i}')
+            if row.pop('equivalent',False):
+                row['accepted']=[str(j) for j,opt in enumerate(row['labels']) if normalize(opt['en'])==normalize(row['labels'][idx]['en'])]
+                for j in row['accepted']:row['misconception'][int(j)]='correct'
             verify(row)
             rows.append(row)
         entry.update(rows=rows[:64],example=rows[64])

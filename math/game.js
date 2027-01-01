@@ -23,7 +23,7 @@ function split(){
 function lesson(){
  if(k>=6){
   const chapter=chapters[ids[k]]
-  return '<h1>'+names[k]+'</h1><p>'+tr(chapter.skill)+'</p><p>'+tr(chapter.example.hint)+'</p>'+example(k)+(s.review?'':'<button class="primary" id="go">'+T('Start practice','开始练习')+' →</button>')
+  return '<h1>'+names[k]+'</h1><p>'+tr(chapter.skill)+'</p><p>'+tr(chapter.example.hint)+'</p>'+example(k)+(['quest','summit'].includes(chapter.example.model[0])?investigate(chapter.example):'')+(s.review?'':'<button class="primary" id="go">'+T('Start practice','开始练习')+' →</button>')
  }
  const x=s.x, max=[10,10,8,10,10,3][k]
  const hint=T(['Add or remove crystals. Count each row once. A full row holds five.','Move along the number line. Numbers get bigger to the right. Compare with 6.','Change the blue group. The two groups always make eight.','Start at 4. Hop right to add one or left to take one away.','Keep the full ten. Change the ones in the second frame.','Move three gold gems into the top frame. Seven and three make ten.'],['加减水晶，每行数一次。一行满了就是5颗。','移动数轴上的标记，越往右数越大。和6比一比。','改变蓝色宝石的数量，两种颜色合起来总是8颗。','从4出发，向右一格加1，向左一格减1。','保留满满的一框十，改变第二框的个数。','把3颗金色宝石移到上框。7和3凑成10。'])[k]
@@ -53,22 +53,24 @@ function render(focus){
  const semester=books.indexOf(chapters[ids[k]].book)
  const due=ids.filter(id=>db.skills[id]?.due<=Date.now())
  const p=s.phase
- $('header').innerHTML='<strong>'+gem+' '+T('MathCraft','数学矿工')+' <em>'+T('Gem Quest','宝石探险')+'</em></strong><nav><button id="museum">'+T('Museum','博物馆')+' '+Object.values(db.skills).reduce((a,v)=>a+v.won,0)+'/129</button><a href="'+T('cn/','./')+'">'+T('中文','EN')+'</a></nav>'
+ $('header').innerHTML='<strong>'+gem+' '+T('MathCraft','数学矿工')+' <em>'+T('Gem Quest','宝石探险')+'</em></strong><nav><button id="museum">'+T('Museum','博物馆')+' '+ids.reduce((a,id)=>a+(db.skills[id]?.won||0),0)+'/'+ids.length*3+'</button><a href="'+T('cn/','./')+'">'+T('中文','EN')+'</a></nav>'
  identity.mount()
- $('main').innerHTML='<div class="scene"><canvas width="360" height="92" aria-hidden="true"></canvas><div class="badge">'+(db.lab?T('Math lab','数学实验室'):db.spaced?T('Recall','间隔复习'):p<2?worldName(semester):phases[p]+' · '+(semester>1?T('Moss Bat','苔藓蝠'):T('Jelly','果冻兽'))+'<progress aria-label="HP" max="20" value="'+(20-s.n-(s.ok?1:0))+'"></progress>')+'</div></div><section><aside>'+
+ $('main').innerHTML='<div class="scene"><canvas width="360" height="92" aria-hidden="true"></canvas><div class="badge">'+(db.lab?T('Math lab','数学实验室'):db.spaced?.boss?T('Cumulative boss','累计首领'):db.spaced?T('Recall','间隔复习'):p<2?worldName(semester):phases[p]+' · '+(semester>=10?T('Star Fox','星狐'):semester>=8?T('Ember Cub','火苗熊'):semester>=6?T('Frost Owl','霜羽鸮'):semester>=4?T('Crystal Crab','晶甲蟹'):semester>1?T('Moss Bat','苔藓蝠'):T('Jelly','果冻兽'))+'<progress aria-label="HP" max="20" value="'+(20-s.n-(s.ok?1:0))+'"></progress>')+'</div></div><section><div class="questMenu" role="group" aria-label="'+T('Quest controls','探险选项')+'">'+
  '<button id="lab">✦ '+T('Math lab','数学实验室')+'</button>'+(due.length?'<button class="due" data-due="'+due[0]+'">'+T('Recall','间隔复习')+' · '+due.length+'</button>':'')+
  trail()+
- '<button id="avatar">'+T('Switch miner','切换矿工')+'</button></aside><article><div class="tabs">'+phases.map((v,i)=>'<span class="'+(i===p?'now':'')+'">'+v+'</span>').join('')+'</div>'+(p?(s.review?lesson():task())+'<p><button id="review">'+(s.review?T('Resume','返回挑战'):T('Review lesson','复习本课'))+'</button></p>':lesson())+(temporary?'<p>'+T('Session only','仅本次有效')+'</p>':'')+'</article></section>'
+ '<button id="avatar">'+T('Switch miner','切换矿工')+'</button></div><article><div class="tabs">'+phases.map((v,i)=>'<span class="'+(i===p?'now':'')+'">'+v+'</span>').join('')+'</div>'+(p?(s.review?lesson():task())+'<p><button id="review">'+(s.review?T('Resume','返回挑战'):T('Review lesson','复习本课'))+'</button></p>':lesson())+(temporary?'<p>'+T('Session only','仅本次有效')+'</p>':'')+'</article></section>'
  $('#book').onchange=e=>navigate(ids.indexOf(order.find(v=>chapters[v].book===books[+e.target.value])))
  const node=$('[data-skill="'+k+'"]'),track=$('.pathway')
  track.scrollTop=node.offsetTop-track.offsetTop-50
- paint($('canvas'),p,s.ok&&p>1,db.avatar,semester>1)
+ paint($('canvas'),db.spaced?.boss?4:p,s.ok&&p>1,db.avatar,semester>>1)
  if(!db.lab&&!db.spaced&&s.ok&&p>1)$('canvas').className='hit'
  if(db.lab)lab()
  else if(db.spaced)spaced()
  else if((!p||s.review)&&k===2)split()
+ if($('#explore'))$('#explore').oninput=e=>$('.explore output').innerHTML=investigate(chapters[ids[k]].example,+e.target.value)
  if(focus)$(focus)?.focus({preventScroll:true})
 }
+function accepts(row,value){return (row.accepted||[row.answer]).includes(value)}
 document.onclick=e=>{
  const b=e.target.closest('button')
  if(!b||!bank)return
@@ -80,17 +82,51 @@ document.onclick=e=>{
  }
  if(b.dataset.recall&&db.spaced&&!db.spaced.done){
   const r=db.spaced
-  if(b.dataset.recall===bank[r.skill][r.index].answer){
-   r.done=true;schedule(db.skills[r.skill],!r.miss,Date.now())
+  if(accepts(bank[r.skill][r.index],b.dataset.recall)){
+   r.done=true
+   if(r.boss){
+    if(!r.miss)r.score++
+    if(r.pos===r.queue.length-1&&r.score>=Math.ceil(targets[4]*r.queue.length)){
+     db.crowns??={};db.crowns[r.boss]=true
+    }
+   }else if(db.skills[r.skill])schedule(db.skills[r.skill],!r.miss,Date.now())
   }else r.miss=true
-  return render(r.done?'#resume':'[data-recall]')
+  return render(r.done&&r.queue&&r.pos+1<r.queue.length?'#moreMix':r.done?'#resume':'[data-recall]')
  }
  if(b.dataset.skill)return navigate(+b.dataset.skill)
  if(b.dataset.answer){
-  battle(s,b.dataset.answer===q.answer?'correct':'wrong',Date.now(),targets)
+  battle(s,accepts(q,b.dataset.answer)?'correct':'wrong',Date.now(),targets)
   return render(s.ok?'#next':'.choice')
  }
  switch(b.id){
+ case 'prep':case 'finalBoss':{
+  delete db.lab
+  const current=chapters[ids[k]],term=books.indexOf(current.book)
+  const boss=b.id==='finalBoss'?current.book:null
+  const turn=db.rounds?.[boss||ids[k]]||0
+  db.rounds??={};db.rounds[boss||ids[k]]=turn+1
+  const queue=boss?Array.from({length:10},(_,j)=>{
+   const book=books[Math.round(j*term/9)]
+   const pool=order.filter(v=>chapters[v].book===book)
+   return pool[(turn+j)%pool.length]
+  }):current.prerequisites.slice().sort((x,y)=>(db.skills[x]?.won||0)-(db.skills[y]?.won||0))
+  db.spaced={skill:queue[0],queue,pos:0,index:boss?44+turn%20:turn%4,boss,prep:!boss,score:0}
+  render('[data-recall]');$('article').scrollIntoView({block:'nearest'});return
+ }
+ case 'mix':{
+  delete db.lab
+  const pool=order.filter(v=>db.skills[v]?.won)
+  const turn=db.mixTurn||0
+  db.mixTurn=turn+1
+  const queue=Array.from({length:Math.min(5,pool.length)},(_,i)=>pool[(turn+Math.floor(i*pool.length/Math.min(5,pool.length)))%pool.length])
+  db.spaced={skill:queue[0],queue,pos:0,index:(turn*7+3)%64}
+  return render('[data-recall]')
+ }
+ case 'moreMix':{
+  const r=db.spaced
+  db.spaced={...r,skill:r.queue[r.pos+1],pos:r.pos+1,miss:false,done:false}
+  return render('[data-recall]')
+ }
  case 'lab':delete db.spaced;db.lab??={kind:'line',index:0};render('#tool');$('article').scrollIntoView({block:'nearest'});return
  case 'resume':delete db.spaced;return render('#lab')
  case 'atlas':return atlas(books.indexOf(chapters[ids[k]].book))
@@ -108,12 +144,12 @@ document.onclick=e=>{
  if($('#finish'))$('#finish').focus()
 }
 const engine=document.createElement('script')
-engine.src='engine.js?v=3'
+engine.src='engine.js?v=6'
 const trailCode=document.createElement('script')
-trailCode.src='trails.js'
-Promise.all([import('./account.js'),fetch('bank.json').then(r=>r.json()),new Promise((resolve,reject)=>{
+trailCode.src='trails.js?v=6'
+Promise.all([import('./account.js?v=6'),fetch('bank.json').then(r=>r.json()),new Promise((resolve,reject)=>{
  engine.onload=resolve;engine.onerror=reject;document.head.append(engine)
-}),fetch('primary.json').then(r=>r.json()),new Promise((resolve,reject)=>{
+}),fetch('primary.json?v=6').then(r=>r.json()),new Promise((resolve,reject)=>{
  trailCode.onload=resolve;trailCode.onerror=reject;document.head.append(trailCode)
 })]).then(async ([account,data,_,manifest])=>{
  identity=account

@@ -3,8 +3,9 @@ const day=86400000
 function migrate(data,now){
  if(!data||!data.skills||typeof data.skills!=='object')data={skills:{},k:0,avatar:0}
  if(!Number.isInteger(data.k)||data.k<0||data.k>=ids.length)data.k=0
- for(const v of Object.values(data.skills)){
-  v.won??=0
+ for(const [id,v] of Object.entries(data.skills)){
+  if(!v||typeof v!=='object'||Array.isArray(v)){delete data.skills[id];continue}
+  if(!Number.isInteger(v.won)||v.won<0||v.won>3)v.won=0
   v.round??=0
   v.interval??=0
   if(v.won&&!v.due)v.due=now+day
@@ -147,7 +148,7 @@ function lab(){
  area.innerHTML='<div class="row"><label>'+T('Math lab','数学实验室')+' <select id="tool">'+toolsList.map(v=>'<option value="'+v+'" '+(v===kind?'selected':'')+'>'+T(...models[v])+'</option>').join('')+'</select></label><button id="leave">'+T('Back to quest','返回探险')+'</button></div><div id="work"></div>'
  $('#tool').onchange=e=>{db.lab={kind:e.target.value,index:0};render('#tool')}
  if(!activities){
-  $('#work').textContent=T('Loading…','加载中…')
+  $('#work').innerHTML='<h1>'+T('Loading…','加载中…')+'</h1>'
   fetch('activities.json').then(r=>r.json()).then(data=>{activities=data;if(db.lab===L){lab();$('#tool').focus({preventScroll:true})}}).catch(()=>{if(db.lab===L)$('#work').textContent=T('Reload to retry','请刷新重试')})
   return
  }
@@ -198,7 +199,11 @@ function lab(){
 }
 function spaced(){
  const r=db.spaced,row=bank[r.skill][r.index]
- $('article').innerHTML='<h1>'+T('Recall','间隔复习')+' · '+names[ids.indexOf(r.skill)]+'</h1><p>'+tr(row.prompt)+'</p>'+modelFor(ids.indexOf(r.skill),row)+
+ const title=r.boss?T('Cumulative boss','累计首领'):r.prep?T('Prerequisites','先修复习'):T('Mixed review','综合复习')
+ const goal=r.boss?Math.ceil(targets[4]*r.queue.length):0
+ const result=r.boss&&r.done&&r.pos===r.queue.length-1
+ $('article').innerHTML=(r.boss?'<p>♛ '+T('First try','首答')+' '+r.score+' / '+goal+' '+(result?(r.score>=goal?T('Crown earned!','获得王冠！'):T('Try again','再试一轮')):'')+'</p>':'')+'<h1>'+(r.queue?title+' '+(r.pos+1)+' / '+r.queue.length:T('Recall','间隔复习'))+' · '+names[ids.indexOf(r.skill)]+'</h1><p>'+tr(row.prompt)+'</p>'+modelFor(ids.indexOf(r.skill),row)+
  (r.done?'<p role="status">'+tr(row.explanation)+'</p>':'<div class="row">'+choicesFor(row,'recall','recall')+'</div><p role="status">'+(r.miss?tr(row.hint):'')+'</p>')+
+ (r.done&&r.queue&&r.pos+1<r.queue.length?'<button id="moreMix">'+T('Next question','下一题')+'</button>':'')+
  '<button id="resume">'+T('Back to quest','返回探险')+'</button>'
 }
