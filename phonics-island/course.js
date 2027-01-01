@@ -48,6 +48,7 @@ taskPicture=function(item,j){
   const eyes=en==='cat'?'<path d="M34 36v4M66 36v4" stroke-width="6"/>':''
   return shade+(art?'<g transform="translate('+(cx-size/2)+' '+(133-size*.9)+') scale('+size/100+')" stroke="#523832" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">'+art+eyes+'</g>':'<text x="'+cx+'" y="119" text-anchor="middle" font-family="Apple Color Emoji,Segoe UI Emoji,Noto Color Emoji,sans-serif" font-size="'+Math.round(size*.79)+'">'+glyph+'</text>')
  }
+ if(j===72)return head+wall+floor+picture72(line)+"</svg>"
  if(j===71)return head+wall+floor+picture71(keys[0],words)+"</svg>"
  if(j===70)return head+wall+floor+picture70(keys[0],words)+"</svg>"
  if(j===69)return head+wall+floor+picture69(keys[0],words)+"</svg>"
@@ -5338,4 +5339,83 @@ function picture71(key,words){
  const jar='<rect x="38" y="36" width="84" height="97" rx="20" fill="#ddf5ff" stroke="#458c9f" stroke-width="5"/><path d="M45 72h70v37q0 17-18 17H63q-18 0-18-17Z" fill="'+(words.includes('peach')?'#ffac54':'#ca3652')+'"/><rect x="37" y="23" width="86" height="21" rx="5" fill="#ebad38"/>'
  const fridge='<rect x="39" y="14" width="77" height="128" rx="8" fill="white" stroke="#408597" stroke-width="5"/><path d="M39 59h77M54 30v18M54 70v34" stroke="#408597" stroke-width="5"/>'
  return (key==='fridge'?fridge:key==='jar'?jar:key==='bench'?bench:key==='bridge'?bridge:icon(art[key],80))+icon(props[Object.keys(props).find(w=>words.includes(w))],232)
+}
+
+installGuided(72,{
+ goal:'上次你看着词尾选 ch 还是 tch。这次从词尾往前找元音。先读 chill，再读 child。换掉最后的音，听听 i 也发生了什么变化。最后试试 most 和 lost。',
+ soundWords:['chill','child','wild','mild','fin','find','wind','kind','cold','gold','hold','fold','bolt','colt','jolt','volt','post','ghost','most','lost'],
+ question:'听元音，再把最后两个辅音连起来。两个词哪里不同？',
+ pairs:[['chill','寒意'],['wind','风'],['milk','牛奶'],['cot','小床'],['cold','冷的'],['hot','热的'],['fin','鱼鳍'],['kid','孩子'],['wind','风'],['box','盒子'],['cold','冷的'],['job','工作'],['lost','迷路的'],['pot','锅'],['cost','花费'],['fox','狐狸'],['bin','箱子'],['bolt','螺栓'],['lost','迷路的']],
+ pairHints:['chill 读短 i。child 读长 i，读完 l 再轻轻收在 d 上。','表示风的 wind 用短 i。wild 用长 i，结尾是 ld。','milk 和 mild 都有 l。听听短 i 和长 i，再听最后的 k 和 d。','cot 的 o 是短音。cold 的 o 滑到 /ʊ/，再接 ld。','两个词都有 /oʊld/。换开头的 /ɡ/ 和 /k/，金子就变成了冷。','听 hold 中的长 o，末尾的 l 不要漏掉。','fin 读短 i，find 读长 i。先读 n，最后加 d。','kid 的短 i 换成长 i，再在 d 前读出 n，就是 kind。','mind 的 i 读长音。表示风的 wind 虽然也有 ind，却用短 i。','bolt 的长 o 后接 lt。box 的 o 短，末尾有 /ks/。','都读 /koʊl/，最后轻轻收在 t 是小马，收在 d 是冷。','jolt 里的 j 和 job 一样。听长 o 后的 l 和 t。','most 的 o 往 /ʊ/ 滑，lost 的 o 不滑。两个词都要收在 st 上。','post 比 pot 多了 s，元音也变成了长 o。','host 和 cost 都写 ost。只有 host 的 o 读 /oʊ/。','fold 听到长 o 和 ld，fox 听到短 o 和 /ks/。','先听 bin，再听 bind。短 i 变成长 i，n 后多出 d。','两个词末尾相同。volt 开头上牙轻碰下唇，bolt 开头双唇合拢。','ghost 的 gh 一起读 /ɡ/。它和 most 押韵，和 lost 不押韵。'],
+ heart:['lost','most','post'],
+ title:'<ruby>䴅<rt>fén</rt></ruby>',
+ lore:'<b><ruby>䴅<rt>fén</rt></ruby> · 太<ruby>行<rt>háng</rt></ruby>之山 · 归山</b><small>《山海经·北山经》北次三经</small><span>刚在水边看过水马，这次抬头找一只像喜鹊的鸟。它身子雪白，尾巴鲜红，数数脚，竟有六只！</span><span>书里说它“善惊”，很容易受惊。它叫起来像在喊自己的名字。你能轻轻叫一声“<ruby>䴅<rt>fén</rt></ruby>”吗？</span>',
+ lines:[
+ ['The child is on the stage.','那个孩子在舞台上。'],
+ ['We saw a wild rabbit behind the hedge.','我们看见树篱后面有一只野兔。'],
+ ['The weather is mild today.','今天天气很温和。'],
+ ['My hands are cold.','我的手很冷。'],
+ ['My ring is made of gold.','我的戒指是金子做的。'],
+ ['Hold the jar with both hands.','用双手拿稳罐子。'],
+ ['Can you find my badge?','你能找到我的徽章吗？'],
+ ['It was kind of you to help me.','你帮了我，真好。'],
+ ['I have a game in mind.','我脑子里想到一个游戏。'],
+ ['The bolt on my bike is loose.','我自行车上的螺栓松了。'],
+ ['The colt ran to the fence.','小马驹跑到了围栏边。'],
+ ['The bus hit a bump and we felt a jolt.','公交车开过一个凸起的地方，我们觉得猛地一颠。'],
+ ['Most of the team came early.','队里大多数人都来得很早。'],
+ ['A card came in the post.','邮递员送来了一张卡片。'],
+ ['Our host gave us some fruit.','主人拿了些水果招待我们。'],
+ ['Fold the paper in half.','把纸对折。'],
+ ['Bind the sticks with string.','用绳子把木棍捆起来。'],
+ ['This battery gives us one volt.','这节电池提供一伏的电压。'],
+ ['I made a paper ghost.','我做了一个纸幽灵。'],
+ ['We got lost on the way home.','我们回家时迷路了。']
+ ],
+ extensions:[{raw:'bOLD',en:'bold',cn:'粗体的'},{raw:'almOST',en:'almost',cn:'差一点；几乎'},{raw:'kINDness',en:'kindness',cn:'善意'}],
+ rows:[
+ ['behind','The child hid behind the door.','孩子躲在门后。','🧒🚪'],
+ ['told','Dad told me to hold the jar with both hands.','爸爸告诉我要用双手拿稳罐子。','👨🫙'],
+ ['remind','Please remind me to pack my coat if it is cold.','如果天气冷，请提醒我带上外套。','🔔🧥'],
+ ['blind','The blind child uses a white cane.','这个看不见的孩子使用白手杖。','🧒🦯'],
+ ['childhood','Can you find my childhood home in this photo?','你能在照片里找到我小时候住过的房子吗？','📷🏠'],
+ ['bold','Find your name in bold letters.','找出用粗体写的你的名字。','🔍A'],
+ ['almost','I almost lost my badge.','我差点弄丢了徽章。','😮🏅'],
+ ['kindness','The child showed kindness to a lost dog.','孩子善待了一只迷路的小狗。','❤️🐕'],
+ ['childhood','Dad told the child a story about his childhood.','爸爸给孩子讲了一个自己小时候的故事。','👨📖'],
+ ['almost','The colt is almost as tall as the fence.','小马驹快和围栏一样高了。','🐴📏'],
+ ['behind','A wild rabbit is behind the bench.','一只野兔在长椅后面。','🐇🪑'],
+ ['kindness','We thank our host for her kindness.','我们感谢女主人的好意。','❤️🙏'],
+ ['blind','A guide dog can help a blind child cross the street.','导盲犬能帮助看不见的孩子过马路。','🦮🚦'],
+ ['bold','The host wrote the title in bold letters.','主人用粗体写下标题。','✍️A'],
+ ['told','I told Mom about the loose bolt on my bike.','我告诉妈妈自行车上的螺栓松了。','💬🚲'],
+ ['remind','These gold stars remind me of our show.','这些金色星星让我想起了我们的演出。','⭐🎭'],
+ ['almost','Did you almost drop the jar of cold milk?','你差点把那罐冰牛奶掉到地上了吗？','😮🥛'],
+ ['blind','How does a blind man find his seat?','一位盲人怎样找到自己的座位？','🦯🪑'],
+ ['told','Who told you where to find the key?','谁告诉你去哪里找钥匙的？','💬🔑'],
+ ['behind','Can you find the ghost behind the tree?','你能找到树后的幽灵吗？','👻🌳'],
+ ['kindness','How can we show kindness to a child who is lost?','我们怎样向迷路的孩子表达善意呢？','❤️🧒'],
+ ['remind','Can you remind me to fold the map?','你能提醒我把地图折起来吗？','🔔🗺️'],
+ ['childhood','What game did you play most in your childhood?','你小时候最常玩什么游戏？','🧒⚽'],
+ ['bold','Is the name of the lost dog in bold letters?','走失小狗的名字是用粗体写的吗？','🐕A'],
+ ['remind','Remind me to hold the door for Dad.','提醒我帮爸爸扶住门。','🔔🚪'],
+ ['kindness','The child gave me a card to thank me for my kindness.','那个孩子给了我一张卡片，感谢我的善意。','💌❤️'],
+ ['bold','Write the name of the host in bold letters.','用粗体写下主人的名字。','📝A'],
+ ['childhood','This photo brings back a childhood memory of a wild rabbit.','这张照片让我想起小时候见过的一只野兔。','📷🐇'],
+ ['blind','The blind child sang on stage.','那个看不见的孩子上台唱歌了。','🎤🎭'],
+ ['told','Mom told me to fold the blanket.','妈妈叫我把毯子叠好。','💬🛏️'],
+ ['almost','The bus came to a stop with a jolt and I almost fell.','公交车猛地一颠停了下来，我差点摔倒。','🚌😮'],
+ ['behind','The colt ran behind the tree.','小马驹跑到了树后。','🐴🌳']
+ ],
+ scenes:{lost:['We got lost on the way home.']},extra:[]
+})
+function picture72(line){
+ const scene=guidedUnits.get(72).rows.find(row=>row[1]===line)[3]
+ const [left,right]=Array.from(scene.replaceAll('\uFE0F',''))
+ const glyph=(x,s)=>'<text x="'+x+'" y="115" font-size="78" text-anchor="middle" font-weight="900" fill="#174671">'+s+'</text>'
+ if(/\bbehind\b/i.test(line)){
+  const cover=right==='🪑'?'<path d="M135 77h104v36H135zM144 113v22M230 113v22" fill="#b96d34" stroke="#794328" stroke-width="8"/>':glyph(186,right)
+  return glyph(135,left)+cover
+ }
+ return glyph(81,left)+glyph(235,right)
 }
