@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "totals": {
+    "lessons": 72,
+    "wordCount": 788,
+    "uniqueWords": 780,
+    "exampleCount": 278,
+    "uniqueExamples": 278,
+    "patterns": 240,
+    "syllables": 3279,
+    "variableReadings": 46,
+    "quiz": 144,
+    "drills": 2084,
+    "refs": 1222,
+    "audio": 1066
+  },
+  "content": "9ce97ea6899a0742f1fb47f1650760648deac8fa8772b2bb2ce5a24d43bb0111",
+  "audio": "5f2cbbb2199aea7defbb712b419d1950eeda6e97cbd6fbafef68d5597e6f090c"
+}

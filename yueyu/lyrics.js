@@ -126,7 +126,7 @@ export function library({notes,t,settings,id}){
       ${line.review?'<a href="#practice">'+t('去複習','去复习')+' →</a>':''}
       ${song?action('edit',t('編輯本句','编辑本句')):''}<div id="message" role="status"></div></div>
       <div class="steps">${action('prev','‹ 上一句')}<a href="#lyrics">${t('曲目','曲目')}</a>${action('nextLine','下一句 ›')}</div>`
-    stop=bindSpeech(root,settings,t,[[line.text],[line.spoken]])
+    stop=bindSpeech(root,settings,t,[[line.text,null,song?null:line.jyutping],[line.spoken,null,song?null:line.spokenJyutping]])
     $('#hints').onclick=()=>{hidden=!hidden;show()}
     $('#master').onclick=()=>{line.mastered=!line.mastered;commit();show()}
     $('#addCard').onclick=()=>{

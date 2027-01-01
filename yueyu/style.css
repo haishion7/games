@@ -26,7 +26,7 @@ article{padding:1.3rem 4%;flex-wrap:wrap;margin-top:20px}
 article>div{min-width:0;overflow-wrap:anywhere}
 .sound{color:#216d64;word-spacing:.15em}
 .meaning,#clip{font-size:.9rem;color:#696456}
-aside{display:flex;flex-direction:column;align-items:center;gap:.5rem}
+.readActions{display:flex;flex-direction:column;align-items:center;gap:.5rem}
 #read,#done{background:#206957;color:white;border:0}
 #read[aria-pressed=true]{background:#dfefe4;color:#22584d}
 .return{display:inline-block;margin:1rem 0}
@@ -44,7 +44,7 @@ select{min-width:45%}
  header div{padding:1rem 0 0;font-size:.86rem}
  header img{width:100%;max-width:420px;align-self:center}
  h1{font-size:1.85rem}
- aside{flex-direction:row;flex-wrap:wrap;margin-top:.4rem}
+ .readActions{flex-direction:row;flex-wrap:wrap;margin-top:.4rem}
  article{padding:1rem}
  nav{font-size:.88rem}
 }
@@ -129,3 +129,15 @@ nav{flex-wrap:wrap}
 .library #reader h2{font-size:1.6rem;margin:.65rem 0}
 .library #voice{margin-top:.8rem}
 .practice h2,.practice p{overflow-wrap:anywhere}
+.jump{padding:.8rem 0;border-bottom:1px solid #dedaca}
+.jump select{min-width:0;max-width:78%}
+.volumes h2{display:flex;align-items:center;gap:.6rem;scroll-margin-top:1rem}
+.volumes h2 svg{width:2.55rem}
+.volumes>div:nth-child(3n+2) svg{background:#ffead3;stroke:#a14a30}
+.volumes>div:nth-child(3n) svg{background:#e2e9fa;stroke:#405a8b}
+.volumes>div{min-width:0}
+.pattern{color:#71402c;font-size:.93rem;padding:.5rem .3rem}
+:focus-visible{outline:3px solid #a44823;outline-offset:3px}
+main:focus{outline:none}
+@media(prefers-reduced-motion:reduce){section a{transition:none}section a:hover{transform:none}}
+.readActions #voice{max-width:17rem;text-align:center;margin:0}

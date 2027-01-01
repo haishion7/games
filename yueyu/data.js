@@ -23,16 +23,3 @@ export const catalog = {
     'audio-tea': {locale:'yue-HK'}, 'audio-invite': {locale:'yue-HK'}
   }
 }
-
-// 靜態清單 entries 以音頻 ID 索引，src 相對於清單位置。
-export async function audioSource(id) {
-  if (!Object.hasOwn(catalog.audio, id)) return null
-  const url = new URL('./audio-manifest.json', import.meta.url)
-  const response = await fetch(url)
-  if (!response.ok) return null
-  const manifest = await response.json()
-  const clip = manifest.entries?.[id]
-  if (manifest.version !== 1 || clip?.locale !== 'yue-HK' || !clip.src) return null
-  const src = new URL(clip.src, url)
-  return src.origin === url.origin ? src.href : null
-}

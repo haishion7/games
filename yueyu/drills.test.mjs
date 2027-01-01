@@ -5,7 +5,7 @@ assert.equal(modes.length,15)
 assert.equal(new Set(drills.map(d=>d.id)).size,drills.length)
 for(let i=0;i<14;i++) assert(drills.some(d=>d.mode===i))
 for(const d of drills){
-  assert(d.n>=1&&d.n<=12)
+  assert(d.n>=1&&d.n<=72)
   assert(d.options||d.accept||d.parts||d.mode===6)
   if(d.options) for(const script of [0,1]){
     const values=d.options.map(o=>Array.isArray(o)?o[script]:o)

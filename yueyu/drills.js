@@ -16,16 +16,20 @@ const themes = [0,0,1,1,2,3,1,0,1,1,2,3]
 const phonetics = [0,0,1,2,3,4]
 export const drills = []
 function add(id,mode,n,data) {
-  drills.push({id,mode,n,topic:themes[n-1],grammar:null,sound:null,
+  drills.push({id,mode,n,topic:themes[n-1]??[0,0,1,1,1,2,1,3,3,3][Math.floor((n-13)/6)],grammar:null,sound:null,
     skill:[0,0,1,1,1,1,null,2,2,2,3,2,3,3][mode],...data})
 }
 function others(rows,key) {
-  return rows.slice(1).map(x=>x[key]).filter(v=>v!==rows[0][key]).slice(0,2)
+  return [...new Set(rows.slice(1).map(x=>x[key]).filter(v=>v!==rows[0][key]))].slice(0,2)
 }
-lessons.forEach(({words,examples},i)=>{
+lessons.forEach(({words,examples,quiz},i)=>{
   const n=i+1
   const word=words[0]
   const answer=word[2].split(' ')[0].slice(-1)
+  if(n>12) quiz.forEach(([prompt,yes,no,note],k)=>{
+    const grammar=/(我哋|佢哋|你哋|細佬|家姐)/.test(prompt[0])?0:/係|唔係|喺|冇/.test(prompt[0])?1:/緊|咗|未|過/.test(prompt[0])?3:/？/.test(prompt[0])?4:/喇|啦|呀/.test(prompt[0])?5:2
+    add('context'+n+'-'+k,8,n,{prompt,options:[yes,no],note,grammar})
+  })
   add('tone'+n,2,n,{sound:3,prompt:[word[0]+' · 首字是第幾調？',word[1]+' · 首字是第几调？'],options:[answer,...'123456'.split('').filter(x=>x!==answer)],note:[word[2],word[2]]})
   add('spell'+n,3,n,{sound:4,parts:examples[0][2].split(' '),prompt:examples[0],note:[examples[0][3],examples[0][3]]})
   words.forEach((row,j)=>{

@@ -1,3 +1,4 @@
+import { extended } from './extended.js'
 // 文字對為繁體、簡體。詞句另附逐字粵拼、普通話釋義。題目依次為問題、正解、干擾項和解說。
 export const lessons = [
   {
@@ -287,3 +288,5 @@ export const lessons = [
       ["啫淡化金額，喇偏重新情況。", "啫淡化金额，喇偏重新情况。"]]],
   },
 ]
+
+lessons.push(...extended)

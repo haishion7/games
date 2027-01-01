@@ -1,3 +1,4 @@
+import { volumes,volumeTitle } from './volumes.js'
 import {lessons} from './course.js'
 import {bindSpeech} from './speech.js'
 
@@ -28,14 +29,23 @@ export function study({n, review, settings, progress, save, t, solved}) {
   const link = i => '#' + (review?'review':'lesson') + i
   if (!n) {
     const row = (lesson,i) => `<a href="${link(i+1)}"><span>${number(i+1)}</span>
-      <strong>${tr(lesson.title)}</strong><b>${done.includes(idFor(i+1))?'✓':'›'}</b></a>`
+      <strong>${tr(lesson.title)}</strong><b aria-label="${done.includes(idFor(i+1))?t('已完成','已完成'):t('未完成','未完成')}">${done.includes(idFor(i+1))?'✓':'›'}</b></a>`
     const rows = lessons.map(row)
     root.innerHTML = `<header class="shelf"><div><small>${t('已完成','已完成')} · ${count()}</small>
-      <h1>${review?t('課後複習','课后复习'):t('粵音與粵普語法','粤音与粤普语法')}</h1>
+      <h1>${review?t('課後複習','课后复习'):t('粵語十二卷','粤语十二卷')}</h1>
       <a class="go" href="${link(next||1)}">${review||!next?t('開始複習','开始复习'):t('繼續學習','继续学习')} →</a>
       </div><img src="./street.svg" alt=""></header>
-      <div class="volumes">${[t('第一卷 · 粵音','第一卷 · 粤音'),t('第二卷 · 粵普語法','第二卷 · 粤普语法')].map((name,i)=>
-        `<div><h2>${name}</h2>${rows.slice(i*6,i*6+6).join('')}</div>`).join('')}</div>`
+      <label class="jump">${t('跳至','跳至')}<select id="volume">${volumes.map((v,i)=>`<option value="${i}">${volumeTitle(i,t)}</option>`).join('')}</select></label>
+      <div class="volumes">${volumes.map((v,i)=>
+        `<div><h2 tabindex="-1" id="book${i}"><svg aria-hidden="true" viewBox="0 0 48 48"><path d="${v[2]}"/></svg>${volumeTitle(i,t)}</h2>${rows.slice(i*6,i*6+6).join('')}</div>`).join('')}</div>`
+    const jump=root.querySelector('#volume')
+    jump.insertAdjacentHTML('afterbegin',`<option value="" selected disabled>${t('選擇一卷','选择一卷')}</option>`)
+    jump.onchange=()=>{
+      const header=root.querySelector('#book'+jump.value)
+      header.focus()
+      header.scrollIntoView()
+      jump.value=''
+    }
     return
   }
   const lesson = lessons[n-1]
@@ -71,7 +81,9 @@ export function study({n, review, settings, progress, save, t, solved}) {
     <div class="contrast"><small>${t('粵普對照','粤普对照')}</small><div>${tr(lesson.compare)}</div></div>
     <h2>${t('詞卡','词卡')}</h2><p id="voice"></p>
     <div class="cards">${lesson.words.map(card).join('')}</div>
-    <h2>例句</h2>${lesson.examples.map((item,i)=>card(item,i+lesson.words.length)).join('')}
+    <h2>${lesson.patterns?t('例句與句型','例句与句型'):'例句'}</h2>
+    ${lesson.patterns?`<p>${t('試把橫線換成別的詞，再讀一次。','试把横线换成别的词，再读一次。')}</p>`:''}
+    ${lesson.examples.map((item,i)=>(lesson.patterns?`<div class="pattern">${tr(lesson.patterns[i])}</div>`:'')+card(item,i+lesson.words.length)).join('')}
     <div class="panel"><button id="record">${t('錄音跟讀','录音跟读')}</button>
     <p>${t('只在本機回放。離開課文或更改設定後清除。','只在本机回放。离开课文或更改设置后清除。')}</p>
     <div id="mediaStatus" role="status"></div><audio controls hidden></audio></div>`}
@@ -82,7 +94,7 @@ export function study({n, review, settings, progress, save, t, solved}) {
     <div class="contrast"><small>${t('本課小結','本课小结')}</small><div>${tr(lesson.end)}</div></div>
     <div id="result" role="status">${done.includes(id)?t('已完成，可再次複習。','已完成，可再次复习。'):t('答對兩題即可完成本課。','答对两题即可完成本课。')}</div>
     <div class="steps"><a href="${review?'#reviews':'#learn'}">${t('返回目錄','返回目录')}</a>
-    <a class="go" href="${n===12?'#practice':link(n+1)}">${n===12?t('回到複習','回到复习'):t('下一課','下一课')} →</a></div></div>`
+    <a class="go" href="${n===lessons.length?'#practice':link(n+1)}">${n===lessons.length?t('回到複習','回到复习'):t('下一課','下一课')} →</a></div></div>`
   root.querySelectorAll('.question').forEach((box,i) => {
     box.querySelectorAll('button').forEach(button => button.onclick = () => {
       const [,answer,,explanation] = lesson.quiz[i]

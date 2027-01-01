@@ -1,10 +1,11 @@
+import { bindReading } from './speech.js'
 import { openNotebook } from './notebook.js'
 import { library } from './lyrics.js'
 import { practice } from './practice.js'
 import { validatedRecords } from './drills.js'
 import { account } from './account.js'
 import { study, validIds } from './study.js'
-import { catalog, audioSource } from './data.js'
+import { catalog } from './data.js'
 
 const $ = selector => document.querySelector(selector)
 const identity = await account()
@@ -61,16 +62,13 @@ $('#fields').onchange = event => {
   render()
   $('#fields select[name="'+event.target.name+'"]').focus()
 }
-let audio
-let source
 const sentence = catalog.sentences[sentenceId]
 function render() {
   dispose?.()
   dispose = null
-  audio?.pause()
   document.documentElement.lang = t('zh-Hant','zh-Hans')
   document.documentElement.style.fontSize = settings.size + 'px'
-  const match = location.hash.match(/^#(lesson|review)([1-9]|1[0-2])$/)
+  const match = location.hash.match(/^#(lesson|review)([1-9]|[1-6][0-9]|7[0-2])$/)
   const track = location.hash.match(/^#(demo|song(?:[1-9]|[1-3]\d|40))$/)
   const route = track?'lyrics':match ? (match[1]==='review'?'practice':'learn') : location.hash==='#reviews'?'practice':location.hash.slice(1)
   const page = Object.hasOwn(routes, route) && routes[route]
@@ -115,15 +113,15 @@ function render() {
       <img src="./street.svg" alt="${t('阿樂、阿晴和小醒獅在茶樓前','阿乐、阿晴和小醒狮在茶楼前')}">
     </header>
     <section>${Object.entries(routes).map(([key,[name,description,paths]]) =>
-      `<a href="#${key}">${icon(paths)}<div><strong>${t(...name)}</strong><small>${key==='learn'?progress.completed.length+' / 12':key==='practice'?t('15 類','15 类'):'40 首'}</small>
+      `<a href="#${key}">${icon(paths)}<div><strong>${t(...name)}</strong><small>${key==='learn'?progress.completed.length+' / '+validIds.length:key==='practice'?t('15 類','15 类'):'40 首'}</small>
       <div>${t(...description)}</div></div><b>›</b></a>`).join('')}</section>
     <article>
       <div><small>${t('茶樓一句','茶楼一句')}</small>
       <h2>${sentence[settings.script]}</h2>
       ${settings.spelling==='show' ? `<div class="sound">${sentence.jyutping}</div>` : ''}
       ${settings.meaning==='show' ? `<div class="meaning" lang="zh-Hans">普通话 · ${sentence.meaning}</div>` : ''}</div>
-      <aside><button id="read" aria-pressed="${seen}">${seen ? t('✓ 已讀','✓ 已读') : t('標為已讀','标为已读')}</button>
-      <span id="clip">${t('音頻待生成','音频待生成')}</span></aside>
+      <div class="readActions"><button id="read" aria-pressed="${seen}">${seen ? t('✓ 已讀','✓ 已读') : t('標為已讀','标为已读')}</button>
+      <button data-say="0">${t('聽粵語','听粤语')}</button><span id="voice" role="status"></span></div>
     </article>`
   if ($('#read')) $('#read').onclick = () => {
     progress.seen = seen ? progress.seen.filter(id => id !== sentenceId) : [...progress.seen, sentenceId]
@@ -131,25 +129,15 @@ function render() {
     render()
     $('#read').focus()
   }
-  if (source && $('#clip')) {
-    $('#clip').innerHTML = '<button>' + t('聽粵語','听粤语') + '</button>'
-    $('#clip button').onclick = async () => {
-      audio ??= new Audio(source)
-      audio.currentTime = 0
-      audio.playbackRate = Number(settings.speed)
-      try { await audio.play() } catch { if ($('#clip')) $('#clip').textContent = t('暫無音頻','暂无音频') }
-    }
-  }
+  dispose=bindReading($('main'),settings,t,[[sentence.hant,sentence.hans,sentence.jyutping]]).dispose
 }
 window.onhashchange = () => {
   solved.clear()
   render()
+  $('main').focus({preventScroll:true})
   window.scrollTo(0,0)
 }
 window.onpagehide = () => dispose?.()
 window.onpageshow = e => { if (e.persisted) render() }
 render()
-audioSource(sentence.audio).then(url => {
-  if (url) { source = url; if (!location.hash) render() }
-}).catch(() => {}) // 清單離線時保留待生成提示
 }

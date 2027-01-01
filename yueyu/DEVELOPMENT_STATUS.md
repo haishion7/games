@@ -154,3 +154,71 @@ node yueyu/drills.test.mjs
 ```
 
 浏览器环境和脚本在本机临时目录，最终退出码 0。输出含 40 songs、shared review、mobile OK []、1 至 15 OK、12 lessons 24 retries OK、shared session, profile isolation, logout, invite, freeze OK。
+
+### 第四阶段发布验证
+
+用户已验收并授权上线和进入第五阶段。提交 0d335b5 已发布到 main。首次检查时 Pages 尚在构建。部署任务 53179269483 完成后，独立 Chrome 从[正式站](https://haishion7.github.io/games/yueyu/#lyrics)读到 40 首曲目，将原创示例第二句加入每日复习，读回「為何」。未影响真实用户数据。
+
+---
+
+# 阶段 05 · 完整课程与内容验收
+
+**用户已验收通过，授权进入第六阶段。** 用 Chrome 打开[第五阶段离线验收版](../粤语小天地-第五阶段验收.html)，进入「學習」后用「跳至」选择卷次。离线文件不登录云账户，与正式站分开保存。
+
+## 课程、素材与校验
+
+- extended.js 和 course.js 组成 12 卷 72 课。新增 60 课，每课有目标、讲解、粤普对照、12 张词卡、4 个例句及可替换句型、2 道随堂题和小结。第 71 课用四句连续短文练阅读，第 72 课组织综合表达。
+- [逐课统计与多音字语境](CONTENT_AUDIT.md) 记录 788 张词卡、780 个去重词面、278 个不同例句、240 个明示句型、144 道随堂题、2,084 个练习条目。题库会复用课堂素材，不能将题目总数等同于独立教学内容数。
+- volumes.js 新增 12 枚原创线描图标。index.html、app.js、study.js、style.css、practice.js、drills.js 和 drills.test.mjs 更新导航、卷课筛选、计数、键盘焦点和题库校验。复用原街景、角色、账户、本机进度、课后复习、离线歌词本及录音回放。1 至 12 课保留原进度编号。
+- 生成阶段用 OpenCC 转写后调整粤语用字，ToJyutping 与 PyCantonese 对读，按语境处理相、坐、返、着、行、吓等差异。保留繁简和普通话独立字段。参考粤典的[间尺](https://words.hk/zidin/間尺)、[消防局](https://words.hk/zidin/消防局)、[相](https://words.hk/zidin/相)等读法。已检查 3,279 个课程词句音节的对齐和拼写，列出 46 个出现不同读音的字。规则校验和词典比对不能替代母语教师逐句复核。
+- audit.mjs 生成并验证 [内容校验快照](content-lock.json) 与 [音频需求清单](audio-manifest.json)。按繁体文本及粤拼去重，1,222 处引用归并为 1,066 条 pending。entries 为空，未合成、未调用讯飞。限项目课程、首页、练习和原创示例《巷燈》，不含候选歌曲歌词、用户导入或录音。快照用于检测后续内容变化，不表示真人审音已签字。
+
+## 验收
+
+- [x] 已通过。72 课目标、词卡、例句、题目和小结校验；句型可还原对应例句，选项无重复，内容和待合成清单与快照一致。
+- [x] 已通过。Chrome 逐课答错再答对 144 题，刷新保留 72/72。320、768、1100 像素简体特大字和 390 像素繁体页面检查通过。练习 15 类、进度备份、歌词本导入与共享复习通过。
+- [x] 已通过。键盘跳转第十二卷后 Tab 到第 67 课，设置弹窗按 Escape 后焦点返回。首页、目录、第 36 和 72 课、练习、曲库、原创示例七个页面的 axe 自动检查未报告违规。已修正首页区域嵌套。
+- [x] 已通过。原有拼读、墨小侠及各自 cn 版进入学习广场，数学游戏两个入口加载，原参数跳转保留。共用登录使用模拟接口回归。
+- [x] 已通过。项目文本来源及清单范围检查，候选歌词不纳入，生成音频 0 条。
+- [ ] 待人工验证。母语教师终审粤拼、口语变调和普通话释义，真实手机、屏幕阅读器及设备粤语声线。未在真实账户下进行云端写入测试。
+
+## 复测命令
+
+前三项 Node 检查及 git 检查可在仓库根目录运行。浏览器脚本依赖本机临时测试环境。
+
+```sh
+node yueyu/audit.mjs
+node yueyu/drills.test.mjs
+node yueyu/lyrics.test.mjs
+git diff --check
+/private/tmp/yueyu-env/bin/python /private/tmp/live4.py
+/private/tmp/yueyu-env/bin/python /private/tmp/y5-regression.py
+/private/tmp/yueyu-env/bin/python /private/tmp/y5axe.py
+/private/tmp/yueyu-env/bin/python /private/tmp/y5old.py
+/private/tmp/yueyu-env/bin/python /private/tmp/y5.py
+/private/tmp/yueyu-env/bin/python /private/tmp/y5-practice.py
+/private/tmp/yueyu-env/bin/python /private/tmp/yue-auth.py
+```
+
+---
+
+# 阶段 06 · 讯飞预录音频与发布
+
+**待用户验收，讯飞预录部分受阻。** 前五阶段已验收。本次发布包含 72 课、15 类练习、40 首候选目录、1 篇可直接学习的原创短诗（3 句），不含候选歌曲歌词、用户笔记和讯飞预录文件。线上入口 https://haishion7.github.io/games/yueyu/ 。上一发布版本为 0d335b5。离线验收文件为工作区根目录「粤语小天地-第六阶段验收.html」。
+
+## 预演和授权范围
+
+- 已核对 UFLI 的 tts/stream.mjs、远程预览流程和原账户服务上的三项凭据名称。未读取密钥值，未确认具体 APPID 与粤语服务的对应关系。原英语合成或语音评测权限不能证明粤语发音人可用。
+- 冻结清单共 1,066 条、3,638 个字符（含标点），共 10,914 个 UTF-8 字节。逐条合成预计 1,066 次，不含重试。先取 8 条样本，通过后另需 1,058 条。实际服务调用 0 次，新增费用 0 元，成功、失败及抽听均为 0，全部待生成。缺失 ID 见 audio-manifest.json 的 requests。
+- [平台服务说明](https://static.xfyun.cn/doc/tts/online_tts/tts_description.html) 与[接口说明](https://www.xfyun.cn/doc/tts/online_tts/API.html)仅为通用资料。应用余额、发音人授权、报价及公开托管静态音频条款尚未核实，不能按免费估算。未开通新服务。专业评分关闭，儿童录音在本机临时回放，不上传。
+- 仅在确认授权及费用后试合成。抽听涵盖我、我哋、你去邊度、咩、行、銀行、你今日着咩衫和原创短诗首句。先核对声调、多音字、粤语口语及书面语。未确认前不批量合成。
+
+## 复测与边界
+
+- [x] 校验内容冻结、音频去重及全部 2,084 项练习的数据结构。扫描 25 个粤语目录文件，未命中凭据特征，无 MP3。候选歌曲和私有导入不进入待合成清单。
+- [x] 课程、练习、首页和原创示例共享静态索引及本地粤语回退。独立测试音检查 MP3 播放、损坏及静音拒绝、缺失时回退到模拟粤语声线、无粤语声线禁用。不以普通话替代。
+- [x] Chrome 手机模拟、320/390/768/1100 像素、72 课 144 题、15 类练习、歌词导入保存、共享复习、进度恢复、模拟登录、其他游戏入口及学习广场回归。7 个代表页面 axe 检查无报告项。手机模拟本机首页首轮子资源约 318 KB，非公网速度承诺。
+- [ ] 缺少应用级授权和费用依据，尚未合成、抽听或分发讯飞音频。
+- [ ] 真机 Safari、Chrome、屏幕阅读器与真人粤语审音待验证。测试环境没有可用的本机粤语声线。
+
+仓库根目录执行 node yueyu/audit.mjs、node yueyu/drills.test.mjs、node yueyu/lyrics.test.mjs、git diff --check。本地工具执行 node yueyu-tools/prepare.mjs dry-run。浏览器测试脚本位于本机临时目录 /private/tmp/，包括 y6-regression.py、y6axe.py、y6.py、y6-practice.py、yue-auth.py、y5old.py、y6clips.py、mobile6debug.py。

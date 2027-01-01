@@ -1,3 +1,4 @@
+import {volumes,volumeTitle} from './volumes.js'
 import {drills,modes,skills,topics,grammar,sounds,today,updateRecord,validatedRecords} from './drills.js'
 import {lessons} from './course.js'
 import {validIds} from './study.js'
@@ -19,7 +20,7 @@ export function practice({notes,progress,save,settings,t,solved}){
   const tr=x=>Array.isArray(x)?t(...x):x
   const button=(id,label)=>`<button id="${id}">${label}</button>`
   const fields=[
-    ['volume',['卷','卷'],[['第一卷','第一卷'],['第二卷','第二卷']]],
+    ['volume',['卷','卷'],volumes.map((_,i)=>volumeTitle(i,t))],
     ['n',['課','课'],lessons.map((l,i)=>(i+1)+' · '+tr(l.title))],
     ['topic',['主題','主题'],topics],['grammar',['語法','语法'],grammar],['sound',['發音','发音'],sounds]
   ]
