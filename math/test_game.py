@@ -47,7 +47,7 @@ with sync_playwright() as pw:
         }}""",[i,rows])
     page.reload()
     page.click('#museum')
-    assert page.locator('.spec i').count()==18
+    assert page.locator('.gallery details .gem').count()==18
     assert not errors,errors
     print('PASS 6 skills, 384 answers, 18 specimens, wrong retry, language, reload, JS fallback, mobile')
     browser.close()

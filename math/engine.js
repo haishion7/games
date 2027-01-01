@@ -2,7 +2,7 @@
 const day=86400000
 function migrate(data,now){
  if(!data||!data.skills||typeof data.skills!=='object')data={skills:{},k:0,avatar:0}
- if(!Number.isInteger(data.k)||data.k<0||data.k>5)data.k=0
+ if(!Number.isInteger(data.k)||data.k<0||data.k>=ids.length)data.k=0
  for(const v of Object.values(data.skills)){
   v.won??=0
   v.round??=0
@@ -198,9 +198,7 @@ function lab(){
 }
 function spaced(){
  const r=db.spaced,row=bank[r.skill][r.index]
- const choices=[...row.distractors.map(d=>d.value)]
- choices.splice((r.index+row.a)%3,0,row.answer)
  $('article').innerHTML='<h1>'+T('Recall','间隔复习')+' · '+names[ids.indexOf(r.skill)]+'</h1><p>'+tr(row.prompt)+'</p>'+modelFor(ids.indexOf(r.skill),row)+
- (r.done?'<p role="status">'+tr(row.explanation)+'</p>':'<div class="row">'+choices.map(x=>'<button data-recall="'+x+'">'+x+'</button>').join('')+'</div><p role="status">'+(r.miss?tr(row.hint):'')+'</p>')+
+ (r.done?'<p role="status">'+tr(row.explanation)+'</p>':'<div class="row">'+choicesFor(row,'recall','recall')+'</div><p role="status">'+(r.miss?tr(row.hint):'')+'</p>')+
  '<button id="resume">'+T('Back to quest','返回探险')+'</button>'
 }

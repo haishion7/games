@@ -1,4 +1,4 @@
-function paint(canvas,tier,hit,avatar){
+function paint(canvas,tier,hit,avatar,cave=false){
  const c=canvas.getContext('2d')
  const box=(x,y,w,h,col)=>{c.fillStyle=col;c.fillRect(Math.floor(x),Math.floor(y),w,h)}
  let seed=451
@@ -31,6 +31,15 @@ function paint(canvas,tier,hit,avatar){
  box(0,69,360,23,'#79424a');box(0,69,360,7,'#498b47');box(0,69,360,3,'#c5ed60')
  for(let i=0;i<230;i++)box(rand(360),77+rand(15),2+rand(5),3,['#573449','#9e5a43','#bc7347'][rand(3)])
  for(let i=0;i<60;i++)box(rand(360),67+rand(6),2,2,['#fdfa96','#659b32','#9ee14a'][rand(3)])
+ if(cave){
+  box(0,0,360,69,'#134256')
+  for(let i=0;i<95;i++){
+   const x=rand(360),h=rand(22)
+   box(x,0,10,h,'#0a293e');box(x,69-h,8,h,'#116266')
+   if(i%3===0){box(x,64-h,4,h+5,'#32b787');box(x+1,62-h,2,7,'#9ffba5')}
+   box(rand(360),rand(63),1,1,'#ffe59a')
+  }
+ }
  const colors={x:'#242444',y:'#ffbd28',w:'#fffbd8',r:'#db6434',s:avatar?'#c87c52':'#ffc38c',b:avatar?'#b951ac':'#258ade',h:'#663942',g:['#63de99','#63de99','#63de99','#68bfff','#dc85fc'][tier],d:'#237581',p:'#ff8998'}
  function sprite(lines,x,y,n){
   lines.split('/').forEach((row,j)=>[...row].forEach((v,i)=>{if(colors[v])box(x+n*i,y+n*j,n,n,colors[v])}))
@@ -38,7 +47,10 @@ function paint(canvas,tier,hit,avatar){
  sprite('...xxxxxx.../..xyyywwyx../.xyyrywwryx./.xyyyyyyyyx./xrrrrrrrrrrx/.xhhssssssx./.xhssxsxsxx./.xhssxsxssx./..xssssspsx./.xxbbbrrxx../xssxbyybyx../xssxbbbbxsx./.xxhhhhhhx../..xxbbxbbx../..xxx..xxx..',61,39,2)
  sprite('..xxxxx./.xwwwwwx/xwwhhxxx/xx.hx.../..xhx.../.xhx..../xhx.....',81,47,2)
  const n=tier===4?4:tier===3?3:2
- sprite('...xxxxxx.../..xwwggggx../.xwgggggggx./.xggggggggx./xggxggggxggx/xggxggggxggx/xgpggxxggpgx/xggggggggggx/.xddddddddx./..xxxxxxxx..',282-6*n,70-10*n,n)
+ if(cave){
+  colors.g=['#99ce57','#99ce57','#9bea86','#8ad8ff','#ffbb42'][tier]
+  sprite('x...x......x...x/xx..xx....xx..xx/xgx.xxxxxxxx.xgx/xggxggggggggxggx/xgggxgxggxgxgggx/xgxgxxggggxxgxgx/xx.xggpwwpggx.xx/...xggggggggx.../....xxggggxx..../......xxxx......',282-8*n,70-10*n,n)
+ }else sprite('...xxxxxx.../..xwwggggx../.xwgggggggx./.xggggggggx./xggxggggxggx/xggxggggxggx/xgpggxxggpgx/xggggggggggx/.xddddddddx./..xxxxxxxx..',282-6*n,70-10*n,n)
  if(tier===4)sprite('y..y..y/yy.y.yy/yyyyyyy/rrrrrrr',268,16,4)
  if(hit)for(let i=0;i<25;i++)box(246+rand(68),22+rand(40),3,3,'#fff89a')
 }
