@@ -1,0 +1,123 @@
+{
+  "type": "object",
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "skill": {
+      "type": "string",
+      "pattern": "^g[1-6]t[12]s[0-9]{2}$"
+    },
+    "seed": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295
+    },
+    "prompt": {
+      "type": "object",
+      "properties": {
+        "en": {
+          "type": "string",
+          "minLength": 1
+        },
+        "zh-CN": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "en",
+        "zh-CN"
+      ],
+      "additionalProperties": false
+    },
+    "hint": {
+      "type": "object",
+      "properties": {
+        "en": {
+          "type": "string",
+          "minLength": 1
+        },
+        "zh-CN": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "en",
+        "zh-CN"
+      ],
+      "additionalProperties": false
+    },
+    "explanation": {
+      "type": "object",
+      "properties": {
+        "en": {
+          "type": "string",
+          "minLength": 1
+        },
+        "zh-CN": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "en",
+        "zh-CN"
+      ],
+      "additionalProperties": false
+    },
+    "answer": {
+      "type": "string",
+      "pattern": "^-?[0-9]+([.][0-9]+|/[1-9][0-9]*)?$"
+    },
+    "distractors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string",
+            "pattern": "^-?[0-9]+([.][0-9]+|/[1-9][0-9]*)?$"
+          },
+          "misconception": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "value",
+          "misconception"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "fallback": {
+      "enum": [
+        "numeric",
+        "choice",
+        "grid",
+        "table"
+      ]
+    }
+  },
+  "required": [
+    "version",
+    "id",
+    "skill",
+    "seed",
+    "prompt",
+    "hint",
+    "explanation",
+    "answer",
+    "distractors",
+    "fallback"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

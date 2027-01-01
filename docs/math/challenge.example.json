@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "id": "sum.v1.17",
+  "skill": "g1t1s12",
+  "seed": 17,
+  "prompt": {
+    "en": "You have 8 gems and find 5 more. How many now?",
+    "zh-CN": "你有8颗宝石，又找到5颗。现在共有多少颗？"
+  },
+  "hint": {
+    "en": "Make ten first.",
+    "zh-CN": "先凑十。"
+  },
+  "explanation": {
+    "en": "Split 5 into 2 and 3. Add 2 to 8, then add 3.",
+    "zh-CN": "把5分成2和3。8加2得10，再加3得13。"
+  },
+  "answer": "13",
+  "distractors": [
+    {
+      "value": "10",
+      "misconception": "forgets-remainder"
+    }
+  ],
+  "fallback": "numeric"
+}

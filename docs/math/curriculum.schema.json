@@ -1,0 +1,266 @@
+{
+  "type": "object",
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "source": {
+      "type": "string",
+      "minLength": 1
+    },
+    "formats": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "representation": {
+            "type": "object",
+            "properties": {
+              "en": {
+                "type": "string",
+                "minLength": 1
+              },
+              "zh-CN": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "en",
+              "zh-CN"
+            ],
+            "additionalProperties": false
+          },
+          "questionTypes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "en": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "zh-CN": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "en",
+                "zh-CN"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 2
+          }
+        },
+        "required": [
+          "representation",
+          "questionTypes"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "books": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^g[1-6]t[12]$"
+          },
+          "grade": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 6
+          },
+          "semester": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2
+          },
+          "file": {
+            "type": "string",
+            "minLength": 1
+          },
+          "blob": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{40}$"
+          },
+          "coverApprovalYear": {
+            "type": "integer",
+            "minimum": 2012,
+            "maximum": 2013
+          },
+          "pdfPages": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 999
+          },
+          "tocPDF": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 999
+            },
+            "minItems": 1
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 3,
+            "maximum": 4
+          },
+          "verified": {
+            "enum": [
+              "blob-cover-toc-folios"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "grade",
+          "semester",
+          "file",
+          "blob",
+          "coverApprovalYear",
+          "pdfPages",
+          "tocPDF",
+          "offset",
+          "verified"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 12
+    },
+    "skills": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^g[1-6]t[12]s[0-9]{2}$"
+          },
+          "book": {
+            "type": "string",
+            "pattern": "^g[1-6]t[12]$"
+          },
+          "unit": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 999
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "kind": {
+            "enum": [
+              "unit",
+              "project",
+              "review"
+            ]
+          },
+          "title": {
+            "type": "object",
+            "properties": {
+              "en": {
+                "type": "string",
+                "minLength": 1
+              },
+              "zh-CN": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "en",
+              "zh-CN"
+            ],
+            "additionalProperties": false
+          },
+          "skill": {
+            "type": "object",
+            "properties": {
+              "en": {
+                "type": "string",
+                "minLength": 1
+              },
+              "zh-CN": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "en",
+              "zh-CN"
+            ],
+            "additionalProperties": false
+          },
+          "prerequisites": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^g[1-6]t[12]s[0-9]{2}$"
+            },
+            "minItems": 0
+          },
+          "format": {
+            "type": "string",
+            "pattern": "^[cnmgbdf]$"
+          },
+          "printedStart": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 999
+          },
+          "pdfStart": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 999
+          },
+          "verification": {
+            "enum": [
+              "toc-and-opening"
+            ]
+          },
+          "proposedLevels": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 4
+          }
+        },
+        "required": [
+          "id",
+          "book",
+          "unit",
+          "kind",
+          "title",
+          "skill",
+          "prerequisites",
+          "format",
+          "printedStart",
+          "pdfStart",
+          "verification",
+          "proposedLevels"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    }
+  },
+  "required": [
+    "version",
+    "source",
+    "formats",
+    "books",
+    "skills"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

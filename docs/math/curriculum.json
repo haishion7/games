@@ -1,0 +1,3362 @@
+{
+  "version": 1,
+  "source": "https://github.com/TapXWorld/ChinaTextbook/tree/master/小学/数学/苏教版",
+  "formats": {
+    "c": {
+      "representation": {
+        "zh-CN": "实物阵列",
+        "en": "Object array"
+      },
+      "questionTypes": [
+        {
+          "zh-CN": "分组",
+          "en": "Group"
+        },
+        {
+          "zh-CN": "填数",
+          "en": "Enter a number"
+        }
+      ]
+    },
+    "n": {
+      "representation": {
+        "zh-CN": "数位表或数轴",
+        "en": "Place-value chart or number line"
+      },
+      "questionTypes": [
+        {
+          "zh-CN": "填数",
+          "en": "Enter a number"
+        },
+        {
+          "zh-CN": "纠错",
+          "en": "Correct an error"
+        }
+      ]
+    },
+    "m": {
+      "representation": {
+        "zh-CN": "刻度或单位卡",
+        "en": "Scale or unit cards"
+      },
+      "questionTypes": [
+        {
+          "zh-CN": "匹配",
+          "en": "Match"
+        },
+        {
+          "zh-CN": "带单位填空",
+          "en": "Enter a quantity"
+        }
+      ]
+    },
+    "g": {
+      "representation": {
+        "zh-CN": "方格与图形",
+        "en": "Grid and shapes"
+      },
+      "questionTypes": [
+        {
+          "zh-CN": "选择图形",
+          "en": "Select a shape"
+        },
+        {
+          "zh-CN": "分步构图",
+          "en": "Construct step by step"
+        }
+      ]
+    },
+    "d": {
+      "representation": {
+        "zh-CN": "数据表或图表",
+        "en": "Table or chart"
+      },
+      "questionTypes": [
+        {
+          "zh-CN": "补表",
+          "en": "Complete a table"
+        },
+        {
+          "zh-CN": "选结论",
+          "en": "Select a conclusion"
+        }
+      ]
+    },
+    "b": {
+      "representation": {
+        "zh-CN": "线段图或等式",
+        "en": "Bar model or equation"
+      },
+      "questionTypes": [
+        {
+          "zh-CN": "补式",
+          "en": "Complete an expression"
+        },
+        {
+          "zh-CN": "选策略",
+          "en": "Choose a strategy"
+        }
+      ]
+    },
+    "f": {
+      "representation": {
+        "zh-CN": "分数条或等分图",
+        "en": "Fraction strips or partitioned models"
+      },
+      "questionTypes": [
+        {
+          "zh-CN": "选模型",
+          "en": "Select a model"
+        },
+        {
+          "zh-CN": "填有理数",
+          "en": "Enter a rational number"
+        }
+      ]
+    }
+  },
+  "books": [
+    {
+      "id": "g1t1",
+      "grade": 1,
+      "semester": 1,
+      "file": "小学/数学/苏教版/义务教育教科书·数学一年级上册.pdf",
+      "blob": "c2c8b5869090b40d21d0023e6745e53cae9223f1",
+      "coverApprovalYear": 2012,
+      "pdfPages": 115,
+      "tocPDF": [
+        3,
+        4
+      ],
+      "offset": 4,
+      "verified": "blob-cover-toc-folios"
+    },
+    {
+      "id": "g1t2",
+      "grade": 1,
+      "semester": 2,
+      "file": "小学/数学/苏教版/义务教育教科书·数学一年级下册.pdf",
+      "blob": "1c12021db243e2c95397a68a568a101b66b8c278",
+      "coverApprovalYear": 2012,
+      "pdfPages": 108,
+      "tocPDF": [
+        3
+      ],
+      "offset": 3,
+      "verified": "blob-cover-toc-folios"
+    },
+    {
+      "id": "g2t1",
+      "grade": 2,
+      "semester": 1,
+      "file": "小学/数学/苏教版/义务教育教科书·数学二年级上册.pdf",
+      "blob": "7132245ccba43d76c3544de7fc38f64897d0c593",
+      "coverApprovalYear": 2013,
+      "pdfPages": 108,
+      "tocPDF": [
+        3
+      ],
+      "offset": 3,
+      "verified": "blob-cover-toc-folios"
+    },
+    {
+      "id": "g2t2",
+      "grade": 2,
+      "semester": 2,
+      "file": "小学/数学/苏教版/义务教育教科书·数学二年级下册.pdf",
+      "blob": "0ada999ad6d8fdd2ea557328f3023bca1e5ae2e9",
+      "coverApprovalYear": 2013,
+      "pdfPages": 112,
+      "tocPDF": [
+        3
+      ],
+      "offset": 3,
+      "verified": "blob-cover-toc-folios"
+    },
+    {
+      "id": "g3t1",
+      "grade": 3,
+      "semester": 1,
+      "file": "小学/数学/苏教版/义务教育教科书·数学三年级上册.pdf",
+      "blob": "d4d8a4c307577003bdf036c9a8619d2915f66ff9",
+      "coverApprovalYear": 2013,
+      "pdfPages": 116,
+      "tocPDF": [
+        3
+      ],
+      "offset": 3,
+      "verified": "blob-cover-toc-folios"
+    },
+    {
+      "id": "g3t2",
+      "grade": 3,
+      "semester": 2,
+      "file": "小学/数学/苏教版/义务教育教科书·数学三年级下册.pdf",
+      "blob": "c9fc7799e19fdbe58b927515ca9fc62a9254097b",
+      "coverApprovalYear": 2013,
+      "pdfPages": 116,
+      "tocPDF": [
+        3
+      ],
+      "offset": 3,
+      "verified": "blob-cover-toc-folios"
+    },
+    {
+      "id": "g4t1",
+      "grade": 4,
+      "semester": 1,
+      "file": "小学/数学/苏教版/义务教育教科书·数学四年级上册.pdf",
+      "blob": "a7362ea018410397a07495e075306eebbe66deab",
+      "coverApprovalYear": 2013,
+      "pdfPages": 109,
+      "tocPDF": [
+        3
+      ],
+      "offset": 3,
+      "verified": "blob-cover-toc-folios"
+    },
+    {
+      "id": "g4t2",
+      "grade": 4,
+      "semester": 2,
+      "file": "小学/数学/苏教版/义务教育教科书·数学四年级下册.pdf",
+      "blob": "d114bbe1a4db0e2adae24aa7563a757b3e9d7aca",
+      "coverApprovalYear": 2013,
+      "pdfPages": 120,
+      "tocPDF": [
+        3
+      ],
+      "offset": 3,
+      "verified": "blob-cover-toc-folios"
+    },
+    {
+      "id": "g5t1",
+      "grade": 5,
+      "semester": 1,
+      "file": "小学/数学/苏教版/义务教育教科书·数学五年级上册.pdf",
+      "blob": "db0533c2fa06ca06fddd8e03164ef443a9ab0a0a",
+      "coverApprovalYear": 2013,
+      "pdfPages": 124,
+      "tocPDF": [
+        3
+      ],
+      "offset": 3,
+      "verified": "blob-cover-toc-folios"
+    },
+    {
+      "id": "g5t2",
+      "grade": 5,
+      "semester": 2,
+      "file": "小学/数学/苏教版/义务教育教科书·数学五年级下册.pdf",
+      "blob": "23903ffc72ff660e90edf6751057861869f8537f",
+      "coverApprovalYear": 2013,
+      "pdfPages": 124,
+      "tocPDF": [
+        3
+      ],
+      "offset": 3,
+      "verified": "blob-cover-toc-folios"
+    },
+    {
+      "id": "g6t1",
+      "grade": 6,
+      "semester": 1,
+      "file": "小学/数学/苏教版/义务教育教科书·数学六年级上册.pdf",
+      "blob": "746030b51a8c215d0e7881b31f56895b57646218",
+      "coverApprovalYear": 2013,
+      "pdfPages": 124,
+      "tocPDF": [
+        3
+      ],
+      "offset": 3,
+      "verified": "blob-cover-toc-folios"
+    },
+    {
+      "id": "g6t2",
+      "grade": 6,
+      "semester": 2,
+      "file": "小学/数学/苏教版/义务教育教科书·数学六年级下册.pdf",
+      "blob": "f0aac16bbc6e0423b2746b0f54e32adabe1a8a17",
+      "coverApprovalYear": 2013,
+      "pdfPages": 120,
+      "tocPDF": [
+        3
+      ],
+      "offset": 3,
+      "verified": "blob-cover-toc-folios"
+    }
+  ],
+  "skills": [
+    {
+      "id": "g1t1s01",
+      "book": "g1t1",
+      "unit": 1,
+      "kind": "unit",
+      "title": {
+        "zh-CN": "数一数",
+        "en": "Counting"
+      },
+      "skill": {
+        "zh-CN": "点数物体",
+        "en": "Count objects"
+      },
+      "prerequisites": [],
+      "format": "c",
+      "printedStart": 2,
+      "pdfStart": 6,
+      "verification": "toc-and-opening",
+      "proposedLevels": 2
+    },
+    {
+      "id": "g1t1s02",
+      "book": "g1t1",
+      "unit": 2,
+      "kind": "unit",
+      "title": {
+        "zh-CN": "比一比",
+        "en": "Comparison"
+      },
+      "skill": {
+        "zh-CN": "比较长短",
+        "en": "Compare lengths"
+      },
+      "prerequisites": [
+        "g1t1s01"
+      ],
+      "format": "m",
+      "printedStart": 4,
+      "pdfStart": 8,
+      "verification": "toc-and-opening",
+      "proposedLevels": 2
+    },
+    {
+      "id": "g1t1s03",
+      "book": "g1t1",
+      "unit": 3,
+      "kind": "unit",
+      "title": {
+        "zh-CN": "分一分",
+        "en": "Sorting"
+      },
+      "skill": {
+        "zh-CN": "按属性归类",
+        "en": "Sort by attribute"
+      },
+      "prerequisites": [
+        "g1t1s02"
+      ],
+      "format": "c",
+      "printedStart": 8,
+      "pdfStart": 12,
+      "verification": "toc-and-opening",
+      "proposedLevels": 2
+    },
+    {
+      "id": "g1t1s04",
+      "book": "g1t1",
+      "unit": 4,
+      "kind": "unit",
+      "title": {
+        "zh-CN": "认位置",
+        "en": "Position"
+      },
+      "skill": {
+        "zh-CN": "描述前后左右",
+        "en": "Describe relative positions"
+      },
+      "prerequisites": [
+        "g1t1s02"
+      ],
+      "format": "g",
+      "printedStart": 10,
+      "pdfStart": 14,
+      "verification": "toc-and-opening",
+      "proposedLevels": 2
+    },
+    {
+      "id": "g1t1s05",
+      "book": "g1t1",
+      "unit": 5,
+      "kind": "unit",
+      "title": {
+        "zh-CN": "认识10以内的数",
+        "en": "Numbers to 10"
+      },
+      "skill": {
+        "zh-CN": "读写并比较数量",
+        "en": "Read and compare quantities"
+      },
+      "prerequisites": [
+        "g1t1s01"
+      ],
+      "format": "n",
+      "printedStart": 12,
+      "pdfStart": 16,
+      "verification": "toc-and-opening",
+      "proposedLevels": 3
+    },
+    {
+      "id": "g1t1s06",
+      "book": "g1t1",
+      "unit": 6,
+      "kind": "unit",
+      "title": {
+        "zh-CN": "认识图形（一）",
+        "en": "Solids"
+      },
+      "skill": {
+        "zh-CN": "辨认常见立体",
+        "en": "Identify common solids"
+      },
+      "prerequisites": [
+        "g1t1s03"
+      ],
+      "format": "g",
+      "printedStart": 30,
+      "pdfStart": 34,
+      "verification": "toc-and-opening",
+      "proposedLevels": 2
+    },
+    {
+      "id": "g1t1s07",
+      "book": "g1t1",
+      "unit": null,
+      "kind": "project",
+      "title": {
+        "zh-CN": "有趣的拼搭",
+        "en": "Building blocks"
+      },
+      "skill": {
+        "zh-CN": "判断滚动与堆叠",
+        "en": "Predict rolling and stacking"
+      },
+      "prerequisites": [
+        "g1t1s06"
+      ],
+      "format": "g",
+      "printedStart": 32,
+      "pdfStart": 36,
+      "verification": "toc-and-opening",
+      "proposedLevels": 1
+    },
+    {
+      "id": "g1t1s08",
+      "book": "g1t1",
+      "unit": 7,
+      "kind": "unit",
+      "title": {
+        "zh-CN": "分与合",
+        "en": "Number bonds"
+      },
+      "skill": {
+        "zh-CN": "拆分与合成数量",
+        "en": "Split and combine sets"
+      },
+      "prerequisites": [
+        "g1t1s05"
+      ],
+      "format": "c",
+      "printedStart": 34,
+      "pdfStart": 38,
+      "verification": "toc-and-opening",
+      "proposedLevels": 3
+    },
+    {
+      "id": "g1t1s09",
+      "book": "g1t1",
+      "unit": 8,
+      "kind": "unit",
+      "title": {
+        "zh-CN": "10以内的加法和减法",
+        "en": "Arithmetic to 10"
+      },
+      "skill": {
+        "zh-CN": "看图列加减式",
+        "en": "Model addition and subtraction"
+      },
+      "prerequisites": [
+        "g1t1s08"
+      ],
+      "format": "c",
+      "printedStart": 44,
+      "pdfStart": 48,
+      "verification": "toc-and-opening",
+      "proposedLevels": 4
+    },
+    {
+      "id": "g1t1s10",
+      "book": "g1t1",
+      "unit": null,
+      "kind": "project",
+      "title": {
+        "zh-CN": "丰收的果园",
+        "en": "Orchard harvest"
+      },
+      "skill": {
+        "zh-CN": "根据图意提问",
+        "en": "Pose questions from a scene"
+      },
+      "prerequisites": [
+        "g1t1s09"
+      ],
+      "format": "c",
+      "printedStart": 80,
+      "pdfStart": 84,
+      "verification": "toc-and-opening",
+      "proposedLevels": 1
+    },
+    {
+      "id": "g1t1s11",
+      "book": "g1t1",
+      "unit": 9,
+      "kind": "unit",
+      "title": {
+        "zh-CN": "认识11～20各数",
+        "en": "Numbers 11–20"
+      },
+      "skill": {
+        "zh-CN": "组合十和一",
+        "en": "Compose tens and ones"
+      },
+      "prerequisites": [
+        "g1t1s05"
+      ],
+      "format": "n",
+      "printedStart": 82,
+      "pdfStart": 86,
+      "verification": "toc-and-opening",
+      "proposedLevels": 2
+    },
+    {
+      "id": "g1t1s12",
+      "book": "g1t1",
+      "unit": 10,
+      "kind": "unit",
+      "title": {
+        "zh-CN": "20以内的进位加法",
+        "en": "Bridging ten"
+      },
+      "skill": {
+        "zh-CN": "凑十相加",
+        "en": "Make ten to add"
+      },
+      "prerequisites": [
+        "g1t1s09",
+        "g1t1s11"
+      ],
+      "format": "n",
+      "printedStart": 88,
+      "pdfStart": 92,
+      "verification": "toc-and-opening",
+      "proposedLevels": 3
+    },
+    {
+      "id": "g1t1s13",
+      "book": "g1t1",
+      "unit": 11,
+      "kind": "review",
+      "title": {
+        "zh-CN": "期末复习",
+        "en": "Term review"
+      },
+      "skill": {
+        "zh-CN": "综合读数与计算",
+        "en": "Combine counting and arithmetic"
+      },
+      "prerequisites": [
+        "g1t1s12",
+        "g1t1s06"
+      ],
+      "format": "n",
+      "printedStart": 102,
+      "pdfStart": 106,
+      "verification": "toc-and-opening",
+      "proposedLevels": 2
+    },
+    {
+      "id": "g1t2s01",
+      "book": "g1t2",
+      "unit": 1,
+      "kind": "unit",
+      "title": {
+        "zh-CN": "20以内的退位减法",
+        "en": "Subtraction to 20"
+      },
+      "skill": {
+        "zh-CN": "破十求差",
+        "en": "Break ten to subtract"
+      },
+      "prerequisites": [
+        "g1t1s12"
+      ],
+      "format": "n",
+      "printedStart": 1,
+      "pdfStart": 4,
+      "verification": "toc-and-opening",
+      "proposedLevels": 3
+    },
+    {
+      "id": "g1t2s02",
+      "book": "g1t2",
+      "unit": 2,
+      "kind": "unit",
+      "title": {
+        "zh-CN": "认识图形（二）",
+        "en": "Plane shapes"
+      },
+      "skill": {
+        "zh-CN": "从物体表面辨认平面图形",
+        "en": "Match faces to shapes"
+      },
+      "prerequisites": [
+        "g1t1s06"
+      ],
+      "format": "g",
+      "printedStart": 16,
+      "pdfStart": 19,
+      "verification": "toc-and-opening",
+      "proposedLevels": 2
+    },
+    {
+      "id": "g1t2s03",
+      "book": "g1t2",
+      "unit": 3,
+      "kind": "unit",
+      "title": {
+        "zh-CN": "认识100以内的数",
+        "en": "Numbers to 100"
+      },
+      "skill": {
+        "zh-CN": "按数位读写数",
+        "en": "Read and write by place value"
+      },
+      "prerequisites": [
+        "g1t1s11"
+      ],
+      "format": "n",
+      "printedStart": 21,
+      "pdfStart": 24,
+      "verification": "toc-and-opening",
+      "proposedLevels": 3
+    },
+    {
+      "id": "g1t2s04",
+      "book": "g1t2",
+      "unit": null,
+      "kind": "project",
+      "title": {
+        "zh-CN": "我们认识的数",
+        "en": "Familiar numbers"
+      },
+      "skill": {
+        "zh-CN": "估计物品个数",
+        "en": "Estimate set size"
+      },
+      "prerequisites": [
+        "g1t2s03"
+      ],
+      "format": "c",
+      "printedStart": 40,
+      "pdfStart": 43,
+      "verification": "toc-and-opening",
+      "proposedLevels": 1
+    },
+    {
+      "id": "g1t2s05",
+      "book": "g1t2",
+      "unit": 4,
+      "kind": "unit",
+      "title": {
+        "zh-CN": "100以内的加法和减法（一）",
+        "en": "Arithmetic to 100 I"
+      },
+      "skill": {
+        "zh-CN": "不进位加与不退位减",
+        "en": "Add and subtract without regrouping"
+      },
+      "prerequisites": [
+        "g1t2s03",
+        "g1t2s01"
+      ],
+      "format": "n",
+      "printedStart": 42,
+      "pdfStart": 45,
+      "verification": "toc-and-opening",
+      "proposedLevels": 3
+    },
+    {
+      "id": "g1t2s06",
+      "book": "g1t2",
+      "unit": 5,
+      "kind": "unit",
+      "title": {
+        "zh-CN": "元、角、分",
+        "en": "Chinese currency"
+      },
+      "skill": {
+        "zh-CN": "换算人民币单位",
+        "en": "Convert yuan, jiao and fen"
+      },
+      "prerequisites": [
+        "g1t2s03"
+      ],
+      "format": "m",
+      "printedStart": 66,
+      "pdfStart": 69,
+      "verification": "toc-and-opening",
+      "proposedLevels": 2
+    },
+    {
+      "id": "g1t2s07",
+      "book": "g1t2",
+      "unit": null,
+      "kind": "project",
+      "title": {
+        "zh-CN": "小小商店",
+        "en": "Mini shop"
+      },
+      "skill": {
+        "zh-CN": "组合付款",
+        "en": "Make a payment"
+      },
+      "prerequisites": [
+        "g1t2s06",
+        "g1t2s05"
+      ],
+      "format": "m",
+      "printedStart": 72,
+      "pdfStart": 75,
+      "verification": "toc-and-opening",
+      "proposedLevels": 1
+    },
+    {
+      "id": "g1t2s08",
+      "book": "g1t2",
+      "unit": 6,
+      "kind": "unit",
+      "title": {
+        "zh-CN": "100以内的加法和减法（二）",
+        "en": "Arithmetic to 100 II"
+      },
+      "skill": {
+        "zh-CN": "进位加与退位减",
+        "en": "Regroup to add and subtract"
+      },
+      "prerequisites": [
+        "g1t2s05",
+        "g1t1s12"
+      ],
+      "format": "n",
+      "printedStart": 74,
+      "pdfStart": 77,
+      "verification": "toc-and-opening",
+      "proposedLevels": 4
+    },
+    {
+      "id": "g1t2s09",
+      "book": "g1t2",
+      "unit": 7,
+      "kind": "review",
+      "title": {
+        "zh-CN": "期末复习",
+        "en": "Term review"
+      },
+      "skill": {
+        "zh-CN": "解决购物计算题",
+        "en": "Solve shopping problems"
+      },
+      "prerequisites": [
+        "g1t2s08",
+        "g1t2s07"
+      ],
+      "format": "m",
+      "printedStart": 95,
+      "pdfStart": 98,
+      "verification": "toc-and-opening",
+      "proposedLevels": 2
+    },
+    {
+      "id": "g2t1s01",
+      "book": "g2t1",
+      "unit": 1,
+      "kind": "unit",
+      "title": {
+        "zh-CN": "100以内的加法和减法（三）",
+        "en": "Arithmetic to 100 III"
+      },
+      "skill": {
+        "zh-CN": "计算连加连减",
+        "en": "Chain sums and differences"
+      },
+      "prerequisites": [
+        "g1t2s08"
+      ],
+      "format": "n",
+      "printedStart": 1,
+      "pdfStart": 4,
+      "verification": "toc-and-opening",
+      "proposedLevels": 3
+    },
+    {
+      "id": "g2t1s02",
+      "book": "g2t1",
+      "unit": 2,
+      "kind": "unit",
+      "title": {
+        "zh-CN": "平行四边形的初步认识",
+        "en": "Parallelograms"
+      },
+      "skill": {
+        "zh-CN": "辨认多边形",
+        "en": "Identify polygons"
+      },
+      "prerequisites": [
+        "g1t2s02"
+      ],
+      "format": "g",
+      "printedStart": 12,
+      "pdfStart": 15,
+      "verification": "toc-and-opening",
+      "proposedLevels": 2
+    },
+    {
+      "id": "g2t1s03",
+      "book": "g2t1",
+      "unit": null,
+      "kind": "project",
+      "title": {
+        "zh-CN": "有趣的七巧板",
+        "en": "Tangrams"
+      },
+      "skill": {
+        "zh-CN": "拼合指定图形",
+        "en": "Compose target shapes"
+      },
+      "prerequisites": [
+        "g2t1s02"
+      ],
+      "format": "g",
+      "printedStart": 18,
+      "pdfStart": 21,
+      "verification": "toc-and-opening",
+      "proposedLevels": 1
+    },
+    {
+      "id": "g2t1s04",
+      "book": "g2t1",
+      "unit": 3,
+      "kind": "unit",
+      "title": {
+        "zh-CN": "表内乘法（一）",
+        "en": "Multiplication facts I"
+      },
+      "skill": {
+        "zh-CN": "用乘法表示相同加数",
+        "en": "Model repeated addition"
+      },
+      "prerequisites": [
+        "g2t1s01"
+      ],
+      "format": "c",
+      "printedStart": 20,
+      "pdfStart": 23,
+      "verification": "toc-and-opening",
+      "proposedLevels": 4
+    },
+    {
+      "id": "g2t1s05",
+      "book": "g2t1",
+      "unit": 4,
+      "kind": "unit",
+      "title": {
+        "zh-CN": "表内除法（一）",
+        "en": "Division facts I"
+      },
+      "skill": {
+        "zh-CN": "根据平均分列式",
+        "en": "Model equal sharing"
+      },
+      "prerequisites": [
+        "g2t1s04"
+      ],
+      "format": "c",
+      "printedStart": 42,
+      "pdfStart": 45,
+      "verification": "toc-and-opening",
+      "proposedLevels": 3
+    },
+    {
+      "id": "g2t1s06",
+      "book": "g2t1",
+      "unit": 5,
+      "kind": "unit",
+      "title": {
+        "zh-CN": "厘米和米",
+        "en": "Length"
+      },
+      "skill": {
+        "zh-CN": "测量并换算厘米和米",
+        "en": "Measure in centimetres and metres"
+      },
+      "prerequisites": [
+        "g1t2s03"
+      ],
+      "format": "m",
+      "printedStart": 59,
+      "pdfStart": 62,
+      "verification": "toc-and-opening",
+      "proposedLevels": 2
+    },
+    {
+      "id": "g2t1s07",
+      "book": "g2t1",
+      "unit": null,
+      "kind": "project",
+      "title": {
+        "zh-CN": "我们身体上的“尺”",
+        "en": "Body measures"
+      },
+      "skill": {
+        "zh-CN": "用身体尺度估长",
+        "en": "Estimate using body measures"
+      },
+      "prerequisites": [
+        "g2t1s06"
+      ],
+      "format": "m",
+      "printedStart": 68,
+      "pdfStart": 71,
+      "verification": "toc-and-opening",
+      "proposedLevels": 1
+    },
+    {
+      "id": "g2t1s08",
+      "book": "g2t1",
+      "unit": 6,
+      "kind": "unit",
+      "title": {
+        "zh-CN": "表内乘法和表内除法（二）",
+        "en": "Fact families"
+      },
+      "skill": {
+        "zh-CN": "用口诀联系乘除",
+        "en": "Relate multiplication to division"
+      },
+      "prerequisites": [
+        "g2t1s05"
+      ],
+      "format": "n",
+      "printedStart": 70,
+      "pdfStart": 73,
+      "verification": "toc-and-opening",
+      "proposedLevels": 4
+    },
+    {
+      "id": "g2t1s09",
+      "book": "g2t1",
+      "unit": 7,
+      "kind": "unit",
+      "title": {
+        "zh-CN": "观察物体",
+        "en": "Viewpoints"
+      },
+      "skill": {
+        "zh-CN": "匹配视角与照片",
+        "en": "Match views to positions"
+      },
+      "prerequisites": [
+        "g1t1s04",
+        "g1t1s06"
+      ],
+      "format": "g",
+      "printedStart": 90,
+      "pdfStart": 93,
+      "verification": "toc-and-opening",
+      "proposedLevels": 2
+    },
+    {
+      "id": "g2t1s10",
+      "book": "g2t1",
+      "unit": 8,
+      "kind": "review",
+      "title": {
+        "zh-CN": "期末复习",
+        "en": "Term review"
+      },
+      "skill": {
+        "zh-CN": "选择合适运算",
+        "en": "Choose operations"
+      },
+      "prerequisites": [
+        "g2t1s08",
+        "g2t1s01"
+      ],
+      "format": "n",
+      "printedStart": 94,
+      "pdfStart": 97,
+      "verification": "toc-and-opening",
+      "proposedLevels": 2
+    },
+    {
+      "id": "g2t2s01",
+      "book": "g2t2",
+      "unit": 1,
+      "kind": "unit",
+      "title": {
+        "zh-CN": "有余数的除法",
+        "en": "Remainders"
+      },
+      "skill": {
+        "zh-CN": "确定商与余数",
+        "en": "Find quotient and remainder"
+      },
+      "prerequisites": [
+        "g2t1s08"
+      ],
+      "format": "c",
+      "printedStart": 1,
+      "pdfStart": 4,
+      "verification": "toc-and-opening",
+      "proposedLevels": 3
+    },
+    {
+      "id": "g2t2s02",
+      "book": "g2t2",
+      "unit": 2,
+      "kind": "unit",
+      "title": {
+        "zh-CN": "时、分、秒",
+        "en": "Time"
+      },
+      "skill": {
+        "zh-CN": "读钟并换算时间",
+        "en": "Read clocks and convert time"
+      },
+      "prerequisites": [
+        "g1t2s03"
+      ],
+      "format": "m",
+      "printedStart": 8,
+      "pdfStart": 11,
+      "verification": "toc-and-opening",
+      "proposedLevels": 3
+    },
+    {
+      "id": "g2t2s03",
+      "book": "g2t2",
+      "unit": 3,
+      "kind": "unit",
+      "title": {
+        "zh-CN": "认识方向",
+        "en": "Directions"
+      },
+      "skill": {
+        "zh-CN": "辨别方位",
+        "en": "Identify compass directions"
+      },
+      "prerequisites": [
+        "g1t1s04"
+      ],
+      "format": "g",
+      "printedStart": 18,
+      "pdfStart": 21,
+      "verification": "toc-and-opening",
+      "proposedLevels": 2
+    },
+    {
+      "id": "g2t2s04",
+      "book": "g2t2",
+      "unit": null,
+      "kind": "project",
+      "title": {
+        "zh-CN": "测定方向",
+        "en": "Finding north"
+      },
+      "skill": {
+        "zh-CN": "用参照物定向",
+        "en": "Orient using landmarks"
+      },
+      "prerequisites": [
+        "g2t2s03"
+      ],
+      "format": "g",
+      "printedStart": 26,
+      "pdfStart": 29,
+      "verification": "toc-and-opening",
+      "proposedLevels": 1
+    },
+    {
+      "id": "g2t2s05",
+      "book": "g2t2",
+      "unit": 4,
+      "kind": "unit",
+      "title": {
+        "zh-CN": "认识万以内的数",
+        "en": "Numbers to 10000"
+      },
+      "skill": {
+        "zh-CN": "读写并比较四位数",
+        "en": "Read and compare four-digit numbers"
+      },
+      "prerequisites": [
+        "g1t2s03"
+      ],
+      "format": "n",
+      "printedStart": 28,
+      "pdfStart": 31,
+      "verification": "toc-and-opening",
+      "proposedLevels": 3
+    },
+    {
+      "id": "g2t2s06",
+      "book": "g2t2",
+      "unit": 5,
+      "kind": "unit",
+      "title": {
+        "zh-CN": "分米和毫米",
+        "en": "Metric units"
+      },
+      "skill": {
+        "zh-CN": "换算长度单位",
+        "en": "Convert length units"
+      },
+      "prerequisites": [
+        "g2t1s06",
+        "g2t2s05"
+      ],
+      "format": "m",
+      "printedStart": 52,
+      "pdfStart": 55,
+      "verification": "toc-and-opening",
+      "proposedLevels": 2
+    },
+    {
+      "id": "g2t2s07",
+      "book": "g2t2",
+      "unit": 6,
+      "kind": "unit",
+      "title": {
+        "zh-CN": "两、三位数的加法和减法",
+        "en": "Column arithmetic"
+      },
+      "skill": {
+        "zh-CN": "竖式计算并验算",
+        "en": "Calculate and check column sums and differences"
+      },
+      "prerequisites": [
+        "g2t2s05",
+        "g2t1s01"
+      ],
+      "format": "n",
+      "printedStart": 59,
+      "pdfStart": 62,
+      "verification": "toc-and-opening",
+      "proposedLevels": 4
+    },
+    {
+      "id": "g2t2s08",
+      "book": "g2t2",
+      "unit": 7,
+      "kind": "unit",
+      "title": {
+        "zh-CN": "角的初步认识",
+        "en": "Angles"
+      },
+      "skill": {
+        "zh-CN": "辨认并比较角",
+        "en": "Identify and compare angles"
+      },
+      "prerequisites": [
+        "g2t1s02"
+      ],
+      "format": "g",
+      "printedStart": 84,
+      "pdfStart": 87,
+      "verification": "toc-and-opening",
+      "proposedLevels": 2
+    },
+    {
+      "id": "g2t2s09",
+      "book": "g2t2",
+      "unit": 8,
+      "kind": "unit",
+      "title": {
+        "zh-CN": "数据的收集和整理（一）",
+        "en": "Data I"
+      },
+      "skill": {
+        "zh-CN": "分类计数并记录",
+        "en": "Tally categories"
+      },
+      "prerequisites": [
+        "g1t1s03"
+      ],
+      "format": "d",
+      "printedStart": 90,
+      "pdfStart": 93,
+      "verification": "toc-and-opening",
+      "proposedLevels": 2
+    },
+    {
+      "id": "g2t2s10",
+      "book": "g2t2",
+      "unit": null,
+      "kind": "project",
+      "title": {
+        "zh-CN": "了解你的好朋友",
+        "en": "Friend survey"
+      },
+      "skill": {
+        "zh-CN": "汇总调查结果",
+        "en": "Summarize a survey"
+      },
+      "prerequisites": [
+        "g2t2s09"
+      ],
+      "format": "d",
+      "printedStart": 98,
+      "pdfStart": 101,
+      "verification": "toc-and-opening",
+      "proposedLevels": 1
+    },
+    {
+      "id": "g2t2s11",
+      "book": "g2t2",
+      "unit": 9,
+      "kind": "review",
+      "title": {
+        "zh-CN": "期末复习",
+        "en": "Term review"
+      },
+      "skill": {
+        "zh-CN": "解释计算与数据",
+        "en": "Interpret calculations and data"
+      },
+      "prerequisites": [
+        "g2t2s07",
+        "g2t2s09",
+        "g2t2s01"
+      ],
+      "format": "d",
+      "printedStart": 100,
+      "pdfStart": 103,
+      "verification": "toc-and-opening",
+      "proposedLevels": 2
+    },
+    {
+      "id": "g3t1s01",
+      "book": "g3t1",
+      "unit": 1,
+      "kind": "unit",
+      "title": {
+        "zh-CN": "两、三位数乘一位数",
+        "en": "One-digit multipliers"
+      },
+      "skill": {
+        "zh-CN": "分解数位求积",
+        "en": "Multiply by place value"
+      },
+      "prerequisites": [
+        "g2t1s08",
+        "g2t2s05"
+      ],
+      "format": "n",
+      "printedStart": 1,
+      "pdfStart": 4,
+      "verification": "toc-and-opening",
+      "proposedLevels": 4
+    },
+    {
+      "id": "g3t1s02",
+      "book": "g3t1",
+      "unit": 2,
+      "kind": "unit",
+      "title": {
+        "zh-CN": "千克和克",
+        "en": "Mass"
+      },
+      "skill": {
+        "zh-CN": "换算并估计质量",
+        "en": "Convert and estimate mass"
+      },
+      "prerequisites": [
+        "g2t2s05"
+      ],
+      "format": "m",
+      "printedStart": 28,
+      "pdfStart": 31,
+      "verification": "toc-and-opening",
+      "proposedLevels": 2
+    },
+    {
+      "id": "g3t1s03",
+      "book": "g3t1",
+      "unit": 3,
+      "kind": "unit",
+      "title": {
+        "zh-CN": "长方形和正方形",
+        "en": "Rectangles and squares"
+      },
+      "skill": {
+        "zh-CN": "根据边长求周长",
+        "en": "Find perimeter from sides"
+      },
+      "prerequisites": [
+        "g2t1s06",
+        "g2t2s08"
+      ],
+      "format": "g",
+      "printedStart": 36,
+      "pdfStart": 39,
+      "verification": "toc-and-opening",
+      "proposedLevels": 3
+    },
+    {
+      "id": "g3t1s04",
+      "book": "g3t1",
+      "unit": null,
+      "kind": "project",
+      "title": {
+        "zh-CN": "周长是多少",
+        "en": "Perimeter lab"
+      },
+      "skill": {
+        "zh-CN": "比较拼图周长",
+        "en": "Compare composite perimeters"
+      },
+      "prerequisites": [
+        "g3t1s03"
+      ],
+      "format": "g",
+      "printedStart": 46,
+      "pdfStart": 49,
+      "verification": "toc-and-opening",
+      "proposedLevels": 1
+    },
+    {
+      "id": "g3t1s05",
+      "book": "g3t1",
+      "unit": 4,
+      "kind": "unit",
+      "title": {
+        "zh-CN": "两、三位数除以一位数",
+        "en": "One-digit divisors"
+      },
+      "skill": {
+        "zh-CN": "逐位求商并验算",
+        "en": "Divide by place and check"
+      },
+      "prerequisites": [
+        "g3t1s01",
+        "g2t2s01"
+      ],
+      "format": "n",
+      "printedStart": 48,
+      "pdfStart": 51,
+      "verification": "toc-and-opening",
+      "proposedLevels": 4
+    },
+    {
+      "id": "g3t1s06",
+      "book": "g3t1",
+      "unit": 5,
+      "kind": "unit",
+      "title": {
+        "zh-CN": "解决问题的策略",
+        "en": "Forward reasoning"
+      },
+      "skill": {
+        "zh-CN": "从条件逐步推算",
+        "en": "Work forward from givens"
+      },
+      "prerequisites": [
+        "g2t2s07"
+      ],
+      "format": "d",
+      "printedStart": 71,
+      "pdfStart": 74,
+      "verification": "toc-and-opening",
+      "proposedLevels": 2
+    },
+    {
+      "id": "g3t1s07",
+      "book": "g3t1",
+      "unit": null,
+      "kind": "project",
+      "title": {
+        "zh-CN": "间隔排列",
+        "en": "Alternating patterns"
+      },
+      "skill": {
+        "zh-CN": "联系间隔数与物体数",
+        "en": "Relate gaps to objects"
+      },
+      "prerequisites": [
+        "g3t1s06"
+      ],
+      "format": "c",
+      "printedStart": 78,
+      "pdfStart": 81,
+      "verification": "toc-and-opening",
+      "proposedLevels": 1
+    },
+    {
+      "id": "g3t1s08",
+      "book": "g3t1",
+      "unit": 6,
+      "kind": "unit",
+      "title": {
+        "zh-CN": "平移、旋转和轴对称",
+        "en": "Transformations"
+      },
+      "skill": {
+        "zh-CN": "区分运动与对称",
+        "en": "Distinguish slides, turns and symmetry"
+      },
+      "prerequisites": [
+        "g2t1s09"
+      ],
+      "format": "g",
+      "printedStart": 80,
+      "pdfStart": 83,
+      "verification": "toc-and-opening",
+      "proposedLevels": 3
+    },
+    {
+      "id": "g3t1s09",
+      "book": "g3t1",
+      "unit": 7,
+      "kind": "unit",
+      "title": {
+        "zh-CN": "分数的初步认识（一）",
+        "en": "Fractions I"
+      },
+      "skill": {
+        "zh-CN": "表示一个整体的几分之几",
+        "en": "Represent parts of a whole"
+      },
+      "prerequisites": [
+        "g2t1s05"
+      ],
+      "format": "f",
+      "printedStart": 87,
+      "pdfStart": 90,
+      "verification": "toc-and-opening",
+      "proposedLevels": 3
+    },
+    {
+      "id": "g3t1s10",
+      "book": "g3t1",
+      "unit": null,
+      "kind": "project",
+      "title": {
+        "zh-CN": "多彩的“分数条”",
+        "en": "Fraction strips"
+      },
+      "skill": {
+        "zh-CN": "拼条比较分数",
+        "en": "Compare fractions with strips"
+      },
+      "prerequisites": [
+        "g3t1s09"
+      ],
+      "format": "f",
+      "printedStart": 96,
+      "pdfStart": 99,
+      "verification": "toc-and-opening",
+      "proposedLevels": 1
+    },
+    {
+      "id": "g3t1s11",
+      "book": "g3t1",
+      "unit": 8,
+      "kind": "review",
+      "title": {
+        "zh-CN": "期末复习",
+        "en": "Term review"
+      },
+      "skill": {
+        "zh-CN": "综合运用乘除与分数",
+        "en": "Combine operations and fractions"
+      },
+      "prerequisites": [
+        "g3t1s05",
+        "g3t1s09"
+      ],
+      "format": "f",
+      "printedStart": 98,
+      "pdfStart": 101,
+      "verification": "toc-and-opening",
+      "proposedLevels": 2
+    },
+    {
+      "id": "g3t2s01",
+      "book": "g3t2",
+      "unit": 1,
+      "kind": "unit",
+      "title": {
+        "zh-CN": "两位数乘两位数",
+        "en": "Two-digit products"
+      },
+      "skill": {
+        "zh-CN": "组合部分积",
+        "en": "Combine partial products"
+      },
+      "prerequisites": [
+        "g3t1s01"
+      ],
+      "format": "n",
+      "printedStart": 1,
+      "pdfStart": 4,
+      "verification": "toc-and-opening",
+      "proposedLevels": 4
+    },
+    {
+      "id": "g3t2s02",
+      "book": "g3t2",
+      "unit": null,
+      "kind": "project",
+      "title": {
+        "zh-CN": "有趣的乘法计算",
+        "en": "Product patterns"
+      },
+      "skill": {
+        "zh-CN": "解释乘积规律",
+        "en": "Explain multiplication patterns"
+      },
+      "prerequisites": [
+        "g3t2s01"
+      ],
+      "format": "n",
+      "printedStart": 18,
+      "pdfStart": 21,
+      "verification": "toc-and-opening",
+      "proposedLevels": 1
+    },
+    {
+      "id": "g3t2s03",
+      "book": "g3t2",
+      "unit": 2,
+      "kind": "unit",
+      "title": {
+        "zh-CN": "千米和吨",
+        "en": "Large units"
+      },
+      "skill": {
+        "zh-CN": "换算里程和质量",
+        "en": "Convert distance and mass"
+      },
+      "prerequisites": [
+        "g2t2s06",
+        "g3t1s02"
+      ],
+      "format": "m",
+      "printedStart": 20,
+      "pdfStart": 23,
+      "verification": "toc-and-opening",
+      "proposedLevels": 2
+    },
+    {
+      "id": "g3t2s04",
+      "book": "g3t2",
+      "unit": 3,
+      "kind": "unit",
+      "title": {
+        "zh-CN": "解决问题的策略",
+        "en": "Backward reasoning"
+      },
+      "skill": {
+        "zh-CN": "从问题倒推条件",
+        "en": "Work back from a question"
+      },
+      "prerequisites": [
+        "g3t1s06"
+      ],
+      "format": "b",
+      "printedStart": 27,
+      "pdfStart": 30,
+      "verification": "toc-and-opening",
+      "proposedLevels": 2
+    },
+    {
+      "id": "g3t2s05",
+      "book": "g3t2",
+      "unit": 4,
+      "kind": "unit",
+      "title": {
+        "zh-CN": "混合运算",
+        "en": "Mixed operations"
+      },
+      "skill": {
+        "zh-CN": "按顺序计算",
+        "en": "Apply order of operations"
+      },
+      "prerequisites": [
+        "g3t2s01",
+        "g3t1s05"
+      ],
+      "format": "n",
+      "printedStart": 34,
+      "pdfStart": 37,
+      "verification": "toc-and-opening",
+      "proposedLevels": 3
+    },
+    {
+      "id": "g3t2s06",
+      "book": "g3t2",
+      "unit": null,
+      "kind": "project",
+      "title": {
+        "zh-CN": "算“24点”",
+        "en": "Make 24"
+      },
+      "skill": {
+        "zh-CN": "组合算式得到目标值",
+        "en": "Build a target expression"
+      },
+      "prerequisites": [
+        "g3t2s05"
+      ],
+      "format": "n",
+      "printedStart": 42,
+      "pdfStart": 45,
+      "verification": "toc-and-opening",
+      "proposedLevels": 1
+    },
+    {
+      "id": "g3t2s07",
+      "book": "g3t2",
+      "unit": 5,
+      "kind": "unit",
+      "title": {
+        "zh-CN": "年、月、日",
+        "en": "Calendar"
+      },
+      "skill": {
+        "zh-CN": "根据日历计算天数",
+        "en": "Count days on a calendar"
+      },
+      "prerequisites": [
+        "g2t2s02"
+      ],
+      "format": "d",
+      "printedStart": 44,
+      "pdfStart": 47,
+      "verification": "toc-and-opening",
+      "proposedLevels": 3
+    },
+    {
+      "id": "g3t2s08",
+      "book": "g3t2",
+      "unit": 6,
+      "kind": "unit",
+      "title": {
+        "zh-CN": "长方形和正方形的面积",
+        "en": "Rectangular area"
+      },
+      "skill": {
+        "zh-CN": "铺方格推导面积",
+        "en": "Tile to derive area"
+      },
+      "prerequisites": [
+        "g3t1s03",
+        "g3t2s01"
+      ],
+      "format": "g",
+      "printedStart": 58,
+      "pdfStart": 61,
+      "verification": "toc-and-opening",
+      "proposedLevels": 3
+    },
+    {
+      "id": "g3t2s09",
+      "book": "g3t2",
+      "unit": 7,
+      "kind": "unit",
+      "title": {
+        "zh-CN": "分数的初步认识（二）",
+        "en": "Fractions II"
+      },
+      "skill": {
+        "zh-CN": "求集合的一部分",
+        "en": "Find a fraction of a set"
+      },
+      "prerequisites": [
+        "g3t1s09",
+        "g3t1s05"
+      ],
+      "format": "f",
+      "printedStart": 76,
+      "pdfStart": 79,
+      "verification": "toc-and-opening",
+      "proposedLevels": 3
+    },
+    {
+      "id": "g3t2s10",
+      "book": "g3t2",
+      "unit": 8,
+      "kind": "unit",
+      "title": {
+        "zh-CN": "小数的初步认识",
+        "en": "Decimals"
+      },
+      "skill": {
+        "zh-CN": "用小数表示十分之几",
+        "en": "Express tenths as decimals"
+      },
+      "prerequisites": [
+        "g3t1s09"
+      ],
+      "format": "n",
+      "printedStart": 87,
+      "pdfStart": 90,
+      "verification": "toc-and-opening",
+      "proposedLevels": 3
+    },
+    {
+      "id": "g3t2s11",
+      "book": "g3t2",
+      "unit": 9,
+      "kind": "unit",
+      "title": {
+        "zh-CN": "数据的收集和整理（二）",
+        "en": "Data II"
+      },
+      "skill": {
+        "zh-CN": "整理并比较数据",
+        "en": "Organize and compare data"
+      },
+      "prerequisites": [
+        "g2t2s09"
+      ],
+      "format": "d",
+      "printedStart": 96,
+      "pdfStart": 99,
+      "verification": "toc-and-opening",
+      "proposedLevels": 2
+    },
+    {
+      "id": "g3t2s12",
+      "book": "g3t2",
+      "unit": null,
+      "kind": "project",
+      "title": {
+        "zh-CN": "上学时间",
+        "en": "Travel to school"
+      },
+      "skill": {
+        "zh-CN": "分析上学用时",
+        "en": "Analyze travel times"
+      },
+      "prerequisites": [
+        "g3t2s11",
+        "g2t2s02"
+      ],
+      "format": "d",
+      "printedStart": 102,
+      "pdfStart": 105,
+      "verification": "toc-and-opening",
+      "proposedLevels": 1
+    },
+    {
+      "id": "g3t2s13",
+      "book": "g3t2",
+      "unit": 10,
+      "kind": "review",
+      "title": {
+        "zh-CN": "期末复习",
+        "en": "Term review"
+      },
+      "skill": {
+        "zh-CN": "解决面积和数值问题",
+        "en": "Solve area and number problems"
+      },
+      "prerequisites": [
+        "g3t2s08",
+        "g3t2s05"
+      ],
+      "format": "g",
+      "printedStart": 104,
+      "pdfStart": 107,
+      "verification": "toc-and-opening",
+      "proposedLevels": 2
+    },
+    {
+      "id": "g4t1s01",
+      "book": "g4t1",
+      "unit": 1,
+      "kind": "unit",
+      "title": {
+        "zh-CN": "升和毫升",
+        "en": "Capacity"
+      },
+      "skill": {
+        "zh-CN": "读量杯并换算容量",
+        "en": "Read scales and convert capacity"
+      },
+      "prerequisites": [
+        "g2t2s05"
+      ],
+      "format": "m",
+      "printedStart": 1,
+      "pdfStart": 4,
+      "verification": "toc-and-opening",
+      "proposedLevels": 2
+    },
+    {
+      "id": "g4t1s02",
+      "book": "g4t1",
+      "unit": 2,
+      "kind": "unit",
+      "title": {
+        "zh-CN": "两、三位数除以两位数",
+        "en": "Two-digit divisors"
+      },
+      "skill": {
+        "zh-CN": "试商调商并验算",
+        "en": "Estimate and adjust quotients"
+      },
+      "prerequisites": [
+        "g3t1s05",
+        "g3t2s01"
+      ],
+      "format": "n",
+      "printedStart": 8,
+      "pdfStart": 11,
+      "verification": "toc-and-opening",
+      "proposedLevels": 4
+    },
+    {
+      "id": "g4t1s03",
+      "book": "g4t1",
+      "unit": null,
+      "kind": "project",
+      "title": {
+        "zh-CN": "简单的周期",
+        "en": "Cycles"
+      },
+      "skill": {
+        "zh-CN": "用余数定位周期项",
+        "en": "Use remainders in cycles"
+      },
+      "prerequisites": [
+        "g4t1s02"
+      ],
+      "format": "c",
+      "printedStart": 30,
+      "pdfStart": 33,
+      "verification": "toc-and-opening",
+      "proposedLevels": 1
+    },
+    {
+      "id": "g4t1s04",
+      "book": "g4t1",
+      "unit": 3,
+      "kind": "unit",
+      "title": {
+        "zh-CN": "观察物体",
+        "en": "Solid views"
+      },
+      "skill": {
+        "zh-CN": "匹配组合体三视图",
+        "en": "Match three views of cubes"
+      },
+      "prerequisites": [
+        "g2t1s09"
+      ],
+      "format": "g",
+      "printedStart": 32,
+      "pdfStart": 35,
+      "verification": "toc-and-opening",
+      "proposedLevels": 2
+    },
+    {
+      "id": "g4t1s05",
+      "book": "g4t1",
+      "unit": 4,
+      "kind": "unit",
+      "title": {
+        "zh-CN": "统计表和条形统计图（一）",
+        "en": "Bar charts I"
+      },
+      "skill": {
+        "zh-CN": "读表并绘制条形图",
+        "en": "Convert tables to bar charts"
+      },
+      "prerequisites": [
+        "g3t2s11"
+      ],
+      "format": "d",
+      "printedStart": 40,
+      "pdfStart": 43,
+      "verification": "toc-and-opening",
+      "proposedLevels": 3
+    },
+    {
+      "id": "g4t1s06",
+      "book": "g4t1",
+      "unit": null,
+      "kind": "project",
+      "title": {
+        "zh-CN": "运动与身体变化",
+        "en": "Exercise data"
+      },
+      "skill": {
+        "zh-CN": "比较运动前后数据",
+        "en": "Compare before and after data"
+      },
+      "prerequisites": [
+        "g4t1s05"
+      ],
+      "format": "d",
+      "printedStart": 54,
+      "pdfStart": 57,
+      "verification": "toc-and-opening",
+      "proposedLevels": 1
+    },
+    {
+      "id": "g4t1s07",
+      "book": "g4t1",
+      "unit": 5,
+      "kind": "unit",
+      "title": {
+        "zh-CN": "解决问题的策略",
+        "en": "Tabulation"
+      },
+      "skill": {
+        "zh-CN": "列表整理条件",
+        "en": "Tabulate givens"
+      },
+      "prerequisites": [
+        "g3t1s06"
+      ],
+      "format": "d",
+      "printedStart": 56,
+      "pdfStart": 59,
+      "verification": "toc-and-opening",
+      "proposedLevels": 2
+    },
+    {
+      "id": "g4t1s08",
+      "book": "g4t1",
+      "unit": 6,
+      "kind": "unit",
+      "title": {
+        "zh-CN": "可能性",
+        "en": "Chance"
+      },
+      "skill": {
+        "zh-CN": "判断事件可能性",
+        "en": "Compare likelihoods"
+      },
+      "prerequisites": [
+        "g2t2s09"
+      ],
+      "format": "c",
+      "printedStart": 64,
+      "pdfStart": 67,
+      "verification": "toc-and-opening",
+      "proposedLevels": 2
+    },
+    {
+      "id": "g4t1s09",
+      "book": "g4t1",
+      "unit": 7,
+      "kind": "unit",
+      "title": {
+        "zh-CN": "整数四则混合运算",
+        "en": "Whole-number expressions"
+      },
+      "skill": {
+        "zh-CN": "处理多层括号",
+        "en": "Evaluate nested expressions"
+      },
+      "prerequisites": [
+        "g3t2s05",
+        "g4t1s02"
+      ],
+      "format": "n",
+      "printedStart": 70,
+      "pdfStart": 73,
+      "verification": "toc-and-opening",
+      "proposedLevels": 3
+    },
+    {
+      "id": "g4t1s10",
+      "book": "g4t1",
+      "unit": 8,
+      "kind": "unit",
+      "title": {
+        "zh-CN": "垂线与平行线",
+        "en": "Lines"
+      },
+      "skill": {
+        "zh-CN": "测角并判定垂直平行",
+        "en": "Measure angles and classify lines"
+      },
+      "prerequisites": [
+        "g2t2s08"
+      ],
+      "format": "g",
+      "printedStart": 77,
+      "pdfStart": 80,
+      "verification": "toc-and-opening",
+      "proposedLevels": 4
+    },
+    {
+      "id": "g4t1s11",
+      "book": "g4t1",
+      "unit": null,
+      "kind": "project",
+      "title": {
+        "zh-CN": "怎样滚得远",
+        "en": "Rolling distance"
+      },
+      "skill": {
+        "zh-CN": "比较坡度与距离",
+        "en": "Compare slopes and distances"
+      },
+      "prerequisites": [
+        "g4t1s05",
+        "g4t1s10"
+      ],
+      "format": "d",
+      "printedStart": 98,
+      "pdfStart": 101,
+      "verification": "toc-and-opening",
+      "proposedLevels": 1
+    },
+    {
+      "id": "g4t1s12",
+      "book": "g4t1",
+      "unit": 9,
+      "kind": "review",
+      "title": {
+        "zh-CN": "整理与复习",
+        "en": "Term review"
+      },
+      "skill": {
+        "zh-CN": "结合图表解决运算问题",
+        "en": "Calculate from charts"
+      },
+      "prerequisites": [
+        "g4t1s09",
+        "g4t1s05"
+      ],
+      "format": "d",
+      "printedStart": 100,
+      "pdfStart": 103,
+      "verification": "toc-and-opening",
+      "proposedLevels": 2
+    },
+    {
+      "id": "g4t2s01",
+      "book": "g4t2",
+      "unit": 1,
+      "kind": "unit",
+      "title": {
+        "zh-CN": "平移、旋转和轴对称",
+        "en": "Grid transformations"
+      },
+      "skill": {
+        "zh-CN": "按方向和角度变换图形",
+        "en": "Transform shapes on a grid"
+      },
+      "prerequisites": [
+        "g3t1s08",
+        "g4t1s10"
+      ],
+      "format": "g",
+      "printedStart": 1,
+      "pdfStart": 4,
+      "verification": "toc-and-opening",
+      "proposedLevels": 3
+    },
+    {
+      "id": "g4t2s02",
+      "book": "g4t2",
+      "unit": 2,
+      "kind": "unit",
+      "title": {
+        "zh-CN": "认识多位数",
+        "en": "Large numbers"
+      },
+      "skill": {
+        "zh-CN": "分级读写并取近似数",
+        "en": "Read and round large numbers"
+      },
+      "prerequisites": [
+        "g2t2s05"
+      ],
+      "format": "n",
+      "printedStart": 10,
+      "pdfStart": 13,
+      "verification": "toc-and-opening",
+      "proposedLevels": 3
+    },
+    {
+      "id": "g4t2s03",
+      "book": "g4t2",
+      "unit": 3,
+      "kind": "unit",
+      "title": {
+        "zh-CN": "三位数乘两位数",
+        "en": "Larger products"
+      },
+      "skill": {
+        "zh-CN": "计算并估计三位数乘两位数",
+        "en": "Estimate and multiply three by two digits"
+      },
+      "prerequisites": [
+        "g3t2s01",
+        "g4t2s02"
+      ],
+      "format": "n",
+      "printedStart": 27,
+      "pdfStart": 30,
+      "verification": "toc-and-opening",
+      "proposedLevels": 3
+    },
+    {
+      "id": "g4t2s04",
+      "book": "g4t2",
+      "unit": 4,
+      "kind": "unit",
+      "title": {
+        "zh-CN": "用计算器计算",
+        "en": "Calculator"
+      },
+      "skill": {
+        "zh-CN": "核对输入并发现规律",
+        "en": "Check entries and detect patterns"
+      },
+      "prerequisites": [
+        "g4t2s03"
+      ],
+      "format": "n",
+      "printedStart": 40,
+      "pdfStart": 43,
+      "verification": "toc-and-opening",
+      "proposedLevels": 2
+    },
+    {
+      "id": "g4t2s05",
+      "book": "g4t2",
+      "unit": null,
+      "kind": "project",
+      "title": {
+        "zh-CN": "一亿有多大",
+        "en": "One hundred million"
+      },
+      "skill": {
+        "zh-CN": "用小样本估算总量",
+        "en": "Scale a sample estimate"
+      },
+      "prerequisites": [
+        "g4t2s04"
+      ],
+      "format": "n",
+      "printedStart": 46,
+      "pdfStart": 49,
+      "verification": "toc-and-opening",
+      "proposedLevels": 1
+    },
+    {
+      "id": "g4t2s06",
+      "book": "g4t2",
+      "unit": 5,
+      "kind": "unit",
+      "title": {
+        "zh-CN": "解决问题的策略",
+        "en": "Bar models"
+      },
+      "skill": {
+        "zh-CN": "用线段图求和差问题",
+        "en": "Solve sum and difference problems"
+      },
+      "prerequisites": [
+        "g4t1s07"
+      ],
+      "format": "b",
+      "printedStart": 48,
+      "pdfStart": 51,
+      "verification": "toc-and-opening",
+      "proposedLevels": 2
+    },
+    {
+      "id": "g4t2s07",
+      "book": "g4t2",
+      "unit": 6,
+      "kind": "unit",
+      "title": {
+        "zh-CN": "运算律",
+        "en": "Operation laws"
+      },
+      "skill": {
+        "zh-CN": "用运算律简化计算",
+        "en": "Simplify using arithmetic laws"
+      },
+      "prerequisites": [
+        "g4t1s09"
+      ],
+      "format": "n",
+      "printedStart": 55,
+      "pdfStart": 58,
+      "verification": "toc-and-opening",
+      "proposedLevels": 4
+    },
+    {
+      "id": "g4t2s08",
+      "book": "g4t2",
+      "unit": 7,
+      "kind": "unit",
+      "title": {
+        "zh-CN": "三角形、平行四边形和梯形",
+        "en": "Polygons"
+      },
+      "skill": {
+        "zh-CN": "按边和角分类",
+        "en": "Classify by sides and angles"
+      },
+      "prerequisites": [
+        "g4t1s10"
+      ],
+      "format": "g",
+      "printedStart": 75,
+      "pdfStart": 78,
+      "verification": "toc-and-opening",
+      "proposedLevels": 4
+    },
+    {
+      "id": "g4t2s09",
+      "book": "g4t2",
+      "unit": null,
+      "kind": "project",
+      "title": {
+        "zh-CN": "多边形的内角和",
+        "en": "Interior angles"
+      },
+      "skill": {
+        "zh-CN": "分割三角形求角和",
+        "en": "Triangulate to sum angles"
+      },
+      "prerequisites": [
+        "g4t2s08"
+      ],
+      "format": "g",
+      "printedStart": 96,
+      "pdfStart": 99,
+      "verification": "toc-and-opening",
+      "proposedLevels": 1
+    },
+    {
+      "id": "g4t2s10",
+      "book": "g4t2",
+      "unit": 8,
+      "kind": "unit",
+      "title": {
+        "zh-CN": "确定位置",
+        "en": "Ordered pairs"
+      },
+      "skill": {
+        "zh-CN": "用数对定位",
+        "en": "Locate points with ordered pairs"
+      },
+      "prerequisites": [
+        "g2t2s03"
+      ],
+      "format": "g",
+      "printedStart": 98,
+      "pdfStart": 101,
+      "verification": "toc-and-opening",
+      "proposedLevels": 2
+    },
+    {
+      "id": "g4t2s11",
+      "book": "g4t2",
+      "unit": null,
+      "kind": "project",
+      "title": {
+        "zh-CN": "数字与信息",
+        "en": "Numeric codes"
+      },
+      "skill": {
+        "zh-CN": "解读编码位置",
+        "en": "Interpret digit positions"
+      },
+      "prerequisites": [
+        "g4t2s02"
+      ],
+      "format": "n",
+      "printedStart": 104,
+      "pdfStart": 107,
+      "verification": "toc-and-opening",
+      "proposedLevels": 1
+    },
+    {
+      "id": "g4t2s12",
+      "book": "g4t2",
+      "unit": 9,
+      "kind": "review",
+      "title": {
+        "zh-CN": "整理与复习",
+        "en": "Term review"
+      },
+      "skill": {
+        "zh-CN": "结合图形与运算律",
+        "en": "Apply laws in geometry"
+      },
+      "prerequisites": [
+        "g4t2s07",
+        "g4t2s08"
+      ],
+      "format": "g",
+      "printedStart": 106,
+      "pdfStart": 109,
+      "verification": "toc-and-opening",
+      "proposedLevels": 2
+    },
+    {
+      "id": "g5t1s01",
+      "book": "g5t1",
+      "unit": 1,
+      "kind": "unit",
+      "title": {
+        "zh-CN": "负数的初步认识",
+        "en": "Negative numbers"
+      },
+      "skill": {
+        "zh-CN": "用正负数表示相反意义",
+        "en": "Represent opposite quantities"
+      },
+      "prerequisites": [
+        "g4t2s02"
+      ],
+      "format": "n",
+      "printedStart": 1,
+      "pdfStart": 4,
+      "verification": "toc-and-opening",
+      "proposedLevels": 2
+    },
+    {
+      "id": "g5t1s02",
+      "book": "g5t1",
+      "unit": 2,
+      "kind": "unit",
+      "title": {
+        "zh-CN": "多边形的面积",
+        "en": "Polygon area"
+      },
+      "skill": {
+        "zh-CN": "割补求面积",
+        "en": "Rearrange to find area"
+      },
+      "prerequisites": [
+        "g4t2s08",
+        "g3t2s08"
+      ],
+      "format": "g",
+      "printedStart": 7,
+      "pdfStart": 10,
+      "verification": "toc-and-opening",
+      "proposedLevels": 4
+    },
+    {
+      "id": "g5t1s03",
+      "book": "g5t1",
+      "unit": null,
+      "kind": "project",
+      "title": {
+        "zh-CN": "校园绿地面积",
+        "en": "Green space"
+      },
+      "skill": {
+        "zh-CN": "估算组合图形面积",
+        "en": "Estimate composite area"
+      },
+      "prerequisites": [
+        "g5t1s02"
+      ],
+      "format": "g",
+      "printedStart": 28,
+      "pdfStart": 31,
+      "verification": "toc-and-opening",
+      "proposedLevels": 1
+    },
+    {
+      "id": "g5t1s04",
+      "book": "g5t1",
+      "unit": 3,
+      "kind": "unit",
+      "title": {
+        "zh-CN": "小数的意义和性质",
+        "en": "Decimal properties"
+      },
+      "skill": {
+        "zh-CN": "按位值比较小数",
+        "en": "Compare decimals by place value"
+      },
+      "prerequisites": [
+        "g3t2s10"
+      ],
+      "format": "n",
+      "printedStart": 30,
+      "pdfStart": 33,
+      "verification": "toc-and-opening",
+      "proposedLevels": 3
+    },
+    {
+      "id": "g5t1s05",
+      "book": "g5t1",
+      "unit": 4,
+      "kind": "unit",
+      "title": {
+        "zh-CN": "小数加法和减法",
+        "en": "Decimal sums"
+      },
+      "skill": {
+        "zh-CN": "对齐数位计算",
+        "en": "Align decimals to add and subtract"
+      },
+      "prerequisites": [
+        "g5t1s04",
+        "g2t2s07"
+      ],
+      "format": "n",
+      "printedStart": 48,
+      "pdfStart": 51,
+      "verification": "toc-and-opening",
+      "proposedLevels": 3
+    },
+    {
+      "id": "g5t1s06",
+      "book": "g5t1",
+      "unit": 5,
+      "kind": "unit",
+      "title": {
+        "zh-CN": "小数乘法和除法",
+        "en": "Decimal products and quotients"
+      },
+      "skill": {
+        "zh-CN": "判断小数点位置",
+        "en": "Place the decimal in products and quotients"
+      },
+      "prerequisites": [
+        "g5t1s04",
+        "g4t1s02",
+        "g4t2s03"
+      ],
+      "format": "n",
+      "printedStart": 55,
+      "pdfStart": 58,
+      "verification": "toc-and-opening",
+      "proposedLevels": 4
+    },
+    {
+      "id": "g5t1s07",
+      "book": "g5t1",
+      "unit": null,
+      "kind": "project",
+      "title": {
+        "zh-CN": "班级联欢会",
+        "en": "Class party"
+      },
+      "skill": {
+        "zh-CN": "核算活动预算",
+        "en": "Calculate a budget"
+      },
+      "prerequisites": [
+        "g5t1s05",
+        "g5t1s06"
+      ],
+      "format": "d",
+      "printedStart": 82,
+      "pdfStart": 85,
+      "verification": "toc-and-opening",
+      "proposedLevels": 1
+    },
+    {
+      "id": "g5t1s08",
+      "book": "g5t1",
+      "unit": 6,
+      "kind": "unit",
+      "title": {
+        "zh-CN": "统计表和条形统计图（二）",
+        "en": "Bar charts II"
+      },
+      "skill": {
+        "zh-CN": "比较多组数据",
+        "en": "Compare multiple series"
+      },
+      "prerequisites": [
+        "g4t1s05"
+      ],
+      "format": "d",
+      "printedStart": 84,
+      "pdfStart": 87,
+      "verification": "toc-and-opening",
+      "proposedLevels": 2
+    },
+    {
+      "id": "g5t1s09",
+      "book": "g5t1",
+      "unit": 7,
+      "kind": "unit",
+      "title": {
+        "zh-CN": "解决问题的策略",
+        "en": "Enumeration"
+      },
+      "skill": {
+        "zh-CN": "有序列举求最值",
+        "en": "Enumerate to optimize"
+      },
+      "prerequisites": [
+        "g5t1s02"
+      ],
+      "format": "d",
+      "printedStart": 94,
+      "pdfStart": 97,
+      "verification": "toc-and-opening",
+      "proposedLevels": 2
+    },
+    {
+      "id": "g5t1s10",
+      "book": "g5t1",
+      "unit": 8,
+      "kind": "unit",
+      "title": {
+        "zh-CN": "用字母表示数",
+        "en": "Variables"
+      },
+      "skill": {
+        "zh-CN": "用字母描述规律",
+        "en": "Express patterns with letters"
+      },
+      "prerequisites": [
+        "g4t2s07"
+      ],
+      "format": "b",
+      "printedStart": 99,
+      "pdfStart": 102,
+      "verification": "toc-and-opening",
+      "proposedLevels": 3
+    },
+    {
+      "id": "g5t1s11",
+      "book": "g5t1",
+      "unit": null,
+      "kind": "project",
+      "title": {
+        "zh-CN": "钉子板上的多边形",
+        "en": "Geoboards"
+      },
+      "skill": {
+        "zh-CN": "探究格点与面积",
+        "en": "Relate lattice points to area"
+      },
+      "prerequisites": [
+        "g5t1s02",
+        "g5t1s10"
+      ],
+      "format": "g",
+      "printedStart": 108,
+      "pdfStart": 111,
+      "verification": "toc-and-opening",
+      "proposedLevels": 1
+    },
+    {
+      "id": "g5t1s12",
+      "book": "g5t1",
+      "unit": 9,
+      "kind": "review",
+      "title": {
+        "zh-CN": "整理与复习",
+        "en": "Term review"
+      },
+      "skill": {
+        "zh-CN": "用小数和字母计算面积",
+        "en": "Apply decimals and variables to area"
+      },
+      "prerequisites": [
+        "g5t1s06",
+        "g5t1s10",
+        "g5t1s02"
+      ],
+      "format": "g",
+      "printedStart": 110,
+      "pdfStart": 113,
+      "verification": "toc-and-opening",
+      "proposedLevels": 2
+    },
+    {
+      "id": "g5t2s01",
+      "book": "g5t2",
+      "unit": 1,
+      "kind": "unit",
+      "title": {
+        "zh-CN": "简易方程",
+        "en": "Equations"
+      },
+      "skill": {
+        "zh-CN": "列方程并检验解",
+        "en": "Model and check equations"
+      },
+      "prerequisites": [
+        "g5t1s10"
+      ],
+      "format": "b",
+      "printedStart": 1,
+      "pdfStart": 4,
+      "verification": "toc-and-opening",
+      "proposedLevels": 4
+    },
+    {
+      "id": "g5t2s02",
+      "book": "g5t2",
+      "unit": 2,
+      "kind": "unit",
+      "title": {
+        "zh-CN": "折线统计图",
+        "en": "Line graphs"
+      },
+      "skill": {
+        "zh-CN": "读取变化趋势",
+        "en": "Interpret trends"
+      },
+      "prerequisites": [
+        "g5t1s08"
+      ],
+      "format": "d",
+      "printedStart": 21,
+      "pdfStart": 24,
+      "verification": "toc-and-opening",
+      "proposedLevels": 2
+    },
+    {
+      "id": "g5t2s03",
+      "book": "g5t2",
+      "unit": null,
+      "kind": "project",
+      "title": {
+        "zh-CN": "蒜叶的生长",
+        "en": "Plant growth"
+      },
+      "skill": {
+        "zh-CN": "记录并绘制生长曲线",
+        "en": "Plot growth over time"
+      },
+      "prerequisites": [
+        "g5t2s02"
+      ],
+      "format": "d",
+      "printedStart": 28,
+      "pdfStart": 31,
+      "verification": "toc-and-opening",
+      "proposedLevels": 1
+    },
+    {
+      "id": "g5t2s04",
+      "book": "g5t2",
+      "unit": 3,
+      "kind": "unit",
+      "title": {
+        "zh-CN": "因数与倍数",
+        "en": "Factors and multiples"
+      },
+      "skill": {
+        "zh-CN": "找公因数和公倍数",
+        "en": "Find common factors and multiples"
+      },
+      "prerequisites": [
+        "g4t1s02"
+      ],
+      "format": "n",
+      "printedStart": 30,
+      "pdfStart": 33,
+      "verification": "toc-and-opening",
+      "proposedLevels": 4
+    },
+    {
+      "id": "g5t2s05",
+      "book": "g5t2",
+      "unit": null,
+      "kind": "project",
+      "title": {
+        "zh-CN": "和与积的奇偶性",
+        "en": "Parity"
+      },
+      "skill": {
+        "zh-CN": "判断和与积的奇偶",
+        "en": "Predict parity of sums and products"
+      },
+      "prerequisites": [
+        "g5t2s04"
+      ],
+      "format": "n",
+      "printedStart": 50,
+      "pdfStart": 53,
+      "verification": "toc-and-opening",
+      "proposedLevels": 1
+    },
+    {
+      "id": "g5t2s06",
+      "book": "g5t2",
+      "unit": 4,
+      "kind": "unit",
+      "title": {
+        "zh-CN": "分数的意义和性质",
+        "en": "Equivalent fractions"
+      },
+      "skill": {
+        "zh-CN": "约分通分并比较",
+        "en": "Simplify and compare fractions"
+      },
+      "prerequisites": [
+        "g5t2s04",
+        "g3t2s09"
+      ],
+      "format": "f",
+      "printedStart": 52,
+      "pdfStart": 55,
+      "verification": "toc-and-opening",
+      "proposedLevels": 4
+    },
+    {
+      "id": "g5t2s07",
+      "book": "g5t2",
+      "unit": null,
+      "kind": "project",
+      "title": {
+        "zh-CN": "球的反弹高度",
+        "en": "Bounce heights"
+      },
+      "skill": {
+        "zh-CN": "用分数表示高度关系",
+        "en": "Express relative heights as fractions"
+      },
+      "prerequisites": [
+        "g5t2s06"
+      ],
+      "format": "f",
+      "printedStart": 78,
+      "pdfStart": 81,
+      "verification": "toc-and-opening",
+      "proposedLevels": 1
+    },
+    {
+      "id": "g5t2s08",
+      "book": "g5t2",
+      "unit": 5,
+      "kind": "unit",
+      "title": {
+        "zh-CN": "分数加法和减法",
+        "en": "Fraction sums"
+      },
+      "skill": {
+        "zh-CN": "通分后加减",
+        "en": "Add and subtract with common denominators"
+      },
+      "prerequisites": [
+        "g5t2s06"
+      ],
+      "format": "f",
+      "printedStart": 80,
+      "pdfStart": 83,
+      "verification": "toc-and-opening",
+      "proposedLevels": 3
+    },
+    {
+      "id": "g5t2s09",
+      "book": "g5t2",
+      "unit": 6,
+      "kind": "unit",
+      "title": {
+        "zh-CN": "圆",
+        "en": "Circles"
+      },
+      "skill": {
+        "zh-CN": "计算周长与面积",
+        "en": "Find circumference and area"
+      },
+      "prerequisites": [
+        "g5t1s02",
+        "g5t1s06"
+      ],
+      "format": "g",
+      "printedStart": 85,
+      "pdfStart": 88,
+      "verification": "toc-and-opening",
+      "proposedLevels": 4
+    },
+    {
+      "id": "g5t2s10",
+      "book": "g5t2",
+      "unit": 7,
+      "kind": "unit",
+      "title": {
+        "zh-CN": "解决问题的策略",
+        "en": "Transformation"
+      },
+      "skill": {
+        "zh-CN": "转化为已知图形",
+        "en": "Transform unfamiliar shapes"
+      },
+      "prerequisites": [
+        "g5t2s09",
+        "g5t1s02"
+      ],
+      "format": "g",
+      "printedStart": 105,
+      "pdfStart": 108,
+      "verification": "toc-and-opening",
+      "proposedLevels": 2
+    },
+    {
+      "id": "g5t2s11",
+      "book": "g5t2",
+      "unit": 8,
+      "kind": "review",
+      "title": {
+        "zh-CN": "整理与复习",
+        "en": "Term review"
+      },
+      "skill": {
+        "zh-CN": "综合方程与分数",
+        "en": "Combine equations and fractions"
+      },
+      "prerequisites": [
+        "g5t2s01",
+        "g5t2s08"
+      ],
+      "format": "b",
+      "printedStart": 112,
+      "pdfStart": 115,
+      "verification": "toc-and-opening",
+      "proposedLevels": 2
+    },
+    {
+      "id": "g6t1s01",
+      "book": "g6t1",
+      "unit": 1,
+      "kind": "unit",
+      "title": {
+        "zh-CN": "长方体和正方体",
+        "en": "Cuboids and cubes"
+      },
+      "skill": {
+        "zh-CN": "求表面积与体积",
+        "en": "Compute surface area and volume"
+      },
+      "prerequisites": [
+        "g3t2s08",
+        "g4t1s04"
+      ],
+      "format": "g",
+      "printedStart": 1,
+      "pdfStart": 4,
+      "verification": "toc-and-opening",
+      "proposedLevels": 4
+    },
+    {
+      "id": "g6t1s02",
+      "book": "g6t1",
+      "unit": null,
+      "kind": "project",
+      "title": {
+        "zh-CN": "表面涂色的正方体",
+        "en": "Painted cubes"
+      },
+      "skill": {
+        "zh-CN": "按涂色面数分类",
+        "en": "Classify cubes by painted faces"
+      },
+      "prerequisites": [
+        "g6t1s01"
+      ],
+      "format": "g",
+      "printedStart": 26,
+      "pdfStart": 29,
+      "verification": "toc-and-opening",
+      "proposedLevels": 1
+    },
+    {
+      "id": "g6t1s03",
+      "book": "g6t1",
+      "unit": 2,
+      "kind": "unit",
+      "title": {
+        "zh-CN": "分数乘法",
+        "en": "Fraction products"
+      },
+      "skill": {
+        "zh-CN": "求一个数的几分之几",
+        "en": "Find a fraction of a number"
+      },
+      "prerequisites": [
+        "g5t2s06"
+      ],
+      "format": "f",
+      "printedStart": 28,
+      "pdfStart": 31,
+      "verification": "toc-and-opening",
+      "proposedLevels": 3
+    },
+    {
+      "id": "g6t1s04",
+      "book": "g6t1",
+      "unit": 3,
+      "kind": "unit",
+      "title": {
+        "zh-CN": "分数除法",
+        "en": "Fraction division"
+      },
+      "skill": {
+        "zh-CN": "用倒数求商并理解比",
+        "en": "Divide by reciprocals and interpret ratios"
+      },
+      "prerequisites": [
+        "g6t1s03"
+      ],
+      "format": "f",
+      "printedStart": 43,
+      "pdfStart": 46,
+      "verification": "toc-and-opening",
+      "proposedLevels": 4
+    },
+    {
+      "id": "g6t1s05",
+      "book": "g6t1",
+      "unit": null,
+      "kind": "project",
+      "title": {
+        "zh-CN": "树叶中的比",
+        "en": "Leaf ratios"
+      },
+      "skill": {
+        "zh-CN": "比较叶片长宽比",
+        "en": "Compare length to width ratios"
+      },
+      "prerequisites": [
+        "g6t1s04"
+      ],
+      "format": "m",
+      "printedStart": 66,
+      "pdfStart": 69,
+      "verification": "toc-and-opening",
+      "proposedLevels": 1
+    },
+    {
+      "id": "g6t1s06",
+      "book": "g6t1",
+      "unit": 4,
+      "kind": "unit",
+      "title": {
+        "zh-CN": "解决问题的策略",
+        "en": "Substitution"
+      },
+      "skill": {
+        "zh-CN": "假设替换统一数量",
+        "en": "Solve by substitution"
+      },
+      "prerequisites": [
+        "g6t1s04",
+        "g5t2s01"
+      ],
+      "format": "b",
+      "printedStart": 68,
+      "pdfStart": 71,
+      "verification": "toc-and-opening",
+      "proposedLevels": 2
+    },
+    {
+      "id": "g6t1s07",
+      "book": "g6t1",
+      "unit": 5,
+      "kind": "unit",
+      "title": {
+        "zh-CN": "分数四则混合运算",
+        "en": "Fraction expressions"
+      },
+      "skill": {
+        "zh-CN": "按顺序计算分数式",
+        "en": "Evaluate mixed fraction operations"
+      },
+      "prerequisites": [
+        "g6t1s04",
+        "g5t2s08",
+        "g4t2s07"
+      ],
+      "format": "f",
+      "printedStart": 75,
+      "pdfStart": 78,
+      "verification": "toc-and-opening",
+      "proposedLevels": 3
+    },
+    {
+      "id": "g6t1s08",
+      "book": "g6t1",
+      "unit": 6,
+      "kind": "unit",
+      "title": {
+        "zh-CN": "百分数",
+        "en": "Percentages"
+      },
+      "skill": {
+        "zh-CN": "换算百分数并解决实际问题",
+        "en": "Convert and apply percentages"
+      },
+      "prerequisites": [
+        "g6t1s07",
+        "g5t1s06"
+      ],
+      "format": "f",
+      "printedStart": 84,
+      "pdfStart": 87,
+      "verification": "toc-and-opening",
+      "proposedLevels": 4
+    },
+    {
+      "id": "g6t1s09",
+      "book": "g6t1",
+      "unit": null,
+      "kind": "project",
+      "title": {
+        "zh-CN": "互联网的普及",
+        "en": "Internet access"
+      },
+      "skill": {
+        "zh-CN": "解读普及率",
+        "en": "Interpret adoption rates"
+      },
+      "prerequisites": [
+        "g6t1s08"
+      ],
+      "format": "d",
+      "printedStart": 110,
+      "pdfStart": 113,
+      "verification": "toc-and-opening",
+      "proposedLevels": 1
+    },
+    {
+      "id": "g6t1s10",
+      "book": "g6t1",
+      "unit": 7,
+      "kind": "review",
+      "title": {
+        "zh-CN": "整理与复习",
+        "en": "Term review"
+      },
+      "skill": {
+        "zh-CN": "综合比和百分数",
+        "en": "Apply ratios and percentages"
+      },
+      "prerequisites": [
+        "g6t1s08",
+        "g6t1s06"
+      ],
+      "format": "f",
+      "printedStart": 112,
+      "pdfStart": 115,
+      "verification": "toc-and-opening",
+      "proposedLevels": 2
+    },
+    {
+      "id": "g6t2s01",
+      "book": "g6t2",
+      "unit": 1,
+      "kind": "unit",
+      "title": {
+        "zh-CN": "扇形统计图",
+        "en": "Pie charts"
+      },
+      "skill": {
+        "zh-CN": "读取各部分占比",
+        "en": "Read shares of a whole"
+      },
+      "prerequisites": [
+        "g6t1s08",
+        "g5t2s09"
+      ],
+      "format": "d",
+      "printedStart": 1,
+      "pdfStart": 4,
+      "verification": "toc-and-opening",
+      "proposedLevels": 2
+    },
+    {
+      "id": "g6t2s02",
+      "book": "g6t2",
+      "unit": 2,
+      "kind": "unit",
+      "title": {
+        "zh-CN": "圆柱和圆锥",
+        "en": "Cylinders and cones"
+      },
+      "skill": {
+        "zh-CN": "求圆柱和圆锥体积",
+        "en": "Calculate cylinder and cone volumes"
+      },
+      "prerequisites": [
+        "g6t1s01",
+        "g5t2s09"
+      ],
+      "format": "g",
+      "printedStart": 9,
+      "pdfStart": 12,
+      "verification": "toc-and-opening",
+      "proposedLevels": 4
+    },
+    {
+      "id": "g6t2s03",
+      "book": "g6t2",
+      "unit": 3,
+      "kind": "unit",
+      "title": {
+        "zh-CN": "解决问题的策略",
+        "en": "Model selection"
+      },
+      "skill": {
+        "zh-CN": "用比或线段图求未知量",
+        "en": "Solve with ratios or bar models"
+      },
+      "prerequisites": [
+        "g6t1s06"
+      ],
+      "format": "b",
+      "printedStart": 27,
+      "pdfStart": 30,
+      "verification": "toc-and-opening",
+      "proposedLevels": 2
+    },
+    {
+      "id": "g6t2s04",
+      "book": "g6t2",
+      "unit": 4,
+      "kind": "unit",
+      "title": {
+        "zh-CN": "比例",
+        "en": "Proportions"
+      },
+      "skill": {
+        "zh-CN": "解比例并应用比例尺",
+        "en": "Solve proportions and use scale"
+      },
+      "prerequisites": [
+        "g6t1s04",
+        "g5t2s01"
+      ],
+      "format": "b",
+      "printedStart": 33,
+      "pdfStart": 36,
+      "verification": "toc-and-opening",
+      "proposedLevels": 4
+    },
+    {
+      "id": "g6t2s05",
+      "book": "g6t2",
+      "unit": null,
+      "kind": "project",
+      "title": {
+        "zh-CN": "面积的变化",
+        "en": "Area scaling"
+      },
+      "skill": {
+        "zh-CN": "比较边长与面积倍数",
+        "en": "Relate linear and area scale factors"
+      },
+      "prerequisites": [
+        "g6t2s04",
+        "g5t1s02"
+      ],
+      "format": "g",
+      "printedStart": 48,
+      "pdfStart": 51,
+      "verification": "toc-and-opening",
+      "proposedLevels": 1
+    },
+    {
+      "id": "g6t2s06",
+      "book": "g6t2",
+      "unit": 5,
+      "kind": "unit",
+      "title": {
+        "zh-CN": "确定位置",
+        "en": "Bearings"
+      },
+      "skill": {
+        "zh-CN": "根据方向角与距离定位",
+        "en": "Locate by bearing and distance"
+      },
+      "prerequisites": [
+        "g4t1s10",
+        "g6t2s04"
+      ],
+      "format": "g",
+      "printedStart": 50,
+      "pdfStart": 53,
+      "verification": "toc-and-opening",
+      "proposedLevels": 2
+    },
+    {
+      "id": "g6t2s07",
+      "book": "g6t2",
+      "unit": 6,
+      "kind": "unit",
+      "title": {
+        "zh-CN": "正比例和反比例",
+        "en": "Direct and inverse variation"
+      },
+      "skill": {
+        "zh-CN": "判断比值或乘积是否恒定",
+        "en": "Test for constant ratio or product"
+      },
+      "prerequisites": [
+        "g6t2s04",
+        "g5t2s02"
+      ],
+      "format": "d",
+      "printedStart": 56,
+      "pdfStart": 59,
+      "verification": "toc-and-opening",
+      "proposedLevels": 3
+    },
+    {
+      "id": "g6t2s08",
+      "book": "g6t2",
+      "unit": null,
+      "kind": "project",
+      "title": {
+        "zh-CN": "大树有多高",
+        "en": "Tree height"
+      },
+      "skill": {
+        "zh-CN": "按影长推算高度",
+        "en": "Infer height from shadows"
+      },
+      "prerequisites": [
+        "g6t2s07"
+      ],
+      "format": "m",
+      "printedStart": 66,
+      "pdfStart": 69,
+      "verification": "toc-and-opening",
+      "proposedLevels": 1
+    },
+    {
+      "id": "g6t2s09",
+      "book": "g6t2",
+      "unit": 7,
+      "kind": "review",
+      "title": {
+        "zh-CN": "总复习·数与代数",
+        "en": "Numbers and algebra"
+      },
+      "skill": {
+        "zh-CN": "选择运算或方程建模",
+        "en": "Select operations or equations"
+      },
+      "prerequisites": [
+        "g6t2s03",
+        "g6t2s07",
+        "g6t1s07"
+      ],
+      "format": "b",
+      "printedStart": 68,
+      "pdfStart": 71,
+      "verification": "toc-and-opening",
+      "proposedLevels": 2
+    },
+    {
+      "id": "g6t2s10",
+      "book": "g6t2",
+      "unit": 7,
+      "kind": "review",
+      "title": {
+        "zh-CN": "总复习·图形与几何",
+        "en": "Geometry"
+      },
+      "skill": {
+        "zh-CN": "综合位置与度量",
+        "en": "Combine location and measurement"
+      },
+      "prerequisites": [
+        "g6t2s06",
+        "g6t2s02"
+      ],
+      "format": "g",
+      "printedStart": 86,
+      "pdfStart": 89,
+      "verification": "toc-and-opening",
+      "proposedLevels": 2
+    },
+    {
+      "id": "g6t2s11",
+      "book": "g6t2",
+      "unit": 7,
+      "kind": "review",
+      "title": {
+        "zh-CN": "总复习·统计与可能性",
+        "en": "Data and chance"
+      },
+      "skill": {
+        "zh-CN": "解读统计图与可能性",
+        "en": "Interpret charts and chance"
+      },
+      "prerequisites": [
+        "g6t2s01",
+        "g4t1s08"
+      ],
+      "format": "d",
+      "printedStart": 101,
+      "pdfStart": 104,
+      "verification": "toc-and-opening",
+      "proposedLevels": 2
+    },
+    {
+      "id": "g6t2s12",
+      "book": "g6t2",
+      "unit": null,
+      "kind": "project",
+      "title": {
+        "zh-CN": "制订旅游计划",
+        "en": "Trip planning"
+      },
+      "skill": {
+        "zh-CN": "按约束规划费用",
+        "en": "Budget under constraints"
+      },
+      "prerequisites": [
+        "g6t2s09",
+        "g6t2s11"
+      ],
+      "format": "d",
+      "printedStart": 107,
+      "pdfStart": 110,
+      "verification": "toc-and-opening",
+      "proposedLevels": 1
+    },
+    {
+      "id": "g6t2s13",
+      "book": "g6t2",
+      "unit": null,
+      "kind": "project",
+      "title": {
+        "zh-CN": "绘制平面图",
+        "en": "Scale drawing"
+      },
+      "skill": {
+        "zh-CN": "选择比例尺绘制平面图",
+        "en": "Choose a scale and draw a plan"
+      },
+      "prerequisites": [
+        "g6t2s10",
+        "g6t2s04"
+      ],
+      "format": "g",
+      "printedStart": 110,
+      "pdfStart": 113,
+      "verification": "toc-and-opening",
+      "proposedLevels": 1
+    }
+  ]
+}
