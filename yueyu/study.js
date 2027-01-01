@@ -81,7 +81,7 @@ export function study({n, review, settings, progress, save, t, solved}) {
        <div role="status"></div></div>`).join('')}
     <div class="contrast"><small>${t('本課小結','本课小结')}</small><div>${tr(lesson.end)}</div></div>
     <div id="result" role="status">${done.includes(id)?t('已完成，可再次複習。','已完成，可再次复习。'):t('答對兩題即可完成本課。','答对两题即可完成本课。')}</div>
-    <div class="steps"><a href="${review?'#practice':'#learn'}">${t('返回目錄','返回目录')}</a>
+    <div class="steps"><a href="${review?'#reviews':'#learn'}">${t('返回目錄','返回目录')}</a>
     <a class="go" href="${n===12?'#practice':link(n+1)}">${n===12?t('回到複習','回到复习'):t('下一課','下一课')} →</a></div></div>`
   root.querySelectorAll('.question').forEach((box,i) => {
     box.querySelectorAll('button').forEach(button => button.onclick = () => {

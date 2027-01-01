@@ -1,5 +1,5 @@
 // 只選用設備上的粵語聲線，不讓系統回退到默認語言。
-export function bindSpeech(root, settings, t, cards) {
+export function bindSpeech(root, settings, t, cards, onPlayed) {
   const synth = window.speechSynthesis
   const voice = () => synth?.getVoices().find(v => v.localService &&
     (/^yue([-_]|$)/i.test(v.lang) || (/^zh[-_]HK$/i.test(v.lang) && /粵|粤|Cantonese/i.test(v.name))))
@@ -24,6 +24,7 @@ export function bindSpeech(root, settings, t, cards) {
     utterance.voice = v
     utterance.lang = v.lang
     utterance.rate = Number(settings.speed)
+    utterance.onend = () => { if (active) onPlayed?.() }
     utterance.onerror = e => {
       if (!['interrupted','canceled'].includes(e.error)) status.textContent = t('朗讀失敗，請重試。','朗读失败，请重试。')
     }

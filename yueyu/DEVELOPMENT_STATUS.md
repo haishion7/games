@@ -83,3 +83,37 @@ node --input-type=module < /private/tmp/yue-validate.mjs
 ### 第二阶段验收通过及账户接入
 
 用户明确验收通过，授权发布并接入拼读奇遇岛云账户。正式站使用原有登录、邀请注册、管理员、冻结与有效期校验，共用同标签页云会话。粤语进度按用户分开保存在本机，不上传拼读或墨小侠的存档服务，不在后台汇总。离线文件只支持本地学习。管理入口在 ../admin/。
+
+### 第二阶段发布验证
+
+已发布 c2c3350。Chrome 实际访问[线上版](https://haishion7.github.io/games/yueyu/)及[管理后台](https://haishion7.github.io/games/admin/)，打开共用登录框、12 课目录和第 12 课，后台有三款游戏入口。正式 /progress 只读健康检查返回 ready=true。未使用真实用户凭证，注册、登录、退出、账户隔离、冻结跳转通过模拟接口验证。仅共用云身份和管理，粤语进度仍是本机存档。
+
+---
+
+# 阶段 03 · 练习引擎与复习
+
+**用户已验收通过，授权上线并进入第四阶段。** [双击离线验收版](../粤语小天地-第三阶段验收.html)，选择「練習」。离线快照不联网登录，其进度与正式站分开。请保留同一文件路径或导出备份后再移动。
+
+- drills.js 复用两卷 course.js。14 类共 224 项，依次为听音选图 2、听音选词 14、声调辨析 12、音节拼读 12、词义配对 68、粤拼配对 68、跟读录音 12、句子排序 2、填词及助词 14、普通话转粤语 2、粤语理解 12、情景对话 2、识字 2、阅读理解 2。第 15 类每日复习动态选题，优先到期题，无到期题时提供热身。
+- practice.js、app.js、study.js、style.css 接入题型、组合筛选、反馈、课后复习入口、备份导入导出及确认重置。沿用 yueyu-v1 的分账户进度。导出不含会话、密码、录音。答对不同题各得一星，3 星获得贴纸，5 星获得明信片。听力、词汇、语法和阅读分别计答对次数及总次数。
+- speech.js 复用本地粤语朗读与录音。听力需朗读结束后才可答，缺声线时可跳过。发音无可靠评测，只回听。开放题识别繁简、标点及列明的同义表达，未能判断的表达显示参考并不计分。
+
+## 验收清单
+
+- [x] 已通过。离线 Chrome 逐类操作 15 类示例，听力使用模拟播放结束事件验证解锁逻辑，另测无声线禁用。模拟麦克风可录音并回放。没有合成或上传音频。
+- [x] 已通过。卷、课、主题、语法、发音、错题筛选，刷新保留错题与进度，导出、重置、导入后数据一致。按本地自然日依次隔 1、3、7、14、30 天，提前练习不提前升级，答错当天重试，再答对从 1 天起步。
+- [x] 已通过。320、768、1100 像素简体特大字练习页及各模式无横向溢出。原 12 课 24 题、课后复习、设置及模拟账户流程回归通过。
+- [ ] 待人工验证。真机粤语声线、实际麦克风音质、地区同义表达覆盖及逐题语义复核。自动测试覆盖数据结构和每类示例，没有逐一人工听审 224 项。
+
+测试命令与证据（浏览器脚本及环境位于本机临时目录）
+
+```sh
+git diff --check
+node yueyu/drills.test.mjs
+/private/tmp/yueyu-env/bin/python /private/tmp/yue-online2.py
+/private/tmp/yueyu-env/bin/python /private/tmp/yue-auth.py
+/private/tmp/yueyu-env/bin/python /private/tmp/y3.py
+/private/tmp/yueyu-env/bin/python /private/tmp/y3-regression.py
+```
+
+输出包括 224 items, both scripts, schedule and progress checks OK、1 至 15 OK、filters, export reset import, responsive OK []、12 lessons 24 retries OK、shared session, profile isolation, logout, invite, freeze OK。没有已知失败用例。

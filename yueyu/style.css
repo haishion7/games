@@ -90,3 +90,23 @@ nav{flex-wrap:wrap}
 #identity input{width:58%;min-width:0;padding:.5rem;font:inherit;border:1px solid #c7d7c9;border-radius:8px}
 #identity button{margin:.2rem}
 #identity strong{overflow-wrap:anywhere}
+.practice{max-width:820px;margin:1rem auto}
+.practice h1{font-size:1.9rem}
+.practice select,.practice input:not([type=checkbox]){max-width:72%;min-width:0}
+.practice input:not([type=checkbox]){font:inherit;padding:.5rem;border-radius:10px;border:1px solid #99b5ab}
+.practice input[type=checkbox]{width:1.2rem;height:1.2rem;accent-color:#1d6257}
+.practice .steps{margin:.7rem 0}
+#types{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr));gap:.65rem;margin:1rem 0}
+#types button{display:flex;align-items:center;gap:.55rem;padding:.85rem;text-align:left}
+#types button:last-child{order:-1;background:#fce8bc;border-color:#e4c688}
+#types b{margin-left:auto;font-size:.88rem;color:#426961}
+#types button:hover{border-color:currentColor}
+.postcard{display:flex;align-items:center;background:#fff6dd;border:4px double #d4bb84;padding:10px;margin:.5rem 0}
+.postcard img{width:45%}
+#answers button{overflow-wrap:anywhere;max-width:100%;min-width:3rem}
+#feedback,#line{margin-top:.65rem;font-weight:bold;overflow-wrap:anywhere}
+#answers .retry{background:#ffe7ca;color:#703520}
+#answers .correct{opacity:1}
+#answers button:disabled{opacity:.65}
+#answers{margin-top:.5rem}
+#line{min-height:2.3rem;background:#ecf4eb;border-radius:10px;padding:.45rem;margin-bottom:.55rem}
