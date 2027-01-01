@@ -1,0 +1,47 @@
+MATCH index.html
+MATCH cn/index.html
+MATCH primary.json?v=6
+MATCH museum.js?v=6
+MATCH trails.js?v=6
+MATCH game.js?v=6
+MATCH art.js?v=6
+MATCH game.css?v=6
+MATCH engine.js?v=6
+MATCH account.js?v=6
+MATCH bank.json
+MATCH activities.json
+MATCH split.js?v=2
+PASS 137 skills, 8768 IDs, 12 manifests, deterministic generation
+PASS Chinese path 5
+PASS Chinese path 6
+PASS Chinese path 7
+PASS Chinese path 8
+PASS Chinese path 9
+PASS Chinese path 10
+PASS Chinese path 11
+PASS Chinese path 12
+PASS term 1
+PASS term 2
+PASS term 3
+PASS term 4
+PASS term 5
+PASS term 6
+PASS term 7
+PASS term 8
+PASS term 9
+PASS term 10
+PASS term 11
+PASS term 12
+PASS prerequisites, 4 bosses, 8/10 vs 9/10, final crown
+PASS all 137 paths, 411 tier wins, 18 milestones, locale and reload
+PASS 6 skills, 384 answers, 18 specimens, wrong retry, language, reload, JS fallback, mobile
+PASS 759 valid pairs, 4 seeds, 5 negative checks, reproducible build
+PASS migration, tiers, repeated rewards, recall, 9 JS demos and 108 exercises
+PASS Python parity and cancellation 759
+PASS invitation, sign in, access, locale, logout, guest + 2 profiles, admin URL, invalid PIN, freeze ['register', 'access', 'access', 'login', 'login', 'access', 'access']
+PASS 1280 https://haishion7.github.io/games/math/ direct, reload, keyboard, rewards, warm offline
+PASS 360 https://haishion7.github.io/games/math/cn/ direct, reload, keyboard, rewards, warm offline
+PASS 320 https://haishion7.github.io/games/math/ direct, reload, keyboard, rewards, warm offline
+PASS UFLI guest lesson ../phonics-island/
+PASS UFLI guest lesson ../phonics-island/cn/
+PASS 18 axe scans, 411 replay checks, 6 milestone boundaries, 4 crowns and UFLI

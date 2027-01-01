@@ -1,0 +1,6 @@
+200 https://haishion7.github.io/games/math/ 200
+terms 4 Museum 0/129 How many crystals are in the frame?
+gallery sections 2
+200 https://haishion7.github.io/games/math/cn/ 200
+terms 4 博物馆 0/129 框里有几颗水晶？
+gallery sections 2
