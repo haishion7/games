@@ -1,0 +1,54 @@
+*{box-sizing:border-box}
+body{margin:0;background:#132640;color:#fff6df;font:700 16px/1.4 ui-rounded,'Avenir Next','PingFang SC',sans-serif;background-image:linear-gradient(135deg,#1e3954,transparent 65%);min-height:100vh}
+header,main{width:min(1040px,95%);margin:auto}
+header,nav,.row,.tabs{display:flex;align-items:center;gap:10px;justify-content:space-between}
+header{padding:18px 0}
+strong{font-size:clamp(19px,3vw,29px);letter-spacing:-1px;text-shadow:2px 3px #091628}
+em{color:#ffd064;font-style:normal}
+button,a{display:inline-flex;justify-content:center;align-items:center;gap:8px;min-height:44px;font:inherit;color:inherit;cursor:pointer;background:#304e70;border:2px solid #0b1830;border-radius:9px;box-shadow:inset 0 3px #ffffff28,0 3px #071729;padding:7px 14px;text-decoration:none;touch-action:manipulation}
+button:active{transform:translateY(2px)}
+button:hover,a:hover{filter:brightness(1.1)}
+:focus-visible{outline:4px solid #ff8328;outline-offset:4px}
+canvas{width:100%;display:block;image-rendering:pixelated}
+.scene{position:relative;overflow:hidden;border:4px solid #08192e;border-radius:16px;background:#74ccec}
+.badge{position:absolute;left:50%;top:12%;transform:translateX(-50%);background:#17304ced;padding:7px 18px;border:2px solid #fff6ca;border-radius:8px;text-align:center;white-space:nowrap;color:#fff4ba}
+progress{display:block;width:100%;accent-color:#ff8670}
+section{display:grid;grid-template-columns:250px 1fr;gap:18px;margin:18px auto 40px}
+aside{display:grid;gap:10px;align-content:start}
+aside button{justify-content:flex-start;font-size:16px;min-height:52px}
+aside b{color:#97deff;font-family:monospace;font-size:18px}
+.active,.primary{background:#ffca54;color:#30203a;box-shadow:inset 0 -4px #e69732,0 3px #102138}
+.active b{color:#784029}
+article,dialog{background:#fff6df;border:4px solid #0e1b30;border-radius:15px;color:#22364b;padding:18px;text-align:center;box-shadow:inset 0 -6px #ebcf9f,0 5px #08192e}
+.tabs{gap:3px;font-size:14px;color:#606575}
+.tabs span{flex:1;border-bottom:5px solid #dfd5bc;padding-bottom:7px}
+.tabs .now{border-color:#038074;color:#00675c}
+h1{font-size:clamp(21px,3vw,28px);line-height:1.25;margin:17px 0 10px}
+p{margin:10px auto;max-width:58ch}
+article button,dialog button{background:#fffcf3;box-shadow:0 3px #9f8c74}
+article .primary{background:#0d7968;color:white;min-width:190px}
+.frame{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;background:#adc0bd;padding:5px;border-radius:9px;margin:10px auto;width:min(270px,100%)}
+.frame>i{display:grid;place-items:center;background:#fcfbec;aspect-ratio:1.16;border-radius:4px}
+.gem{display:inline-block;width:29px;height:29px;background:conic-gradient(from 45deg,#4585ef,#1846af,#16b3e6,#c4ffff,#4b94ff);clip-path:polygon(20% 0,80% 0,100% 34%,50% 100%,0 34%);vertical-align:middle}
+.gold{background:conic-gradient(from 45deg,#ffd455,#ee651d,#ffa825,#fff2a3,#f39c17)}
+.row{justify-content:center;flex-wrap:wrap;margin:12px auto}
+.line{display:flex;justify-content:center;margin:18px auto}
+.line span{width:8.7%;background:#ecdfc0;border-bottom:4px solid #8c7655;padding:9px 0}
+.line .on{color:white;background:#1567ad}
+.choice{font-size:25px;min-width:68px}
+.good{color:#006957}.oops{color:#9a3f19}
+dialog{max-width:min(95%,570px)}dialog::backdrop{background:#081833bf}
+.spec{padding:13px;flex:1;background:#eee2c6;border-radius:9px}
+.spec i{display:block;margin:8px auto;width:46px;height:52px;background:linear-gradient(65deg,#608eae,#ddfbff,#72bdd7);clip-path:polygon(0 32%,40% 0,78% 14%,100% 75%,58% 100%,10% 82%)}
+.spec:nth-child(2) i{border-radius:50%;clip-path:none}
+.spec:nth-child(3) i{clip-path:polygon(50% 0,90% 26%,90% 80%,50% 100%,10% 80%,10% 26%)}
+@media(prefers-reduced-motion:no-preference){.hit{animation:flash .38s}@keyframes flash{50%{filter:brightness(1.4)}}}
+@media(max-width:730px){
+ section{display:flex;flex-direction:column-reverse;gap:14px;margin-top:10px}
+ aside{grid-template-columns:1fr 1fr;gap:7px}
+ aside button,button,a{padding:6px 8px;font-size:14px}
+ header{padding:10px 0}nav{gap:4px}strong em{display:none}
+ article{padding:12px 7px 18px}.badge{font-size:12px;padding:3px 7px;top:6%}
+ .tabs{font-size:12px}.row{gap:6px}.frame{width:208px}.gem{width:21px;height:21px}
+ .scene canvas{width:124%;margin-left:-12%}
+}
