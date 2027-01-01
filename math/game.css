@@ -52,3 +52,12 @@ dialog{max-width:min(95%,570px)}dialog::backdrop{background:#081833bf}
  .tabs{font-size:12px}.row{gap:6px}.frame{width:208px}.gem{width:21px;height:21px}
  .scene canvas{width:124%;margin-left:-12%}
 }
+#lab,.due{background:#116b70;color:white}
+.lab select{font:inherit;color:inherit;background:white;padding:8px;border:2px solid #164450;border-radius:8px;min-height:44px}
+.lab .tabs{justify-content:center;gap:10px}
+.lab svg{display:block;max-width:380px;width:100%;margin:12px auto;background:#e9f2e9;border-radius:12px}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.controls input{display:block;width:95%;margin:auto;min-height:44px;accent-color:#137965}
+.controls output{color:#096b72}
+button:disabled{opacity:.6;cursor:default}
+@media(max-width:730px){#lab{grid-column:1/-1;justify-content:center}.controls label{min-width:0}}
