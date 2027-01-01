@@ -1,10 +1,10 @@
 const cn=document.documentElement.lang==='zh-CN', T=(en,zh)=>cn?zh:en, tr=x=>x[document.documentElement.lang]
 const names=T(['Count crystals','Compare numbers','Split a number','Add & subtract','Tens & ones','Make ten'],['数水晶','比较大小','分与合','十以内加减','十和一','凑十法'])
 const phases=T(['Learn','Practice','Juvenile','Adult','Boss'],['学习','练习','幼体','成年体','首领'])
-const targets=[0,0,.75,.8,.9], key='mathcraft:v1:local', $=s=>document.querySelector(s)
+const targets=[0,0,.75,.8,.9], $=s=>document.querySelector(s)
 const gem='<i class="gem" aria-hidden="true"></i>'
+let key='mathcraft:v1:local',identity
 let db={k:0,avatar:0,skills:{}},bank,ids,s,k,q,worker,timer,ready=false,temporary=false
-try{db=JSON.parse(localStorage.getItem(key))||db}catch{temporary=true}
 function save(){try{localStorage.setItem(key,JSON.stringify(db))}catch{temporary=true}}
 function select(i){
  k=db.k=i
@@ -50,6 +50,7 @@ function render(focus){
  const due=ids.filter(id=>db.skills[id]?.due<=Date.now())
  const p=s.phase
  $('header').innerHTML='<strong>'+gem+' '+T('MathCraft','数学矿工')+' <em>'+T('Gem Quest','宝石探险')+'</em></strong><nav><button id="museum">'+T('Museum','博物馆')+' '+Object.values(db.skills).reduce((a,v)=>a+v.won,0)+'/18</button><a href="'+T('cn/','./')+'">'+T('中文','EN')+'</a></nav>'
+ identity.mount()
  $('main').innerHTML='<div class="scene"><canvas width="360" height="92" aria-hidden="true"></canvas><div class="badge">'+(db.lab?T('Math lab','数学实验室'):db.spaced?T('Recall','间隔复习'):p<2?T('01 · Dawn Valley','01 · 晨光矿谷'):phases[p]+' · '+T('Jelly','果冻兽')+'<progress aria-label="HP" max="20" value="'+(20-s.n-(s.ok?1:0))+'"></progress>')+'</div></div><section><aside>'+
  '<button id="lab">✦ '+T('Math lab','数学实验室')+'</button>'+(due.length?'<button class="due" data-due="'+due[0]+'">'+T('Recall','间隔复习')+' · '+due.length+'</button>':'')+
  names.map((n,i)=>'<button data-skill="'+i+'" class="'+(i===k?'active':'')+'" aria-pressed="'+(i===k)+'"><b>0'+(i+1)+'</b>'+n+(db.skills[ids[i]]?.won===3?' ✓':'')+'</button>').join('')+
@@ -106,6 +107,12 @@ document.onclick=e=>{
 }
 const engine=document.createElement('script')
 engine.src='engine.js?v=2'
-Promise.all([fetch('bank.json').then(r=>r.json()),new Promise((resolve,reject)=>{
+Promise.all([import('./account.js'),fetch('bank.json').then(r=>r.json()),new Promise((resolve,reject)=>{
  engine.onload=resolve;engine.onerror=reject;document.head.append(engine)
-})]).then(([data])=>{bank=data;ids=Object.keys(bank);db=migrate(db,Date.now());select(db.k)}).catch(()=>{$('main').textContent=T('Reload to load the questions.','请刷新页面重新加载题库。')})
+})]).then(async ([account,data])=>{
+ identity=account
+ const suffix=await identity.start()
+ if(suffix===null)return
+ key+=suffix
+ try{db=JSON.parse(localStorage.getItem(key))||db}catch{temporary=true}
+ bank=data;ids=Object.keys(bank);db=migrate(db,Date.now());select(db.k)}).catch(()=>{$('main').textContent=T('Reload to load the questions.','请刷新页面重新加载题库。')})

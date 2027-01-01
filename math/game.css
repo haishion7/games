@@ -61,3 +61,10 @@ dialog{max-width:min(95%,570px)}dialog::backdrop{background:#081833bf}
 .controls output{color:#096b72}
 button:disabled{opacity:.6;cursor:default}
 @media(max-width:730px){#lab{grid-column:1/-1;justify-content:center}.controls label{min-width:0}}
+
+.identity label{display:block;text-align:left;margin:10px}
+.identity input{width:100%;font:inherit;padding:9px;border:2px solid #487177;border-radius:6px}
+.identity a{color:#fff}
+.identity form button{margin:12px;background:#086857;color:white}
+.identity h3{overflow-wrap:anywhere}
+@media(max-width:540px){header:has(#account){flex-wrap:wrap;justify-content:center}header:has(#account) strong em{display:inline}}
