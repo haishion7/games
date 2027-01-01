@@ -110,3 +110,22 @@ nav{flex-wrap:wrap}
 #answers button:disabled{opacity:.65}
 #answers{margin-top:.5rem}
 #line{min-height:2.3rem;background:#ecf4eb;border-radius:10px;padding:.45rem;margin-bottom:.55rem}
+.library header{margin-bottom:1rem}
+.library input[type=search],.library textarea{width:100%;background:#fffdf6;padding:.65rem;border:1px solid #b2cdbf;border-radius:12px;font:inherit;color:inherit}
+.library textarea{width:65%;min-width:0}
+.library .filters,.song{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+.library .filters{margin:1rem 0}
+.library select{min-width:0;max-width:100%;padding:.5rem}
+.library .filters b{margin-left:auto}
+.library code,.library input{max-width:100%;overflow-wrap:anywhere}
+#shelf{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,278px),1fr));gap:.7rem}
+.song{background:#fffdf6;border:1px solid #e2dac8;border-radius:18px;padding:.85rem}
+.song a{flex:1;min-width:0;overflow-wrap:anywhere}
+.song a div{font-size:.88rem}
+.library [data-fav]{font-size:1.25rem;padding:.3rem .6rem;color:#995e0e}
+.library [aria-pressed=true]{background:#ffe7ae}
+.library dt{font-weight:bold;color:#a14a30;margin-top:.7rem}
+.library dd{margin:0}
+.library #reader h2{font-size:1.6rem;margin:.65rem 0}
+.library #voice{margin-top:.8rem}
+.practice h2,.practice p{overflow-wrap:anywhere}

@@ -117,3 +117,40 @@ node yueyu/drills.test.mjs
 ```
 
 输出包括 224 items, both scripts, schedule and progress checks OK、1 至 15 OK、filters, export reset import, responsive OK []、12 lessons 24 retries OK、shared session, profile isolation, logout, invite, freeze OK。没有已知失败用例。
+
+### 第三阶段发布验证
+
+用户已明确验收。提交 0adaf4f 已推送 main。Pages 排队时两次检查仍为旧版，构建更新后运行 /private/tmp/yueyu-env/bin/python /private/tmp/yue-live3.py，从正式站点击练习进入 [15 类练习](https://haishion7.github.io/games/yueyu/#practice)，显示 224 项，词义配对提交后显示答题反馈和下次复习日期。
+
+---
+
+# 阶段 04 · 经典歌词教学
+
+**用户已验收通过。** 第四阶段仅在本机，尚未上线。第五阶段尚未开始，以下待核实事项保留。
+
+[第四阶段离线版](../粤语小天地-第四阶段验收.html) 用 Chrome 打开，点击「經典歌詞」→「原創示例 · 巷燈」。候选曲目详情可导入自己有权使用的文本，选择「編輯本句」补充粤拼、释义、重点词及词义，保存后加入练习。
+
+- songs.js 和 [资料索引](SONG_SOURCES.md) 含武侠影视候选 15、Beyond 10、张国荣 8、李克勤 7，共 40 首。指定粤语演唱版本，难度为教学建议。未收录候选歌曲歌词、录音或改写，未抓取整篇歌词。17 首影视关联未确认。《楚留香》词作者署名、《風繼續吹》电影用途及《兩心知》武侠归类另标待核实。来源为发行信息、专题文章及公开曲目资料，未核查每个实体唱片版次。
+- lyrics.js、notebook.js、app.js、style.css 提供目录、逐句阅读、录音和本地笔记。原创《巷燈》3 句，区分书面与口语。复用 speech.js 的本机粤语朗读和临时回放，无音乐、上传、讯飞请求或批量合成。
+- practice.js 使用原有间隔复习算法。重点词需有词义，自评只改变复习日期，不计技能分。练习页「歌詞詞卡」可随时查看，到期后进入每日复习。
+- 文本、标注、收藏、位置、掌握和词卡按本机账户及曲目写入 IndexedDB。离线版是本机独立快照。清理站点数据、移动文件或换浏览器可能丢失本机数据。曲目内导出 JSON 只备份文本与标注，不含掌握、收藏或复习记录。导入不会自动生成粤拼或翻译。UTF-8 TXT 每行一句，JSON 可用字符串数组、对象数组或含 lines 的对象，字段见 notebook.js 的 labels。上限 2 MB、500 句、每字段 1200 字。
+
+## 验收清单与证据
+
+- [x] 已通过。40 首候选分组、繁简搜索、难度、收藏和续学。离线 Chrome 下实测。
+- [x] 已通过。原创示例逐句、隐藏提示、掌握、加入每日复习及刷新。初测即时刷新时丢失最后一次写入，改为显式提交 IndexedDB 事务后两轮通过。
+- [x] 已通过。TXT 导入、编辑、导出、删除、JSON 重导入、无效文件拒绝、文本按纯文字显示。320、768、1100 像素无横向溢出。
+- [x] 已通过。原 12 课、15 类练习、模拟账户注册登录和冻结流程回归。无候选歌词或音乐资源。
+- [ ] 待人工验证。原创粤拼和口语语气、真机粤语声线与录音音质、未确认的曲目资料。无其他已知未通过用例。
+
+```sh
+git diff --check
+node yueyu/lyrics.test.mjs
+node yueyu/drills.test.mjs
+/private/tmp/yueyu-env/bin/python /private/tmp/y4.py
+/private/tmp/yueyu-env/bin/python /private/tmp/y4-practice.py
+/private/tmp/yueyu-env/bin/python /private/tmp/y4-regression.py
+/private/tmp/yueyu-env/bin/python /private/tmp/yue-auth.py
+```
+
+浏览器环境和脚本在本机临时目录，最终退出码 0。输出含 40 songs、shared review、mobile OK []、1 至 15 OK、12 lessons 24 retries OK、shared session, profile isolation, logout, invite, freeze OK。

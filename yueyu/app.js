@@ -1,3 +1,5 @@
+import { openNotebook } from './notebook.js'
+import { library } from './lyrics.js'
 import { practice } from './practice.js'
 import { validatedRecords } from './drills.js'
 import { account } from './account.js'
@@ -6,6 +8,7 @@ import { catalog, audioSource } from './data.js'
 
 const $ = selector => document.querySelector(selector)
 const identity = await account()
+const notes = identity===null?null:await openNotebook(identity)
 if (identity!==null) startGame()
 function startGame() {
 const storageKey = 'yueyu-v1' + identity
@@ -68,10 +71,10 @@ function render() {
   document.documentElement.lang = t('zh-Hant','zh-Hans')
   document.documentElement.style.fontSize = settings.size + 'px'
   const match = location.hash.match(/^#(lesson|review)([1-9]|1[0-2])$/)
-  const route = match ? (match[1]==='review'?'practice':'learn') : location.hash==='#reviews'?'practice':location.hash.slice(1)
+  const track = location.hash.match(/^#(demo|song(?:[1-9]|[1-3]\d|40))$/)
+  const route = track?'lyrics':match ? (match[1]==='review'?'practice':'learn') : location.hash==='#reviews'?'practice':location.hash.slice(1)
   const page = Object.hasOwn(routes, route) && routes[route]
   const title = t('粵語小天地','粤语小天地')
-  const pending = t('開發中','开发中')
   document.title = page ? t(...page[0]) + ' · ' + title : title
   $('#back').href = page ? './' : '../'
   $('#back').textContent = '‹　' + (page ? title : t('遊戲首頁','游戏首页'))
@@ -82,8 +85,16 @@ function render() {
     `<label>${t(...label)}<select name="${key}">${items.map(([value,...name]) =>
       `<option value="${value}" ${settings[key]===value?'selected':''}>${t(...name)}</option>`).join('')}</select></label>`).join('')
   $('#warning').textContent = unavailable ? t('無法在本機保存。','无法在本机保存。') : ''
+  if (route==='lyrics') {
+    if(track){
+      $('#back').href='#lyrics'
+      $('#back').textContent='‹　'+t('曲目','曲目')
+    }
+    dispose=library({notes,t,settings,id:track?.[1]})
+    return
+  }
   if (location.hash==='#practice') {
-    dispose=practice({progress,save,settings,t,solved})
+    dispose=practice({notes,progress,save,settings,t,solved})
     return
   }
   if (route==='learn' || route==='practice') {
@@ -98,23 +109,22 @@ function render() {
   const seen = progress.seen.includes(sentenceId)
   $('main').innerHTML = `
     <header>
-      <div><small>${page ? pending : t('早晨，歡迎你！','早晨，欢迎你！')}</small>
-      <h1>${page ? t(...page[0]) : title}</h1>
-      ${page ? t(...page[1]) : t('同阿樂、阿晴、小醒獅一齊學粵語。','和阿乐、阿晴、小醒狮一起学粤语。')}</div>
+      <div><small>${t('早晨，歡迎你！','早晨，欢迎你！')}</small>
+      <h1>${title}</h1>
+      ${t('同阿樂、阿晴、小醒獅一齊學粵語。','和阿乐、阿晴、小醒狮一起学粤语。')}</div>
       <img src="./street.svg" alt="${t('阿樂、阿晴和小醒獅在茶樓前','阿乐、阿晴和小醒狮在茶楼前')}">
     </header>
-    ${page ? '' : `<section>${Object.entries(routes).map(([key,[name,description,paths]]) =>
-      `<a href="#${key}">${icon(paths)}<div><strong>${t(...name)}</strong><small>${key==='learn'?progress.completed.length+' / 12':key==='practice'?t('15 類','15 类'):pending}</small>
-      <div>${t(...description)}</div></div><b>›</b></a>`).join('')}</section>`}
-    ${!page ? `<article>
+    <section>${Object.entries(routes).map(([key,[name,description,paths]]) =>
+      `<a href="#${key}">${icon(paths)}<div><strong>${t(...name)}</strong><small>${key==='learn'?progress.completed.length+' / 12':key==='practice'?t('15 類','15 类'):'40 首'}</small>
+      <div>${t(...description)}</div></div><b>›</b></a>`).join('')}</section>
+    <article>
       <div><small>${t('茶樓一句','茶楼一句')}</small>
       <h2>${sentence[settings.script]}</h2>
       ${settings.spelling==='show' ? `<div class="sound">${sentence.jyutping}</div>` : ''}
       ${settings.meaning==='show' ? `<div class="meaning" lang="zh-Hans">普通话 · ${sentence.meaning}</div>` : ''}</div>
       <aside><button id="read" aria-pressed="${seen}">${seen ? t('✓ 已讀','✓ 已读') : t('標為已讀','标为已读')}</button>
       <span id="clip">${t('音頻待生成','音频待生成')}</span></aside>
-    </article>` : `<article>${t('歌詞內容準備中。','歌词内容准备中。')}</article>`}
-    ${page ? `<a class="return" href="./">← ${t('返回粵語首頁','返回粤语首页')}</a>` : ''}`
+    </article>`
   if ($('#read')) $('#read').onclick = () => {
     progress.seen = seen ? progress.seen.filter(id => id !== sentenceId) : [...progress.seen, sentenceId]
     save()

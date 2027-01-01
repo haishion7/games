@@ -13,7 +13,7 @@ function shuffle(items){
 }
 const norm=s=>s.normalize('NFKC').replace(/[\s，。！？,.!?、]/gu,'')
 const dateText=day=>new Date(day*86400000).toISOString().slice(0,10)
-export function practice({progress,save,settings,t,solved}){
+export function practice({notes,progress,save,settings,t,solved}){
   const root=document.querySelector('main')
   const $=selector=>root.querySelector(selector)
   const tr=x=>Array.isArray(x)?t(...x):x
@@ -34,9 +34,10 @@ export function practice({progress,save,settings,t,solved}){
   }
   function refresh(){
     const list=pool()
+    const lyricDue=fields.some(([k])=>filters[k])?[]:notes.cards().filter(c=>c.due&&(!filters.wrong||c.line.review.wrong))
     $('#match').textContent=list.length+t(' 項練習',' 项练习')
     $('#types').innerHTML=modes.map((name,i)=>{
-      const count=list.filter(d=>i===14?due(d):d.mode===i).length
+      const count=list.filter(d=>i===14?due(d):d.mode===i).length+(i===14?lyricDue.length:0)
       return `<button data-mode="${i}" ${!count&&i!==14?'disabled':''}><small>${i===14?'☀':String(i+1).padStart(2,'0')}</small>
         ${tr(name)} <b>${count}</b></button>`
     }).join('')
@@ -44,6 +45,7 @@ export function practice({progress,save,settings,t,solved}){
       const mode=Number(el.dataset.mode)
       daily=mode===14
       queue=daily?list.filter(due).sort((a,b)=>records()[a.id].due-records()[b.id].due):shuffle(list.filter(d=>d.mode===mode))
+      if(daily)queue.unshift(...lyricDue)
       if(!queue.length&&daily) queue=list.filter(d=>d.mode===4||d.mode===8).slice(0,3)
       if(!queue.length){$('#match').textContent=t('沒有到期題，請放寬篩選。','没有到期题，请放宽筛选。');return}
       index=0
@@ -57,10 +59,11 @@ export function practice({progress,save,settings,t,solved}){
     const schedule=drills.filter(d=>records()[d.id]).sort((a,b)=>records()[a.id].due-records()[b.id].due)
     root.innerHTML=`<div class="practice"><small>${t('阿晴的練習簿','阿晴的练习簿')}</small>
       <h1>${t('今日練習','今日练习')}</h1>
-      <div class="contrast"><strong>★ ${stars}</strong> · ${t('到期','到期')} ${drills.filter(due).length} · ${t('錯題','错题')} ${drills.filter(wrong).length}
+      <div class="contrast"><strong>★ ${stars}</strong> · ${t('到期','到期')} ${drills.filter(due).length+notes.cards().filter(c=>c.due).length} · ${t('錯題','错题')} ${drills.filter(wrong).length}
       <div>${stars>=3?t('🍵 早茶貼紙','🍵 早茶贴纸'):t('答對三道不同題目可得貼紙','答对三道不同题目可得贴纸')}</div>
       ${stars>=5?`<div class="postcard">${t('嶺南明信片 · 得閒飲茶！','岭南明信片 · 得闲饮茶！')}<img src="./street.svg" alt=""></div>`:t('五顆星可得明信片','五颗星可得明信片')}
       </div>
+      ${notes.cards().length?button('songCards',t('歌詞詞卡','歌词词卡')+' · '+notes.cards().length):''}
       <details class="panel"><summary>${t('學習記錄與複習日程','学习记录与复习日程')}</summary>
       ${skills.map((name,i)=>{
         const stats=drills.filter(d=>d.skill===i).map(d=>records()[d.id]).filter(Boolean)
@@ -79,6 +82,12 @@ export function practice({progress,save,settings,t,solved}){
       <p>${t('只處理本機當前粵語課程及練習進度，不含錄音或帳戶資料。','只处理本机当前粤语课程及练习进度，不含录音或账户资料。')}</p>
       ${button('download',t('匯出進度','导出进度'))}${button('upload',t('匯入進度','导入进度'))}${button('reset',t('重置進度','重置进度'))}
       <input type="file" accept=".json" hidden><div role="status" id="fileStatus"></div></details></div>`
+    if($('#songCards'))$('#songCards').onclick=()=>{
+      queue=notes.cards()
+      daily=false
+      index=0
+      show()
+    }
     $('#wrong').onchange=e=>{filters.wrong=e.target.checked;refresh()}
     root.querySelectorAll('select').forEach(el=>el.onchange=()=>{filters[el.name]=el.value;refresh()})
     $('#clear').onclick=()=>{filters={};home()}
@@ -121,6 +130,30 @@ export function practice({progress,save,settings,t,solved}){
     window.scrollTo(0,0)
     const d=queue[index]
     if(!d) return home()
+    if(d.line){
+      const row=d.line
+      root.innerHTML=`<div class="course practice"><small>${index+1} / ${queue.length}</small>
+        <h1>${t('歌詞詞卡','歌词词卡')}</h1>
+        <div class="panel"><h2></h2>${button('reveal',t('查看詞義','查看词义'))}
+        <div id="recall" hidden><p></p>${button('again',t('再溫習','再温习'))}${button('known',t('記得','记得'))}</div>
+        <div id="feedback" role="status"></div></div>
+        <div class="steps">${button('menu',t('返回練習','返回练习'))}<a href="#${d.id}">${t('回到原文','回到原文')}</a>${button('next',t('下一項','下一项'))}</div></div>`
+      $('h2').textContent=t(row.word,row.wordSimple||row.word)
+      $('#recall p').textContent=t(row.gloss,row.glossSimple||row.gloss)
+      $('.steps a').onclick=()=>{
+        notes.book(d.id).index=d.i
+        notes.put(d.id)
+      }
+      $('#reveal').onclick=()=>{$('#recall').hidden=false;$('#reveal').hidden=true}
+      for(const key of ['again','known'])$('#'+key).onclick=()=>{
+        d.answer(key==='known')
+        $('#again').disabled=$('#known').disabled=true
+        $('#feedback').textContent=t('下次複習 ','下次复习 ')+dateText(row.review.due)
+      }
+      $('#menu').onclick=home
+      $('#next').onclick=()=>{index++;show()}
+      return
+    }
     const listen=d.mode<2
     const record=d.mode===6
     let played=false,finished=false
