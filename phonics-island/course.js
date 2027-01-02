@@ -48,6 +48,7 @@ taskPicture=function(item,j){
   const eyes=en==='cat'?'<path d="M34 36v4M66 36v4" stroke-width="6"/>':''
   return shade+(art?'<g transform="translate('+(cx-size/2)+' '+(133-size*.9)+') scale('+size/100+')" stroke="#523832" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">'+art+eyes+'</g>':'<text x="'+cx+'" y="119" text-anchor="middle" font-family="Apple Color Emoji,Segoe UI Emoji,Noto Color Emoji,sans-serif" font-size="'+Math.round(size*.79)+'">'+glyph+'</text>')
  }
+ if(j===85)return head+wall+floor+picture85(line)+"</svg>"
  if(j===84)return head+wall+floor+picture84(line)+"</svg>"
  if(j===83)return head+wall+floor+picture83(line)+"</svg>"
  if(j===82)return head+wall+floor+picture82(line)+"</svg>"
@@ -6378,6 +6379,105 @@ function picture84(line){
  if(scene==='cloud')return '<rect width="320" height="160" fill="#99a9b8"/><path d="M65 97Q30 68 94 53Q119 9 157 36Q226 10 235 60Q302 57 260 97Z" fill="#65717b"/>'
  if(scene==='cat')return '<path d="M103 95Q16 4 37 91T99 109" fill="none" stroke="#737f89" stroke-width="15" stroke-linecap="round"/><path d="M95 73L89 19L140 44Q166 39 180 44L231 19L225 73C261 159 58 159 95 73Z" fill="#939da7" stroke="#424c55" stroke-width="4"/><circle cx="134" cy="86" r="5"/><circle cx="186" cy="86" r="5"/><path d="M151 98h18l-9 10Z" fill="#ef939b"/>'
  if(scene==='plant'||scene==='dust')return glyph(247,126,scene==='plant'?'🪴':'💨')+'<path d="M69 75H114V140H56V94Z M79 75V41H128V55H107V75Z" fill="#39a7aa" stroke="#1d5c76" stroke-width="4"/><path d="M136 48L207 25M136 48L207 49M136 48L207 77" stroke="#489ceb" stroke-width="5" stroke-dasharray="6 7"/>'
+ const [a,b]=scene.match(/.(?:\uFE0F)?(?:\u200D.(?:\uFE0F)?)*/gu)
+ return glyph(84,110,a)+glyph(234,110,b)
+}
+
+Object.assign(pronunciations,{feed:'f iː d',seat:'s iː t',reach:'r iː tʃ',sweet:'s w iː t'})
+installGuided(85,{
+ goal:'还记得上关开往海湾的火车吗？今天从车窗往外看。读 They can see the sea. 听两个 /siː/，指一指哪个表示看见，哪个表示大海。再比较 day、they 和 key。',
+ soundWords:['day','they','key','tree','see','sea','sleep','slip','sheep','ship','seed','said','team','tea','hockey','honey'],
+ question:'哪个词里能听到长 e 的音？看看是 ee、ea 还是 ey。',
+ pairs:[['say','说'],['tray','托盘'],['gray','灰色的'],['fit','合身的'],['said','说过'],['slip','滑倒'],['ship','船'],['straight','笔直的'],['it','它'],['sit','坐'],['tie','系上'],['time','时间'],['loaf','一条面包'],['clap','拍手'],['drum','鼓'],['bench','长椅'],['kite','风筝'],['hot','热的']],
+ pairHints:['都从 /s/ 开始。see 的 ee 平稳地读 /iː/，say 的 ay 从 /e/ 滑向 /ɪ/。','先连读 /tr/。tree 最后平稳读长 e，tray 最后滑动读长 a。','green 和 gray 都从 /ɡr/ 开始。green 的 ee 后还有鼻音 /n/。','开头和结尾都不变。feet 的 ee 舌位更高，fit 的 i 读短音 /ɪ/。','从 /s/ 到 /d/，seed 中间读长 e，said 的 ai 特别，读短 e。','先连读 /sl/。sleep 的 ee 保持嘴角展开，slip 的 i 短而放松。最后都闭唇。','先送气读 /ʃ/，最后闭唇读 /p/。sheep 中间是 /iː/，ship 是 /ɪ/。','开头连读 /str/，最后都是 /t/。street 中间是长 e，straight 是长 a。','eat 开头的 ea 一起读 /iː/。it 开头的 /ɪ/ 更短，最后都读 /t/。','sea 读完 /siː/ 就停，和 see 同音。sit 中间是短 i，最后有 /t/。','tea 先读 /t/，再平稳地读 /iː/。tie 后半段读 /aɪ/。','team 中间和 tea 一样读 /iː/。time 中间读 /aɪ/。最后都闭唇哼 /m/。','舌尖抬起读 /l/。leaf 中间读 /iː/，loaf 中间圆唇读 /oʊ/，最后都轻触下唇发 /f/。','先连读 /kl/。clean 用 ea 读长 e，末尾是 /n/。clap 张口读短 a，末尾是 /p/。','先连读 /dr/，最后闭唇。dream 中间读 /iː/，drum 中间读 /ʌ/。','beach 的 ea 和 tea 同音，后面直接接 /tʃ/。bench 的 e 短，接着还有 /n/。','key 从 /k/ 滑到 /iː/ 就停。kite 里是 /aɪ/，最后还有 /t/。','hockey 听两拍，先读 /hɑk/，再轻读词尾的 /i/。hot 只有一拍。'],
+ heart:['they','then','these'],
+ title:'<ruby>箴<rt>zhēn</rt>鱼<rt>yú</rt></ruby>',
+ lore:'<b><ruby>箴<rt>zhēn</rt>鱼<rt>yú</rt></ruby> · 挂水</b><small>《山海经·东山经》</small><span>上关的从从住在<ruby>栒<rt>xún</rt>状<rt>zhuàng</rt></ruby>山。山上流出一条叫挂水的河，河里游着许多箴鱼。</span><span>“其<ruby>喙<rt>huì</rt></ruby>如箴”说的是它的嘴像缝衣针一样细尖。古人把针叫作“箴”。想一想，这条鱼的名字是从哪里来的？</span>',
+ lines:[
+ ['I can see the train.','我能看见火车。'],
+ ['A bird sat in the tree.','一只鸟停在树上。'],
+ ['The light turned green.','交通灯变绿了。'],
+ ['My feet are wet.','我的双脚湿了。'],
+ ['I put a seed in the soil.','我把一颗种子放进土里。'],
+ ['The baby is ready to sleep.','宝宝准备睡觉了。'],
+ ['The sheep are on the hill.','羊群在山坡上。'],
+ ['We live on the same street.','我们住在同一条街上。'],
+ ['What do you like to eat?','你喜欢吃什么？'],
+ ['The ship is out at sea.','那艘船正在海上航行。'],
+ ['Would you like some tea?','你想喝点茶吗？'],
+ ['Our team won the game.','我们队赢了比赛。'],
+ ['A leaf fell on my hat.','一片叶子落在了我的帽子上。'],
+ ['My hands are clean.','我的手很干净。'],
+ ['I had a dream about a train.','我做了一个关于火车的梦。'],
+ ['We took a walk on the beach.','我们在海滩上散步。'],
+ ['This key fits the lock.','这把钥匙能打开这把锁。'],
+ ['We play hockey after school.','我们放学后打曲棍球。'],
+ ['They can see the sea.','他们能看见大海。']
+ ],
+ extensions:[{raw:'fEEd',en:'feed',cn:'喂食'},{raw:'sEAt',en:'seat',cn:'座位'},{raw:'rEAch',en:'reach',cn:'够到、到达'},{raw:'swEEt',en:'sweet',cn:'甜的'}],
+ rows:[
+ ['cheese','They eat cheese for lunch.','他们午饭吃奶酪。','🧀🍽️'],
+ ['seat','I can see the sea from my seat.','从我的座位能看到大海。','💺🌊'],
+ ['monkey','The monkey sat in a tree.','猴子坐在树上。','🐒🌳'],
+ ['feed','We feed the sheep each day.','我们每天喂羊。','🐑🌿'],
+ ['valley','We saw sheep in the valley.','我们在山谷里看到了羊。','hills'],
+ ['honey','I put honey in my tea.','我往茶里加了蜂蜜。','🍯🍵'],
+ ['reach','Can you reach the green leaf?','你够得到那片绿叶吗？','🖐️🍃'],
+ ['turkey','The turkey ate a seed.','火鸡吃了一颗种子。','🦃🌱'],
+ ['sweet','This tea is too sweet.','这杯茶太甜了。','🍵🍬'],
+ ['donkey','A donkey stood by the tree.','一头驴站在树旁。','tree'],
+ ['money','They need money for the train.','他们需要钱坐火车。','🪙🚆'],
+ ['chimney','I see smoke from the chimney.','我看见烟囱里冒出了烟。','smoke'],
+ ['turkey','They made a turkey sandwich.','他们做了一个火鸡肉三明治。','🦃🥪'],
+ ['reach','We will reach the beach before lunch.','午饭前我们就会到达海滩。','🏖️🕛'],
+ ['honey','They put honey on the bread.','他们在面包上抹了蜂蜜。','🍯🍞'],
+ ['monkey','The monkey has a green banana.','猴子有一根绿色的香蕉。','🐒🍌'],
+ ['seat','My seat is by the hockey team.','我的座位在曲棍球队旁边。','💺🏒'],
+ ['feed','They feed the birds after school.','他们放学后喂鸟。','🐦🌾'],
+ ['valley','We saw a green valley from the hill.','我们从山丘上望见了一片绿色的山谷。','green'],
+ ['money','The team saved money for a trip.','球队为一次旅行攒了钱。','🪙🚌'],
+ ['cheese','I like to eat cheese with apples.','我喜欢把奶酪和苹果一起吃。','🧀🍎'],
+ ['chimney','A bird flew from the tree to the chimney.','鸟儿从树上飞到了烟囱上。','bird'],
+ ['donkey','The donkey walked down the street.','驴沿着街道走。','street'],
+ ['sweet','These green apples are sweet.','这些青苹果很甜。','🍏🍬'],
+ ['money','How much money do they need?','他们需要多少钱？','💵🪙'],
+ ['cheese','Would you like to eat some cheese?','你想吃点奶酪吗？','🧀🍴'],
+ ['seat','Can you see the game from your seat?','你坐在自己的座位上能看见比赛吗？','💺⚽'],
+ ['sweet','Does this tea taste sweet?','这杯茶喝起来甜吗？','🍵🍬'],
+ ['monkey','Where does the monkey sleep?','猴子在哪里睡觉？','🐒💤'],
+ ['valley','Can we see the valley from here?','从这里能看到山谷吗？','green'],
+ ['feed','May I feed the sheep?','我能喂羊吗？','🌾🐑'],
+ ['chimney','Which house on this street has a chimney?','这条街上哪栋房子有烟囱？','houses'],
+ ['turkey','Did you see a turkey on the farm?','你在农场看见火鸡了吗？','🦃🚜'],
+ ['honey','Do they want honey in their tea?','他们想在茶里加蜂蜜吗？','🍯🫖'],
+ ['donkey','Does the donkey eat hay?','驴吃干草吗？','hay'],
+ ['reach','Can you reach the key on the shelf?','你够得到架子上的钥匙吗？','key'],
+ ['feed','They feed the fish in the pond.','他们喂池塘里的鱼。','🐟🌾'],
+ ['monkey','I saw a monkey in my dream.','我在梦里看见了一只猴子。','🐒💭'],
+ ['chimney','They saw a tall chimney.','他们看见了一根高高的烟囱。','smoke'],
+ ['seat','The girl left her key on the seat.','女孩把钥匙落在座位上了。','🔑💺'],
+ ['turkey','The turkey ran past the sheep.','火鸡从羊群旁边跑过。','🦃🐑'],
+ ['sweet','They like sweet honey in their tea.','他们喜欢在茶里加甜甜的蜂蜜。','🍯🍵','honey'],
+ ['donkey','They rode a donkey up the hill.','他们骑着驴上山。','hill'],
+ ['cheese','We had cheese at the beach.','我们在海滩上吃了奶酪。','🧀🏖️'],
+ ['reach','The sheep can reach the low branch.','羊能够到低处的树枝。','🐑🌿'],
+ ['money','I keep my money and my key in a bag.','我把钱和钥匙放在袋子里。','👜🔑'],
+ ['honey','The honey is on the green tray.','蜂蜜在绿色托盘上。','tray'],
+ ['valley','They rode the train through the valley.','他们坐火车穿过山谷。','train']
+ ],
+ scenes:{they:['They can see the sea.'],bee:['A bee landed on a leaf.']},extra:[['A bee landed on a leaf.','一只蜜蜂落在一片叶子上。']]
+})
+function picture85(line){
+ const scene=guidedUnits.get(85).rows.find(r=>r[1]===line)[3]
+ const glyph=(x,y,s,size=61)=>'<text x="'+x+'" y="'+y+'" font-size="'+size+'" text-anchor="middle">'+s+'</text>'
+ if(['train','green','hills'].includes(scene))return '<path d="M0 22Q90 46 150 120Q255 27 320 23V158H0Z" fill="#518852"/><path d="M0 60Q128 136 320 72V158H0Z" fill="#91c956"/>'+(scene==='green'?'':glyph(157,145,scene==='train'?'🚆':'🐑',50))
+ if(['houses','bird','smoke'].includes(scene))return (scene==='houses'?glyph(64,132,'🏠',85):'')+'<path d="M161 149V92H271V149Z" fill="#f9d690"/><path d="M244 91V49H264V99" fill="#924933"/><path d="M141 100L215 53L290 100Z" fill="#b84834"/>'+(scene==='bird'?glyph(78,132,'🌳')+glyph(244,49,'🐦',38):'<path d="M254 41Q221 31 247 14" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round"/>')
+ if(['tree','street','hay','hill'].includes(scene)){
+  const donkey='<g fill="#999392" stroke="#504847" stroke-width="4"><path d="M48 109V142M116 109V142M26 85L13 114" stroke-width="9"/><rect x="25" y="74" width="117" height="47" rx="22"/><path d="M112 86L108 20Q126 13 130 53L144 16Q162 19 145 59L163 88Q159 111 118 91Z"/><circle cx="133" cy="64" r="3" fill="#42372f"/></g>'
+  return (scene==='street'?'<path d="M0 122H320V158H0Z" fill="#8d8a89"/>':'')+donkey+glyph(238,126,{tree:'🌳',street:'🏘️',hay:'🌾',hill:'⛰️'}[scene])
+ }
+ if(scene==='key')return glyph(209,72,'🔑')+'<path d="M130 80H304" stroke="#895336" stroke-width="11"/>'+glyph(75,145,'🖐️')
+ if(scene==='tray')return '<path d="M58 101H262L241 127H79Z" fill="#2d9d64"/>'+glyph(160,99,'🍯')
  const [a,b]=scene.match(/.(?:\uFE0F)?(?:\u200D.(?:\uFE0F)?)*/gu)
  return glyph(84,110,a)+glyph(234,110,b)
 }
