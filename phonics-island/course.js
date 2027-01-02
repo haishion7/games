@@ -48,6 +48,7 @@ taskPicture=function(item,j){
   const eyes=en==='cat'?'<path d="M34 36v4M66 36v4" stroke-width="6"/>':''
   return shade+(art?'<g transform="translate('+(cx-size/2)+' '+(133-size*.9)+') scale('+size/100+')" stroke="#523832" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">'+art+eyes+'</g>':'<text x="'+cx+'" y="119" text-anchor="middle" font-family="Apple Color Emoji,Segoe UI Emoji,Noto Color Emoji,sans-serif" font-size="'+Math.round(size*.79)+'">'+glyph+'</text>')
  }
+ if(j===87)return head+wall+floor+picture87(line)+"</svg>"
  if(j===86)return head+wall+floor+picture86(line)+"</svg>"
  if(j===85)return head+wall+floor+picture85(line)+"</svg>"
  if(j===84)return head+wall+floor+picture84(line)+"</svg>"
@@ -6566,6 +6567,81 @@ function picture86(line){
  if(scene==='bridge')return '<path d="M0 124H320V158H0Z" fill="#56aada"/><path d="M0 111Q145 -68 320 111" fill="none" stroke="#875642" stroke-width="24"/>'+glyph(151,133,'⛵',84)
  if(scene==='ball')return '<path d="M48 112Q142 52 246 109" fill="none" stroke="#55778e" stroke-width="4" stroke-dasharray="7 7"/>'+glyph(253,132,'⚾',41)
  if(scene==='elbow')return '<path d="M111 33L37 105L62 128L111 94V144H211V94L258 128L283 105L211 33Z" fill="#cb5046" stroke="#934430" stroke-width="4"/><circle cx="240" cy="81" r="10" fill="#ffe3a0" stroke="#713c29" stroke-dasharray="3 3" stroke-width="4"/>'
+ const [a,b]=scene.match(/.(?:\uFE0F)?(?:\u200D.(?:\uFE0F)?)*/gu)
+ return glyph(84,110,a)+glyph(234,110,b)
+}
+
+installGuided(87,{
+ goal:'上关在鞋里发现了沙子。今天穿好鞋，说 Tie your right shoe. 找一找，tie 和 right 里的长 i 分别用了几个字母？再读 a piece of pie，听听哪一个 ie 变了音。',
+ soundWords:['pie','piece','tie','tea','lie','light','high','low','night','right','sigh','sight','bright','flight','cried','tried'],
+ question:'哪个词里能听到长 i /aɪ/？找出写这个音的字母组合。',
+ pairs:[['pay','付款'],['tea','茶'],['lay','放置'],['day','白天'],['hay','干草'],['lit','点亮了'],['net','网'],['rat','老鼠'],['see','看见'],['met','遇见了']],
+ pairHints:['开头都要闭唇发 /p/。pie 张大嘴起音，pay 开口小一些，两个音都滑向 /ɪ/。','先读 /t/。tie 从张口滑到 /ɪ/，tea 嘴角展开，保持长 e。','先用舌尖发 /l/。lie 里的 ie 和 pie 同音，lay 的 ay 和 day 同音。','die 和 day 开头都有 /d/。die 的 ie 从 /a/ 开始滑动，day 从 /e/ 开始。','先轻轻送气。high 的 igh 读 /aɪ/，hay 的 ay 读 /eɪ/。别给 gh 加声音。','保持开头 /l/ 和结尾 /t/ 不变。light 里的 igh 滑动，lit 里的短 i 不滑动。','从鼻音 /n/ 开始。night 中间像 high 的尾音，net 中间只读短 e。最后都收在 /t/。','先发 /r/。right 中间的 igh 读 /aɪ/，rat 的 a 张口读 /æ/，最后都读 /t/。','先轻轻送气读 /s/。sigh 的 igh 从张口开始滑动，see 的 ee 平稳读长 e。','先闭唇发 /m/。might 里的 igh 读长 i，met 中间读短 e。两个词都要读出 /t/。'],
+ heart:['piece','pie','pay'],
+ title:'<ruby>珠<rt>zhū</rt>蟞<rt>biē</rt>鱼<rt>yú</rt></ruby>',
+ lore:'<b>珠<ruby>蟞<rt>biē</rt></ruby>鱼 · <ruby>澧<rt>lǐ</rt></ruby>水</b><small>《山海经·东山经》</small><span>还记得身上有珠子的<ruby>狪<rt>tóng</rt>狪<rt>tóng</rt></ruby>吗？在书里，从葛山流出的澧水中，也有一种身上带珠子的动物。</span><span>书里用“六足有珠”来写珠蟞鱼。它名字里有个“鱼”字，却长着六只脚！想一想，前面遇到的哪只像小狗的动物也有六只脚？</span>',
+ lines:[
+ ['We made an apple pie.','我们做了一个苹果派。'],
+ ['Tie your right shoe.','系好右脚的鞋带。'],
+ ['I like to lie on the grass.','我喜欢躺在草地上。'],
+ ['Plants can die without water.','植物缺水可能会枯死。'],
+ ['The kite is high in the sky.','风筝高高地飞在天上。'],
+ ['Please turn on the light.','请把灯打开。'],
+ ['We saw the boat at night.','我们在夜里看见了那艘船。'],
+ ['Turn right at the gate.','到大门口向右转。'],
+ ['I heard a long sigh.','我听到一声长长的叹息。'],
+ ['It might rain today.','今天可能会下雨。'],
+ ['May I have a piece of pie?','能给我一块派吗？']
+ ],
+ extensions:[{raw:'untIE',en:'untie',cn:'解开'}],
+ rows:[
+ ['bright','The light is too bright.','这盏灯太亮了。','lamp'],
+ ['tried','I tried to tie my shoe.','我试着系鞋带。','shoe'],
+ ['flight','Our flight leaves at night.','我们的航班在夜里起飞。','✈️🌙'],
+ ['cried','The baby cried last night.','宝宝昨晚哭了。','👶🌙'],
+ ['sight','The boat came into sight on the right.','那艘船出现在右边的视野里。','boat'],
+ ['fight','We can share the pie and not fight.','我们可以分着吃派，不用争抢。','🥧🤝'],
+ ['tight','My right shoe is too tight.','我右脚的鞋太紧了。','shoe'],
+ ['untie','I can untie the ribbon on the right.','我能解开右边的丝带。','ribbons'],
+ ['sight','The stars were a beautiful sight last night.','昨晚的星空真美。','🌌⭐'],
+ ['untie','Please untie the knot in this piece of rope.','请解开这段绳子上的结。','knot'],
+ ['tight','Do not tie the knot too tight.','别把结系得太紧。','knot'],
+ ['bright','A bright star was high in the sky.','一颗亮星高挂在天空中。','star'],
+ ['fight','The dogs might fight over the toy.','小狗们可能会争抢玩具。','dogs'],
+ ['flight','We might catch an earlier flight.','我们也许能赶上更早的航班。','✈️🕓'],
+ ['cried','The girl cried when her pie fell on the floor.','派掉在地上，女孩哭了。','😢🥧'],
+ ['tried','The boy tried to fly his kite high.','男孩试着把风筝放得高高的。','👦🪁'],
+ ['flight','What time is our flight on Friday night?','星期五晚上我们的航班是几点？','✈️🕗'],
+ ['cried','Who cried in the middle of the night?','谁在半夜哭了？','😢🌙'],
+ ['untie','Can you untie my right shoe?','你能帮我解开右脚的鞋带吗？','shoe'],
+ ['sight','Did you catch sight of the bird high in the tree?','你看见树上高处的那只鸟了吗？','bird'],
+ ['tried','Have you tried this apple pie?','你尝过这个苹果派吗？','🍎🥧'],
+ ['bright','Is the light bright enough to read?','这盏灯够亮，能看书吗？','💡📖'],
+ ['tight','Is your tie too tight?','你的领带太紧了吗？','tie'],
+ ['fight','Why did the cats fight last night?','猫咪昨晚为什么打架？','🐈🐈'],
+ ['tight','The girl wore a tight red tie.','女孩戴了一条系得很紧的红领带。','tie'],
+ ['sight','At night the boat went out of sight.','到了夜里，那艘船从视野中消失了。','🌊🌙'],
+ ['bright','We saw a bright light on the boat.','我们看到船上有一盏明亮的灯。','⛵💡'],
+ ['fight','We had a pillow fight last night.','我们昨晚玩了枕头大战。','pillows'],
+ ['untie','I had to untie the tight knot on my right shoe.','我得解开右脚鞋带上的紧结。','shoe','tight'],
+ ['tried','We tried to turn off the light.','我们试着关灯。','👆💡'],
+ ['cried','My brother cried after a bad dream last night.','弟弟昨晚做了噩梦，吓哭了。','😢💭'],
+ ['flight','Our flight was late last night.','昨晚我们的航班晚点了。','✈️🌙']
+ ],
+ scenes:{piece:['May I have a piece of pie?']},extra:[]
+})
+function picture87(line){
+ const scene=guidedUnits.get(87).rows.find(r=>r[1]===line)[3]
+ const glyph=(x,y,s,size=62)=>'<text x="'+x+'" y="'+y+'" font-size="'+size+'" text-anchor="middle">'+s+'</text>'
+ if(scene==='lamp'||scene==='star')return '<rect width="320" height="160" fill="#314573"/><circle cx="160" cy="74" r="69" fill="#ffed7a" opacity=".25"/>'+glyph(160,103,scene==='lamp'?'💡':'⭐',89)
+ if(scene==='bird')return glyph(165,139,'🌳',128)+glyph(170,48,'🐦',42)
+ if(scene==='boat')return '<path d="M0 110H320V158H0Z" fill="#58b6d6"/>'+glyph(245,121,'⛵',84)+glyph(84,97,'👉')
+ if(scene==='dogs')return glyph(65,110,'🐶')+glyph(160,121,'⚽',46)+glyph(255,110,'🐶')
+ if(scene==='tie')return '<path d="M73 145V50L130 17H190L247 50V145" fill="#86cacd"/><path d="M133 17H187L170 51L183 116L160 138L137 116L150 51Z" fill="#cf354c" stroke="#8a233a" stroke-width="4"/>'
+ if(scene==='shoe')return glyph(158,134,'👟',123)+'<path d="M142 73Q88 18 118 17Q147 17 142 73Q205 18 171 16Q144 18 142 73L112 94M142 73L176 91" fill="none" stroke="#df293c" stroke-width="6" stroke-linecap="round"/>'
+ if(scene==='ribbons')return glyph(83,111,'🎀')+glyph(237,111,'🎀')+glyph(237,40,'👇',35)
+ if(scene==='knot')return '<path d="M17 102C178 105 136 26 187 29S232 145 153 114S63 31 112 33S159 104 299 110" stroke="#925031" stroke-width="12" stroke-linecap="round" fill="none"/>'
+ if(scene==='pillows')return '<g stroke="#6585b4" stroke-width="4" fill="white"><rect x="40" y="49" width="108" height="68" rx="17" transform="rotate(25 94 83)"/><rect x="172" y="49" width="108" height="68" rx="17" transform="rotate(-25 226 83)"/></g>'+glyph(160,75,'💥',46)
  const [a,b]=scene.match(/.(?:\uFE0F)?(?:\u200D.(?:\uFE0F)?)*/gu)
  return glyph(84,110,a)+glyph(234,110,b)
 }
