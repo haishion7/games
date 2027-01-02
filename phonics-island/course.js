@@ -48,6 +48,7 @@ taskPicture=function(item,j){
   const eyes=en==='cat'?'<path d="M34 36v4M66 36v4" stroke-width="6"/>':''
   return shade+(art?'<g transform="translate('+(cx-size/2)+' '+(133-size*.9)+') scale('+size/100+')" stroke="#523832" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">'+art+eyes+'</g>':'<text x="'+cx+'" y="119" text-anchor="middle" font-family="Apple Color Emoji,Segoe UI Emoji,Noto Color Emoji,sans-serif" font-size="'+Math.round(size*.79)+'">'+glyph+'</text>')
  }
+ if(j===83)return head+wall+floor+picture83(line)+"</svg>"
  if(j===82)return head+wall+floor+picture82(line)+"</svg>"
  if(j===81)return head+wall+floor+picture81(line)+"</svg>"
  if(j===80)return head+wall+floor+picture80(line)+"</svg>"
@@ -6213,6 +6214,83 @@ function picture82(line){
  if(scene==='cat')return '<path d="M95 74L90 18L141 46Q160 40 180 46L230 18L225 74C266 159 54 159 95 74Z" fill="#fff" stroke="#6e5f52" stroke-width="4"/><circle cx="134" cy="86" r="5"/><circle cx="186" cy="86" r="5"/><path d="M151 98h18l-9 10Z" fill="#ef939b"/>'
  if(scene==='hat')return glyph(160,132,'👩‍⚕️',92)+'<path d="M119 61Q160 -10 201 61Z" fill="#d53332"/>'
  if(scene==='shirts')return ['#237bce','#cf4d53'].map((fill,i)=>'<path transform="translate('+i*139+' 0)" d="M65 31L84 24Q90 40 106 24L129 31L152 65L129 79L124 72V131H66V72L61 79L38 65Z" fill="'+fill+'" stroke="#5d4736" stroke-width="3"/>').join('')
+ const [a,b]=scene.match(/.(?:\uFE0F)?(?:\u200D.(?:\uFE0F)?)*/gu)
+ return glyph(84,110,a)+glyph(234,110,b)
+}
+
+installGuided(83,{
+ goal:'上关的女孩穿了紫衬衫。今天她要去农场参加聚会，猜猜她穿了什么？先读 star、store、stir，保持开头的 /st/ 不变，听一听后面的三个音。再试着读 She wore a skirt to the party.',
+ soundWords:['star','store','stir','car','core','her','girl','turn','word','world','sword','worm','warm','war','wore','more'],
+ question:'听这两个词，找出带 r 的音。两词的元音有什么不同？',
+ pairs:[['core','果核'],['store','商店'],['form','表格'],['barn','谷仓'],['fur','动物的毛'],['bar','条形物'],['stir','搅拌'],['hair','头发'],['ball','球'],['ten','十'],['wore','穿了'],['warm','暖和的'],['fur','动物的毛'],['barn','谷仓']],
+ pairHints:['开头都是 /k/。car 张口读 /ɑr/，core 圆唇读 /ɔr/。','先连读 /st/。star 用 ar，嘴张开。store 用 ore，嘴唇先收圆。','从 /f/ 开始，到 /m/ 闭唇。farm 的 ar 张口读，form 的 or 圆唇读。','corn 的 or 先圆唇，barn 的 ar 先张口。末尾都有 /n/。','fork 在 /f/ 后圆唇读 /ɔr/，最后还有 /k/。fur 读 /fɝ/ 就停。','more 末尾的 ore 先圆唇，e 不单独读。bar 的 ar 先张口。','开头都是 /st/。store 的 ore 先圆唇，stir 的 ir 直接读 /ɝ/。','her 单独读时 er 合成 /ɝ/。hair 的元音先从 /ɛ/ 开始。','girl 的 ir 和 her 的 er 同音。ball 中间是 /ɔ/。两个词最后都要抬舌尖读 /l/。','两个词开头都是 /t/，结尾都是 /n/。turn 中间读 /ɝ/，ten 中间读短音 /ɛ/。','先圆唇发 /w/，再听后半段。word 读 /ɝd/，wore 读 /ɔr/。','开头 /w/ 和结尾 /m/ 不变。worm 中间读 /ɝ/，warm 中间读 /ɔr/。','先让上牙轻碰下唇发 /f/。far 张口读 ar，fur 放松嘴唇读 ur。','bird 用 ir 读 /ɝ/，最后读 /d/。barn 用 ar 读 /ɑr/，最后读 /n/。'],
+ heart:['war','word','were'],
+ title:'<ruby>獂<rt>yuán</rt></ruby>',
+ lore:'<b><ruby>獂<rt>yuán</rt></ruby> · 干山</b><small>《山海经·北山经》</small><span>上关的居<ruby>暨<rt>jì</rt></ruby>叫起来像小猪。干山上也有一种特别的野兽，远看像农场里的牛，走近了却发现它只有三条腿。</span><span>书中说它“其状如牛而三足”。这里的“足”就是脚。试着在纸上画一只三条腿的牛，想想它怎么站得稳。</span>',
+ lines:[
+ ['We left the car by the gate.','我们把车停在大门旁。'],
+ ['The girl drew a star on her card.','女孩在卡片上画了一颗星星。'],
+ ['My aunt lives on a farm.','我的姑姑住在农场。'],
+ ['We had corn for lunch.','我们午饭吃了玉米。'],
+ ['I put a fork by her plate.','我在她的盘子旁放了一把叉子。'],
+ ['Can we stay one more day?','我们能再待一天吗？'],
+ ['The store is across from the farm.','商店在农场对面。'],
+ ['Her bag is in the car.','她的包在车里。'],
+ ['The girl fed the horse.','女孩喂了马。'],
+ ['Turn left after the bridge.','过桥后向左转。'],
+ ['Can you read the word on this card?','你能读出卡片上的这个单词吗？'],
+ ['A worm came out after the rain.','雨后一条虫子钻了出来。'],
+ ['How far is the farm from here?','从这里到农场有多远？'],
+ ['A bird landed on the fence.','一只鸟落在篱笆上。'],
+ ['The story is about the end of a war.','这个故事讲的是一场战争的结束。']
+ ],
+ extensions:[{raw:'pERch',en:'perch',cn:'栖木'},{raw:'cURl',en:'curl',cn:'卷曲'}],
+ rows:[
+ ['party','The party is at the farm.','聚会在农场举行。','🎉🚜'],
+ ['storm','We got in the car before the storm.','风暴来临前我们上了车。','🚗⛈️'],
+ ['skirt','The girl wore a red skirt.','女孩穿了一条红裙子。','red'],
+ ['perch','The bird sat on a perch by the window.','鸟儿停在窗边的栖木上。','window'],
+ ['curl','Watch the worm curl up.','看那条虫子蜷起来。','worm'],
+ ['world','Her map shows the whole world.','她的地图展示了整个世界。','🗺️🌍'],
+ ['sword','The girl made a toy sword out of paper.','女孩用纸做了一把玩具剑。','paper'],
+ ['thirsty','The girl was thirsty after the game.','比赛过后女孩口渴了。','⚽💧'],
+ ['thirsty','The thirsty bird took a drink.','口渴的小鸟喝了口水。','🐦💧'],
+ ['sword','The toy sword has a star on it.','玩具剑上有一颗星星。','star'],
+ ['party','We need more cups for the party.','聚会还需要更多杯子。','🎉🥤'],
+ ['curl','The girl can curl her toes.','女孩能把脚趾蜷起来。','👧🦶'],
+ ['storm','The storm blew down the corn on our farm.','风暴吹倒了我们农场里的玉米。','🌬️🌽'],
+ ['world','This bird lives in a cold part of the world.','这种鸟生活在世界上一个寒冷的地区。','🐦🌏'],
+ ['perch','The bird left its perch to get a worm.','鸟儿离开栖木去捉虫。','hunt'],
+ ['skirt','Her skirt has a star on it.','她的裙子上有一颗星星。','starSkirt'],
+ ['world','Where in the world would the girl like to go?','女孩想去世界上的哪个地方？','👧🌍'],
+ ['perch','Can the bird reach that high perch?','鸟儿能飞到那么高的栖木上吗？','high'],
+ ['skirt','Which skirt did the girl pick at the store?','女孩在商店里选了哪条裙子？','two'],
+ ['thirsty','Are you still thirsty after one more drink?','又喝了一杯后你还渴吗？','💧🥛'],
+ ['curl','Did you see the cat curl up in her lap?','你看见猫在她腿上蜷成一团了吗？','🐈💤'],
+ ['sword','Which letter makes no sound in the word sword?','单词 sword 里哪个字母不发音？','paper'],
+ ['storm','Did the storm hit the farm?','风暴袭击农场了吗？','⛈️🚜'],
+ ['party','How far is the party from the store?','聚会地点离商店有多远？','🎉🏪'],
+ ['sword','We got a toy sword at the store.','我们在商店买了一把玩具剑。','shop'],
+ ['world','The girl drew a map of the world.','女孩画了一张世界地图。','✏️🗺️'],
+ ['storm','The bird hid from the storm in a tree.','鸟儿躲在树上避开风暴。','tree'],
+ ['perch','We made a perch for her bird.','我们给她的鸟做了一根栖木。','perch'],
+ ['party','The girl took corn to the party.','女孩带了玉米去参加聚会。','🌽🎉'],
+ ['thirsty','The thirsty girl asked for more water.','口渴的女孩又要了些水。','👧💧'],
+ ['skirt','The girl wore her new skirt to the party.','女孩穿着新裙子去参加聚会。','party','party'],
+ ['curl','I saw the worm curl into a ring.','我看见虫子蜷成了一个圈。','worm']
+ ],
+ scenes:{war:['The story is about the end of a war.'],barn:['We kept the corn in the barn.']},extra:[['We kept the corn in the barn.','我们把玉米存放在谷仓里。']]
+})
+function picture83(line){
+ const scene=guidedUnits.get(83).rows.find(r=>r[1]===line)[3]
+ const glyph=(x,y,s,size=65)=>'<text x="'+x+'" y="'+y+'" font-size="'+size+'" text-anchor="middle">'+s+'</text>'
+ const skirt=(x,color)=>'<path transform="translate('+x+' 0)" d="M-34 32H34L60 127H-60Z" stroke="#633c5e" stroke-width="4" fill="'+color+'"/>'
+ if(scene==='two')return skirt(84,'#408cca')+skirt(238,'#eb5074')
+ if(['red','starSkirt','party'].includes(scene))return skirt(163,scene==='red'?'#df3030':'#8052bf')+(scene==='party'?glyph(266,106,'🎉'):scene==='starSkirt'?glyph(166,100,'⭐',40):'')
+ if(scene==='worm')return '<path d="M212 87a53 53 0 1 1-20-51" fill="none" stroke="#c75941" stroke-width="20" stroke-linecap="round"/><circle cx="194" cy="34" r="4"/>'
+ if(['paper','shop','star'].includes(scene))return '<path d="M63 129L170 12L166 55L77 139Z" fill="#ffda83" stroke="#84572b" stroke-width="3"/><path d="M47 91L106 143M76 117L48 147" stroke="#864835" stroke-width="12"/>'+glyph(scene==='star'?125:242,scene==='star'?77:110,scene==='star'?'⭐':scene==='shop'?'🏪':'📄',scene==='star'?28:65)
+ if(['window','high','hunt','perch'].includes(scene))return (scene==='window'?glyph(254,97,'🪟',73):'')+'<path d="M119 159V84M56 85H179" stroke="#874b22" stroke-width="10" stroke-linecap="round"/>'+glyph(119,scene==='hunt'?64:83,'🐦',64)+(scene==='hunt'?glyph(236,135,'🪱',44):'')
+ if(scene==='tree')return glyph(65,98,'⛈️')+glyph(213,129,'🌳',100)+glyph(205,84,'🐦',39)
  const [a,b]=scene.match(/.(?:\uFE0F)?(?:\u200D.(?:\uFE0F)?)*/gu)
  return glyph(84,110,a)+glyph(234,110,b)
 }
