@@ -48,6 +48,7 @@ taskPicture=function(item,j){
   const eyes=en==='cat'?'<path d="M34 36v4M66 36v4" stroke-width="6"/>':''
   return shade+(art?'<g transform="translate('+(cx-size/2)+' '+(133-size*.9)+') scale('+size/100+')" stroke="#523832" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">'+art+eyes+'</g>':'<text x="'+cx+'" y="119" text-anchor="middle" font-family="Apple Color Emoji,Segoe UI Emoji,Noto Color Emoji,sans-serif" font-size="'+Math.round(size*.79)+'">'+glyph+'</text>')
  }
+ if(j===99)return head+wall+floor+picture99(line)+"</svg>"
  if(j===98)return head+wall+floor+picture98(line)+"</svg>"
  if(j===97)return head+wall+floor+picture97(line)+"</svg>"
  if(j===96)return head+wall+floor+picture96(line)+"</svg>"
@@ -7631,6 +7632,108 @@ function picture98(line){
  if(scene==='wool')return '<path d="M37 85H283L257 147H63Z" fill="#986346"/>'+[91,160,229].map(x=>glyph('🧶',x,102,57)).join('')
  if(scene==='sign'||scene==='blue')return '<rect x="50" y="31" width="220" height="94" rx="8" fill="white" stroke="#775036" stroke-width="6"/>'+glyph(scene==='sign'?'STOP':'blue',160,99,48).replace('<text','<text fill="'+(scene==='sign'?'#bc3022':'#2862b7')+'"')
  if(scene==='comb')return '<rect x="52" y="34" width="216" height="41" rx="7" fill="#ce654a"/>'+Array.from({length:17},(_,i)=>'<rect x="'+(56+i*12.5)+'" y="71" width="8" height="57" fill="#ce654a"/>').join('')+(line.includes('name')?glyph('Sam',160,65,29):glyph('🎁',278,63,54))
+ const [a,b]=scene.match(/.(?:\uFE0F)?(?:\u200D.(?:\uFE0F)?)*/gu)
+ return glyph(a,86,110)+glyph(b,234,110)
+}
+Object.assign(pronunciations,{jumps:'dʒ ʌ m p s',sings:'s ɪ ŋ z'})
+installGuided(99,{
+ goal:'上关问 Do you know how many…? 今天试着问 How many cats does she have? 听 cat 变成 cats 时多了什么音，再比较 dogs 和 boxes。注意 does 后面用 have。',
+ soundWords:['cat','cats','dog','dogs','box','boxes','dish','dishes','play','plays','run','runs','watch','watches','do','does'],
+ question:'先听一个，再听另一个。哪个词带词尾？多了一个音，还是多了一拍？',
+ pairs:[['cat','一只猫'],['book','一本书'],['cup','一个杯子'],['map','一张地图'],['dog','一只狗'],['pen','一支笔'],['bag','一个包'],['run','跑'],['play','玩'],['box','一个盒子'],['dish','一个盘子'],['bus','一辆公交车'],['wish','一个愿望'],['watch','一块手表'],['tree','一棵树'],['peach','一个桃子']],
+ pairHints:['cat 末尾 /t/ 后轻轻接 /s/，cats 仍是一拍。','book 的 /k/ 后接 /s/，别在中间加元音。','cup 末尾双唇松开，接上 /s/ 读 cups。','map 的 /p/ 后读 /s/，maps 最后两个音连起来。','dog 的 /ɡ/ 后接 /z/，摸摸喉咙有没有振动。','pen 末尾 /n/ 后接 /z/，pens 只读一拍。','bag 的 /ɡ/ 后接 /z/，中间不加元音。','I run 变成 he runs，/n/ 后接 /z/。','I play 变成 she plays，元音 /eɪ/ 后接 /z/。','box 的 x 读 /ks/，最后是 /s/，加 es 多读一拍。','dish 末尾的 sh 读 /ʃ/，dishes 要读两拍。','bus 最后已经有 /s/，buses 多一拍 /ɪz/。','wish 的 sh 后加 es，读 wishes 时轻轻多读一拍。','watch 末尾是 /tʃ/，watches 多读一拍。它也可以表示他或她观看。','tree 的 /iː/ 后接 /z/。这里的 e 属于 ee，只加 s。','peach 的 ch 读 /tʃ/，peaches 要读两拍。'],
+ heart:['does','do','dogs'],
+ title:'<ruby>当<rt>dāng</rt>康<rt>kāng</rt></ruby>',
+ lore:'<b>当康 · <ruby>钦<rt>qīn</rt></ruby>山</b><small>《山海经·东山经》</small><span>上关的鬿（qí）雀有老虎一样的爪子。当康却像一头长着獠（liáo）牙的小猪。它叫起来像在喊自己的名字。传说它一出现，庄稼就会大丰收！</span>',
+ lines:[
+ ['How many cats does she have?','她有几只猫？'],
+ ['Do you know how many books are in the bag?','你知道包里有几本书吗？'],
+ ['We need three cups.','我们需要三个杯子。'],
+ ['These maps show our town.','这些地图画出了我们的小镇。'],
+ ['The dogs play in the yard.','狗狗们在院子里玩。'],
+ ['I write with blue pens.','我用蓝色的笔写字。'],
+ ['Our bags are by the door.','我们的包在门旁边。'],
+ ['He runs to the gate.','他跑向大门。'],
+ ['She plays ball after school.','她放学后打球。'],
+ ['We put the books in boxes.','我们把书装进盒子。'],
+ ['I wash the dishes after lunch.','午饭后我洗盘子。'],
+ ['Two buses stop here.','有两辆公交车在这里停靠。'],
+ ['I made three wishes.','我许了三个愿望。'],
+ ['The two watches show the same time.','两块手表显示的时间相同。'],
+ ['We sat under the trees.','我们坐在树下。'],
+ ['These peaches smell sweet.','这些桃子闻起来很甜。'],
+ ['She does her work after lunch.','她午饭后做自己的功课。']
+ ],
+ extensions:[{raw:'hatS',en:'hats',cn:'多顶帽子'},{raw:'boatS',en:'boats',cn:'多艘船'},{raw:'rockS',en:'rocks',cn:'多块石头'},{raw:'jumpS',en:'jumps',cn:'跳'},{raw:'frogS',en:'frogs',cn:'多只青蛙'},{raw:'singS',en:'sings',cn:'唱歌'},{raw:'brushES',en:'brushes',cn:'多把刷子'},{raw:'washES',en:'washes',cn:'清洗'},{raw:'lunchES',en:'lunches',cn:'多份午餐'}],
+ rows:[
+ ['hats','The cats wear hats.','猫咪们戴着帽子。','cats'],
+ ['cars','We saw cars and buses.','我们看到了汽车和公交车。','🚗🚌'],
+ ['foxes','Two foxes hid behind the trees.','两只狐狸躲在树后。','foxes'],
+ ['boats','She plays with toy boats.','她玩玩具船。','boats'],
+ ['frogs','The frogs sit under the trees.','青蛙们坐在树下。','frogs'],
+ ['brushes','I keep my brushes with my pens.','我把画笔和钢笔放在一起。','🖌️🖊️'],
+ ['rocks','The dogs ran over the rocks.','狗狗们跑过那些石头。','🐕🪨'],
+ ['pears','We ate pears and peaches.','我们吃了梨和桃子。','🍐🍑'],
+ ['washes','Dad washes the dishes.','爸爸洗盘子。','wash'],
+ ['jumps','She runs and jumps.','她又跑又跳。','🏃⬆️'],
+ ['sings','He sings while he plays the drum.','他一边打鼓一边唱歌。','🎤🥁'],
+ ['lunches','We put our lunches in paper bags.','我们把午餐装进纸袋。','lunch'],
+ ['washes','She washes the cups after lunch.','她午饭后洗杯子。','🧼☕'],
+ ['jumps','The dog jumps over the boxes.','狗跳过那些盒子。','jump'],
+ ['lunches','Our lunches are in blue boxes.','我们的午餐装在蓝色盒子里。','boxes'],
+ ['cars','He plays with toy cars.','他玩玩具汽车。','cars'],
+ ['rocks','We put small rocks in cups.','我们把小石头放进杯子。','cups'],
+ ['sings','She sings to her cats.','她唱歌给猫咪们听。','🎤🐈'],
+ ['hats','We put our hats in our bags.','我们把帽子放进包里。','👒🎒'],
+ ['pears','The pears grow on tall trees.','梨子长在高高的树上。','pearTree'],
+ ['foxes','My books have pictures of foxes.','我的书里有狐狸的图片。','📖🦊'],
+ ['brushes','The brushes are in two cups.','画笔放在两个杯子里。','brushes'],
+ ['frogs','He watches the frogs jump.','他看青蛙跳。','jumpfrog'],
+ ['boats','The maps show where the boats can go.','地图上标出了船能走的路线。','🗺️⛵'],
+ ['frogs','How many frogs does she see?','她看到了几只青蛙？','countfrog'],
+ ['hats','How many hats are in the boxes?','盒子里有几顶帽子？','counthat'],
+ ['washes','Who washes the dishes at home?','在家谁洗盘子？','wash'],
+ ['cars','How many cars does he have?','他有几辆汽车？','cars'],
+ ['boats','Does she like to draw boats?','她喜欢画船吗？','✏️⛵'],
+ ['sings','Who sings while Dad plays the guitar?','爸爸弹吉他时谁在唱歌？','🎤🎸'],
+ ['brushes','Does he need two brushes?','他需要两把刷子吗？','pair'],
+ ['foxes','Do you know how many foxes live near those trees?','你知道那些树附近住着几只狐狸吗？','foxes'],
+ ['pears','How many pears does the girl pick?','女孩摘了几个梨？','pears'],
+ ['rocks','Are the cats sitting on the rocks?','猫咪们坐在石头上吗？','🐈🪨'],
+ ['lunches','Does your dad pack the lunches?','你爸爸负责打包午餐吗？','lunch'],
+ ['jumps','Which dog jumps when the music plays?','音乐响起时哪只狗会跳起来？','🐕🎵'],
+ ['boats','We made boats out of boxes.','我们用盒子做了几艘船。','📦⛵'],
+ ['brushes','I put the pens and brushes in my bag.','我把钢笔和画笔装进包里。','🖊️🖌️'],
+ ['jumps','He runs to the pool and jumps in.','他跑到泳池边跳了进去。','🏃💦'],
+ ['pears','We put pears and peaches in our bags.','我们把梨和桃子装进包里。','🍐🍑'],
+ ['lunches','The kids pack their lunches in bags.','孩子们把午餐装进袋子。','lunch'],
+ ['rocks','The path runs between the rocks.','小路从石头之间穿过。','path'],
+ ['cars','The cars stop behind the buses.','汽车停在公交车后面。','🚗🚌'],
+ ['frogs','The frogs hide under the rocks by the trees.','青蛙们藏在树旁的石头下面。','hide','rocks'],
+ ['hats','She plays with two old hats.','她拿两顶旧帽子玩。','hats'],
+ ['foxes','The foxes ran past the dogs.','狐狸从狗狗们身边跑过。','🦊🐕'],
+ ['sings','My sister sings as she plays the guitar.','姐姐一边弹吉他一边唱歌。','🎤🎸'],
+ ['washes','He washes the dishes after dinner.','他晚饭后洗盘子。','wash']
+ ],
+ scenes:{does:['She does her work after lunch.']},extra:[]
+})
+pilots.get(99).basic.push(...guidedUnits.get(99).extensions)
+function picture99(line){
+ const scene=guidedUnits.get(99).rows.find(r=>r[1]===line)[3]
+ const glyph=(s,x,y,size=61)=>'<text text-anchor="middle" x="'+x+'" y="'+y+'" font-size="'+size+'">'+s+'</text>'
+ const row=(s,count,y=107,size=61)=>Array.from({length:count},(_,i)=>glyph(s,(i+.5)*300/count+10,y,size)).join('')
+ const colors={cars:'🚗',boats:'⛵',hats:'👒',pair:'🖌️',countfrog:'🐸',pears:'🍐'}
+ if(colors[scene])return row(colors[scene],({cars:3,pears:4,countfrog:3})[scene]||2,106,scene==='pears'?51:65)
+ if(scene==='cats')return row('🐱',2,128,79)+row('🎩',2,64,56)
+ if(scene==='foxes'||scene==='frogs')return row('🌳',3,107,84)+row(scene==='foxes'?'🦊':'🐸',2,139,52)
+ if(scene==='jumpfrog')return glyph('🐸',83,132)+glyph('🐸',226,72)+glyph('↗',148,87,47)
+ if(scene==='pearTree')return glyph('🌳',162,135,141)+glyph('🍐',129,78,34)+glyph('🍐',182,64,34)+glyph('🍐',201,96,29)
+ if(scene==='wash')return glyph('🧼',65,75)+glyph('💦',149,69)+[0,1,2].map(i=>'<ellipse cx="196" cy="'+(132-14*i)+'" rx="87" ry="16" fill="white" stroke="#258dc7" stroke-width="4"/>').join('')
+ if(scene==='jump')return row('📦',2,148,57)+glyph('🐕',160,78,67)
+ if(scene==='lunch'||scene==='boxes'||scene==='counthat')return [91,229].map((x,i)=>'<rect x="'+(x-52)+'" y="71" width="104" height="72" rx="6" fill="'+(scene==='boxes'?'#1966be':'#c88741')+'"/>'+glyph(scene==='counthat'?'🎩':i?'🥪':'🍱',x,85,59)).join('')
+ if(scene==='brushes'||scene==='cups')return row(scene==='cups'?'🪨':'🖌️',2,91,67)+row('🥛',2,144,57)
+ if(scene==='hide')return row('🪨',2,107,88)+row('🐸',2,141,42)
+ if(scene==='path')return '<path d="M119 160L157 0H169L207 160" fill="#dbad68"/>'+row('🪨',2,103,73)
  const [a,b]=scene.match(/.(?:\uFE0F)?(?:\u200D.(?:\uFE0F)?)*/gu)
  return glyph(a,86,110)+glyph(b,234,110)
 }
