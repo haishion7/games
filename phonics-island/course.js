@@ -48,6 +48,7 @@ taskPicture=function(item,j){
   const eyes=en==='cat'?'<path d="M34 36v4M66 36v4" stroke-width="6"/>':''
   return shade+(art?'<g transform="translate('+(cx-size/2)+' '+(133-size*.9)+') scale('+size/100+')" stroke="#523832" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">'+art+eyes+'</g>':'<text x="'+cx+'" y="119" text-anchor="middle" font-family="Apple Color Emoji,Segoe UI Emoji,Noto Color Emoji,sans-serif" font-size="'+Math.round(size*.79)+'">'+glyph+'</text>')
  }
+ if(j===105)return head+wall+floor+picture105(line)+"</svg>"
  if(j===104)return head+wall+floor+picture104(line)+"</svg>"
  if(j===103)return head+wall+floor+picture103(line)+"</svg>"
  if(j===102)return head+wall+floor+picture102(line)+"</svg>"
@@ -8126,4 +8127,67 @@ function picture104(line){
  }
  const [a,b]=scene.match(/.(?:\uFE0F)?(?:\u200D.(?:\uFE0F)?)*/gu)
  return glyph(a,86,110)+glyph(b,234,110)
+}
+installGuided(105,{
+ goal:'上关问 Can I help you retell the story? 讲完故事，再问 Do you agree? 如果看法不同，可以说 I disagree. 听一听，多了哪一拍？',
+ soundWords:['agree','disagree','like','dislike','obey','disobey','appear','disappear','disconnect','disarm','honest','dishonest','dish','dismiss','disorder','distrust'],
+ question:'听开头有没有 /dɪs/。加上 dis- 后，意思发生了什么变化？',
+ pairs:[['agree','同意'],['like','喜欢'],['obey','遵守'],['appear','出现'],['disappear','消失'],['arm','手臂、武装']],
+ pairHints:['agree 表示同意。disagree 开头多了一拍 /dɪs/，表示看法不同。','读完 /dɪs/ 再接 like。dislike 是不喜欢，别把 /s/ 漏掉。','obey 表示遵守。disobey 的中间一拍轻轻带过，重音落在最后的 /beɪ/。','appear 是出现，disappear 是消失。听听前面多出的一拍。','两个词都从 /dɪs/ 开始。disconnect 接 connect，末尾读 /kt/，表示断开。disappear 末尾能听见 /ɪr/。','arm 作动词可以表示武装，disarm 是解除武装。读完 /s/ 直接接 /ɑrm/。'],
+ heart:['dishonest','honest','dish'],
+ title:'<ruby>马<rt>mǎ</rt>腹<rt>fù</rt></ruby>',
+ lore:'<b>马腹 · 《中山经》</b><small>《山海经》</small><span>上关的蠪蛭（lóng zhì）像长角的猪。这次听到名字里有个“马”，你猜它像马吗？马腹有一张人的脸，身子像老虎，叫声却像小宝宝哭。</span>',
+ lines:[
+ ['We can disagree and still be friends.','我们可以意见不同，依然做朋友。'],
+ ['I dislike loud music.','我不喜欢太响的音乐。'],
+ ['Please do not disobey the rules.','请遵守规则。'],
+ ['Watch the sun disappear behind the hill.','看太阳消失在山后。'],
+ ['Please disconnect the toy train from the last car.','请把玩具火车和最后一节车厢分开。'],
+ ['In the story, the knight had to disarm the king.','故事里，骑士得让国王放下武器。'],
+ ['It is dishonest to say you won when you lost.','输了却说自己赢了，这样不诚实。'],
+ ['Do you agree?','你同意吗？'],
+ ['I disagree.','我不同意。']
+ ],
+ extensions:[{raw:'discuSSion',en:'discussion',cn:'讨论'}],
+ rows:[
+ ['disorder','I dislike seeing my desk in disorder.','我不喜欢看到书桌乱糟糟的。','desk'],
+ ['distrust','People may distrust a dishonest person.','人们可能不信任不诚实的人。','🤥❓'],
+ ['disallow','The rules disallow extra turns, but we disagree.','规则不允许多玩一轮，但我们有不同意见。','turn'],
+ ['discomfort','I dislike the discomfort of tight shoes.','我不喜欢鞋子太紧带来的不适。','shoe'],
+ ['dismiss','Will you dismiss my plan just because you disagree?','你会仅仅因为意见不同就不考虑我的计划吗？','📋❓'],
+ ['discussion','We can disagree in a class discussion.','课堂讨论时，我们可以有不同的看法。','talk'],
+ ['discomfort','The discomfort in my feet began to disappear.','我脚上的不适开始消退了。','foot'],
+ ['disorder','The toys seem to disappear when the room is in disorder.','房间一乱，玩具就像消失了一样。','toys'],
+ ['discussion','We had a discussion about why the stars disappear.','我们讨论了星星为什么会消失。','💬🌟'],
+ ['dismiss','I disagree, but I will not dismiss your plan.','我不同意，但我不会对你的计划置之不理。','📋💬'],
+ ['disorder','I dislike the disorder in the toy box.','我不喜欢玩具箱里乱糟糟的样子。','toys'],
+ ['disallow','We disagree about the plan to disallow this move.','我们对禁止这一步的计划有不同看法。','move'],
+ ['discomfort','I dislike the discomfort of a heavy bag.','我不喜欢背重包时那种不舒服的感觉。','🎒😣'],
+ ['distrust','One dishonest answer can make a friend distrust you.','一次不诚实的回答就可能让朋友不再信任你。','🤥💬'],
+ ['discussion','We disagree about the ending, so we start a discussion.','我们对结局有不同看法，于是开始讨论。','📖💬'],
+ ['dismiss','I dislike it when the coach has to dismiss us early.','我不喜欢教练不得不让我们提前解散。','team'],
+ ['distrust','Why might you distrust a dishonest story?','你为什么可能不相信一个编造的故事？','📖❓'],
+ ['discomfort','Did the discomfort in your hand disappear?','你手上的不适消失了吗？','✋🙂'],
+ ['discussion','Can we disagree and still have a friendly discussion?','我们能不能在意见不同时依然友好地讨论？','talk'],
+ ['disallow','Do you disagree with the rules that disallow phones during a test?','你不同意考试期间禁用手机的规定吗？','phone'],
+ ['dismiss','Did the teacher dismiss the class before you could say why you disagree?','你还没来得及说出不同意见的理由，老师就下课了吗？','school'],
+ ['disorder','Do your books disappear when your desk is in disorder?','书桌乱的时候，你的书也会不见吗？','desk'],
+ ['discomfort','How long did it take for the discomfort to disappear?','过了多久，不舒服的感觉才消失？','🕐🙂'],
+ ['discussion','What do you do when you disagree in a group discussion?','小组讨论中意见不合时，你会怎么做？','talk'],
+ ['dismiss','We disagree about when to dismiss the team.','我们对什么时候让队员解散有不同意见。','team'],
+ ['discussion','We had a discussion about how to disconnect the toy train.','我们讨论了怎样把玩具火车拆开。','🚂💬'],
+ ['distrust','I distrust the dishonest king in the story.','我不信任故事中那个不诚实的国王。','👑🤥'],
+ ['discomfort','The discomfort began to disappear when I took off my shoes.','脱下鞋后，不适感开始消退。','shoe'],
+ ['disorder','We dislike seeing the art room in disorder.','我们不喜欢看到美术室乱糟糟的。','art'],
+ ['disallow','The rules disallow this move, so please do not disobey them.','规则禁止这样走，请不要违反规则。','move'],
+ ['discussion','We had a discussion about why people distrust a dishonest king.','我们讨论了人们为什么不信任一个不诚实的国王。','👑💬','distrust'],
+ ['disorder','I dislike it when my room is in disorder.','我不喜欢自己的房间乱糟糟的。','room']
+ ],
+ scenes:{dishonest:['It is dishonest to say you won when you lost.']},extra:[]
+})
+pilots.get(105).basic.push(...guidedUnits.get(105).extensions)
+function picture105(line){
+ const scene=guidedUnits.get(105).rows.find(r=>r[1]===line)?.[3]
+ const icons={desk:'📚📏',turn:'🎲🚫',shoe:'👟😣',school:'🏫🔔',talk:'🙋💬',foot:'🦶🙂',toys:'🧸🧩',move:'♟️🚫',team:'⚽👋',phone:'📱🚫',art:'🎨🖌️',room:'🧸🚂'}
+ return (icons[scene]||scene||'💬👂').match(/.(?:\uFE0F)?/gu).map((icon,i)=>'<text text-anchor="middle" x="'+(86+i*148)+'" y="110" font-size="64">'+icon+'</text>').join('')
 }
