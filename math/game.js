@@ -5,11 +5,11 @@ const phases=T(['Learn','Practice','Juvenile','Adult','Boss'],['学习','练习'
 const targets=[0,0,.75,.8,.9], $=s=>document.querySelector(s)
 const gem='<i class="gem" aria-hidden="true"></i>'
 let key='mathcraft:v1:local',identity
-let db={k:0,avatar:0,skills:{}},bank,ids,s,k,q,worker,timer,ready=false,temporary=false
-function save(){try{localStorage.setItem(key,JSON.stringify(db))}catch{temporary=true}}
+let db={k:0,avatar:0,skills:{}},bank,ids,s,k,q,worker,timer,ready=false,readyForUpdates=false,temporary=false
+function save(){try{localStorage.setItem(key,JSON.stringify(db))}catch{temporary=true}identity.changed(db)}
 function select(i){
  db.current=ids[i];k=db.k=i
- s=db.skills[ids[k]]??={phase:0,n:0,score:0,won:0,x:[5,4,3,2,4,0][k]??0,round:0}
+ s=db.skills[ids[k]]??={phase:0,n:0,score:0,won:0,x:[5,4,3,2,4,0][k]??0,round:0,interval:0}
  render()
 }
 function frame(blue,gold=0){
@@ -147,7 +147,7 @@ const engine=document.createElement('script')
 engine.src='engine.js?v=6'
 const trailCode=document.createElement('script')
 trailCode.src='trails.js?v=6'
-Promise.all([import('./account.js?v=6'),fetch('bank.json').then(r=>r.json()),new Promise((resolve,reject)=>{
+Promise.all([import('./account.js?v=7'),fetch('bank.json').then(r=>r.json()),new Promise((resolve,reject)=>{
  engine.onload=resolve;engine.onerror=reject;document.head.append(engine)
 }),fetch('primary.json?v=6').then(r=>r.json()),new Promise((resolve,reject)=>{
  trailCode.onload=resolve;trailCode.onerror=reject;document.head.append(trailCode)
@@ -162,5 +162,10 @@ Promise.all([import('./account.js?v=6'),fetch('bank.json').then(r=>r.json()),new
  for(const id of order)if(chapters[id].rows)bank[id]=chapters[id].rows
  ids=Object.keys(bank)
  for(const id of ids.slice(6))names.push(tr(chapters[id].title))
+ if(suffix)await identity.connect(key,db.current?db:null,value=>{
+  db=value
+  if(readyForUpdates)select(ids.indexOf(db.current))
+ })
  db=migrate(db,Date.now())
+ readyForUpdates=true
  select(ids.includes(db.current)?ids.indexOf(db.current):db.k)}).catch(()=>{$('main').textContent=T('Reload to load the questions.','请刷新页面重新加载题库。')})

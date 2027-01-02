@@ -8,7 +8,9 @@ with sync_playwright() as pw:
     browser=pw.chromium.launch()
     page=browser.new_page(viewport={'width':360,'height':800})
     page.set_default_timeout(6000)
+    cloud={}
     actions=[]
+    offline=False
     errors=[]
     status=200
     page.on('pageerror',lambda e:errors.append(str(e)))
@@ -24,7 +26,16 @@ with sync_playwright() as pw:
             assert 'pin' not in payload
             if payload:
                 actions.append(payload['action'])
-                assert actions[-1] in ('access','register','login')
+                assert actions[-1] in ('access','register','login','mathSave','mathLoad')
+                if actions[-1].startswith('math'):
+                    assert 'proof' not in payload and 'session' in payload
+                    user=payload['user']
+                    data=cloud.setdefault(user,dict(rev=0,value=None))
+                    code=503 if offline else status
+                    if code==200 and actions[-1]=='mathSave':
+                        if data['rev']!=payload['rev']:code=409
+                        else:data.update(rev=data['rev']+1,value=payload['value'])
+                    return route.fulfill(status=code,json=data,headers={'Access-Control-Allow-Origin':'*'})
                 if actions[-1]!='access':
                     assert len(payload['user'])==len(payload['proof'])==64
                     if actions[-1]=='register':assert payload['invite']=='fixture'
@@ -47,6 +58,11 @@ with sync_playwright() as pw:
     page.wait_for_function("document.querySelector('#account')?.textContent==='账号'")
     assert page.inner_text('#sum')=='5 / 10'
     page.click('#minus')
+    page.click('#account')
+    page.click('#syncNow')
+    page.wait_for_function("document.querySelector('#syncState').textContent.includes('已保存')")
+    assert list(cloud.values())[0]['value']['skills']['g1t1s01']['x']==4
+    page.click('#closeLogin')
     page.click('nav a')
     page.wait_for_selector('#account')
     assert page.inner_text('#sum')=='4 / 10'
@@ -64,6 +80,30 @@ with sync_playwright() as pw:
     login('testb')
     page.wait_for_function("document.querySelector('#account')?.textContent==='Account'")
     assert page.inner_text('#sum')=='5 / 10'
+    page.click('#account')
+    page.click('#logout')
+    page.wait_for_function("document.querySelector('#account')?.textContent==='Sign in'")
+    page.close()
+    page=browser.new_page()
+    page.set_default_timeout(10000)
+    page.on('pageerror',lambda e:errors.append(str(e)))
+    page.route('**/*',intercept)
+    page.goto(base)
+    login('testa')
+    page.wait_for_function("document.querySelector('#account')?.textContent==='Account'")
+    assert page.inner_text('#sum')=='4 / 10'
+    offline=True
+    page.click('#minus')
+    page.click('#account')
+    page.click('#syncNow')
+    page.wait_for_function("document.querySelector('#syncState').textContent.includes('pending')")
+    offline=False
+    first=list(cloud.values())[0]
+    first['rev']+=1
+    first['value']['skills']['g6t2s13']=dict(phase=0,n=0,score=0,won=3)
+    page.click('#syncNow')
+    page.wait_for_function("document.querySelector('#syncState').textContent.includes('Saved')")
+    assert first['value']['skills']['g1t1s01']['x']==3 and first['value']['skills']['g6t2s13']['won']==3
     status=423
     page.reload()
     page.wait_for_url('**/locked.html')

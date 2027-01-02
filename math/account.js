@@ -1,3 +1,4 @@
+import {createSync} from './cloud.js?v=7'
 // Race read-only health checks only. Never resend a PIN proof, a save or an audio clip.
 const islandFetch=(()=>{
  let active='',pending
@@ -37,7 +38,7 @@ const slot = 'island-tab-v2'
 async function request(body) {
   const response = await islandFetch('https://phonics-island-progress.ids-du.workers.dev/progress',{
     method:'POST', credentials:'omit', headers:{'Content-Type':'application/json'},
-    body:JSON.stringify(body), signal:AbortSignal.timeout(25000)
+    keepalive:body.action==='mathSave', body:JSON.stringify(body), signal:AbortSignal.timeout(25000)
   })
   if (!response.ok) throw Object.assign(new Error(), {status:response.status})
   return response.json()
@@ -75,7 +76,25 @@ let profile,checking=false
 const read=()=>JSON.parse(sessionStorage.getItem(slot)||'null')
 const signed=()=>profile?.mode==='cloud'
 const retryText=()=>T('Unable to verify your account. Try again.','暂时无法验证账号，请重试。')
-function exit(){
+let sync,message=''
+function report(state,code){
+ message=state==='saved'?T('Saved to cloud','已保存到云端'):state==='busy'?T('Syncing…','正在同步…'):T('Sync pending. Will retry automatically.','尚未同步，将自动重试。')
+ const el=$('#syncState')
+ if(el)el.textContent=message
+ if(code===423)freeze(profile.id)
+ if(code===401){sessionStorage.removeItem(slot);location.reload()}
+}
+export async function connect(key,initial,apply){
+ const {user,session}=profile
+ sync=createSync(key,initial,body=>request({...body,user,session}),apply,report)
+ window.addEventListener('online',()=>sync.flush(true))
+ window.addEventListener('pagehide',()=>sync.flush())
+ document.addEventListener('visibilitychange',()=>sync.flush(!document.hidden))
+ await sync.flush(true)
+}
+export function changed(value){sync?.update(value)}
+async function exit(){
+ if(sync&&!await sync.flush()&&!confirm(T('Math progress has not synced. Sign out anyway?','数学进度尚未同步，仍要退出吗？')))return
  if(profile?.draft&&!confirm(T('Phonics has unsynced progress. Sign out and discard it?','拼读奇遇岛还有未同步进度，确定放弃并退出吗？')))return
  sessionStorage.removeItem(slot)
  location.reload()
@@ -136,8 +155,8 @@ function show(register){
  const action=register?T('Create account','确认注册'):T('Sign in','登录')
  box.className='identity'
  box.setAttribute('aria-label',T('Shared game account','学习游戏共用账号'))
- box.innerHTML='<h2>'+T('Shared game account','学习游戏共用账号')+'</h2><p>'+T('Use your Phonics Island, Ink Hero or Cantonese account. Math progress stays on this device, separately for guests and each account.','与拼读奇遇岛、墨小侠、粤语小天地共用账号。数学进度仅存本机，游客和各账号分开保存。')+'</p>'+
- (signed()?'<h3></h3><button id="logout">'+T('Sign out','退出登录')+'</button>':
+ box.innerHTML='<h2>'+T('Shared game account','学习游戏共用账号')+'</h2><p>'+T('Use your Phonics Island, Ink Hero or Cantonese account. Signed-in math progress syncs privately. Guest progress stays on this device.','与拼读奇遇岛、墨小侠、粤语小天地共用账号。登录后自动私密同步数学进度，游客进度仅存本机。')+'</p>'+
+ (signed()?'<h3></h3><p role="status" id="syncState"></p><button id="syncNow">'+T('Sync now','立即同步')+'</button><button id="logout">'+T('Sign out','退出登录')+'</button>':
  '<form><label>'+nameLabel+'<input name="nickname" maxlength="12" autocomplete="username" required></label><label>'+passLabel+'<input name="pin" type="password" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" autocomplete="'+(register?'new':'current')+'-password" required></label>'+
  (register?'<label>'+T('Confirm PIN','确认密码')+'<input name="again" type="password" inputmode="numeric" maxlength="6" autocomplete="new-password" required></label><label>'+T('Invitation code','邀请码')+'<input name="invite" maxlength="64" required></label><p>'+T('Ask a parent first. Other players can see your nickname. Phonics progress is saved publicly without your name.','请家长确认。其他玩家可见昵称，拼读进度将匿名公开保存。')+'</p>':'')+
  '<button class="primary">'+action+'</button></form><button id="toggle">'+(register?T('Already registered? Sign in','已有账号，去登录'):T('Register with an invitation','使用邀请码注册'))+'</button>')+
@@ -147,6 +166,8 @@ function show(register){
  find('#closeLogin').onclick=()=>box.close()
  if(signed()){
   find('h3').textContent=profile.id
+  find('#syncState').textContent=message
+  find('#syncNow').onclick=()=>sync.flush(true)
   find('#logout').onclick=exit
  }else{
   find('#toggle').onclick=()=>show(!register)

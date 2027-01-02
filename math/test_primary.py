@@ -91,6 +91,7 @@ with sync_playwright() as pw:
     page.evaluate('localStorage.removeItem(key)')
     page.reload()
     page.wait_for_selector('#book')
+    page.evaluate("async()=>{window.checkSnapshot=(await import('./snapshot.js?v=7')).validSnapshot}")
     for book in range(12):
         page.select_option('#book',str(book))
         assert page.locator('.pathway button').count()==[13,9,10,11,11,13,12,12,12,11,10,13][book]
@@ -112,11 +113,13 @@ with sync_playwright() as pw:
             if(db.skills[id].won!==3)throw Error(id)
           }
         }""",book)
+        assert page.evaluate("()=>window.checkSnapshot(db) && JSON.stringify(db).length<=58000")
         print('PASS term',book+1)
     page.reload()
     page.click('#museum')
     assert page.locator('.spec i').count()==18 and page.locator('.gallery details .gem').count()==411
     page.locator('dialog form button').click()
+    page.evaluate("async()=>{window.checkSnapshot=(await import('./snapshot.js?v=7')).validSnapshot}")
     page.click('#mix')
     for j in range(5):
         page.evaluate("""()=>{const r=db.spaced; document.querySelector('[data-recall="'+bank[r.skill][r.index].answer+'"]').click()}""")
@@ -141,6 +144,7 @@ with sync_playwright() as pw:
           if(!!db.crowns?.[books[i]]!==(misses===1))throw Error("threshold")
           click('#resume')
         }
+        if(!window.checkSnapshot(db))throw Error('invalid boss save')
         if(saved!==JSON.stringify(s))throw Error("progress")
       }
     }""")
