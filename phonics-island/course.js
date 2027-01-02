@@ -48,6 +48,7 @@ taskPicture=function(item,j){
   const eyes=en==='cat'?'<path d="M34 36v4M66 36v4" stroke-width="6"/>':''
   return shade+(art?'<g transform="translate('+(cx-size/2)+' '+(133-size*.9)+') scale('+size/100+')" stroke="#523832" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">'+art+eyes+'</g>':'<text x="'+cx+'" y="119" text-anchor="middle" font-family="Apple Color Emoji,Segoe UI Emoji,Noto Color Emoji,sans-serif" font-size="'+Math.round(size*.79)+'">'+glyph+'</text>')
  }
+ if(j===101)return head+wall+floor+picture101(line)+"</svg>"
  if(j===100)return head+wall+floor+picture100(line)+"</svg>"
  if(j===99)return head+wall+floor+picture99(line)+"</svg>"
  if(j===98)return head+wall+floor+picture98(line)+"</svg>"
@@ -7823,4 +7824,76 @@ function picture100(line){
  if(scene==='train'||scene==='bikes')return race(scene==='train'?'🚆':'🚲',43,43,true)+glyph('✨',190,33,27)
  if(scene==='rabbit'||scene==='race')return race(scene==='rabbit'?'🐇':'🏃',37,53,true)
  return race(({dogs:'🐕',cars:'🚗',horse:'🐎',run:'🏃'})[scene],scene==='cars'?66:43,scene==='cars'?42:67)
+}
+Object.assign(pronunciations,{gently:'dʒ ɛ n t l iː',finally:'f aɪ n ə l iː',equally:'iː k w ə l iː'})
+installGuided(101,{
+ goal:'上关用 slower 比谁更慢。今天问 How does the turtle move? 回答 It moves slowly. 先找到动作，再找说明动作怎样完成的词。',
+ soundWords:['slow','slower','slowly','quick','quickly','soft','softly','loud','loudly','kind','kindly','quiet','quietly','sad','sadly','friendly'],
+ question:'先听原词和新词的差别，再找结尾轻读的 -ly。',
+ pairs:[['quick','快的'],['slower','更慢'],['soft','柔软的、轻柔的'],['loud','响亮的'],['kind','友善的'],['quiet','安静的'],['sweet','甜的'],['sad','难过的']],
+ pairHints:['quick 的 /k/ 后接 /liː/，quickly 多一拍，说明动作快。','slowly 末尾是 /liː/，回答怎样走。slower 末尾是 /ər/，用来比较速度。','softly 先读 soft，再从 /t/ 轻轻接到 /l/，不要多加一个元音。','loud 的 ou 从张口滑向圆唇。loudly 在 /d/ 后再接 /liː/。','kindly 保留 kind 的 /aɪ/，读完 /nd/ 再接 /liː/。','quiet 已有两拍，quietly 末尾再加一拍，重音留在开头。','neatly 的 ea 和 sweet 的 ee 都读 /iː/。neatly 在 /t/ 后还有 /liː/，表示做得整齐。','sadly 的 a 像 cat 的 a，读完 /d/ 再轻轻接 /liː/。'],
+ heart:['friendly','friend','kindly'],
+ title:'<ruby>蜚<rt>fěi</rt></ruby>',
+ lore:'<b><ruby>蜚<rt>fěi</rt></ruby> · 太山</b><small>《山海经·东山经》</small><span>上关的合窳（hé yǔ）有红尾巴。这次看看太山的蜚，身子像牛，头是白色的，只有一只眼睛，尾巴却像一条蛇。传说它走过水边，水就会干。猜猜它走得快还是慢？</span>',
+ lines:[
+ ['The rabbit runs quickly.','兔子跑得很快。'],
+ ['The turtle moves slowly.','乌龟慢慢地移动。'],
+ ['Please speak softly near the baby.','在宝宝旁边请轻声说话。'],
+ ['The team sang loudly.','队员们大声唱歌。'],
+ ['She speaks kindly to the new boy.','她友善地和新来的男孩说话。'],
+ ['We read quietly after lunch.','午饭后我们安静地看书。'],
+ ['Write your name neatly.','请把名字写工整。'],
+ ['The boy looked sadly at his broken toy.','男孩难过地看着坏掉的玩具。'],
+ ['The friendly dog likes to play.','这只友好的狗爱玩。'],
+ ['How does the turtle move?','乌龟是怎样移动的？'],
+ ['It moves slowly.','它慢慢地移动。']
+ ],
+ extensions:[{raw:'gentLY',en:'gently',cn:'轻柔地'},{raw:'finalLY',en:'finally',cn:'终于'},{raw:'equalLY',en:'equally',cn:'平均地、同样地'}],
+ rows:[
+ ['carefully','Walk slowly and carefully on the ice.','在冰面上要慢慢地、小心地走。','🚶🧊'],
+ ['easily','The friendly dog makes friends easily.','这只友好的狗很容易交到朋友。','🐕🐩'],
+ ['happily','The kids played happily with the friendly dog.','孩子们和友好的小狗玩得很开心。','👧🐕'],
+ ['suddenly','Suddenly the baby cried loudly.','宝宝突然大哭起来。','👶😭'],
+ ['safely','We walked slowly and got home safely.','我们慢慢走，平安到家了。','🚶🏠'],
+ ['gently','Pat the friendly cat gently.','轻轻拍拍这只友好的猫。','🖐️🐈'],
+ ['finally','The baby finally fell asleep as Dad sang softly.','爸爸轻声唱着歌，宝宝终于睡着了。','🎵😴'],
+ ['equally','We quietly shared the apples equally.','我们安静地把苹果平分了。','apples'],
+ ['finally','The dog finally sat quietly.','小狗终于安静地坐下了。','🐶🤫'],
+ ['safely','The friendly bird landed safely in its nest.','这只友善的小鸟平安落回了巢里。','🐦🪺'],
+ ['gently','She speaks softly and holds my hand gently.','她轻声说话，轻轻握住我的手。','🤝💬'],
+ ['equally','The friendly teacher shared the cookies equally.','友善的老师把饼干平分了。','cookies'],
+ ['suddenly','We were reading quietly when the lights suddenly went out.','我们正安静地看书，灯突然灭了。','dark'],
+ ['carefully','Carry the books carefully and put them neatly on the shelf.','小心地把书搬过来，整齐地放在书架上。','shelf'],
+ ['easily','I can easily read your name when you write neatly.','你把名字写工整，我就能轻松认出来。','name'],
+ ['happily','The kids laugh loudly and dance happily.','孩子们放声大笑，开心地跳舞。','😂💃'],
+ ['gently','Can you gently brush the friendly dog?','你能轻轻地给这只友好的狗梳毛吗？','🐶🪮'],
+ ['happily','Why is the friendly puppy running so happily?','这只友好的小狗为什么跑得这么开心？','🐕😄'],
+ ['equally','Can you quickly share six apples equally?','你能快速把六个苹果平分吗？','six'],
+ ['suddenly','Why did the bell suddenly ring so loudly?','铃声为什么突然响得那么大？','🔔🔊'],
+ ['finally','Did the kids finally start to read quietly?','孩子们终于开始安静地读书了吗？','🤫📖'],
+ ['carefully','Can you walk slowly and carry the glass carefully?','你能慢慢走，小心地端着玻璃杯吗？','🚶🥛'],
+ ['safely','Can our friendly guide help us cross the road safely?','友善的向导能帮我们安全过马路吗？','road'],
+ ['easily','Can you easily hear me when I speak softly?','我轻声说话时，你能轻松听清吗？','👂💬'],
+ ['suddenly','The boy suddenly stopped and looked sadly at his kite.','男孩突然停下，难过地看着他的风筝。','😢🪁'],
+ ['equally','We quickly shared the four cookies equally.','我们很快把四块饼干平分了。','cookies'],
+ ['carefully','I wrote slowly and carefully.','我写得又慢又仔细。','✍️📄'],
+ ['gently','Mom smiled kindly and gently took my hand.','妈妈亲切地笑了笑，轻轻牵起我的手。','👩🤝'],
+ ['happily','The friendly kids played happily in the sand.','友善的孩子们在沙地上玩得很开心。','🏖️🪣'],
+ ['easily','We can easily find our toys when we put them away neatly.','把玩具收整齐，我们就很容易找到它们。','🧸📦'],
+ ['safely','The friendly guide helped us get home safely.','友善的向导帮助我们平安到家。','🗺️🏠'],
+ ['finally','We finally reached home safely after walking slowly in the snow.','我们在雪地里慢慢走，终于平安到家。','❄️🏠','safely']
+ ],
+ scenes:{friendly:['The friendly dog likes to play.']},extra:[]
+})
+pilots.get(101).basic.push(...guidedUnits.get(101).extensions)
+function picture101(line){
+ const scene=guidedUnits.get(101).rows.find(r=>r[1]===line)[3]
+ const glyph=(s,x,y,size=62)=>'<text text-anchor="middle" x="'+x+'" y="'+y+'" font-size="'+size+'">'+s+'</text>'
+ if(['apples','cookies','six'].includes(scene))return [84,236].map(x=>'<circle cx="'+x+'" cy="80" r="65" fill="#fff" stroke="#419ea3" stroke-width="6"/>'+glyph(scene==='cookies'?'🍪':'🍎',x-25,scene==='six'?78:97,40)+glyph(scene==='cookies'?'🍪':'🍎',x+25,scene==='six'?78:97,40)+(scene==='six'?glyph('🍎',x,120,40):'')).join('')
+ if(scene==='road')return '<rect y="50" width="320" height="110" fill="#566175"/>'+[0,1,2,3].map(i=>'<rect x="102" y="'+(55+i*28)+'" width="140" height="15" fill="white"/>').join('')+glyph('🚶',162,95)+glyph('🚦',56,95,73)
+ if(scene==='shelf')return '<path d="M32 125H288" stroke="#9c613a" stroke-width="14"/>'+['#ffad23','#e46843','#59ae58','#138dbe','#924ca8'].map((c,i)=>'<rect x="'+(55+i*43)+'" y="34" width="39" height="83" rx="5" fill="'+c+'"/>').join('')
+ if(scene==='dark')return '<rect width="320" height="160" fill="#283355"/>'+glyph('📖',91,109)+glyph('💡',224,109)+'<path d="M196 43L255 113" stroke="#e04748" stroke-width="8"/>'
+ if(scene==='name')return '<rect x="53" y="40" width="206" height="87" fill="white" stroke="#488dc7" stroke-width="4"/>'+glyph('Sam',152,102,54)+glyph('✏️',241,84,47)
+ const [a,b]=scene.match(/.(?:\uFE0F)?(?:\u200D.(?:\uFE0F)?)*/gu)
+ return glyph(a,86,110)+glyph(b,234,110)
 }
