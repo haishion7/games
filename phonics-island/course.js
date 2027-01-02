@@ -48,6 +48,7 @@ taskPicture=function(item,j){
   const eyes=en==='cat'?'<path d="M34 36v4M66 36v4" stroke-width="6"/>':''
   return shade+(art?'<g transform="translate('+(cx-size/2)+' '+(133-size*.9)+') scale('+size/100+')" stroke="#523832" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">'+art+eyes+'</g>':'<text x="'+cx+'" y="119" text-anchor="middle" font-family="Apple Color Emoji,Segoe UI Emoji,Noto Color Emoji,sans-serif" font-size="'+Math.round(size*.79)+'">'+glyph+'</text>')
  }
+ if(j===102)return head+wall+floor+picture102(line)+"</svg>"
  if(j===101)return head+wall+floor+picture101(line)+"</svg>"
  if(j===100)return head+wall+floor+picture100(line)+"</svg>"
  if(j===99)return head+wall+floor+picture99(line)+"</svg>"
@@ -7894,6 +7895,76 @@ function picture101(line){
  if(scene==='shelf')return '<path d="M32 125H288" stroke="#9c613a" stroke-width="14"/>'+['#ffad23','#e46843','#59ae58','#138dbe','#924ca8'].map((c,i)=>'<rect x="'+(55+i*43)+'" y="34" width="39" height="83" rx="5" fill="'+c+'"/>').join('')
  if(scene==='dark')return '<rect width="320" height="160" fill="#283355"/>'+glyph('📖',91,109)+glyph('💡',224,109)+'<path d="M196 43L255 113" stroke="#e04748" stroke-width="8"/>'
  if(scene==='name')return '<rect x="53" y="40" width="206" height="87" fill="white" stroke="#488dc7" stroke-width="4"/>'+glyph('Sam',152,102,54)+glyph('✏️',241,84,47)
+ const [a,b]=scene.match(/.(?:\uFE0F)?(?:\u200D.(?:\uFE0F)?)*/gu)
+ return glyph(a,86,110)+glyph(b,234,110)
+}
+installGuided(102,{
+ goal:'上关说 Walk carefully. 今天换成 Be careful. 前一句说怎样走，后一句提醒你要小心。再把 -ful 换成 -less，看看意思怎样变。',
+ soundWords:['care','careful','carefully','careless','helpful','helpless','hopeful','hopeless','harmful','harmless','color','colorful','fear','fearless','full','fill'],
+ question:'听词尾。是轻轻的 /fəl/，还是末尾带气流的 /ləs/？',
+ pairs:[['careless','粗心的'],['helpless','无助的'],['hopeless','无望的'],['harmless','无害的'],['careful','小心的'],['helpful','能帮忙的'],['hopeful','充满希望的'],['harmful','有害的'],['color','颜色'],['fear','害怕']],
+ pairHints:['careful 用上牙轻触下唇发 /f/，表示小心。careless 末尾有 /s/，意思是粗心。','helpful 可以说一个人乐于帮忙。helpless 是自己无能为力，注意最后的 /s/。','hopeful 表示心里有希望。hopeless 换上 -less，表示看不到希望。','harm 是伤害。harmful 表示有害，先听词尾有没有 /f/。','careless 末尾两个 s 只发一次 /s/。换成 careful，意思也变了。','helpless 最后是 /ləs/。想说自己能帮忙，换成 helpful。','hopeless 的 e 保留在拼写里，读完 hope 直接接 /ləs/。','harmless 表示没有伤害，听清最后的 /s/。harmful 最后是 /l/。','colorful 比 color 多一拍 /fəl/，可以描述颜色很多的画。','fearless 在 fear 后加 /ləs/，意思是不害怕。'],
+ heart:['full','fill','helpful'],
+ title:'<ruby>㔮<rt>nuó</rt></ruby>',
+ lore:'<b><ruby>㔮<rt>nuó</rt></ruby> · 甘枣之山</b><small>《山海经·中山经》</small><span>离开上关的太山，我们来到甘枣之山。这里藏着一只像老鼠的小兽，名字念起来和“挪”一样。认出它的诀窍是看额头，那里有花纹。你能画一只带花纹的㔮吗？</span>',
+ lines:[
+ ['Be careful with the glass.','拿玻璃杯时要小心。'],
+ ['Your map was helpful.','你的地图帮了大忙。'],
+ ['We are hopeful that our team will win.','我们对球队获胜满怀希望。'],
+ ['Smoke can be harmful to birds.','烟雾可能会伤害鸟儿。'],
+ ['I made a careless mistake.','我因为粗心犯了个错。'],
+ ['The baby bird looked helpless.','这只小鸟看起来很无助。'],
+ ['The game seemed hopeless until we got a point.','在我们拿到一分之前，比赛看起来毫无胜算。'],
+ ['The toy spider looks real but it is harmless.','玩具蜘蛛看起来像真的，但它没有危险。'],
+ ['We made a colorful kite.','我们做了一只色彩鲜艳的风筝。'],
+ ['The fearless girl climbed the hill.','勇敢的女孩爬上了山坡。'],
+ ['My cup is full.','我的杯子满了。']
+ ],
+ extensions:[{raw:'playFUL',en:'playful',cn:'爱玩的'},{raw:'sleepLESS',en:'sleepless',cn:'未眠的'}],
+ rows:[
+ ['thankful','I am thankful for my helpful friend.','我很感激乐于帮忙的朋友。','🤝💛'],
+ ['useless','My bag is full of useless old keys.','我的包里装满了用不上的旧钥匙。','key'],
+ ['joyful','The park was full of joyful music.','公园里充满了欢快的音乐。','🎵🌳'],
+ ['painless','The careful vet made the check quick and painless.','细心的兽医很快就检查完了，小动物一点也不疼。','🐶🩺'],
+ ['useful','A colorful map can be useful.','彩色地图能派上用场。','🗺️📍'],
+ ['homeless','We are hopeful that this homeless kitten will find a home.','我们希望这只流浪小猫能找到家。','🐱🏠'],
+ ['playful','The playful dog ran after a colorful ball.','爱玩的小狗追着彩球跑。','🐕🏐'],
+ ['sleepless','I felt tired but hopeful after a sleepless night.','一夜没睡，我很累，但仍然满怀希望。','🌙🥱'],
+ ['sleepless','We had a sleepless night in a tent full of bugs.','帐篷里满是虫子，我们一夜没睡。','⛺🐛'],
+ ['playful','Our playful kitten is fearless.','我们家爱玩的小猫什么都不怕。','🐈🧶'],
+ ['homeless','A helpful family took in a homeless dog.','一家好心人收留了一只流浪狗。','🐕🏡'],
+ ['useful','Our bag is full of useful things.','我们的包里装满了有用的东西。','bag'],
+ ['painless','The eye test was helpful and painless.','这次视力检查很有帮助，也不疼。','👁️📋'],
+ ['joyful','We heard a joyful song at the colorful party.','在色彩缤纷的派对上，我们听到了一首欢快的歌。','🎉🎶'],
+ ['useless','My colorful pen is useless without ink.','我的彩笔没墨就用不了了。','pen'],
+ ['thankful','She was thankful for a full bowl of soup.','她很感激能喝到满满一碗汤。','🥣💛'],
+ ['useful','Is this colorful map useful in class?','这张彩色地图在课堂上有用吗？','🗺️🏫'],
+ ['sleepless','Did the full moon give you a sleepless night?','满月让你一夜没睡吗？','🌕🥱'],
+ ['thankful','How can we show a helpful friend that we are thankful?','我们怎样向帮忙的朋友表达感谢？','💌🤝'],
+ ['playful','Is that fearless puppy always so playful?','那只胆大的小狗总是这么爱玩吗？','🐶🎾'],
+ ['useless','Why is this colorful clock useless without hands?','这只彩色时钟为什么没有指针就没用了？','clock'],
+ ['homeless','How can we be helpful to homeless pets?','我们能怎样帮助流浪宠物？','🐶🐱'],
+ ['joyful','Why is the room full of joyful music?','为什么屋里充满了欢快的音乐？','🎶🎹'],
+ ['painless','Was the test quick and painless with the careful doctor?','那位细心的医生做检查时，是不是很快又不疼？','🩺🙂'],
+ ['painless','The careful dentist made my visit painless.','细心的牙医让我这次看牙一点也不疼。','🦷🙂'],
+ ['joyful','The air was full of joyful music.','空气中回荡着欢快的音乐。','🎤🎶'],
+ ['useful','The helpful guide gave us a useful map.','热心的向导给了我们一张实用的地图。','🗺️🧭'],
+ ['thankful','We are thankful for the helpful note.','我们很感激那张帮上忙的便条。','📝💛'],
+ ['sleepless','The baby had a sleepless night and my hands were full.','宝宝一夜没睡，我忙得不可开交。','👶🌙'],
+ ['homeless','The fearless girl gave the homeless cat a blanket.','勇敢的女孩给了流浪猫一条毯子。','🐈🧺'],
+ ['useless','Our helpful guide found out why the flashlight was useless.','热心的向导找到了手电筒用不了的原因。','torch'],
+ ['playful','The helpful boy found a home for a playful homeless puppy.','热心的男孩给一只爱玩的流浪小狗找到了家。','🐶🏠','homeless']
+ ],
+ scenes:{full:['My cup is full.']},extra:[]
+})
+pilots.get(102).basic.push(...guidedUnits.get(102).extensions)
+function picture102(line){
+ const scene=guidedUnits.get(102).rows.find(r=>r[1]===line)[3]
+ const glyph=(s,x,y,size=65)=>'<text text-anchor="middle" x="'+x+'" y="'+y+'" font-size="'+size+'">'+s+'</text>'
+ if(scene==='key'||scene==='bag')return '<path d="M85 75Q160 -42 235 75" stroke="#714426" stroke-width="9" fill="none"/>'+[0,1,2].map(i=>glyph(scene==='key'?'🔑':['📏','✏️','✂️'][i],102+58*i,92,49)).join('')+'<path d="M60 74H260L242 145H78Z" fill="#ce7745" stroke="#824a26" stroke-width="4"/>'+(scene==='key'?glyph('❌',161,133,42):glyph('✅',161,133,42))
+ if(scene==='clock')return '<circle cx="160" cy="80" r="69" fill="#fff" stroke="#258ebb" stroke-width="10"/>'+Array.from({length:12},(_,i)=>glyph(String(i+1),160+52*Math.sin((i+1)*Math.PI/6),88-52*Math.cos((i+1)*Math.PI/6),17)).join('')+glyph('❓',160,100,38)
+ if(scene==='torch')return glyph('🔦',92,119,76)+'<rect x="179" y="59" width="93" height="49" rx="5" stroke="#354a52" stroke-width="4" fill="white"/><path d="M190 67V100" stroke="#d54436" stroke-width="10"/><path d="M276 72V96" stroke="#354a52" stroke-width="7"/>'
+ if(scene==='pen')return glyph('🖊️',92,121,86)+glyph('💧',214,117,67)+'<path d="M185 48L242 121" stroke="#bf292f" stroke-width="8"/>'
  const [a,b]=scene.match(/.(?:\uFE0F)?(?:\u200D.(?:\uFE0F)?)*/gu)
  return glyph(a,86,110)+glyph(b,234,110)
 }
