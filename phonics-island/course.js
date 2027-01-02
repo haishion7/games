@@ -48,6 +48,7 @@ taskPicture=function(item,j){
   const eyes=en==='cat'?'<path d="M34 36v4M66 36v4" stroke-width="6"/>':''
   return shade+(art?'<g transform="translate('+(cx-size/2)+' '+(133-size*.9)+') scale('+size/100+')" stroke="#523832" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">'+art+eyes+'</g>':'<text x="'+cx+'" y="119" text-anchor="middle" font-family="Apple Color Emoji,Segoe UI Emoji,Noto Color Emoji,sans-serif" font-size="'+Math.round(size*.79)+'">'+glyph+'</text>')
  }
+ if(j===79)return head+wall+floor+picture79(line)+"</svg>"
  if(j===78)return head+wall+floor+picture78(line)+"</svg>"
  if(j===77)return head+wall+floor+picture77(line)+"</svg>"
  if(j===76)return head+wall+floor+picture76(line)+"</svg>"
@@ -5909,4 +5910,79 @@ function picture78(line){
  const [a,b]=Array.from(scene.replaceAll('\uFE0F',''))
  if(line.includes('door'))return door+glyph(83,110,a==='🚪'?b:a)
  return glyph(79,111,a)+glyph(238,111,b)
+}
+
+Object.assign(pronunciations,{mark:'m ɑ r k',form:'f ɔ r m',arm:'ɑ r m'})
+installGuided(79,{
+ goal:'第 77 关去过 farm，第 78 关去过 store。今天从农场去港口。先听 farm 和 form，再听 car 和 core。把 The store is on the corner. 里的地点换掉，试着说 The store is near the port.',
+ soundWords:['car','core','farm','form','star','store','part','port','card','cord','sharp','short','park','fork','heart','horse'],
+ question:'听一听，哪个词先张口读 /ɑr/，哪个词先圆唇读 /ɔr/？',
+ pairs:[['core','果核'],['form','表格'],['door','门'],['store','商店'],['car','汽车'],['farm','农场'],['star','星星'],['mark','记号'],['star','星星'],['shark','鲨鱼'],['port','港口'],['far','远的'],['car','汽车']],
+ pairHints:['都从 /k/ 开始。car 张口，core 圆唇，最后都滑向 /r/。','两头都是 /f/ 和 /m/，只换中间的 ar 和 or。','dark 中的 ar 要张口，末尾还有 /k/。door 的 oor 要圆唇。','从 /st/ 开始，star 张口读 ar，store 圆唇读 ore。','corn 先圆唇，末尾再读 /n/。car 张口读到 /r/ 就停。','fork 的 or 要圆唇，再读 /k/。farm 的 ar 要张口，最后闭唇。','storm 的 or 后还要闭唇发 /m/。star 的 ar 后就停。','more 里 ore 圆唇读，mark 里 ar 张口读，最后还有 /k/。','store 和 star 的开头都是 /st/，试试从圆唇换成张口。','shore 和 shark 先轻轻发 /ʃ/。shore 圆唇，shark 张口，最后读 /k/。','开头 /p/ 和结尾 /t/ 不动，只换 part 和 port 中间的音。','force 圆唇读 or，最后 ce 送气读 /s/。far 张口读 ar。','把 core 的 ore 换成 ar，嘴巴张开就成了 car。'],
+ heart:['heart','part','horse'],
+ title:'<ruby>鸪<rt>gū</rt>𪄶<rt>xí</rt></ruby>',
+ lore:'<b><ruby>鸪<rt>gū</rt>𪄶<rt>xí</rt></ruby> · 小侯之山</b><small>《山海经·北山经》</small><span>上一关的酸与有四只翅膀。这次，试着从羽毛的花纹认出小侯之山的鸟。</span><span>书中说它“其状如乌而白文”。乌指乌鸦，文指花纹。找一找，哪只鸟像乌鸦，身上却有白色斑纹？</span>',
+ lines:[
+ ['We left the car by the farm.','我们把车停在农场旁。'],
+ ['A horse lives on the farm.','农场里住着一匹马。'],
+ ['It gets dark after the sun goes down.','太阳落山后，天就黑了。'],
+ ['I see a star in the sky.','我看见天上有一颗星星。'],
+ ['We grew corn on the farm.','我们在农场种了玉米。'],
+ ['Can I have a fork for my salad?','能给我一把叉子吃沙拉吗？'],
+ ['We stayed inside during the storm.','暴风雨期间我们待在屋里。'],
+ ['May I have one more apple?','我能再吃一个苹果吗？'],
+ ['The store is near the port.','商店在港口附近。'],
+ ['We walked along the shore.','我们沿着岸边走。'],
+ ['Which part of the story do you like?','你喜欢故事的哪一部分？'],
+ ['The force of the wind shut the door.','风力把门吹关了。'],
+ ['I put the apple core in the bin.','我把苹果核扔进了垃圾桶。'],
+ ['I put my hand over my heart.','我把手放在心口。']
+ ],
+ extensions:[{raw:'pARk',en:'park',cn:'公园'},{raw:'pORt',en:'port',cn:'港口'},{raw:'ARm',en:'arm',cn:'手臂'}],
+ rows:[
+ ['start','We start our walk at the farm.','我们从农场出发散步。','🚜🚶'],
+ ['horse','The horse is eating corn.','马正在吃玉米。','🐴🌽'],
+ ['park','The store is across from the park.','商店在公园对面。','🏪🌳'],
+ ['cord','The toy car has a cord.','玩具汽车上有一根绳子。','🪢🚗'],
+ ['sore','My feet are sore after a long walk on the shore.','沿岸走了很久，我的脚很疼。','🦶🌊'],
+ ['arm','I drew a star on my arm.','我在手臂上画了一颗星星。','💪⭐'],
+ ['port','The ship is in port during the storm.','暴风雨期间船停在港内。','🚢⛈️'],
+ ['score','One more goal will tie the score.','再进一球就能把比分扳平。','⚽📊'],
+ ['port','We went from the farm to the port.','我们从农场去了港口。','🚜🚢'],
+ ['start','The game will start before dark.','比赛会在天黑前开始。','⚽🌇'],
+ ['score','The star of our team can score a goal.','我们的明星球员能进球得分。','⭐🥅'],
+ ['sore','My legs are sore after a day on the farm.','在农场待了一天，我双腿都酸了。','🦵🚜'],
+ ['horse','The horse ran along the shore.','马沿着岸边奔跑。','🐎🌊'],
+ ['cord','The lamp in the store has a long cord.','商店里的灯有一根长电线。','💡🏪'],
+ ['arm','Dad carries the corn under one arm.','爸爸把玉米夹在一只胳膊下面。','💪🌽'],
+ ['park','We left the park when the storm began.','暴风雨一来，我们就离开了公园。','🌳⛈️'],
+ ['park','Can we walk from the park to the store?','我们能从公园走到商店吗？','🌳🏪'],
+ ['arm','Can you carry one more book under your arm?','你还能用胳膊再夹一本书吗？','💪📘'],
+ ['horse','Which horse has a star on its head?','哪匹马的头上有星形的斑纹？','🐴⭐'],
+ ['start','Where does the path to the shore start?','通往岸边的小路从哪里开始？','🛤️🌊'],
+ ['port','How far is the port from the store?','港口离商店有多远？','🚢🏪'],
+ ['sore','Is your back sore after the long car ride?','坐了这么久的车，你的背疼吗？','🚗😣'],
+ ['score','Can you score one more point?','你能再得一分吗？','🏀🥇'],
+ ['cord','Which part of the cord is red?','绳子的哪一段是红色的？','red'],
+ ['cord','I tied a cord to the toy car.','我给玩具汽车系了一根绳子。','toy'],
+ ['score','The score was on a board by the store.','比分写在商店旁的一块板子上。','board'],
+ ['start','Let us start with the first part.','我们从第一部分开始吧。','📖☝️'],
+ ['port','The car went past the port.','汽车经过了港口。','🚗🚢'],
+ ['arm','I carry the toy car under my arm.','我把玩具汽车夹在胳膊下。','💪🚗'],
+ ['horse','We rode a horse from the farm to the park.','我们从农场骑马去了公园。','🐎🌳','park'],
+ ['park','We saw a bright star over the park.','我们看见公园上空有一颗亮星星。','🌳⭐'],
+ ['sore','My leg was sore after the walk to the store.','走到商店后，我的腿很酸痛。','🦵🏪']
+ ],
+ scenes:{heart:['I put my hand over my heart.'],shark:['A shark swam near the shore.']},extra:[['A shark swam near the shore.','一条鲨鱼在岸边附近游过。']]
+})
+function picture79(line){
+ const scene=guidedUnits.get(79).rows.find(row=>row[1]===line)[3]
+ const glyph=(x,y,s,size=66)=>'<text x="'+x+'" y="'+y+'" font-size="'+size+'" text-anchor="middle">'+s+'</text>'
+ const rope='<path d="M30 105Q70 50 120 85T205 86" stroke="#8c562c" stroke-width="8" stroke-linecap="round" fill="none"/>'
+ if(scene==='red')return rope+'<path d="M205 86Q258 53 290 103" stroke="#e42929" stroke-width="8" stroke-linecap="round" fill="none"/>'
+ if(scene==='toy')return rope+glyph(245,107,'🚗')
+ if(scene==='board')return glyph(80,110,'🏪')+'<rect x="155" y="45" width="137" height="70" rx="8" fill="#21554f"/><text x="224" y="96" fill="white" font-size="42" text-anchor="middle">2 – 1</text>'
+ if(scene==='🐴⭐')return glyph(160,128,'🐴',110)+glyph(187,62,'⭐',26)
+ const [a,b]=Array.from(scene.replaceAll('\uFE0F',''))
+ return glyph(83,111,a)+glyph(234,111,b)
 }
