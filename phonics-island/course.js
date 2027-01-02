@@ -48,6 +48,7 @@ taskPicture=function(item,j){
   const eyes=en==='cat'?'<path d="M34 36v4M66 36v4" stroke-width="6"/>':''
   return shade+(art?'<g transform="translate('+(cx-size/2)+' '+(133-size*.9)+') scale('+size/100+')" stroke="#523832" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">'+art+eyes+'</g>':'<text x="'+cx+'" y="119" text-anchor="middle" font-family="Apple Color Emoji,Segoe UI Emoji,Noto Color Emoji,sans-serif" font-size="'+Math.round(size*.79)+'">'+glyph+'</text>')
  }
+ if(j===73)return head+wall+floor+picture73(line)+"</svg>"
  if(j===72)return head+wall+floor+picture72(line)+"</svg>"
  if(j===71)return head+wall+floor+picture71(keys[0],words)+"</svg>"
  if(j===70)return head+wall+floor+picture70(keys[0],words)+"</svg>"
@@ -683,7 +684,7 @@ function campScene4(key,words){
 }
 
 // Keep word keys lowercase for recording and progress.
-function lessonLabel(en){return (n===58&&en==='june'||n===57&&en==='pete'||n===11&&['sam','pam'].includes(en)||n===9&&['nan','tim','pam'].includes(en)||n===8&&en==='i'||n===6&&['pam','sam'].includes(en)||n===5&&['i','sam'].includes(en))?en[0].toUpperCase()+en.slice(1):en}
+function lessonLabel(en){return (n===73&&en==='july'||n===58&&en==='june'||n===57&&en==='pete'||n===11&&['sam','pam'].includes(en)||n===9&&['nan','tim','pam'].includes(en)||n===8&&en==='i'||n===6&&['pam','sam'].includes(en)||n===5&&['i','sam'].includes(en))?en[0].toUpperCase()+en.slice(1):en}
 const extra5=[{raw:'cAp',en:'cap',cn:'鸭舌帽'},{raw:'hAm',en:'ham',cn:'火腿'}]
 lessons[4].bonus.find(w=>w.en==='pat').raw='pAt'
 lessons[4].bonus.push(...extra5)
@@ -5418,4 +5419,72 @@ function picture72(line){
   return glyph(135,left)+cover
  }
  return glyph(81,left)+glyph(235,right)
+}
+
+Object.assign(pronunciations,{butterfly:'b ʌ t ər f l aɪ'})
+installGuided(73,{
+ goal:'上一关的 child 和 find 里藏着 /aɪ/。今天找找看，my 和 cry 没有字母 i，为什么也能听到这个音？拍一下手读一个词，再把 cry 开头的 /k/ 换成 /t/，听听会变成什么。',
+ soundWords:['child','my','find','by','yes','why','me','my','cry','try','dry','fry','fly','sky','my','eye'],
+ question:'哪个词的最后一个音是 /aɪ/？',
+ pairs:[['me','我'],['bee','蜜蜂'],['we','我们'],['tree','树'],['day','白天'],['frog','青蛙'],['fish','鱼'],['sleep','睡觉'],['tray','托盘'],['show','展示'],['spoon','勺子']],
+ pairHints:['两词都从 /m/ 开始。my 的嘴巴由大变小，me 的嘴角向两边展开。','by 最后滑向 /ɪ/，bee 最后保持微笑读 /iː/。','why 先收圆嘴唇再张开，最后滑向 /ɪ/。we 的结尾是 /iː/。','cry 开头是 /kr/，结尾是 /aɪ/。tree 开头是 /tr/，结尾是 /iː/。','dry 先连读 /dr/，再接 /aɪ/。day 里 a 和 y 一起读 /eɪ/。','先把 /f/ 和 /r/ 连起来。fry 结尾读 /aɪ/，frog 最后收在 /ɡ/。','fly 先把 /f/ 接到 /l/，再接 /aɪ/。fish 结尾有轻轻的 /ʃ/。','sky 开头是 /sk/，结尾是 /aɪ/。sleep 开头是 /sl/，最后双唇合拢。','都从 /tr/ 起步。try 用 y 读 /aɪ/，tray 用 ay 读 /eɪ/。','开头 sh 只发一个音。shy 的嘴巴先张大，show 的嘴唇最后收圆。','先轻轻送气读 /s/，合唇再放开读 /p/。spy 直接接 /aɪ/，spoon 最后有鼻音。'],
+ heart:['eye','my','by'],
+ title:'天马',
+ lore:'<b>天马 · 马成之山</b><small>《山海经·北山经》</small><span>离开归山，向东北走二百里，就到了马成之山。山上有一种动物，名字里有个“马”字，样子却像白狗，脑袋是黑色的。</span><span>书里说它“见人则飞”，一看见人就飞起来！上次的水马像马，这次的天马会飞。你能用 fly 和 sky 说说它去哪里了吗？</span>',
+ lines:[
+ ['Can you find my gold badge?','你能找到我的金色徽章吗？'],
+ ['Sit by the window.','坐在窗边吧。'],
+ ['Why is the door open?','门为什么开着？'],
+ ['It is all right to cry.','想哭也没关系。'],
+ ['Is the towel dry?','毛巾干了吗？'],
+ ['Dad will fry an egg for lunch.','爸爸午饭要煎一个鸡蛋。'],
+ ['Birds can fly over the bridge.','鸟儿能飞过那座桥。'],
+ ['A kite is high in the sky.','一只风筝高高地飘在天上。'],
+ ['Can I try again?','我能再试一次吗？'],
+ ['I felt shy on stage.','我在台上感到害羞。'],
+ ['The spy hid behind the door.','间谍躲在门后。'],
+ ['Close one eye and look at the star.','闭上一只眼睛，看那颗星星。']
+ ],
+ extensions:[{raw:'butterflY',en:'butterfly',cn:'蝴蝶'}],
+ rows:[
+ ['sly','A sly fox hid by the tree.','一只狡猾的狐狸躲在树旁。','🦊🌳'],
+ ['pry','Dad helped me pry open my box.','爸爸帮我撬开了盒子。','👨📦'],
+ ['reply','Please reply to my note.','请回复我的便条。','📝💬'],
+ ['butterfly','A butterfly sat on my hand.','一只蝴蝶停在我的手上。','🦋✋'],
+ ['july','We fly to see Dad in July.','我们七月坐飞机去看爸爸。','7✈️'],
+ ['baby','Why did the baby cry?','宝宝为什么哭了？','👶😭'],
+ ['sly','The spy gave me a sly smile.','间谍朝我狡黠地笑了笑。','🕵️😏'],
+ ['butterfly','I saw a butterfly fly over the pond.','我看见一只蝴蝶飞过池塘。','🦋🪷'],
+ ['reply','My friend sent a quick reply.','我的朋友很快回了消息。','📱💬'],
+ ['sly','My dog ran after the sly fox.','我的狗追着那只狡猾的狐狸跑。','🐕🦊'],
+ ['july','My class went to camp in July.','我们班七月去了夏令营。','7⛺'],
+ ['pry','Dad helped me pry the lid off my jar.','爸爸帮我把罐盖撬开了。','👨🫙'],
+ ['baby','The baby is asleep by the window.','宝宝在窗边睡着了。','👶🪟'],
+ ['butterfly','A yellow butterfly landed on my hat.','一只黄蝴蝶落在了我的帽子上。','🦋👒'],
+ ['july','Can we fly a kite in July?','我们七月能放风筝吗？','7🪁'],
+ ['sly','Why is the sly fox by the hen house?','那只狡猾的狐狸为什么在鸡舍旁边？','🦊🐔'],
+ ['baby','Is the baby shy?','宝宝害羞吗？','👶☺️'],
+ ['reply','Did you get my reply?','你收到我的回复了吗？','✉️📬'],
+ ['pry','Why did Dad pry the lid off the paint can?','爸爸为什么撬开了油漆罐的盖子？','🎨🪣'],
+ ['butterfly','Can you see the butterfly in the sky?','你能看见天空中的蝴蝶吗？','🦋☁️'],
+ ['reply','Can you help me write my reply?','你能帮我写回信吗？','✍️✉️'],
+ ['baby','My baby brother can sit up.','我的小弟弟会自己坐起来了。','👶🧸'],
+ ['july','The grass is dry in July.','七月的草很干。','7🌾'],
+ ['sly','The sly fox kept one eye on the hen.','狡猾的狐狸一直留意着那只母鸡。','🦊👁️'],
+ ['pry','Mom will try to pry the box open.','妈妈会试着撬开盒子。','👩📦'],
+ ['reply','The shy child gave a quiet reply.','害羞的孩子轻声回答了。','🧒💬'],
+ ['butterfly','The butterfly flew by the wild rose.','蝴蝶从野玫瑰旁飞过。','🦋🌹'],
+ ['july','My team will play in July.','我的队伍将在七月比赛。','7⚽']
+ ],
+ scenes:{eye:['Close one eye and look at the star.']},extra:[]
+})
+function picture73(line){
+ const scene=guidedUnits.get(73).rows.find(row=>row[1]===line)[3]
+ const [left,right]=Array.from(scene.replaceAll('\uFE0F',''))
+ const glyph=(x,y,s)=>'<text x="'+x+'" y="'+y+'" font-size="75" text-anchor="middle">'+s+'</text>'
+ const calendar='<rect x="24" y="23" width="109" height="111" rx="12" fill="white" stroke="#725339" stroke-width="4"/><path d="M25 48V34q0-10 12-10h83q12 0 12 10v14Z" fill="#ee6546"/><text x="78" y="116" font-size="64" font-weight="bold" text-anchor="middle" fill="#255276">7</text>'
+ const jar='<rect x="199" y="45" width="76" height="85" rx="14" fill="#b6ecef" stroke="#397d91" stroke-width="5"/><path d="M194 44l85-19" stroke="#bb4d26" stroke-width="14"/>'
+ const lands=left==='🦋'&&['✋','👒','🌹'].includes(right)
+ if(lands)return glyph(160,144,right)+'<g transform="translate(64 0) scale(.6)">'+glyph(160,100,left)+'</g>'
+ return (left==='7'?calendar:glyph(80,113,left))+(right==='🫙'?jar:glyph(233,113,right))
 }
