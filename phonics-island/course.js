@@ -48,6 +48,7 @@ taskPicture=function(item,j){
   const eyes=en==='cat'?'<path d="M34 36v4M66 36v4" stroke-width="6"/>':''
   return shade+(art?'<g transform="translate('+(cx-size/2)+' '+(133-size*.9)+') scale('+size/100+')" stroke="#523832" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">'+art+eyes+'</g>':'<text x="'+cx+'" y="119" text-anchor="middle" font-family="Apple Color Emoji,Segoe UI Emoji,Noto Color Emoji,sans-serif" font-size="'+Math.round(size*.79)+'">'+glyph+'</text>')
  }
+ if(j===93)return head+wall+floor+picture93(line)+"</svg>"
  if(j===92)return head+wall+floor+picture92(line)+"</svg>"
  if(j===91)return head+wall+floor+picture91(line)+"</svg>"
  if(j===90)return head+wall+floor+picture90(line)+"</svg>"
@@ -703,7 +704,7 @@ function campScene4(key,words){
 }
 
 // Keep word keys lowercase for recording and progress.
-function lessonLabel(en){return (n===73&&en==='july'||n===58&&en==='june'||n===57&&en==='pete'||n===11&&['sam','pam'].includes(en)||n===9&&['nan','tim','pam'].includes(en)||n===8&&en==='i'||n===6&&['pam','sam'].includes(en)||n===5&&['i','sam'].includes(en))?en[0].toUpperCase()+en.slice(1):en}
+function lessonLabel(en){return (n===93&&en==='august'||n===73&&en==='july'||n===58&&en==='june'||n===57&&en==='pete'||n===11&&['sam','pam'].includes(en)||n===9&&['nan','tim','pam'].includes(en)||n===8&&en==='i'||n===6&&['pam','sam'].includes(en)||n===5&&['i','sam'].includes(en))?en[0].toUpperCase()+en.slice(1):en}
 const extra5=[{raw:'cAp',en:'cap',cn:'鸭舌帽'},{raw:'hAm',en:'ham',cn:'火腿'}]
 lessons[4].bonus.find(w=>w.en==='pat').raw='pAt'
 lessons[4].bonus.push(...extra5)
@@ -7052,4 +7053,84 @@ function picture92(line){
  if(scene==='fridge')return '<rect x="112" y="10" width="96" height="140" rx="6" fill="white" stroke="#587488" stroke-width="5"/><path d="M112 55H208M193 20V42" stroke="#587488" stroke-width="4"/>'+glyph('🧃',160,125,58)
  const [a,b]=scene.match(/.(?:\uFE0F)?(?:\u200D.(?:\uFE0F)?)*/gu)
  return glyph(a,85,111)+glyph(b,235,111)
+}
+Object.assign(pronunciations,{dawn:'d ɔ n',draws:'d r ɔ z',crawls:'k r ɔ l z',drawer:'d r ɔ r'})
+installGuided(93,{
+ goal:'上关用 Would you like…? 问客人想要什么。今天加上 to draw，邀请朋友一起画画。听 saw 和 caught，再找出同一个元音的不同写法。',
+ soundWords:['sauce','saw','caught','laugh','launch','lunch','pause','cause','paw','claw','draw','straw','lawn','autumn','taught','daughter'],
+ question:'听听哪个词里有 au、aw 或 augh。再找一找，这组字母在词的哪里？',
+ pairs:[['soap','肥皂'],['pan','平底锅'],['cold','冷的'],['fold','折叠'],['lunch','午饭'],['see','看见'],['leaf','叶子'],['pit','小坑'],['dry','干的'],['street','街道'],['line','线'],['cat','猫'],['took','拿走了'],['day','白天'],['night','夜晚'],['apple','苹果'],['clap','拍手']],
+ pairHints:['sauce 的 au 读 /ɔ/，soap 的 oa 读 /oʊ/。','pause 的 au 和 saw 的 aw 听起来相似，结尾的 s 发 /z/。pan 中间是 /æ/。','cause 读完 au 后接 /z/。cold 的 o 读 /oʊ/。','fault 先读 /f/，接 au，再连读 /lt/。fold 的元音是 /oʊ/。','launch 和 lunch 都以 /ntʃ/ 结尾。launch 中间读 /ɔ/，lunch 读 /ʌ/。','saw 是 see 的过去式。saw 结尾稍圆唇，see 结尾嘴角展开。','law 以 aw 收尾，leaf 的 ea 读 /iː/，末尾还有 /f/。','paw 开头双唇松开后接 /ɔ/，pit 中间是 /ɪ/。','draw 和 dry 都从 /dr/ 开始。draw 保持一个元音，dry 滑向 /ɪ/。','straw 读完 /str/ 接 aw，street 中间的 ee 读 /iː/。','lawn 和 line 的尾音都是 /n/，中间分别是 /ɔ/ 和 /aɪ/。','caught 的 augh 只发一个元音，最后接 /t/。cat 的 a 读 /æ/。','taught 和 caught 押韵。took 中间是 /ʊ/，结尾是 /k/。','daughter 的第一个音节含 augh，gh 不出声。day 末尾是 /eɪ/。','naughty 先读 /n/ 接 augh，再接 /ti/。night 的 igh 读 /aɪ/。','autumn 的 au 在开头，末尾 n 不出声。apple 开头是 /æ/。','claw 和 clap 都从 /kl/ 开始。claw 结尾圆唇，clap 最后闭唇发 /p/。'],
+ heart:['laugh','law','leaf'],
+ title:'<ruby>絜<rt>jié</rt>钩<rt>gōu</rt></ruby>',
+ lore:'<b><ruby>絜<rt>jié</rt>钩<rt>gōu</rt></ruby> · 会爬树的鸟</b><small>《山海经·东山经》</small><span>还记得上关长着四只角的峳峳（yóu yóu）吗？同一座山里还住着絜钩。它的身子像野鸭，尾巴却像老鼠的尾巴。别只往水里找，它还很会爬树呢！</span>',
+ lines:[
+ ['Would you like some sauce with your rice?','你想在米饭里加点酱汁吗？'],
+ ['Can we pause the game?','我们能暂停一下游戏吗？'],
+ ['What was the cause of the fire?','起火的原因是什么？'],
+ ['It was my fault.','是我的错。'],
+ ['We will launch our rocket today.','我们今天要发射火箭。'],
+ ['I saw a duck in the tree.','我看见树上有一只鸭子。'],
+ ['We must follow the law.','我们必须遵守法律。'],
+ ['The dog put a paw on my knee.','小狗把一只脚掌搭在我膝盖上。'],
+ ['Would you like to draw with me?','你想和我一起画画吗？'],
+ ['I drink juice through a straw.','我用吸管喝果汁。'],
+ ['We had a picnic on the lawn.','我们在草坪上野餐。'],
+ ['I caught the ball with one hand.','我用一只手接住了球。'],
+ ['Dad taught me to ride a bike.','爸爸教会了我骑自行车。'],
+ ['Her daughter can ride a bike.','她的女儿会骑自行车。'],
+ ['The naughty puppy took my sock.','淘气的小狗叼走了我的袜子。'],
+ ['Leaves turn red in autumn.','秋天树叶变红了。'],
+ ['The cat has a sharp claw.','猫有一只尖尖的爪子。'],
+ ['Your story made me laugh.','你的故事逗得我笑了。']
+ ],
+ extensions:[{raw:'dAWn',en:'dawn',cn:'黎明'},{raw:'drAWs',en:'draws',cn:'画（第三人称单数）'},{raw:'crAWls',en:'crawls',cn:'爬行'},{raw:'drAWer',en:'drawer',cn:'抽屉'}],
+ rows:[
+ ['dawn','We saw the sun rise at dawn.','黎明时我们看到了日出。','sun'],
+ ['audio','Please pause the audio.','请暂停播放音频。','⏸️🔊'],
+ ['draws','Her daughter draws a duck.','她的女儿画了一只鸭子。','✏️🦆'],
+ ['saucer','I saw a cup on a saucer.','我看见茶碟上放着一个杯子。','cup'],
+ ['author','The author taught us to write stories.','这位作者教我们写故事。','✍️📖'],
+ ['crawls','A bug crawls across the lawn.','一只小虫爬过草坪。','bug'],
+ ['august','We saw a rocket launch in August.','八月我们观看了火箭发射。','8🚀'],
+ ['drawer','I keep a straw in the drawer.','我在抽屉里放了一根吸管。','straw'],
+ ['drawer','The naughty cat hid in the drawer.','淘气的猫躲在抽屉里。','cat'],
+ ['august','My daughter starts school in August.','我女儿八月开学。','8🏫'],
+ ['crawls','The baby crawls on the lawn.','宝宝在草坪上爬。','baby'],
+ ['author','The author made us laugh.','这位作者逗得我们哈哈大笑。','📖😂'],
+ ['saucer','The cat put a paw on the saucer.','猫把一只脚掌搭在茶碟上。','paw'],
+ ['draws','He draws a tree in autumn.','他画了一棵秋天的树。','✏️🍁'],
+ ['audio','The audio made my daughter laugh.','这段音频把我女儿逗笑了。','🔊😂'],
+ ['dawn','At dawn we saw a boat on the lake.','黎明时，我们看见湖上有一条船。','boat'],
+ ['draws','Who draws the pictures that make you laugh?','那些逗你笑的画是谁画的？','✏️😂'],
+ ['dawn','Would you like to see the rocket launch at dawn?','你想在黎明时看火箭发射吗？','rocket'],
+ ['drawer','Did you put the straw in this drawer?','你把吸管放进这个抽屉了吗？','straw'],
+ ['audio','Could you pause the audio for me?','能帮我暂停一下音频吗？','🔊⏸️'],
+ ['august','Did you play on the lawn in August?','你八月在草坪上玩了吗？','8⚽'],
+ ['saucer','Would you like to draw a cup and a saucer?','你想画一套茶杯和茶碟吗？','pencil'],
+ ['author','Which author wrote the story about the naughty dog?','那篇讲淘气小狗的故事是哪位作者写的？','📖🐶'],
+ ['crawls','What crawls under the leaves in autumn?','秋天，什么东西在落叶下爬？','leaves'],
+ ['saucer','I caught the saucer before it hit the floor.','茶碟落地前，我接住了它。','plate'],
+ ['crawls','A snail crawls past my straw.','一只蜗牛从我的吸管旁边爬过。','snail'],
+ ['author','The author draws a naughty cat.','这位作者画了一只淘气的猫。','✏️🐈','draws'],
+ ['audio','My daughter played the audio for me.','我女儿给我播放了这段音频。','👧🔊'],
+ ['drawer','My daughter put the pen in the drawer.','我女儿把笔放进了抽屉。','pen'],
+ ['august','I caught my first fish in August.','我八月钓到了自己的第一条鱼。','8🐟'],
+ ['dawn','We walked across the lawn at dawn.','黎明时我们走过草坪。','grass'],
+ ['draws','She draws a red straw in a cup.','她画了一个插着红吸管的杯子。','drink']
+ ],
+ scenes:{laugh:['Your story made me laugh.']},extra:[]
+})
+function picture93(line){
+ const scene=guidedUnits.get(93).rows.find(r=>r[1]===line)[3]
+ const glyph=(s,x,y,size=65)=>'<text text-anchor="middle" x="'+x+'" y="'+y+'" font-size="'+size+'">'+s+'</text>'
+ const lawn='<path d="M0 94Q80 66 320 90V160H0Z" fill="#80bf45"/>'
+ const straw='<path d="M152 119L180 57H208" stroke="#dc3f50" stroke-width="9" fill="none"/>'
+ if(['sun','boat','rocket','grass'].includes(scene))return '<rect width="320" height="160" fill="#ffc9a2"/><circle cx="98" cy="85" r="43" fill="#ff8a13"/>'+(scene==='grass'?lawn+glyph('🚶',218,130):'<rect y="90" width="320" height="70" fill="#5cb8da"/>'+glyph(({boat:'⛵',rocket:'🚀',sun:'☁️'})[scene],225,scene==='rocket'?76:106))
+ if(['cat','straw','pen'].includes(scene))return '<path d="M49 47H271L302 122H18Z" fill="#fedba0" stroke="#7d4a26" stroke-width="4"/>'+(scene==='straw'?straw:glyph(scene==='cat'?'🐱':'🖊️',160,100,77))+'<rect x="18" y="107" width="284" height="42" fill="#ca8041" stroke="#7d4a26" stroke-width="4"/><circle cx="160" cy="127" r="9" fill="#65432a"/>'
+ if(['cup','paw','pencil','plate'].includes(scene))return '<ellipse cx="158" cy="116" rx="102" ry="24" fill="white" stroke="#3189ae" stroke-width="5"/><ellipse cx="158" cy="116" rx="65" ry="12" fill="#d2eeff"/>'+(scene==='paw'?glyph('🐾',158,118):scene==='plate'?glyph('👐',159,82):glyph('☕',152,118,84)+(scene==='pencil'?glyph('✏️',254,73,52):''))
+ if(['baby','bug','leaves','snail'].includes(scene))return lawn+glyph(({baby:'👶',bug:'🐛',leaves:'🐛',snail:'🐌'})[scene],110,125)+(scene==='snail'?straw:glyph(scene==='leaves'?'🍂':'🌱',212,112,55))
+ if(scene==='drink')return '<path d="M110 85H210L199 147H121Z" fill="#90dafc" stroke="#397f97" stroke-width="4"/>'+straw
+ const [a,b]=scene.match(/.(?:\uFE0F)?(?:\u200D.(?:\uFE0F)?)*/gu)
+ return (a==='8'?'<rect x="43" y="41" width="86" height="83" rx="9" fill="white" stroke="#cf473d" stroke-width="5"/><path d="M43 53H129" stroke="#cf473d" stroke-width="18"/>'+glyph('8',86,113,49):glyph(a,85,112))+glyph(b,232,112)
 }
