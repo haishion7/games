@@ -48,6 +48,7 @@ taskPicture=function(item,j){
   const eyes=en==='cat'?'<path d="M34 36v4M66 36v4" stroke-width="6"/>':''
   return shade+(art?'<g transform="translate('+(cx-size/2)+' '+(133-size*.9)+') scale('+size/100+')" stroke="#523832" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">'+art+eyes+'</g>':'<text x="'+cx+'" y="119" text-anchor="middle" font-family="Apple Color Emoji,Segoe UI Emoji,Noto Color Emoji,sans-serif" font-size="'+Math.round(size*.79)+'">'+glyph+'</text>')
  }
+ if(j===94)return head+wall+floor+picture94(line)+"</svg>"
  if(j===93)return head+wall+floor+picture93(line)+"</svg>"
  if(j===92)return head+wall+floor+picture92(line)+"</svg>"
  if(j===91)return head+wall+floor+picture91(line)+"</svg>"
@@ -7133,4 +7134,85 @@ function picture93(line){
  if(scene==='drink')return '<path d="M110 85H210L199 147H121Z" fill="#90dafc" stroke="#397f97" stroke-width="4"/>'+straw
  const [a,b]=scene.match(/.(?:\uFE0F)?(?:\u200D.(?:\uFE0F)?)*/gu)
  return (a==='8'?'<rect x="43" y="41" width="86" height="83" rx="9" fill="white" stroke="#cf473d" stroke-width="5"/><path d="M43 53H129" stroke="#cf473d" stroke-width="18"/>'+glyph('8',86,113,49):glyph(a,85,112))+glyph(b,232,112)
+}
+installGuided(94,{
+ goal:'上关用 Would you like to draw…? 邀请朋友画画。今天把画画换成打球，再问 Do you want to…?。读一读 bread、team 和 great，听听 ea 的三种声音。',
+ soundWords:['bread','team','great','gate','head','heat','ready','red','ball','saw','tall','wall','wash','want','swan','talk'],
+ question:'听一听，两个词的元音有什么不同？再找找例词里的 ea 或 a。',
+ pairs:[['bead','珠子'],['heat','热量'],['seed','种子'],['street','街道'],['seat','座位'],['bowl','碗'],['cool','凉爽的'],['tail','尾巴'],['feel','感觉'],['hill','小山'],['mill','磨坊'],['ant','蚂蚁'],['wish','愿望'],['rain','雨'],['well','水井'],['win','获胜']],
+ pairHints:['bread 开头连读 /br/，ea 短促地读 /ɛ/。bead 没有 /r/，ea 读 /iː/。','head 和 heat 都有 hea。head 的 ea 像 bed 的 e，heat 的 ea 像 team 的 ea。','dead 和 bed 押韵，seed 中的 ee 读 /iː/。','spread 先连读 /spr/ 再接 /ɛd/。street 以 /str/ 开头，ee 读 /iː/。','instead 重读第二部分，末尾和 head 押韵。seat 的 ea 读 /iː/。','ball 的 a 像 saw 里的 aw，bowl 的 ow 读 /oʊ/。','call 中间稍圆唇读 /ɔ/。cool 的 oo 要更收圆，读 /uː/。','tall 中间保持 /ɔ/，tail 的 ai 要滑向 /ɪ/。','fall 的 a 读 /ɔ/，feel 的 ee 读 /iː/。','hall 和 hill 都以 /h/ 开头，听中间是 /ɔ/ 还是 /ɪ/。','mall 和 ball 押韵，mill 和 hill 押韵。','all 的 a 稍圆唇读 /ɔ/，ant 的 a 张开嘴读 /æ/。','wash 和 wish 都从 /w/ 开始，以 /ʃ/ 结束。wash 中间张口读 /ɑ/，wish 读 /ɪ/。','ready 的第一部分像 red，rain 的 ai 读 /eɪ/。','wall 和 ball 押韵。well 的 e 读 /ɛ/，和 bread 的 ea 一样。','want 先圆唇发 /w/，再张口接 /ɑ/，末尾别漏掉 /t/。win 中间读 /ɪ/。'],
+ heart:['great','green','gate'],
+ title:'<ruby>妴<rt>yuàn</rt>胡<rt>hú</rt></ruby>',
+ lore:'<b><ruby>妴<rt>yuàn</rt>胡<rt>hú</rt></ruby> · 尸胡之山</b><small>《山海经·东山经》</small><span>上关的絜（jié）钩像野鸭，却长着老鼠尾巴。这次去尸胡之山找妴胡。远看它像一头麋（mí）鹿，走近看，才发现它长着一双鱼一样的眼睛！</span>',
+ lines:[
+ ['Would you like some bread with your soup?','你想配着汤吃点面包吗？'],
+ ['Put your hands on your head.','把双手放在头上。'],
+ ['A dead leaf fell from the tree.','一片枯叶从树上落了下来。'],
+ ['Spread the jam on the bread.','把果酱涂在面包上。'],
+ ['We can play inside instead.','我们可以改在屋里玩。'],
+ ['Would you like to play ball?','你想一起打球吗？'],
+ ['Can I call Grandma after lunch?','午饭后我能给奶奶打电话吗？'],
+ ['How tall is that tree?','那棵树有多高？'],
+ ['The leaves fall in autumn.','秋天树叶会落下来。'],
+ ['Please walk in the hall.','在走廊里请慢慢走。'],
+ ['We went to the mall by bus.','我们坐公交车去了商场。'],
+ ['We all took turns.','我们大家轮流来。'],
+ ['Wash your hands before lunch.','午饭前洗洗手。'],
+ ['Are you ready to play?','你准备好玩了吗？'],
+ ['The clock is on the wall.','钟挂在墙上。'],
+ ['Do you want to play ball with me?','你想和我一起打球吗？'],
+ ['That was a great catch!','那个球接得真棒！']
+ ],
+ extensions:[{raw:'sAlt',en:'salt',cn:'盐'},{raw:'swAn',en:'swan',cn:'天鹅'}],
+ rows:[
+ ['heavy','The box of bread is heavy.','这箱面包很重。','📦🍞'],
+ ['talk','Do you want to talk on the phone?','你想打电话聊聊吗？','📱💬'],
+ ['feather','I saw a feather fall.','我看见一根羽毛飘落下来。','down'],
+ ['swan','The swan put its head under the water.','天鹅把头伸进水下。','dive'],
+ ['health','A good night of sleep is great for your health.','好好睡一晚对健康很有好处。','🛏️💚'],
+ ['salt','Do you want salt on your eggs?','你想在鸡蛋上撒盐吗？','🧂🍳'],
+ ['sweater','I wash my sweater by hand.','我用手洗毛衣。','wash'],
+ ['sweat','I wipe the sweat off my head.','我擦掉头上的汗。','😅💧'],
+ ['sweat','We all sweat when we run.','我们跑步时都会出汗。','🏃💦'],
+ ['swan','A tall swan stood by the lake.','一只高大的天鹅站在湖边。','lake'],
+ ['salt','We need salt to make bread.','我们做面包需要盐。','🧂🍞'],
+ ['sweater','I found my sweater in the hall.','我在走廊里找到了我的毛衣。','hall'],
+ ['talk','We can talk after the ball game.','球赛结束后我们可以聊聊。','⚽💬'],
+ ['health','We all learned about health at school.','我们都在学校学了健康知识。','🏫💚'],
+ ['heavy','The ball is too heavy for me.','这个球对我来说太重了。','ball'],
+ ['feather','The feather landed on my head.','羽毛落在了我的头上。','head'],
+ ['health','Do you want to learn about health?','你想学点健康知识吗？','📖💚'],
+ ['feather','Do you want to draw a feather?','你想画一根羽毛吗？','draw'],
+ ['heavy','Can we use a heavy ball instead?','我们可以换个重一点的球吗？','ball'],
+ ['sweat','Do you sweat when you play ball?','你打球时会出汗吗？','🏀😅'],
+ ['sweater','Do you want to wear your red sweater?','你想穿那件红毛衣吗？','red'],
+ ['talk','Are you ready to talk to the class?','你准备好给全班同学讲话了吗？','🧑‍🏫💬'],
+ ['swan','Did you see the swan turn its head?','你看见天鹅转头了吗？','turn'],
+ ['salt','Would you like to add salt instead of sauce?','你想改放盐，不放酱汁吗？','🧂🥣'],
+ ['salt','I put the salt next to the bread.','我把盐放在了面包旁。','🍞🧂'],
+ ['health','We all need clean water for good health.','为了身体健康，我们都需要干净的水。','💧💚'],
+ ['sweat','I wash the sweat off my face.','我洗掉脸上的汗水。','💦😅'],
+ ['heavy','My bag was heavy after our trip to the mall.','逛完商场后，我的包很重。','🛍️🏬'],
+ ['swan','I saw a white swan feather fall.','我看见一根白色的天鹅羽毛飘落下来。','both','feather'],
+ ['talk','We want to talk about the game.','我们想聊聊那场比赛。','💬🏀'],
+ ['feather','I put a feather on the tall hat.','我在高帽子上插了一根羽毛。','hat'],
+ ['sweater','My blue sweater is ready to wear.','我的蓝毛衣可以穿了。','blue']
+ ],
+ scenes:{great:['That was a great catch!']},extra:[]
+})
+function picture94(line){
+ const scene=guidedUnits.get(94).rows.find(r=>r[1]===line)[3]
+ const glyph=(s,x,y,size=66)=>'<text text-anchor="middle" x="'+x+'" y="'+y+'" font-size="'+size+'">'+s+'</text>'
+ const water='<rect y="99" width="320" height="61" fill="#64cbe9"/>'
+ const feather='<g transform="translate(198 14) rotate(20)"><path d="M10 98Q-36 40 24 0Q56 53 10 98Z" fill="white" stroke="#5e7399" stroke-width="3"/><path d="M7 115L24 16M16 63L-2 47M13 83L32 64M19 48L33 30" fill="none" stroke="#5e7399" stroke-width="3"/></g>'
+ if(['lake','turn','dive','both'].includes(scene)){
+  const neck=scene==='dive'?'M116 82Q53 8 45 122':scene==='turn'?'M109 84Q58 15 152 33':'M112 85Q60 15 61 42'
+  const [x,y]=scene==='dive'?[45,122]:scene==='turn'?[152,33]:[61,42]
+  return water+'<g transform="translate('+(scene==='both'?0:50)+' 0)"><ellipse cx="128" cy="87" rx="58" ry="24" fill="white"/><path d="'+neck+'" stroke="white" stroke-width="16" fill="none"/><g transform="translate('+x+' '+y+') scale('+(scene==='turn'?1:-1)+' 1)"><path d="M5 -4L31 7L5 6Z" fill="#dc6517"/><circle r="13" fill="white"/><circle cx="4" cy="-2" r="3"/></g></g>'+(scene==='both'?feather:'')
+ }
+ if(['hat','head','draw','down'].includes(scene))return glyph(({hat:'🎩',head:'👦',draw:'✏️',down:'⬇️'})[scene],104,124,74)+feather
+ if(['red','blue','wash','hall'].includes(scene))return (scene==='wash'?water+glyph('💧',54,96):scene==='hall'?glyph('🚪',52,123):'')+'<g transform="translate('+(scene==='hall'?38:0)+' 0)"><path d="M137 30Q160 69 183 30L207 38L253 108L226 126L202 88V141H118V88L94 126L67 108L113 38Z" fill="'+(scene==='red'?'#dd4140':'#227cca')+'" stroke="#413647" stroke-width="4"/><path d="M119 90H201M119 106H201" stroke="#ffefd3" stroke-width="8"/></g>'
+ if(scene==='ball')return glyph('🏀',158,110,104)+'<path d="M70 118H250L270 145H50Z" fill="#57789f"/><rect x="131" y="125" width="55" height="16" fill="white"/>'
+ const [a,b]=scene.match(/.(?:\uFE0F)?(?:\u200D.(?:\uFE0F)?)*/gu)
+ return glyph(a,86,110)+glyph(b,234,110)
 }
