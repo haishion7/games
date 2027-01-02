@@ -48,6 +48,7 @@ taskPicture=function(item,j){
   const eyes=en==='cat'?'<path d="M34 36v4M66 36v4" stroke-width="6"/>':''
   return shade+(art?'<g transform="translate('+(cx-size/2)+' '+(133-size*.9)+') scale('+size/100+')" stroke="#523832" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">'+art+eyes+'</g>':'<text x="'+cx+'" y="119" text-anchor="middle" font-family="Apple Color Emoji,Segoe UI Emoji,Noto Color Emoji,sans-serif" font-size="'+Math.round(size*.79)+'">'+glyph+'</text>')
  }
+ if(j===88)return head+wall+floor+picture88(line)+"</svg>"
  if(j===87)return head+wall+floor+picture87(line)+"</svg>"
  if(j===86)return head+wall+floor+picture86(line)+"</svg>"
  if(j===85)return head+wall+floor+picture85(line)+"</svg>"
@@ -6642,6 +6643,91 @@ function picture87(line){
  if(scene==='ribbons')return glyph(83,111,'🎀')+glyph(237,111,'🎀')+glyph(237,40,'👇',35)
  if(scene==='knot')return '<path d="M17 102C178 105 136 26 187 29S232 145 153 114S63 31 112 33S159 104 299 110" stroke="#925031" stroke-width="12" stroke-linecap="round" fill="none"/>'
  if(scene==='pillows')return '<g stroke="#6585b4" stroke-width="4" fill="white"><rect x="40" y="49" width="108" height="68" rx="17" transform="rotate(25 94 83)"/><rect x="172" y="49" width="108" height="68" rx="17" transform="rotate(-25 226 83)"/></g>'+glyph(160,75,'💥',46)
+ const [a,b]=scene.match(/.(?:\uFE0F)?(?:\u200D.(?:\uFE0F)?)*/gu)
+ return glyph(84,110,a)+glyph(234,110,b)
+}
+
+Object.assign(pronunciations,{trail:'t r eɪ l',fries:'f r aɪ z',flashlight:'f l æ ʃ l aɪ t'})
+installGuided(88,{
+ goal:'上关点心时间说过 May I have a piece of pie? 今天把 pie 换成 bread。读一读这两句，再找出 bread 里的特殊读音。去公园时，试着在 playground 和 flashlight 里找出熟悉的 play 和 light。',
+ soundWords:['rain','play','see','team','key','tree','boat','snow','toe','pie','light','sky','piece','bread','bed','tea'],
+ question:'听两个词，找出元音的不同。哪个要圆唇、展开嘴角或滑动？',
+ pairs:[['run','跑'],['plan','计划'],['say','说'],['time','时间'],['kite','风筝'],['bat','球棒'],['now','现在'],['tea','茶'],['pay','付款'],['lit','点亮了'],['why','为什么'],['tray','托盘'],['got','得到了'],['school','学校']],
+ pairHints:['开头和结尾都是 /r/ 和 /n/。rain 的 ai 滑向 /ɪ/，run 的 u 是短音 /ʌ/。','先连读 /pl/。play 的 ay 在长 a 结束，plan 的短 a 后还有 /n/。','先发 /s/。see 用 ee 保持 /iː/，say 的 ay 要从 /e/ 滑向 /ɪ/。','两头都是 /t/ 和 /m/。team 的 ea 读长 e，time 的 i 和末尾 e 配合读长 i。','先读 /k/。key 的 ey 读长 e 就停，kite 读长 i 后还要发 /t/。','boat 的 oa 从稍圆的嘴形收小，bat 的 a 张大嘴读短音，最后都收在 /t/。','snow 的 ow 和 boat 里的 oa 同音。now 的 ow 从张大嘴开始读 /aʊ/。','先发 /t/。toe 末尾的 oe 圆唇读长 o，tea 的 ea 嘴角展开读长 e。','先闭唇发 /p/。pie 里的 ie 从 /a/ 起，pay 里的 ay 从 /e/ 起，都滑向 /ɪ/。','开头和结尾一样。light 里 igh 合成一个长 i，lit 里的 i 只发短音 /ɪ/。','两个词开头都先圆唇发 /w/。way 的 ay 读 /eɪ/，why 里的 y 读 /aɪ/。','先把 /tr/ 连起来。tree 末尾平稳读长 e，tray 末尾滑动读长 a。','goat 中间是长 o，嘴唇慢慢收圆。got 中间读短 o，张口发 /ɑ/。','先连读 /sk/。sky 的 y 和 pie 的 ie 一样读长 i。school 里的 oo 读 /uː/，最后还有 /l/。'],
+ heart:['bread','bed','bead'],
+ title:'<ruby>犰<rt>qiú</rt>狳<rt>yú</rt></ruby>',
+ lore:'<b><ruby>犰<rt>qiú</rt>狳<rt>yú</rt></ruby> · 余<ruby>峨<rt>é</rt></ruby>之山</b><small>《山海经·东山经》</small><span>上一关的珠<ruby>蟞<rt>biē</rt></ruby>鱼有六只脚。再往南走，余峨山上有个像兔子的小家伙，长着鸟<ruby>喙<rt>huì</rt></ruby>和蛇尾巴。</span><span>书里说它“见人则眠”。要是你走近它，它就睡着了！想一想，只看尾巴，你会把它认成哪种动物？</span>',
+ lines:[
+ ['The rain stopped before lunch.','午饭前雨停了。'],
+ ['May we play outside now?','我们现在可以出去玩吗？'],
+ ['I can see the lake from here.','从这里我能看见湖。'],
+ ['Our team wore green.','我们队穿的是绿色队服。'],
+ ['I left my key in my coat.','我把钥匙落在外套里了。'],
+ ['We took a boat across the lake.','我们坐船过了湖。'],
+ ['The snow covered the hill.','雪盖住了山坡。'],
+ ['A crab ran past my toe.','一只螃蟹从我的脚趾旁跑过。'],
+ ['May I have a piece of pie?','我可以吃一块派吗？'],
+ ['Please turn off the light.','请把灯关掉。'],
+ ['Which way is the park?','去公园往哪边走？'],
+ ['We sat under a tree.','我们坐在一棵树下。'],
+ ['The goat ate a leaf.','山羊吃了一片叶子。'],
+ ['A kite flew high in the sky.','一只风筝在天上飞得很高。'],
+ ['May I have a piece of bread?','我可以吃一块面包吗？']
+ ],
+ extensions:[{raw:'trAIl',en:'trail',cn:'小路'},{raw:'frIEs',en:'fries',cn:'薯条'},{raw:'flashlIGHt',en:'flashlight',cn:'手电筒'}],
+ rows:[
+ ['trail','The trail goes past a tall tree.','小路经过一棵高树。','tree'],
+ ['steam','I see steam above the soup.','我看见汤上方冒着热气。','soup'],
+ ['road','The road is wet after the rain.','雨后路面湿漉漉的。','road'],
+ ['fries','We had fries and apple pie.','我们吃了薯条和苹果派。','🍟🥧'],
+ ['playground','Our team met at the playground.','我们队在操场集合了。','⚽🏫'],
+ ['dream','I had a dream about a flying boat.','我梦见一艘会飞的船。','fly'],
+ ['throw','Throw the ball high into the sky.','把球高高地抛向天空。','ball'],
+ ['flashlight','I used a flashlight to find my key.','我用手电筒找到了钥匙。','key'],
+ ['throw','We play a game and throw a ball.','我们玩抛球游戏。','🙌⚾'],
+ ['dream','In my dream I could fly over the tree.','梦里我能飞过那棵树。','💭🌳'],
+ ['playground','We saw a goat by the playground.','我们在操场旁看见一只山羊。','🐐🏫'],
+ ['road','A goat stood in the road.','一只山羊站在路中间。','goat'],
+ ['steam','The steam made it hard to see.','蒸汽让人看不清了。','fog'],
+ ['trail','We took the trail on the way back.','回来时我们走了那条小路。','trail'],
+ ['flashlight','The flashlight gave us enough light to read.','手电筒的光足够我们看书。','book'],
+ ['fries','The team shared a plate of fries.','队员们分吃了一盘薯条。','🍟⚽'],
+ ['steam','Can you see steam from the hot tea?','你能看见热茶冒出的热气吗？','tea'],
+ ['flashlight','Can you see the stars with the flashlight off?','关掉手电筒后，你能看见星星吗？','stars'],
+ ['trail','Which trail will take us to the boat?','哪条小路通往那艘船？','boat'],
+ ['playground','Can we play at the playground after school?','放学后我们能去操场玩吗？','🏫⚽'],
+ ['fries','Would you like fries or bread with your soup?','你的汤想配薯条还是面包？','🍟🍞'],
+ ['throw','Can you throw the ball over the tree?','你能把球扔过那棵树吗？','treeBall'],
+ ['dream','Did you see a goat in your dream?','你在梦里看到山羊了吗？','💭🐐'],
+ ['road','Which way does this road go?','这条路通向哪边？','sign'],
+ ['fries','I ate my fries under a tree.','我在树下吃了薯条。','🌳🍟'],
+ ['road','Snow covered the road.','雪盖住了道路。','snow'],
+ ['dream','In my dream the sky was green.','梦里的天空是绿色的。','green'],
+ ['throw','I can throw the ball to a friend on my team.','我能把球扔给队里的朋友。','⚾🙌'],
+ ['steam','We saw steam rise from the boat.','我们看到蒸汽从船上升起。','steamBoat'],
+ ['playground','The rain kept us off the playground.','下雨了，我们没法去操场玩。','🌧️🏫'],
+ ['trail','The goat ran down the trail.','山羊沿着小路跑去。','trailGoat'],
+ ['flashlight','The light from my flashlight lit up the trail.','手电筒的光照亮了小路。','trailLight','trail']
+ ],
+ scenes:{bread:['May I have a piece of bread?'],day:['It was a good day to play outside.'],paint:['We used green paint for the tree.']},extra:[['It was a good day to play outside.','那天天气很好，适合出去玩。'],['We used green paint for the tree.','我们用绿色颜料画树。']]
+})
+function picture88(line){
+ const scene=guidedUnits.get(88).rows.find(r=>r[1]===line)[3]
+ const glyph=(x,y,s,size=59)=>'<text x="'+x+'" y="'+y+'" font-size="'+size+'" text-anchor="middle">'+s+'</text>'
+ const path='<path d="M152 66Q206 87 77 157H210Q252 105 164 66" fill="#e6bc7e"/>'
+ const rays='<path d="M124 78L256 24V134Z" fill="#fff2a0" opacity=".85"/>'+glyph(87,105,'🔦',63)
+ const dark='<rect width="320" height="160" fill="#273e61"/>'
+ const mist='<path d="M132 70q-18-16 0-30t0-30M160 70q-18-16 0-30t0-30M188 70q-18-16 0-30t0-30" stroke="white" stroke-width="8" fill="none" stroke-linecap="round"/>'
+ if(line.includes('playground'))return '<rect x="6" y="83" width="308" height="69" rx="5" fill="#6cbc73"/><ellipse cx="160" cy="117" rx="44" ry="22" fill="none" stroke="white" stroke-width="3"/><path d="M160 85v66M38 131V38H86V131M38 62H86M38 84H86M38 106H86" stroke="#375680" fill="none" stroke-width="7"/><path d="M85 39C130 39 126 126 178 126" fill="none" stroke="#ea7328" stroke-width="13" stroke-linecap="round"/>'+glyph(241,115,scene.match(/.(?:\uFE0F)?/gu).find(x=>x!=='🏫'))
+ if(['tea','soup','steamBoat','fog'].includes(scene))return glyph(160,138,{tea:'🍵',soup:'🍲',steamBoat:'🚢',fog:'🪟'}[scene],78)+mist
+ if(['tree','trail','boat','trailGoat'].includes(scene))return path+glyph(138,76,{tree:'🌳',trail:'🚶',boat:'⛵',trailGoat:'🐐'}[scene])
+ if(['road','goat','sign','snow'].includes(scene))return '<path d="M132 42H184L288 160H37Z" fill="#737e88"/><path d="M159 52V160" stroke="white" stroke-width="5" stroke-dasharray="13 11"/>'+glyph(161,98,{road:'🌧️',goat:'🐐',sign:'↗️',snow:'❄️'}[scene])
+ if(scene==='trailLight')return dark+path+rays
+ if(scene==='key'||scene==='book')return dark+rays+glyph(211,99,scene==='key'?'🔑':'📖',45)
+ if(scene==='stars')return dark+glyph(213,83,'✨')+glyph(67,135,'🔦')
+ if(scene==='ball'||scene==='treeBall')return (scene==='treeBall'?glyph(178,148,'🌳',90):glyph(89,149,'🙌'))+glyph(160,46,'⚽',40)
+ if(scene==='fly')return glyph(74,122,'☁️')+glyph(160,89,'⛵')+glyph(245,128,'☁️')
+ if(scene==='green')return '<rect width="320" height="160" fill="#53b77c"/>'+glyph(156,94,'☁️')
  const [a,b]=scene.match(/.(?:\uFE0F)?(?:\u200D.(?:\uFE0F)?)*/gu)
  return glyph(84,110,a)+glyph(234,110,b)
 }
