@@ -48,6 +48,7 @@ taskPicture=function(item,j){
   const eyes=en==='cat'?'<path d="M34 36v4M66 36v4" stroke-width="6"/>':''
   return shade+(art?'<g transform="translate('+(cx-size/2)+' '+(133-size*.9)+') scale('+size/100+')" stroke="#523832" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">'+art+eyes+'</g>':'<text x="'+cx+'" y="119" text-anchor="middle" font-family="Apple Color Emoji,Segoe UI Emoji,Noto Color Emoji,sans-serif" font-size="'+Math.round(size*.79)+'">'+glyph+'</text>')
  }
+ if(j===75)return head+wall+floor+picture75(line)+"</svg>"
  if(j===74)return head+wall+floor+picture74(line)+"</svg>"
  if(j===73)return head+wall+floor+picture73(line)+"</svg>"
  if(j===72)return head+wall+floor+picture72(line)+"</svg>"
@@ -5563,6 +5564,90 @@ function picture74(line){
  if(scene==='shelf'||scene==='desk')return table+dust+glyph(148,80,scene==='shelf'?'🧸':line.includes('cloth')?'🧽':'📚',62)
  if(scene==='bowl')return glyph(92,116,'🐕')+'<path d="M152 92h130q-66 109-130 0" fill="#69c7ec" stroke="#135c8b" stroke-width="5"/><ellipse cx="217" cy="92" rx="65" ry="12" fill="white" stroke="#135c8b" stroke-width="5"/>'
  if(scene==='bench')return glyph(145,125,'🌳',110)+'<ellipse cx="194" cy="135" rx="88" ry="10" fill="#416341" opacity=".4"/><path d="M152 104h101M165 104v29M242 104v29M165 84h77" stroke="#a46638" stroke-width="10"/>'
+ const [a,b]=Array.from(scene.replaceAll('\uFE0F',''))
+ return glyph(79,114,a)+glyph(236,114,b)
+}
+
+Object.assign(pronunciations,{puddle:'p ʌ d ə l'})
+installGuided(75,{
+ goal:'上次拍了两下读 hap·py，今天也拍两下，试试 ap·ple。第二拍从轻轻的 /iː/ 变成了 /pəl/。把 apple、table、smile 各读一遍，找出只拍一下的词。',
+ soundWords:['happy','apple','apple','maple','table','bubble','title','little','candle','middle','puzzle','wiggle','pickle','tickle','turtle','purple','buckle','circle','smile','simple'],
+ question:'跟着拍手，哪个词有两拍，最后轻轻收在 /l/？',
+ pairs:[['tape','胶带'],['bug','小虫'],['pet','宠物'],['cap','帽子'],['smile','微笑'],['map','地图'],['lit','点亮了'],['bike','自行车'],['top','顶部'],['can','罐子'],['hand','手'],['buzz','嗡嗡声'],['wig','假发'],['big','大的'],['pick','挑选'],['tick','滴答声'],['cart','手推车'],['bird','鸟'],['turn','转弯'],['mill','磨坊']],
+ pairHints:['tape 和 table 都有长 a。tape 在 /p/ 收住，table 还要接轻轻的 /bəl/。','先听相同的短 u。bubble 加上 /bəl/ 才说完，两个 b 连在一起只发一次音。','pet 的短 e 后是 /t/。pebble 的短 e 后还有轻轻的一拍 /bəl/。','先听短 a。cap 在 /p/ 停下，apple 的 /p/ 后还要收在 /l/。','simple 分成 sim·ple。smile 的 l 前面是 i，读长 i，只拍一下。','map 用短 a。maple 分成 ma·ple，第一拍读长 a，第二拍轻。','读完 lit 别急着停。little 还要轻轻收在 /l/，两个 t 不用读两遍。','bike 和 title 都读长 i。title 的 t 后还有轻轻的一拍。','top 的短 o 后收在 /p/。bottle 的短 o 后接轻轻的 /təl/。','先读 can，再接 /dəl/，就从罐子变成了蜡烛。','先读 hand，再把最后的 /d/ 和 /əl/ 连起来，不要重复读 d。','buzz 在 /z/ 停下。puzzle 的两个 z 也只发一次 /z/，后面再接 /əl/。','wig 的 /ɡ/ 后面加上轻轻的 /əl/，就能读出 wiggle。','big 只拍一下。giggle 有两拍，第二拍从 /ɡ/ 滑到 /l/。','pick 和 pickle 都只读一次 /k/。pickle 末尾还要轻轻收在 /l/。','tick 是一声滴答。接上 /əl/ 就成了 tickle，只发一次 /k/。','听完开头的 /ɑr/，marble 还要接 /bəl/。cart 最后是 /t/。','bird 和 purple 都有 /ɝ/。purple 还有轻轻的 /pəl/。','先听相同的 /tɝ/。turn 收在 /n/，turtle 再接 /təl/。','mill 的两个 l 在同一拍里。middle 有两拍，读出中间的 /d/ 再收在 /l/。'],
+ heart:['smile','simple','little'],
+ title:'飞鼠',
+ lore:'<b>飞鼠 · 天池之山</b><small>《山海经·北山经》</small><span>告别马成之山的<ruby>鶌<rt>qū</rt>鶋<rt>jū</rt></ruby>，先向东北走七十里到咸山，再向东北走二百里，才到天池之山。这里没有草木，却有许多带花纹的石头。</span><span>石头旁有只小兽，身体像兔子，脑袋却像老鼠。书里说它“以其背飞”，用背飞起来。你能想象它起飞的样子吗？</span>',
+ lines:[
+ ['Can you help me set the table?','你能帮我摆好餐具吗？'],
+ ['I can blow a big bubble.','我能吹一个大泡泡。'],
+ ['I found a smooth pebble by the lake.','我在湖边捡到了一颗光滑的卵石。'],
+ ['Cut the apple in half.','把苹果切成两半。'],
+ ['Let us play a simple game.','我们来玩个简单的游戏吧。'],
+ ['A red leaf fell from the maple tree.','一片红叶从枫树上落了下来。'],
+ ['My little dog has muddy feet.','我的小狗脚上沾满了泥。'],
+ ['What is the title of this book?','这本书的书名是什么？'],
+ ['My water bottle is empty.','我的水瓶空了。'],
+ ['Dad lit a candle.','爸爸点了一支蜡烛。'],
+ ['Hold the cup by the handle.','握住杯子的把手。'],
+ ['I found the last piece of the puzzle.','我找到了最后一块拼图。'],
+ ['Can you wiggle your toes?','你能动动脚趾吗？'],
+ ['That silly face made me giggle.','那个鬼脸逗得我咯咯笑。'],
+ ['I like a pickle with my sandwich.','我喜欢吃三明治时配一根腌黄瓜。'],
+ ['Please do not tickle my feet.','请不要挠我的脚。'],
+ ['The marble rolled under the bed.','弹珠滚到了床底下。'],
+ ['My new hat is purple.','我的新帽子是紫色的。'],
+ ['The turtle sat on a rock.','乌龟趴在一块石头上。'],
+ ['Stand in the middle of the room.','站在房间中间。'],
+ ['Your smile makes me happy.','你的微笑让我开心。']
+ ],
+ extensions:[{raw:'ketTLE',en:'kettle',cn:'水壶'},{raw:'pudDLE',en:'puddle',cn:'水洼'},{raw:'genTLE',en:'gentle',cn:'轻柔的'},{raw:'cirCLE',en:'circle',cn:'圆圈'},{raw:'trianGLE',en:'triangle',cn:'三角形'}],
+ rows:[
+ ['needle','Mom put the needle and thread on the table.','妈妈把针线放在桌上。','needle'],
+ ['jungle','The little monkey lives in the jungle.','小猴子生活在丛林里。','🐒🌴'],
+ ['buckle','My belt has a purple buckle.','我的腰带上有个紫色搭扣。','buckle'],
+ ['kettle','The kettle has a black handle.','水壶有一个黑色的把手。','kettle'],
+ ['puddle','The puppy ran into a little puddle.','小狗跑进了一个小水洼。','🐕💦'],
+ ['gentle','The baby gave me a gentle smile.','宝宝对我温柔地笑了笑。','👶😊'],
+ ['circle','Draw a circle around the apple.','在苹果外面画一个圈。','circle'],
+ ['triangle','Draw a purple triangle.','画一个紫色的三角形。','triangle'],
+ ['puddle','A maple leaf landed in a puddle.','一片枫叶落在了水洼里。','🍁💦'],
+ ['circle','We sat in a circle to play a simple game.','我们围坐成一圈玩了个简单的游戏。','circle'],
+ ['gentle','A gentle wind blew out the candle.','一阵微风吹灭了蜡烛。','💨🕯️'],
+ ['needle','Dad used a needle to sew a button on my purple shirt.','爸爸用针给我的紫衬衫缝了一颗扣子。','needle'],
+ ['jungle','This puzzle shows a tiger in the jungle.','这幅拼图里有一只丛林中的老虎。','🐅🌴'],
+ ['triangle','Put the triangle in the middle of the page.','把三角形放在书页中间。','triangle'],
+ ['kettle','The kettle is on the table by the window.','水壶放在窗边的桌子上。','kettle'],
+ ['buckle','The little boy can close the buckle on his bag.','小男孩能扣上自己包上的搭扣。','buckle'],
+ ['triangle','Can you find the triangle in this puzzle?','你能在这幅拼图里找到三角形吗？','triangle'],
+ ['kettle','Can you see the handle on the kettle?','你能看到水壶的把手吗？','kettle'],
+ ['buckle','Where is the buckle on my purple bag?','我的紫色包上的搭扣在哪里？','buckle'],
+ ['jungle','What is the title of your book about the jungle?','你那本讲丛林的书叫什么名字？','📖🌴'],
+ ['gentle','Can you give the little puppy a gentle pat on the back?','你能轻轻拍拍这只小狗的背吗？','🐶✋'],
+ ['puddle','Why did the little dog jump over the puddle?','那只小狗为什么跳过水洼？','🐕💦'],
+ ['needle','Can you find the needle in the middle of the picture?','你能找到图画中间的那根针吗？','needle'],
+ ['circle','Can you put a pebble in the circle?','你能把一颗卵石放进圈里吗？','circle'],
+ ['buckle','The buckle on my little bag is loose.','我小包上的搭扣松了。','buckle'],
+ ['triangle','I drew a triangle under the title.','我在标题下画了一个三角形。','triangle'],
+ ['puddle','A little bird took a bath in the puddle.','一只小鸟在水洼里洗了个澡。','🐦💦'],
+ ['circle','Put the purple marble in the circle.','把紫色弹珠放进圆圈里。','circle'],
+ ['jungle','The little tiger hid in the jungle.','小老虎躲进了丛林。','🐯🌴'],
+ ['needle','The needle is in a little box.','针放在一个小盒子里。','needle'],
+ ['gentle','The little boy gave the dog a gentle hug.','小男孩轻轻抱了抱狗。','👦🐕'],
+ ['kettle','Dad put the kettle in the middle of the table.','爸爸把水壶放在桌子中间。','kettle']
+ ],
+ scenes:{smile:['Your smile makes me happy.']},extra:[]
+})
+function picture75(line){
+ const scene=guidedUnits.get(75).rows.find(r=>r[1]===line)[3]
+ const glyph=(x,y,s,size=67)=>'<text x="'+x+'" y="'+y+'" font-size="'+size+'" text-anchor="middle">'+s+'</text>'
+ const table='<path d="M42 121h236M65 122v31M255 122v31" stroke="#865732" stroke-width="11"/>'
+ if(scene==='kettle')return (line.includes('table')?table:'')+'<path d="M125 75V54a35 35 0 0 1 70 0v21" fill="none" stroke="#27233a" stroke-width="11"/><path d="M112 87L76 53h22l25 12Q131 49 160 49T205 74L216 114H105Z" stroke="#9a3923" stroke-width="4" fill="#ff984f"/><rect x="132" y="41" width="56" height="12" rx="5" fill="#6e493b"/>'
+ if(scene==='needle')return (line.includes('picture')?'<rect x="52" y="8" width="216" height="137" fill="#fffbe4" stroke="#955421" stroke-width="7"/>':line.includes('table')?table:line.includes('shirt')?glyph(244,113,'👕'):line.includes('box')?glyph(240,115,'📦'):'')+'<path d="M101 27L160 124L113 20Z" fill="#668394"/><ellipse cx="108" cy="24" rx="7" ry="12" transform="rotate(-30 108 24)" stroke="#526e86" stroke-width="5" fill="white"/><path d="M110 23C152 7 218 85 155 76S43 103 73 45" fill="none" stroke="#eb4661" stroke-width="4"/>'
+ if(scene==='buckle'&&line.includes('bag'))return '<path d="M126 47V29Q160 3 194 29V47" fill="none" stroke="#5e327d" stroke-width="10"/><rect x="82" y="36" width="156" height="111" rx="25" fill="#8657c3" stroke="#462464" stroke-width="5"/><path d="M83 77Q160 118 237 77" fill="none" stroke="#533783" stroke-width="6"/><path d="M160 61v73" stroke="#36214d" stroke-width="25"/><rect x="134" y="79" width="52" height="36" rx="7" fill="#ffec9b" stroke="#9f6513" stroke-width="6"/><path d="M158 75v27" stroke="#9f6513" stroke-width="6"/>'
+ if(scene==='buckle')return '<path d="M14 85H306" stroke="#945332" stroke-width="40"/><rect x="111" y="53" width="98" height="64" rx="10" stroke="#7241ac" stroke-width="13" fill="#fff1c5"/><path d="M155 85h60" stroke="#66428e" stroke-width="9" stroke-linecap="round"/>'
+ if(scene==='circle')return '<circle cx="160" cy="79" r="60" fill="#fff7dc" stroke="#416ab4" stroke-width="7"/>'+(line.includes('apple')?glyph(160,101,'🍎'):line.includes('pebble')?'<ellipse cx="160" cy="82" rx="27" ry="18" fill="#9b958e"/>':line.includes('marble')?'<circle cx="160" cy="81" r="21" fill="#9044bc"/>':[0,1,2,3].map(i=>glyph(160+58*Math.cos(i*1.57),90+56*Math.sin(i*1.57),'🧒',32)).join(''))
+ if(scene==='triangle')return (line.includes('puzzle')?glyph(245,106,'🧩'):line.includes('title')||line.includes('page')?'<rect x="95" y="8" width="130" height="139" fill="white"/><path d="M110 27h100" stroke="#5b4b54" stroke-width="8"/>':'')+'<path d="M160 40L105 126H215Z" fill="#9254cf" stroke="#613486" stroke-width="5"/>'
  const [a,b]=Array.from(scene.replaceAll('\uFE0F',''))
  return glyph(79,114,a)+glyph(236,114,b)
 }
