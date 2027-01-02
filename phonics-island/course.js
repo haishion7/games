@@ -48,6 +48,7 @@ taskPicture=function(item,j){
   const eyes=en==='cat'?'<path d="M34 36v4M66 36v4" stroke-width="6"/>':''
   return shade+(art?'<g transform="translate('+(cx-size/2)+' '+(133-size*.9)+') scale('+size/100+')" stroke="#523832" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">'+art+eyes+'</g>':'<text x="'+cx+'" y="119" text-anchor="middle" font-family="Apple Color Emoji,Segoe UI Emoji,Noto Color Emoji,sans-serif" font-size="'+Math.round(size*.79)+'">'+glyph+'</text>')
  }
+ if(j===86)return head+wall+floor+picture86(line)+"</svg>"
  if(j===85)return head+wall+floor+picture85(line)+"</svg>"
  if(j===84)return head+wall+floor+picture84(line)+"</svg>"
  if(j===83)return head+wall+floor+picture83(line)+"</svg>"
@@ -6478,6 +6479,93 @@ function picture85(line){
  }
  if(scene==='key')return glyph(209,72,'🔑')+'<path d="M130 80H304" stroke="#895336" stroke-width="11"/>'+glyph(75,145,'🖐️')
  if(scene==='tray')return '<path d="M58 101H262L241 127H79Z" fill="#2d9d64"/>'+glyph(160,99,'🍯')
+ const [a,b]=scene.match(/.(?:\uFE0F)?(?:\u200D.(?:\uFE0F)?)*/gu)
+ return glyph(84,110,a)+glyph(234,110,b)
+}
+
+Object.assign(pronunciations,{coach:'k oʊ tʃ',goal:'ɡ oʊ l',low:'l oʊ'})
+installGuided(86,{
+ goal:'上一关从火车上看到大海。今天把 They can see the sea. 变成 They can see a boat. 听 boat、snow、toe，找出长 o 的三种拼法。再试着把 goat 的 /ɡ/ 换成 /b/。',
+ soundWords:['boat','goat','coat','road','snow','now','toe','shoe','show','blue','bowl','low','rain','rainbow','oatmeal','team'],
+ question:'哪个词里有长 o /oʊ/？听完找出 oa、ow 或 oe。',
+ pairs:[['bat','球棒'],['cot','小床'],['got','得到了'],['rod','杆子'],['soup','汤'],['leaf','叶子'],['flat','平的'],['test','测试'],['now','现在'],['gray','灰色的'],['shoe','鞋'],['slip','滑倒'],['blue','蓝色的'],['fly','飞'],['three','三'],['glue','胶水'],['tea','茶'],['how','怎样'],['day','一天'],['few','很少的'],['loud','响亮的'],['ball','球']],
+ pairHints:['先闭唇读 /b/。boat 中间圆唇滑动，bat 张口读短 a。最后都读 /t/。','两头都是 /k/ 和 /t/。coat 的 oa 滑向 /ʊ/，cot 的短 o 张口读 /ɑ/。','goat 的 oa 读长 o，got 中间短促。先慢读两个词，再连读。','先发 /r/，最后都读 /d/。road 里 oa 合读 /oʊ/，rod 读短 o。','soap 和 soup 从 /s/ 开始，最后闭唇。soap 的嘴形会变化，soup 中间保持 /uː/。','loaf 读到 oa 把嘴唇收圆，leaf 读到 ea 把嘴角展开。最后都轻轻发 /f/。','开头连读 /fl/。float 中间发长 o，flat 中间发短 a，最后都有 /t/。','toast 把 oa 合起来读，test 中间读短 e。最后 /st/ 要连起来。','snow 的 ow 和 boat 的 oa 同音。now 的 ow 从张大嘴开始，读 /aʊ/。','先连读 /ɡr/。grow 末尾圆唇读长 o，gray 末尾展开嘴角读长 a。','两个词都先送气读 /ʃ/。show 后面是滑动的 /oʊ/，shoe 后面保持 /uː/。','开头 /sl/ 连起来。slow 在长 o 结束，slip 的短 i 后还要闭唇读 /p/。','先连读 /bl/。blow 从稍圆的嘴形慢慢收小，blue 直接读 /uː/。','flow 和 fly 都从 /fl/ 开始。flow 圆唇滑动，fly 从张口滑到 /ɪ/。','舌尖轻放在上下牙之间送气，再接 /r/。throw 末尾圆唇，three 末尾展开嘴角。','先连读 /ɡl/。glow 的 ow 读长 o，glue 结尾是稳定的 /uː/。','开头都是 /t/。toe 里 oe 圆唇读长 o，tea 里 ea 展开嘴角读长 e。','先轻轻送气。hoe 里的 oe 读 /oʊ/，how 里的 ow 读 /aʊ/，开口更大。','先读 /d/，doe 结尾像 toe，day 结尾像 say。','上牙轻触下唇。foe 里 oe 读 /oʊ/，few 后半段读 /juː/。','load 的 oa 先圆唇，loud 的 ou 先张口。两个词最后都读 /d/。','开头都闭唇，最后都抬起舌尖。bowl 里的 ow 滑到 /ʊ/，ball 里的元音不滑动。'],
+ heart:['shoe','show','toe'],
+ title:'<ruby>狪<rt>tóng</rt>狪<rt>tóng</rt></ruby>',
+ lore:'<b><ruby>狪<rt>tóng</rt>狪<rt>tóng</rt></ruby> · 泰山</b><small>《山海经·东山经》</small><span>上一关的<ruby>箴<rt>zhēn</rt></ruby>鱼有像针一样的嘴。这次沿着书里的路线向南走，来到泰山，找找身上带着珠子的小兽。</span><span>“其状如<ruby>豚<rt>tún</rt></ruby>而有珠”，说它长得像小猪，身上有珠子。名字里的两个“狪”都读 tóng，试着连起来叫一叫。</span>',
+ lines:[
+ ['They can see a boat.','他们能看见一艘船。'],
+ ['I left my coat on the train.','我把外套落在火车上了。'],
+ ['The goat ate a green leaf.','山羊吃了一片绿叶。'],
+ ['We took the road to the beach.','我们沿着这条路去了海滩。'],
+ ['Wash your hands with soap.','用肥皂洗手。'],
+ ['We bought a loaf of bread.','我们买了一条面包。'],
+ ['Can a leaf float on water?','叶子能浮在水面上吗？'],
+ ['I like honey on my toast.','我喜欢在吐司上抹蜂蜜。'],
+ ['The snow is deep.','雪很厚。'],
+ ['Plants need light to grow.','植物生长需要光。'],
+ ['Show me your map.','给我看看你的地图。'],
+ ['The train is slow today.','今天火车开得很慢。'],
+ ['I can feel the wind blow.','我能感觉到风在吹。'],
+ ['Watch the water flow into the sea.','看水流进大海。'],
+ ['Throw the ball to me.','把球扔给我。'],
+ ['The stars glow in the dark.','星星在黑暗中发光。'],
+ ['I can move my big toe.','我能动一动大脚趾。'],
+ ['Dad used a hoe in the garden.','爸爸在花园里用锄头锄地。'],
+ ['A doe stood by the tree.','一只母鹿站在树旁。'],
+ ['Is the dragon a friend or a foe?','这条龙是朋友还是对手？'],
+ ['Help me load the boat.','帮我把东西装上船。'],
+ ['I had a bowl of soup.','我喝了一碗汤。'],
+ ['There is sand in my shoe.','我的鞋里有沙子。']
+ ],
+ extensions:[{raw:'cOAch',en:'coach',cn:'教练'},{raw:'gOAl',en:'goal',cn:'球门、进球'},{raw:'lOW',en:'low',cn:'低的'}],
+ rows:[
+ ['window','I can see the boat from my window.','我从窗户能看见那艘船。','boat'],
+ ['oatmeal','I put honey in my bowl of oatmeal.','我在一碗燕麦粥里加了蜂蜜。','🍯🥣'],
+ ['coach','The coach wore a coat and a hat.','教练穿着外套，戴着帽子。','🧢🧥'],
+ ['low','The goat jumped over a low wall.','山羊跳过了一堵矮墙。','wall'],
+ ['rainbow','A rainbow came out over the road.','公路上方出现了一道彩虹。','🌈🛣️'],
+ ['elbow','My coat has a hole at the elbow.','我的外套肘部有个洞。','elbow'],
+ ['goal','Throw the ball into the goal.','把球扔进球门。','⚽🥅'],
+ ['pillow','I put my coat under my pillow.','我把外套放在枕头下面。','coat'],
+ ['pillow','I used my coat as a pillow.','我把外套当枕头用。','🧥😴'],
+ ['goal','The snow was deep by the goal.','球门旁的雪很厚。','❄️🥅'],
+ ['low','The boat went under a low bridge.','船从一座低矮的桥下驶过。','bridge'],
+ ['elbow','I bumped my elbow on the side of the boat.','我的胳膊肘撞到了船边。','💪⛵'],
+ ['oatmeal','We had oatmeal and toast for breakfast.','我们早饭吃了燕麦粥和吐司。','🥣🍞'],
+ ['rainbow','The girl saw a rainbow from the boat.','女孩在船上看见了彩虹。','⛵🌈'],
+ ['window','We watched the snow from the window.','我们在窗边看雪。','snow'],
+ ['coach','Our coach can show us how to throw.','教练能示范怎样投球。','🧢⚾'],
+ ['coach','Did the coach show you how to kick the ball?','教练给你示范过怎样踢球吗？','🧢⚽'],
+ ['elbow','Can you touch your toe with your elbow?','你能用胳膊肘碰到脚趾吗？','💪🦶'],
+ ['pillow','Can a pillow float in a pool?','枕头能浮在泳池水面上吗？','pool'],
+ ['window','Did you see a doe outside the window?','你看见窗外的母鹿了吗？','deer'],
+ ['low','Can you throw the ball low?','你能把球扔低一点吗？','ball'],
+ ['goal','Can you show me the way to the goal?','你能指给我看球门在哪个方向吗？','👉🥅'],
+ ['rainbow','Can you show me the colors of the rainbow?','你能指给我看彩虹的各种颜色吗？','👉🌈'],
+ ['oatmeal','Would you like a bowl of oatmeal?','你想吃一碗燕麦粥吗？','🥣🥄'],
+ ['goal','We had to move the goal out of the snow.','我们得把球门从雪地里搬出来。','🥅❄️'],
+ ['pillow','I found my shoe behind the pillow.','我在枕头后面找到了鞋。','shoe'],
+ ['oatmeal','The bowl is full of warm oatmeal.','碗里盛满了温热的燕麦粥。','🥣🥄'],
+ ['coach','The coach helped us load the boat.','教练帮我们把东西装上船。','🧢⛵'],
+ ['elbow','Bend your elbow to throw the ball.','弯曲手肘把球扔出去。','💪⚾'],
+ ['rainbow','We saw a rainbow above the boat.','我们看到了船上方的彩虹。','🌈⛵'],
+ ['low','The doe hid under a low branch.','母鹿躲在低矮的树枝下。','branch'],
+ ['window','We looked out the window of the boat and saw a rainbow.','透过船窗，我们看见了一道彩虹。','rainbow','rainbow']
+ ],
+ scenes:{shoe:['There is sand in my shoe.']},extra:[]
+})
+function picture86(line){
+ const scene=guidedUnits.get(86).rows.find(r=>r[1]===line)[3]
+ const glyph=(x,y,s,size=63)=>'<text x="'+x+'" y="'+y+'" font-size="'+size+'" text-anchor="middle">'+s+'</text>'
+ const pillow='<rect x="80" y="57" width="155" height="67" rx="24" fill="#f7fafc" stroke="#76a9c8" stroke-width="5"/>'
+ if(['boat','snow','deer','rainbow'].includes(scene))return '<rect x="68" y="12" width="184" height="130" fill="#c0e3fa" stroke="#995f3d" stroke-width="10"/>'+glyph(157,107,{boat:'⛵',snow:'❄️',deer:'🦌',rainbow:'🌈'}[scene],75)+'<path d="M68 119H252M98 12V142" stroke="#995f3d" stroke-width="6"/>'
+ if(['shoe','coat','pool'].includes(scene))return (scene==='pool'?'<path d="M0 90H320V158H0Z" fill="#60ccee"/>':scene==='shoe'?glyph(232,66,'👟'):glyph(197,143,'🧥'))+pillow
+ if(scene==='wall')return '<rect x="42" y="110" width="236" height="46" fill="#b56f4e"/>'+glyph(160,93,'🐐',72)
+ if(scene==='branch')return '<path d="M75 151V10M75 48L257 31" fill="none" stroke="#814727" stroke-width="16" stroke-linecap="round"/>'+glyph(169,138,'🦌',82)
+ if(scene==='bridge')return '<path d="M0 124H320V158H0Z" fill="#56aada"/><path d="M0 111Q145 -68 320 111" fill="none" stroke="#875642" stroke-width="24"/>'+glyph(151,133,'⛵',84)
+ if(scene==='ball')return '<path d="M48 112Q142 52 246 109" fill="none" stroke="#55778e" stroke-width="4" stroke-dasharray="7 7"/>'+glyph(253,132,'⚾',41)
+ if(scene==='elbow')return '<path d="M111 33L37 105L62 128L111 94V144H211V94L258 128L283 105L211 33Z" fill="#cb5046" stroke="#934430" stroke-width="4"/><circle cx="240" cy="81" r="10" fill="#ffe3a0" stroke="#713c29" stroke-dasharray="3 3" stroke-width="4"/>'
  const [a,b]=scene.match(/.(?:\uFE0F)?(?:\u200D.(?:\uFE0F)?)*/gu)
  return glyph(84,110,a)+glyph(234,110,b)
 }
