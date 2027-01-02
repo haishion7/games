@@ -48,6 +48,7 @@ taskPicture=function(item,j){
   const eyes=en==='cat'?'<path d="M34 36v4M66 36v4" stroke-width="6"/>':''
   return shade+(art?'<g transform="translate('+(cx-size/2)+' '+(133-size*.9)+') scale('+size/100+')" stroke="#523832" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">'+art+eyes+'</g>':'<text x="'+cx+'" y="119" text-anchor="middle" font-family="Apple Color Emoji,Segoe UI Emoji,Noto Color Emoji,sans-serif" font-size="'+Math.round(size*.79)+'">'+glyph+'</text>')
  }
+ if(j===91)return head+wall+floor+picture91(line)+"</svg>"
  if(j===90)return head+wall+floor+picture90(line)+"</svg>"
  if(j===89)return head+wall+floor+picture89(line)+"</svg>"
  if(j===88)return head+wall+floor+picture88(line)+"</svg>"
@@ -6886,6 +6887,94 @@ function picture90(line){
  if(scene==='noon')return '<path d="M0 84H320V155H0Z" fill="#42bdd7"/><path d="M0 128Q40 112 80 128T160 128T240 128T320 128" fill="none" stroke="white" stroke-width="4"/>'+glyph(70,70,'🕛')+glyph(205,121,'🏊')
  if(scene==='window')return '<rect x="88" y="11" width="143" height="132" fill="#20325d" stroke="#905435" stroke-width="9"/>'+glyph(161,90,'🌙')+glyph(80,149,'🛏️')
  if(['moon','bird','cat'].includes(scene))return '<rect width="320" height="160" fill="#283862"/><path d="M31 156L146 61H256L320 138V160Z" fill="#b45041" stroke="#6b2d23" stroke-width="6"/>'+glyph(246,52,'🌕',41)+(scene==='moon'?'':glyph(138,70,scene==='bird'?'🐦':'🐈',48))
+ const [a,b]=scene.match(/.(?:\uFE0F)?(?:\u200D.(?:\uFE0F)?)*/gu)
+ return glyph(84,110,a)+glyph(234,110,b)
+}
+
+installGuided(91,{
+ goal:'上关读 food 时用了 oo。今天读 blue、fruit 和 grew，找找同一个 /uː/ 还能怎么写。把 Could you put the spoon on the table? 里的 spoon 换成 fruit，再试试 blue cup。',
+ soundWords:['food','fruit','grew','grow','flew','flue','blew','blue','juice','suit','chew','few','glue','clue','build','built'],
+ question:'哪个词里有和 food 相同的 /uː/？听完找出 ew、ui 或 ue。',
+ pairs:[['grow','生长'],['flow','流动'],['blow','吹'],['chin','下巴'],['throw','扔'],['foot','脚'],['sit','坐'],['job','工作'],['cross','穿过'],['brush','刷子'],['black','黑色的'],['tray','托盘'],['glow','发光'],['clap','拍手'],['stop','停下'],['fly','飞']],
+ pairHints:['先连读 /ɡr/。grew 末尾圆唇保持 /uː/，grow 的 ow 是滑动的 /oʊ/。','从 /fl/ 开始。flew 的 ew 读 /uː/，flow 的 ow 读 /oʊ/。说鸟飞走了用 flew。','先连读 /bl/，blew 保持圆唇，blow 的嘴形会滑动。blew 表示过去吹了。','开头的 ch 读 /tʃ/。chew 接长音 /uː/，chin 接短音 /ɪ/ 再读 /n/。','舌尖轻放在上下牙之间送气，再接 /r/。threw 的 ew 比 throw 的 ow 更圆、更稳定。','fruit 先连读 /fr/，ui 拉长。foot 没有 /r/，oo 短而放松。两个词都收在 /t/。','开头 /s/ 和末尾 /t/ 不变。suit 的 ui 圆唇读长音，sit 的 i 放松读短音。','先读 /dʒ/。juice 的 ui 圆唇读长音，末尾 ce 读 /s/。job 中间张口，最后闭唇。','先把 /kr/ 连起来。cruise 的 ui 后带声读 /z/，cross 末尾的 /s/ 不带声。','先连读 /br/。bruise 中间读长音 /uː/，最后有 /z/。brush 中间是 /ʌ/，最后读 /ʃ/。','blue 和 black 都从 /bl/ 开始。blue 的 ue 读 /uː/，表示蓝色，和吹过的 blew 同音。','true 和 tray 都先发 /tr/。true 结尾圆唇，tray 的 ay 则读 /eɪ/。','先连读 /ɡl/。glue 的 ue 圆唇保持 /uː/，glow 的 ow 读 /oʊ/。','clue 和 clap 都从 /kl/ 开始。clue 接长音 /uː/，clap 张口读短 a，最后闭唇。','连读 /st/，中间不加音。stew 的 ew 在这里读 /uː/，stop 读短 o 后闭唇。','先连读 /fl/。flue 的 ue 圆唇读 /uː/，和 flew 同音。烟道用 flue，飞走了用 flew。'],
+ heart:['build','blue','bird'],
+ title:'<ruby>蠪<rt>lóng</rt>侄<rt>zhí</rt></ruby>',
+ lore:'<b><ruby>蠪<rt>lóng</rt>侄<rt>zhí</rt></ruby> · <ruby>凫<rt>fú</rt>丽<rt>lì</rt></ruby>之山</b><small>《山海经·东山经》</small><span>上关的<ruby>獙<rt>bì</rt>獙<rt>bì</rt></ruby>像长翅膀的狐狸。凫丽山的蠪侄也像狐狸，脚爪却像老虎的爪子。</span><span>书里说它有“九尾、九首”，就是九条尾巴、九个头。猜猜它的叫声像什么？书里说，听起来像小宝宝的哭声。</span>',
+ lines:[
+ ['Our little tree grew tall.','我们的小树长高了。'],
+ ['A bird flew over the pool.','一只鸟从泳池上方飞过。'],
+ ['The wind blew my hat away.','风把我的帽子吹走了。'],
+ ['Chew your food slowly.','慢慢咀嚼食物。'],
+ ['She threw the ball to me.','她把球扔给了我。'],
+ ['Could you put the fruit on the table?','你能把水果放到桌上吗？'],
+ ['Dad wore a suit to work.','爸爸穿着西装去上班。'],
+ ['May I have some apple juice?','我可以喝点苹果汁吗？'],
+ ['We went on a cruise with Grandma.','我们和奶奶一起乘船旅行。'],
+ ['I have a bruise on my knee.','我的膝盖上有块淤青。'],
+ ['Could you put the blue cup on the table?','你能把蓝色杯子放到桌上吗？'],
+ ['Is that story true?','那个故事是真的吗？'],
+ ['I need glue for my paper boat.','我做纸船需要胶水。'],
+ ['We found a clue under the bed.','我们在床下找到了一条线索。'],
+ ['We had hot stew for lunch.','午饭我们吃了热乎乎的炖菜。'],
+ ['Smoke goes up the flue.','烟沿着烟道向上飘。'],
+ ['We can build a bridge.','我们能搭一座桥。']
+ ],
+ extensions:[{raw:'drEW',en:'drew',cn:'画了'},{raw:'nEWs',en:'news',cn:'消息'},{raw:'cUE',en:'cue',cn:'提示、信号'},{raw:'bUIlt',en:'built',cn:'建好了'}],
+ rows:[
+ ['new','My new coat is blue.','我的新外套是蓝色的。','coat'],
+ ['drew','I drew a bowl of fruit.','我画了一碗水果。','✏️🍎'],
+ ['cue','The blue light is our cue to start.','蓝灯亮起就是我们开始的信号。','light'],
+ ['built','We built a boat with paper and glue.','我们用纸和胶水做了一艘船。','⛵📄'],
+ ['few','A few birds flew over the lake.','几只鸟飞过湖面。','birds'],
+ ['screw','We need a screw to build this chair.','我们组装这把椅子需要一颗螺丝。','chair'],
+ ['due','My book about fruit is due today.','我那本关于水果的书今天该还了。','📚🍎'],
+ ['news','The news about the game was true.','关于那场比赛的消息是真的。','📰⚽'],
+ ['news','We heard the good news on the cruise.','我们在乘船旅行时听到了好消息。','📰🚢'],
+ ['few','I put a few pieces of fruit in the bowl.','我在碗里放了几块水果。','🍎🥣'],
+ ['built','The bird built a nest in the blue box.','小鸟在蓝色盒子里筑了巢。','nest'],
+ ['new','He wore a new suit to the party.','他穿着一套新西装去参加聚会。','👔🎉'],
+ ['due','Our story about the cruise is due on Friday.','我们写的游船故事星期五要交。','🚢📅'],
+ ['cue','She took the blue flag as a cue to run.','她看到蓝旗就知道该跑了。','flag'],
+ ['drew','We drew the tree that grew by the gate.','我们画了长在门旁的那棵树。','✏️🌳'],
+ ['screw','I found a screw in the blue box.','我在蓝盒子里找到了一颗螺丝。','box'],
+ ['screw','Could you pass me the screw by the glue?','能把胶水旁边那颗螺丝递给我吗？','glue'],
+ ['new','Is the new clue under the map?','新线索在地图下面吗？','🗺️🔎'],
+ ['drew','Who drew the blue bird?','谁画了那只蓝色的小鸟？','✏️🐦'],
+ ['news','Is the news about our team true?','关于我们队的消息是真的吗？','📰🏀'],
+ ['cue','Is the blue flag my cue to go?','蓝旗是让我出发的信号吗？','flag'],
+ ['few','May I have a few pieces of fruit?','我可以吃几块水果吗？','🍎🍊'],
+ ['due','When is your book about the blue whale due?','你那本讲蓝鲸的书什么时候该还？','📘🐋'],
+ ['built','Who built the bridge over the blue river?','谁在蓝色河流上建了那座桥？','bridge'],
+ ['built','We built a tent with a blue sheet.','我们用一条蓝床单搭了一顶帐篷。','fort'],
+ ['due','My picture of a fruit tree is due today.','我画的果树图今天该交了。','🌳📅'],
+ ['screw','The screw fell out of my blue toy car.','螺丝从我的蓝色玩具车上掉了下来。','car'],
+ ['few','We grew a few plants in the garden.','我们在花园里种了几株植物。','🌱🪴'],
+ ['news','She told us the news about the cruise.','她告诉了我们有关乘船旅行的消息。','💬🚢'],
+ ['drew','The girl drew a star with blue chalk.','女孩用蓝色粉笔画了一颗星星。','star'],
+ ['new','We used a new screw to build the shelf.','我们用一颗新螺丝搭好了架子。','shelf','screw'],
+ ['cue','The coach blew a whistle as a cue to start.','教练吹哨，示意大家开始。','coach']
+ ],
+ scenes:{build:['We can build a bridge.']},extra:[]
+})
+function picture91(line){
+ const scene=guidedUnits.get(91).rows.find(row=>row[1]===line)[3]
+ const glyph=(x,y,s,size=62)=>'<text x="'+x+'" y="'+y+'" font-size="'+size+'" text-anchor="middle">'+s+'</text>'
+ const blue='#2077d6'
+ const box='<rect x="56" y="49" width="208" height="93" rx="8" fill="'+blue+'" stroke="#174984" stroke-width="4"/>'
+ const screw='<g transform="translate(223 92) rotate(35)"><path d="M-10 -20H10V33L0 45L-10 33Z" fill="#ced7e3" stroke="#435567" stroke-width="3"/><path d="M-14 -9L14 -15M-14 5L14 -1M-14 19L14 13M-14 33L14 27" stroke="#536672" stroke-width="4"/><rect x="-24" y="-33" width="48" height="14" rx="3" fill="#828d9e" stroke="#435567" stroke-width="3"/></g>'
+ if(scene==='coat')return '<path d="M120 20L53 86L76 121L109 96V145H211V96L244 121L267 86L200 20Z" fill="#2077d6" stroke="#213f77" stroke-width="5"/><path d="M160 25V145" stroke="white" stroke-width="4"/>'
+ if(scene==='light')return '<rect x="119" y="15" width="82" height="126" rx="14" fill="#243746"/><circle cx="160" cy="54" r="28" fill="#2077ff"/><circle cx="160" cy="113" r="19" fill="#617383"/>'
+ if(scene==='flag')return '<path d="M80 141V17" stroke="#815534" stroke-width="6"/><path d="M83 21H188L162 47L188 74H83Z" fill="#2077d6"/>'+glyph(234,134,'🏃')
+ if(scene==='birds')return '<rect y="107" width="320" height="50" fill="#4cade3"/>'+[67,151,239].map((x,i)=>glyph(x,76+i%2*22,'🐦',46)).join('')
+ if(scene==='star')return glyph(88,112,'👧')+glyph(222,117,'★',99).replace('<text','<text fill="#2077d6"')
+ if(scene==='bridge')return '<path d="M0 127H320" stroke="#4cade3" stroke-width="57"/><path d="M26 117Q160 -30 294 117M45 96V144M275 96V144" stroke="#995b25" stroke-width="11" fill="none"/>'
+ if(scene==='fort')return '<path d="M33 139L161 19L290 139Z" fill="#2077d6"/><path d="M127 139L161 60L195 139Z" fill="#163868"/>'
+ if(scene==='nest')return box+glyph(154,100,'🪺',74)
+ if(scene==='box')return box+screw
+ if(scene==='shelf')return '<path d="M37 136V27H151V136M37 77H151M37 130H151" stroke="#84522b" fill="none" stroke-width="10"/>'+screw
+ if(scene==='glue')return '<path d="M55 132V71L72 56V39H97V56L115 71V132Z" fill="white" stroke="#3a6996" stroke-width="4"/><path d="M72 39L85 10L97 39Z" fill="#fd8543"/>'+screw
+ if(scene==='chair'||scene==='car')return glyph(94,118,scene==='car'?'🚙':'🪑',79)+screw
+ if(scene==='coach')return glyph(89,110,'🧢')+glyph(219,110,'🎵')
  const [a,b]=scene.match(/.(?:\uFE0F)?(?:\u200D.(?:\uFE0F)?)*/gu)
  return glyph(84,110,a)+glyph(234,110,b)
 }
