@@ -48,6 +48,7 @@ taskPicture=function(item,j){
   const eyes=en==='cat'?'<path d="M34 36v4M66 36v4" stroke-width="6"/>':''
   return shade+(art?'<g transform="translate('+(cx-size/2)+' '+(133-size*.9)+') scale('+size/100+')" stroke="#523832" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">'+art+eyes+'</g>':'<text x="'+cx+'" y="119" text-anchor="middle" font-family="Apple Color Emoji,Segoe UI Emoji,Noto Color Emoji,sans-serif" font-size="'+Math.round(size*.79)+'">'+glyph+'</text>')
  }
+ if(j===80)return head+wall+floor+picture80(line)+"</svg>"
  if(j===79)return head+wall+floor+picture79(line)+"</svg>"
  if(j===78)return head+wall+floor+picture78(line)+"</svg>"
  if(j===77)return head+wall+floor+picture77(line)+"</svg>"
@@ -5985,4 +5986,78 @@ function picture79(line){
  if(scene==='🐴⭐')return glyph(160,128,'🐴',110)+glyph(187,62,'⭐',26)
  const [a,b]=Array.from(scene.replaceAll('\uFE0F',''))
  return glyph(83,111,a)+glyph(234,111,b)
+}
+
+pronunciations.perfect='p ɝ f ɪ k t'
+installGuided(80,{
+ goal:'从上关的 farm 走到教室。先听 farm 和 farmer，找出末尾多出来的轻音。再把 We are at the farm. 换成 We were at the farm. 说一说昨天在哪里。',
+ soundWords:['farm','farmer','her','herd','fern','horn','term','germ','star','stern','park','perch','person','teacher','where','were'],
+ question:'哪一个词里的 er 和单独读 her 时的元音相同？',
+ pairs:[['hair','头发'],['horn','号角'],['farm','农场'],['jar','罐子'],['hard','硬的'],['van','厢式车'],['star','星星'],['park','公园'],['pair','一双'],['fork','叉子']],
+ pairHints:['her 和 hair 都先送气。her 的 er 连成 /ɝ/，hair 先读 /ɛ/ 再滑向 /r/。','fern 和 horn 都在 /n/ 收尾。fern 的 er 放松嘴唇，horn 的 or 先收圆嘴唇。','末尾都要闭唇读 /m/。term 里的 er 不像 farm 里的 ar 那样张大嘴。','先发相同的 /dʒ/。germ 的 er 后还要闭唇读 /m/，jar 在 /ɑr/ 处停下。','开头都送气，结尾都有 /d/。herd 读 /ɝ/，hard 读 /ɑr/。','上齿轻碰下唇发 /v/。verb 里 er 连读后闭唇发 /b/。van 的 a 读短音。','先连读 /st/。stern 读完 er 还要用鼻音 /n/ 收尾，star 读完 ar 就停。','perch 的 er 后接 /tʃ/，像读 chair 的开头。park 的 ar 后接 /k/。','先听 /p/ 后面的音。per 单独读时是 /pɝ/，pair 读 /pɛr/。','美式读法中，clerk 从 /kl/ 滑到 /ɝ/，fork 里是 /ɔr/。两个词最后都有 /k/。'],
+ heart:['were','where','her'],
+ title:'<ruby>黄<rt>huáng</rt>鸟<rt>niǎo</rt></ruby>',
+ lore:'<b>黄鸟 · <ruby>轩<rt>xuān</rt>辕<rt>yuán</rt></ruby>之山</b><small>《山海经·北山经》</small><span>山脚下长着许多竹子。山上有只鸟，名字里有个“黄”字，书里却特别写了它的白脑袋。</span><span>“其状如<ruby>枭<rt>xiāo</rt></ruby>而白首”，意思是它像猫头鹰，头是白色的。上关的<ruby>鸪<rt>gū</rt>𪄶<rt>xí</rt></ruby>也有白色花纹，你还记得它像什么鸟吗？</span>',
+ lines:[
+ ['Her bag is on the chair.','她的书包在椅子上。'],
+ ['Please water the fern this morning.','今天上午请给蕨类植物浇水。'],
+ ['Our new term starts today.','我们的新学期今天开始。'],
+ ['A germ can make you sick.','一个病菌就可能让你生病。'],
+ ['A herd of cows crossed the road.','一群奶牛穿过了马路。'],
+ ['Run is a verb.','英语里的 run 可以作动词。'],
+ ['Dad gave me a stern look.','爸爸严厉地看了我一眼。'],
+ ['The bird sat on its perch.','鸟儿停在栖木上。'],
+ ['Take one apple per child.','每个孩子拿一个苹果。'],
+ ['The clerk gave me a bag.','店员给了我一个袋子。'],
+ ['We were at the farm.','我们当时在农场。']
+ ],
+ rows:[
+ ['person','One apple per person, please.','请每人拿一个苹果。','🍎👧'],
+ ['teacher','Our teacher showed us a picture of a germ.','老师给我们看了一张病菌的图片。','👩‍🏫🦠'],
+ ['perfect','This branch is a perfect perch.','这根树枝是绝佳的栖木。','branch'],
+ ['serve','We serve lunch at her school.','我们在她的学校供应午餐。','🏫🍱'],
+ ['farmer','The farmer has a herd of cows.','农场主养了一群奶牛。','herd'],
+ ['nerve','She got up the nerve to sing for her class.','她鼓起勇气为全班唱歌。','🎤🎵'],
+ ['winter','The days were short in winter.','那年冬天白天很短。','❄️🌇'],
+ ['desert','We were on a trip to the desert.','我们当时正去沙漠旅行。','🌵🎒'],
+ ['perhaps','Perhaps the clerk can help us.','也许店员能帮我们。','🏪🙋'],
+ ['perhaps','Perhaps her cat is under the bed.','也许她的猫在床底下。','cat'],
+ ['serve','They serve one egg per child.','他们给每个孩子上一枚鸡蛋。','🍳👦'],
+ ['desert','We were cold in the desert at night.','夜里我们在沙漠中觉得很冷。','🌵🥶'],
+ ['perfect','We found the perfect spot for her tent.','我们找到了最适合搭她那顶帐篷的地方。','🏕️🌳'],
+ ['nerve','I got up the nerve to ask the clerk for help.','我鼓起勇气请店员帮忙。','🙋🏪'],
+ ['farmer','The farmer took her horse to the barn.','农场主把她的马带进了谷仓。','🐎🏠'],
+ ['person','The person in blue is the clerk.','穿蓝色衣服的那个人是店员。','👕🏪'],
+ ['winter','We have a break after the winter term.','冬季学期结束后我们会放假。','❄️📅'],
+ ['teacher','Our teacher asked us to find the verb.','老师让我们找出动词。','verb'],
+ ['winter','Where were you last winter?','去年冬天你在哪里？','❄️🗺️'],
+ ['farmer','Did the farmer see the herd by the river?','农场主在河边看见那群牲畜了吗？','🐄🌊'],
+ ['teacher','Is your teacher always stern?','你的老师总是很严厉吗？','👩‍🏫😠'],
+ ['nerve','Did she have the nerve to ride her horse?','她有勇气骑自己的马吗？','👧🐎'],
+ ['person','Which person gave her the book?','是谁把书给她的？','👦📘'],
+ ['perhaps','Perhaps we can ask her to join us.','也许我们可以请她一起玩。','👧⚽'],
+ ['perfect','Is this the perfect pot for a fern?','这个花盆最适合种蕨类植物吗？','🪴🌿'],
+ ['desert','Were there any birds in the desert?','那片沙漠里有鸟吗？','🌵🐦'],
+ ['serve','Can we serve her some soup?','我们能给她端点汤吗？','👧🍲'],
+ ['nerve','He got up the nerve to show her his art.','他鼓起勇气给她看自己的画。','👧🎨'],
+ ['serve','We serve hot soup in her shop.','我们在她的店里供应热汤。','🏪🍲'],
+ ['winter','The trees were white with snow last winter.','去年冬天树木被雪染白了。','🌲❄️'],
+ ['person','Each person can take one fern.','每人可以拿一株蕨类植物。','👦🌿'],
+ ['desert','We were on a bus in the desert.','当时我们坐在穿过沙漠的公交车上。','🚌🌵'],
+ ['teacher','My teacher and the farmer were at the gate.','我的老师和农场主当时都在大门口。','👩‍🏫🧑‍🌾','farmer'],
+ ['perfect','Her picture of the bird was perfect.','她画的那只鸟完美极了。','🎨🐦'],
+ ['perhaps','Perhaps the bird fell off its perch.','也许那只鸟从栖木上掉下来了。','branch'],
+ ['farmer','The farmer took the herd home.','农场主领着牛群回家。','herd']
+ ],
+ scenes:{were:['We were at the farm.'],herb:['This herb smells good.']},extra:[['This herb smells good.','这种香草闻起来很香。']]
+})
+function picture80(line){
+ const scene=guidedUnits.get(80).rows.find(row=>row[1]===line)[3]
+ const glyph=(x,y,s,size=65)=>'<text x="'+x+'" y="'+y+'" font-size="'+size+'" text-anchor="middle">'+s+'</text>'
+ if(scene==='branch')return '<path d="M22 152V10M22 110L265 72" fill="none" stroke="#975f30" stroke-width="16" stroke-linecap="round"/>'+glyph(149,line.includes('fell')?154:90,'🐦',56)
+ if(scene==='cat')return '<path d="M53 145V28M53 76H267V145" stroke="#875329" stroke-width="10" fill="none"/><rect x="55" y="42" width="212" height="32" fill="#86c6ed" rx="10"/>'+glyph(160,145,'🐈',54)
+ if(scene==='verb')return '<rect x="95" y="26" width="196" height="102" fill="#205849" stroke="#be875f" stroke-width="7"/>'+glyph(52,122,'👩‍🏫')+glyph(193,92,'We run.',36).replace('<text','<text fill="white"')
+ if(scene==='herd')return glyph(48,105,'🧑‍🌾')+glyph(128,115,'🐄',55)+glyph(190,117,'🐄',54)+glyph(253,114,'🐄',57)
+ const [a,b]=scene.match(/.(?:\uFE0F)?(?:\u200D.(?:\uFE0F)?)*/gu)
+ return glyph(84,110,a)+glyph(234,110,b)
 }
