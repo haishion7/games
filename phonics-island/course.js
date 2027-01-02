@@ -48,6 +48,7 @@ taskPicture=function(item,j){
   const eyes=en==='cat'?'<path d="M34 36v4M66 36v4" stroke-width="6"/>':''
   return shade+(art?'<g transform="translate('+(cx-size/2)+' '+(133-size*.9)+') scale('+size/100+')" stroke="#523832" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">'+art+eyes+'</g>':'<text x="'+cx+'" y="119" text-anchor="middle" font-family="Apple Color Emoji,Segoe UI Emoji,Noto Color Emoji,sans-serif" font-size="'+Math.round(size*.79)+'">'+glyph+'</text>')
  }
+ if(j===82)return head+wall+floor+picture82(line)+"</svg>"
  if(j===81)return head+wall+floor+picture81(line)+"</svg>"
  if(j===80)return head+wall+floor+picture80(line)+"</svg>"
  if(j===79)return head+wall+floor+picture79(line)+"</svg>"
@@ -6135,6 +6136,83 @@ function picture81(line){
  if(scene==='mud')return '<ellipse cx="160" cy="118" rx="119" ry="28" fill="#845131"/>'+glyph(160,118,'👛')
  if(scene==='nest')return glyph(232,147,'🪹',86)+glyph(228,97,'🐦',49)+glyph(55,59,'🐦',50)+glyph(125,78,'🐦',50)
  if(['curt','sorry','hurt'].includes(scene))return glyph(68,124,scene==='sorry'?'😔':'😒')+glyph(251,124,scene==='sorry'?'🙂':'😢')+glyph(151,69,'💬',61)
+ const [a,b]=scene.match(/.(?:\uFE0F)?(?:\u200D.(?:\uFE0F)?)*/gu)
+ return glyph(84,110,a)+glyph(234,110,b)
+}
+
+installGuided(82,{
+ goal:'上关从 fern 听到了 bird 和 turn 里的 /ɝ/。今天加上 work，找出四种写法。上关说过紫色的衬衫，这次说说昨天谁穿了它。The girl wore a purple shirt.',
+ soundWords:['fern','bird','turn','work','her','shirt','word','worm','world','worth','worse','first','wore','more','warm','were'],
+ question:'哪一个词有和 work 相同的 /ɝ/？在这个词里用哪两个字母写出来？',
+ pairs:[['hair','头发'],['horn','号角'],['farm','农场'],['barn','谷仓'],['ball','球'],['short','短的'],['ten','十'],['born','出生的'],['heart','心脏'],['wore','穿了'],['fork','叉子'],['warm','暖和的'],['wall','墙'],['store','商店'],['north','北方']],
+ pairHints:['her 先轻轻送气，再把 er 连成 /ɝ/。hair 的元音先从 /ɛ/ 开始。','fern 和 horn 都在 /n/ 收尾。fern 的 er 放松嘴唇，horn 的 or 先圆唇。','两个词最后都要闭唇发 /m/。term 用 er 写 /ɝ/，farm 的 ar 张口读。','bird 从 /b/ 滑到 /ɝ/，再轻读 /d/。barn 中间是 /ɑr/，最后读 /n/。','girl 里的 ir 和 fern 的 er 同音。ball 中间是 /ɔ/，两词最后都有 /l/。','开头 /ʃ/ 和结尾 /t/ 不动，shirt 用 ir 读 /ɝ/，short 用 or 读 /ɔr/。','读 ten 时听到短音 /ɛ/。换成 turn，把中间的 ur 连成 /ɝ/。','从 /b/ 开始，到 /n/ 结束。burn 中间放松嘴唇，born 中间先收圆嘴唇。','hurt 用 ur 写 /ɝ/，heart 用 ear 写 /ɑr/，最后都收在 /t/。','word 的 or 在 w 后读 /ɝ/，末尾有 /d/。wore 的 ore 和 more 一样读 /ɔr/。','两个词都有 or。work 从 /w/ 滑到 /ɝ/，fork 从 /f/ 滑到 /ɔr/，最后都读 /k/。','中间的拼写换了，音也变了。worm 的 or 读 /ɝ/，warm 的 ar 读 /ɔr/。','world 先读 /wɝ/，再抬起舌尖连读 /ld/。wall 里没有带 r 的音。','都从 /st/ 起步。stir 里的 ir 读 /ɝ/，store 里的 ore 读 /ɔr/。','worth 里 or 跟在 w 后读 /ɝ/。north 中间读 /ɔr/。最后都把舌尖放在牙齿之间轻轻送气。'],
+ heart:['wore','work','were'],
+ title:'<ruby>居<rt>jū</rt>暨<rt>jì</rt></ruby>',
+ lore:'<b><ruby>居<rt>jū</rt>暨<rt>jì</rt></ruby> · <ruby>梁<rt>liáng</rt>渠<rt>qú</rt></ruby>之山</b><small>《山海经·北山经》</small><span>上关的精卫有一双红脚。梁渠山上也藏着一点红，这回却长在一只小兽的身上。</span><span>书里说它像刺<ruby>猬<rt>wèi</rt></ruby>，长着红毛。“其音如<ruby>豚<rt>tún</rt></ruby>”是说它叫起来像小猪。只听声音，你会猜成什么动物？</span>',
+ lines:[
+ ['Her shirt is on the chair.','她的衬衫在椅子上。'],
+ ['A fern grows by the river.','河边长着一株蕨类植物。'],
+ ['We have a new teacher this term.','这学期我们有一位新老师。'],
+ ['The bird flew out of the tree.','那只鸟从树上飞了出来。'],
+ ['The girl can ride a bike.','那个女孩会骑自行车。'],
+ ['Which shirt did you wear yesterday?','你昨天穿的是哪件衬衫？'],
+ ['Turn right at the corner.','在街角向右转。'],
+ ['We watched the wood burn.','我们看着木头燃烧。'],
+ ['Did you hurt your arm?','你的胳膊受伤了吗？'],
+ ['Can you spell the word on the board?','你能拼出黑板上的那个词吗？'],
+ ['My mom and dad work at the school.','我的父母在学校工作。'],
+ ['A bird found a worm.','一只鸟找到了一条虫子。'],
+ ['We found our town on a map of the world.','我们在世界地图上找到了自己的小镇。'],
+ ['Stir the soup with a spoon.','用勺子搅拌汤。'],
+ ['The show was worth the wait.','这场演出值得等待。'],
+ ['The girl wore a purple shirt.','那个女孩穿了一件紫色衬衫。']
+ ],
+ extensions:[{raw:'clERk',en:'clerk',cn:'店员'},{raw:'dIRt',en:'dirt',cn:'泥土'},{raw:'fUR',en:'fur',cn:'动物的毛'},{raw:'wORker',en:'worker',cn:'工人'}],
+ rows:[
+ ['clerk','The clerk wore a blue shirt.','店员穿了一件蓝色衬衫。','🏪👕'],
+ ['first','Read the first word.','读出第一个单词。','read'],
+ ['nurse','The nurse looked at her arm.','护士看了看她的胳膊。','🧑‍⚕️💪'],
+ ['worry','I worry about the little bird.','我担心那只小鸟。','😟🐦'],
+ ['dirt','The worm went into the dirt.','虫子钻进了泥土里。','worm'],
+ ['fur','Her cat has white fur.','她的猫长着白毛。','cat'],
+ ['worker','The worker wore a yellow hat.','工人戴了一顶黄色的帽子。','👷🟡'],
+ ['worse','Her cold got worse.','她的感冒加重了。','🤧🌡️'],
+ ['worker','The worker put on a clean shirt.','工人穿上了一件干净的衬衫。','👷👕'],
+ ['worse','Her knee felt worse after the game.','比赛后她的膝盖更疼了。','🦵⚽'],
+ ['dirt','There is dirt on her boots.','她的靴子上有泥。','boots'],
+ ['clerk','The girl gave the clerk a coin.','女孩给了店员一枚硬币。','👧🪙'],
+ ['fur','The girl felt the soft fur of the rabbit.','女孩摸了摸兔子柔软的毛。','👧🐇'],
+ ['nurse','The nurse rode her bike to work.','护士骑自行车去上班。','👩‍⚕️🚲'],
+ ['worry','Try not to worry about your work at school.','尽量别为功课担心。','😟📚'],
+ ['first','It was her first day at work.','那是她第一天上班。','📅💼'],
+ ['fur','What color is the fur on her dog?','她的狗是什么颜色的毛？','🐕🟤'],
+ ['nurse','Did the nurse help the girl?','护士帮助了那个女孩吗？','👩‍⚕️👧'],
+ ['first','Who will take the first turn?','谁先来？','🎲🙋'],
+ ['worker','What did the worker wear to work?','工人穿什么去上班了？','👷🥾'],
+ ['worse','Does your arm hurt worse today?','你的胳膊今天疼得更厉害吗？','💪😣'],
+ ['clerk','Which shirt did the clerk show you?','店员给你看的是哪件衬衫？','shirts'],
+ ['worry','Does the girl worry about her test?','那个女孩担心考试吗？','😟📝'],
+ ['dirt','Can a bird find a worm in the dirt?','鸟儿能在泥土里找到虫子吗？','bird'],
+ ['worse','The rain got worse on her way home.','她回家路上雨下得更大了。','🌧️🏠'],
+ ['fur','The girl used a brush on the soft fur of her cat.','女孩给猫梳了毛。','brush'],
+ ['clerk','The clerk put the shirt in a bag.','店员把衬衫装进了袋子。','👕🛍️'],
+ ['first','The first nurse wore a red hat.','第一位护士戴着一顶红帽子。','hat','nurse'],
+ ['worry','Do not worry about one hard word.','别因为一个难词就发愁。','📖😟'],
+ ['nurse','The girl told the nurse where it hurt.','女孩告诉护士哪里疼。','👧🩺'],
+ ['dirt','The girl put some dirt in a pot for the fern.','女孩在花盆里装了些土，准备种蕨类植物。','🪴🌿'],
+ ['worker','The worker found a bird in a box.','工人在箱子里发现了一只鸟。','📦🐦']
+ ],
+ scenes:{wore:['The girl wore a purple shirt.']},extra:[]
+})
+function picture82(line){
+ const scene=guidedUnits.get(82).rows.find(r=>r[1]===line)[3]
+ const glyph=(x,y,s,size=65)=>'<text x="'+x+'" y="'+y+'" font-size="'+size+'" text-anchor="middle">'+s+'</text>'
+ if(scene==='read')return '<rect x="18" y="12" width="284" height="131" rx="8" fill="#175c55" stroke="#b48253" stroke-width="7"/><rect x="36" y="46" width="80" height="55" rx="8" fill="#ffe697"/><text x="42" y="83" font-size="29" fill="#402617">Birds</text><text x="124" y="83" font-size="29" fill="white">can fly.</text>'
+ if(['worm','bird','boots'].includes(scene))return '<path d="M0 94 Q72 77 144 94T320 91V160H0Z" fill="#956336"/>'+(scene==='boots'?glyph(157,114,'🥾',88):'<path d="M129 113q17-33 39 0t41 0" fill="none" stroke="#fda1a7" stroke-width="13" stroke-linecap="round"/><circle cx="208" cy="110" r="2"/>'+(scene==='bird'?glyph(84,90,'🐦'):'' ))
+ if(scene==='brush')return glyph(94,115,'🐈',85)+'<g transform="rotate(-30 218 80)"><rect x="174" y="63" width="105" height="15" rx="7" fill="#80442c"/><rect x="170" y="55" width="63" height="29" rx="9" fill="#cf8051"/><path d="M179 84v16m11-16v16m11-16v16m11-16v16m11-16v16" stroke="#603a32" stroke-width="6"/></g>'
+ if(scene==='cat')return '<path d="M95 74L90 18L141 46Q160 40 180 46L230 18L225 74C266 159 54 159 95 74Z" fill="#fff" stroke="#6e5f52" stroke-width="4"/><circle cx="134" cy="86" r="5"/><circle cx="186" cy="86" r="5"/><path d="M151 98h18l-9 10Z" fill="#ef939b"/>'
+ if(scene==='hat')return glyph(160,132,'👩‍⚕️',92)+'<path d="M119 61Q160 -10 201 61Z" fill="#d53332"/>'
+ if(scene==='shirts')return ['#237bce','#cf4d53'].map((fill,i)=>'<path transform="translate('+i*139+' 0)" d="M65 31L84 24Q90 40 106 24L129 31L152 65L129 79L124 72V131H66V72L61 79L38 65Z" fill="'+fill+'" stroke="#5d4736" stroke-width="3"/>').join('')
  const [a,b]=scene.match(/.(?:\uFE0F)?(?:\u200D.(?:\uFE0F)?)*/gu)
  return glyph(84,110,a)+glyph(234,110,b)
 }
