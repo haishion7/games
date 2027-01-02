@@ -48,6 +48,7 @@ taskPicture=function(item,j){
   const eyes=en==='cat'?'<path d="M34 36v4M66 36v4" stroke-width="6"/>':''
   return shade+(art?'<g transform="translate('+(cx-size/2)+' '+(133-size*.9)+') scale('+size/100+')" stroke="#523832" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">'+art+eyes+'</g>':'<text x="'+cx+'" y="119" text-anchor="middle" font-family="Apple Color Emoji,Segoe UI Emoji,Noto Color Emoji,sans-serif" font-size="'+Math.round(size*.79)+'">'+glyph+'</text>')
  }
+ if(j===89)return head+wall+floor+picture89(line)+"</svg>"
  if(j===88)return head+wall+floor+picture88(line)+"</svg>"
  if(j===87)return head+wall+floor+picture87(line)+"</svg>"
  if(j===86)return head+wall+floor+picture86(line)+"</svg>"
@@ -6728,6 +6729,86 @@ function picture88(line){
  if(scene==='ball'||scene==='treeBall')return (scene==='treeBall'?glyph(178,148,'🌳',90):glyph(89,149,'🙌'))+glyph(160,46,'⚽',40)
  if(scene==='fly')return glyph(74,122,'☁️')+glyph(160,89,'⛵')+glyph(245,128,'☁️')
  if(scene==='green')return '<rect width="320" height="160" fill="#53b77c"/>'+glyph(156,94,'☁️')
+ const [a,b]=scene.match(/.(?:\uFE0F)?(?:\u200D.(?:\uFE0F)?)*/gu)
+ return glyph(84,110,a)+glyph(234,110,b)
+}
+
+installGuided(89,{
+ goal:'上关问过 May I have a piece of bread? 今天换个问法，请别人帮忙。读 Could you put the bread on the table? 找出 could 和 put 里相同的短音，再听 book，猜猜还有哪种写法。',
+ soundWords:['book','boot','look','cook','hook','put','pull','pool','push','full','wood','good','foot','food','could','cold'],
+ question:'哪个词里的元音和 book 里的 /ʊ/ 相同？先听音，再看是 oo 还是 u。',
+ pairs:[['boot','靴子'],['luck','运气'],['cool','凉爽的'],['hut','小屋'],['cut','切'],['pool','水池'],['rush','冲过去'],['fun','乐趣'],['shut','关上'],['word','单词']],
+ pairHints:['先闭唇发 /b/。book 里的 oo 短而放松，最后读 /k/。boot 里的 oo 拉长，最后读 /t/。','两头都是 /l/ 和 /k/。look 中间嘴唇稍圆，luck 张口读 /ʌ/。','先读 /k/。cook 中间短促，末尾再读 /k/。cool 的元音更长，末尾舌尖抬起发 /l/。','开头都轻轻送气。hook 中间是 /ʊ/，末尾是 /k/。hut 中间是 /ʌ/，末尾是 /t/。','两个词都写 u。put 稍稍圆唇，读 /ʊ/。cut 把嘴巴张开些，读 /ʌ/。最后都收在 /t/。','先闭唇发 /p/，最后抬舌尖发 /l/。pull 中间短而放松，pool 的嘴唇更圆，元音更长。','push 里的 u 像 put 里的 u。rush 里的 u 像 cut 里的 u。最后都轻轻送气读 /ʃ/。','先让上牙轻触下唇。full 中间读 /ʊ/，末尾是 /l/。fun 中间读 /ʌ/，末尾是鼻音 /n/。','从 /ʃ/ 开始，shook 里的 oo 和 book 押韵，最后发 /k/。shut 读 /ʌ/ 后接 /t/。','先圆唇读 /w/，最后都读 /d/。wood 中间读短音 /ʊ/，word 的 or 则是带 r 的 /ɝ/。'],
+ heart:['could','cold','good'],
+ title:'<ruby>朱<rt>zhū</rt>獳<rt>rú</rt></ruby>',
+ lore:'<b><ruby>朱<rt>zhū</rt>獳<rt>rú</rt></ruby> · <ruby>耿<rt>gěng</rt></ruby>山</b><small>《山海经·东山经》</small><span>上一关遇到的<ruby>犰<rt>qiú</rt>狳<rt>yú</rt></ruby>像兔子，却长着鸟嘴。这次到了耿山，远远看见一只像狐狸的动物。</span><span>书中说它“其状如狐而鱼翼”。这里的鱼翼就是鱼<ruby>鳍<rt>qí</rt></ruby>。如果你要画一只朱獳，会把鱼鳍画在狐狸身上的什么地方？</span>',
+ lines:[
+ ['This book is about a farm.','这本书介绍了一个农场。'],
+ ['Look at the sheep on the hill.','看看山坡上的羊。'],
+ ['We cook soup for lunch.','我们煮汤当午饭。'],
+ ['Hang your coat on the hook.','把外套挂在钩子上。'],
+ ['Put the bread on the table.','把面包放在桌上。'],
+ ['Pull the red rope.','拉一拉红绳子。'],
+ ['Push the door to open it.','推一下就能把门打开。'],
+ ['The basket is full of apples.','篮子里装满了苹果。'],
+ ['The wind shook the tree.','风吹得树直摇。'],
+ ['This chair is made of wood.','这把椅子是木头做的。'],
+ ['Could you put the bread on the table?','你能帮忙把面包放在桌上吗？']
+ ],
+ rows:[
+ ['good','This is a good book.','这是一本好书。','📖👍'],
+ ['foot','I put a sock on my left foot.','我给左脚穿上袜子。','🧦🦶'],
+ ['bull','Look at the bull by the gate.','看看大门旁的公牛。','gate'],
+ ['stood','We stood still and could hear the birds.','我们站着不动，能听见鸟叫。','🧍🐦'],
+ ['wool','The bag is full of wool.','袋子里装满了羊毛。','👜🧶'],
+ ['took','I took the book off the shelf.','我把书从架子上拿了下来。','shelf'],
+ ['bush','The wind shook the bush.','风吹得灌木直摇。','wind'],
+ ['hood','Pull up your hood in the rain.','下雨时把兜帽拉起来。','rain'],
+ ['cushion','Put the cushion on the chair.','把靠垫放在椅子上。','chair'],
+ ['hood','I put my hood up before I went outside.','出门前我戴上了兜帽。','hood'],
+ ['bull','The bull shook its head.','公牛摇了摇头。','shake'],
+ ['took','Dad took out a pot to cook soup.','爸爸拿出一口锅来煮汤。','🍲👨'],
+ ['cushion','I found my book under the cushion.','我在靠垫下面找到了书。','book'],
+ ['bush','We could see a rabbit behind the bush.','我们能看到灌木后面有只兔子。','rabbit'],
+ ['foot','I can push the ball with my foot.','我能用脚推球。','🦶⚽'],
+ ['wool','I put my wool hat on the hook.','我把羊毛帽挂在钩子上。','hat'],
+ ['stood','The cook stood by the stove.','厨师站在炉子旁。','👨‍🍳🍳'],
+ ['good','The soup smells good when we cook it.','我们煮汤时，汤闻起来很香。','🍲😋'],
+ ['wool','Could you pass me the ball of wool?','你能把那团毛线递给我吗？','🫴🧶'],
+ ['bush','Can you look behind that bush?','你能往那丛灌木后面看看吗？','eyes'],
+ ['hood','Could you help me pull my hood up?','你能帮我把兜帽拉起来吗？','hood'],
+ ['good','What is a good book to read at night?','晚上读什么书好呢？','📖🌙'],
+ ['stood','Who stood by the door with a book?','谁拿着书站在门边？','🚪📖'],
+ ['cushion','Could you put a cushion behind my back?','你能帮我在背后垫个靠垫吗？','chair'],
+ ['took','Who took the coat off the hook?','谁从钩子上拿走了外套？','coat'],
+ ['bull','Could you see the bull from the road?','你从路上能看见那头公牛吗？','road'],
+ ['foot','Where did you put your foot?','你把脚放在哪儿了？','🦶👀'],
+ ['took','I took a piece of wood to school.','我带了一块木头去学校。','🪵🏫'],
+ ['foot','I put my right foot in the water.','我把右脚伸进水里。','🦶💧'],
+ ['cushion','I put the soft cushion on the floor.','我把柔软的靠垫放在地板上。','floor'],
+ ['hood','Hang the coat by its hood on the hook.','把外套的兜帽挂到钩子上。','coat'],
+ ['bull','The farmer put up a fence for the bull.','农场主给公牛搭起了围栏。','gate'],
+ ['wool','We put a wool cushion on the seat.','我们在座位上放了一个羊毛靠垫。','wool','cushion'],
+ ['good','We could smell the good food from the kitchen.','我们能闻到厨房里飘来的饭菜香。','🍲😋'],
+ ['bush','Look at the bird in the bush.','看看灌木丛里的小鸟。','bird'],
+ ['stood','The girl stood on a box to reach the hook.','女孩站在箱子上去够钩子。','box']
+ ],
+ scenes:{could:['Could you put the bread on the table?']},extra:[]
+})
+function picture89(line){
+ const scene=guidedUnits.get(89).rows.find(r=>r[1]===line)[3]
+ const glyph=(x,y,s,size=61)=>'<text x="'+x+'" y="'+y+'" font-size="'+size+'" text-anchor="middle">'+s+'</text>'
+ const hook='<path d="M173 14V46Q173 72 148 61Q140 57 140 45" fill="none" stroke="#605349" stroke-width="9" stroke-linecap="round"/>'
+ const cushion='<rect x="118" y="57" width="99" height="62" rx="19" fill="#da8257" stroke="#933629" stroke-width="5"/><circle cx="168" cy="89" r="6" fill="#813835"/>'
+ if(scene==='floor')return '<path d="M0 75H320V155H0Z" fill="#d49c6d"/><path d="M0 115H320M82 75L32 155M238 75L288 155" stroke="#915e41" stroke-width="3"/>'+cushion
+ if(['wool','chair','book'].includes(scene))return (scene==='book'?glyph(157,150,'📖',56):'<path d="M100 147V27H231V147M101 121H230" stroke="#865a34" stroke-width="11" stroke-linejoin="round" fill="none"/>')+cushion+(scene==='wool'?glyph(57,112,'🧶',43):'')
+ if(['wind','rabbit','eyes','bird'].includes(scene))return glyph(107,90,{wind:'💨',rabbit:'🐰',eyes:'👀',bird:'🐦'}[scene])+[87,139,190,238].map((x,i)=>'<circle cx="'+x+'" cy="'+(i===0||i===3?118:97)+'" r="37" fill="'+(i%2?'#529342':'#69b94f')+'"/>').join('')
+ if(scene==='gate')return '<path d="M42 64H287M42 103H287M47 35V145M269 35V145M109 49V123M213 49V123" stroke="#946441" stroke-width="12"/>'+glyph(164,130,'🐂',97)
+ if(scene==='shake')return glyph(160,117,'🐂',88)+'<path d="M211 56l16-15m-9 37h21M110 58L94 43m8 35H81" stroke="#a8663a" stroke-width="5"/>'
+ if(scene==='road')return '<path d="M0 137H320" stroke="#777" stroke-width="42"/>'+glyph(155,110,'🐂',84)
+ if(scene==='hood'||scene==='rain')return (scene==='rain'?glyph(65,62,'🌧️',47):'')+'<path d="M88 148V111Q88 89 110 82C76 -12 244 -12 210 82Q232 89 232 111V148Z" fill="#079494" stroke="#075967" stroke-width="5"/>'+glyph(160,91,'🙂',67)
+ if(scene==='shelf')return glyph(145,108,'📚',84)+'<path d="M27 116H293" stroke="#87522c" stroke-width="12"/>'
+ if(['box','hat','coat'].includes(scene))return hook+(scene==='box'?glyph(159,153,'📦',44)+glyph(159,113,'👧',49):glyph(160,131,scene==='hat'?'🧢':'🧥',78))
  const [a,b]=scene.match(/.(?:\uFE0F)?(?:\u200D.(?:\uFE0F)?)*/gu)
  return glyph(84,110,a)+glyph(234,110,b)
 }
