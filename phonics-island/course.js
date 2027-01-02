@@ -48,6 +48,7 @@ taskPicture=function(item,j){
   const eyes=en==='cat'?'<path d="M34 36v4M66 36v4" stroke-width="6"/>':''
   return shade+(art?'<g transform="translate('+(cx-size/2)+' '+(133-size*.9)+') scale('+size/100+')" stroke="#523832" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">'+art+eyes+'</g>':'<text x="'+cx+'" y="119" text-anchor="middle" font-family="Apple Color Emoji,Segoe UI Emoji,Noto Color Emoji,sans-serif" font-size="'+Math.round(size*.79)+'">'+glyph+'</text>')
  }
+ if(j===103)return head+wall+floor+picture103(line)+"</svg>"
  if(j===102)return head+wall+floor+picture102(line)+"</svg>"
  if(j===101)return head+wall+floor+picture101(line)+"</svg>"
  if(j===100)return head+wall+floor+picture100(line)+"</svg>"
@@ -7965,6 +7966,86 @@ function picture102(line){
  if(scene==='clock')return '<circle cx="160" cy="80" r="69" fill="#fff" stroke="#258ebb" stroke-width="10"/>'+Array.from({length:12},(_,i)=>glyph(String(i+1),160+52*Math.sin((i+1)*Math.PI/6),88-52*Math.cos((i+1)*Math.PI/6),17)).join('')+glyph('❓',160,100,38)
  if(scene==='torch')return glyph('🔦',92,119,76)+'<rect x="179" y="59" width="93" height="49" rx="5" stroke="#354a52" stroke-width="4" fill="white"/><path d="M190 67V100" stroke="#d54436" stroke-width="10"/><path d="M276 72V96" stroke="#354a52" stroke-width="7"/>'
  if(scene==='pen')return glyph('🖊️',92,121,86)+glyph('💧',214,117,67)+'<path d="M185 48L242 121" stroke="#bf292f" stroke-width="8"/>'
+ const [a,b]=scene.match(/.(?:\uFE0F)?(?:\u200D.(?:\uFE0F)?)*/gu)
+ return glyph(a,86,110)+glyph(b,234,110)
+}
+installGuided(103,{
+ goal:'上关学过 helpful。今天试着做个小帮手，问 Can I help you unpack? 再比较 Can I help you pack? 只多了 un-，你要帮忙把东西放进去，还是拿出来？',
+ soundWords:['happy','unhappy','kind','unkind','lucky','unlucky','well','unwell','lock','unlock','pack','unpack','tie','untie','wrap','unwrap'],
+ question:'哪个词多了开头的一拍？加上 un- 后，意思怎样变？',
+ pairs:[['happy','开心的'],['kind','友善的'],['lucky','幸运的'],['lock','锁上'],['pack','装进包里'],['tie','系上'],['well','身体好的'],['wrap','包起来']],
+ pairHints:['happy 的 /h/ 还要读。先轻读 un，再重读 happy 的第一拍，表示不开心。','kind 是友善的，unkind 是不友善的。注意 kind 的 /k/ 在 un 后面。','lucky 是幸运的，unlucky 是不走运的。先读 un，再把舌尖移到 /l/。','lock 是锁上，unlock 是开锁。加上 un 后，lock 的末音 /k/ 保留。','pack 是装进去，unpack 是取出来。读完 un，合唇再读 pack。','tie 是系上，untie 是解开。保留 tie 的 /aɪ/。','well 表示身体好，unwell 表示不舒服。读完 un 再收圆嘴唇读 /w/。','还记得 wr 吗？wrap 的 w 不发音。unwrap 读完 un，直接接 /r/，表示拆开。'],
+ heart:['uncle','unkind','unlock'],
+ title:'<ruby>朏<rt>fěi</rt>朏<rt>fěi</rt></ruby>',
+ lore:'<b><ruby>朏<rt>fěi</rt>朏<rt>fěi</rt></ruby> · <ruby>霍<rt>huò</rt></ruby>山</b><small>《山海经·中山经》</small><span>上关找㔮（nuó）要看额头。这次到霍山找朏朏，记得看尾巴！它长得像狸（lí）猫，尾巴雪白，脖子上有一圈长毛。传说养着它能让人忘掉烦恼。</span>',
+ lines:[
+ ['Why do you look unhappy?','你为什么看起来不开心？'],
+ ['It was unkind to laugh at him.','嘲笑他很不友善。'],
+ ['We were unlucky to miss the bus.','我们真不走运，没赶上公交车。'],
+ ['Can you unlock the gate?','你能打开大门的锁吗？'],
+ ['Can I help you unpack?','我能帮你把行李拿出来吗？'],
+ ['Please untie the knot.','请把绳结解开。'],
+ ['I feel unwell today.','我今天觉得不舒服。'],
+ ['May I unwrap my gift now?','我现在可以拆礼物了吗？'],
+ ['My uncle is always helpful.','我叔叔总是乐于帮忙。'],
+ ['Can I help you pack?','我能帮你收拾行李吗？']
+ ],
+ rows:[
+ ['unzip','Please unzip the bag so I can unpack.','请把包的拉链拉开，好让我拿出东西。','bag'],
+ ['unfair','An unfair game can make kids unhappy.','不公平的游戏会让孩子们不开心。','turns'],
+ ['unable','I was unable to unlock the door.','我没能打开门锁。','lock'],
+ ['undo','Untie the rope and undo the knot in the ribbon.','解开绳子，再解开丝带上的结。','knot'],
+ ['unsafe','My uncle says the old bridge is unsafe.','叔叔说这座旧桥不安全。','bridge'],
+ ['unknown','My uncle got a call from an unknown number.','叔叔接到了一个陌生号码打来的电话。','call'],
+ ['unfair','The unfair rule made us unhappy.','这条不公平的规则让我们很不开心。','rule'],
+ ['unzip','Can you unzip your coat before we unwrap the gifts?','拆礼物前，你能先把外套的拉链拉开吗？','coat'],
+ ['unknown','I was unable to read the unknown word, so I asked my uncle.','我不会读那个生词，就问了叔叔。','📖❓'],
+ ['undo','I can undo the knot and unwrap the box.','我能解开绳结，拆开盒子的包装。','🪢🎁'],
+ ['unsafe','The broken gate is unsafe to unlock.','这扇门坏了，开锁有危险。','gate'],
+ ['unzip','My uncle helped me unzip my jacket.','叔叔帮我拉开了夹克的拉链。','coat'],
+ ['unable','She felt unwell and was unable to play.','她身体不舒服，没法参加游戏。','🤒⚽'],
+ ['unfair','My uncle shared the cake in an unfair way.','叔叔分蛋糕分得不公平。','cake'],
+ ['unknown','I did not unwrap the gift from an unknown person.','我没有拆开陌生人送的礼物。','🎁❓'],
+ ['unable','I was unable to untie my shoe.','我没能解开鞋带。','shoe'],
+ ['unsafe','Why does my uncle say the ice is unsafe?','叔叔为什么说冰面不安全？','ice'],
+ ['unzip','Can I help you unzip your bag and unpack?','我能帮你拉开包的拉链，把东西拿出来吗？','bag'],
+ ['unfair','Did the unfair game make you unhappy?','这场不公平的游戏让你不开心了吗？','🎲😞'],
+ ['unknown','Can my uncle help me read this unknown word?','叔叔能帮我读这个不认识的词吗？','📖❓'],
+ ['undo','Can you undo the ribbon so I can unwrap the gift?','你能解开丝带，让我拆开礼物吗？','🎀🎁'],
+ ['unable','Why were you unable to unlock the box?','你为什么没能打开盒子的锁？','🔒📦'],
+ ['unsafe','Is it unsafe to untie the boat now?','现在解开船绳有危险吗？','⛵🌊'],
+ ['undo','How can my uncle undo his last move in the game?','叔叔怎样才能在游戏里撤回上一步？','undo'],
+ ['unfair','The kids were unhappy about the unfair race.','孩子们对这场不公平的比赛感到不开心。','race'],
+ ['undo','I was unhappy with my line, so I used the undo button.','我不满意画的线，就用了撤销按钮。','undo'],
+ ['unknown','I found a map of an unknown land as I began to unpack.','我刚开始整理行李，就发现了一张未知大陆的地图。','🗺️❓'],
+ ['unsafe','My uncle put a sign by the unsafe bridge.','叔叔在不安全的桥旁竖了一块警示牌。','bridge'],
+ ['unzip','I unzip my bag and unpack my books.','我拉开书包的拉链，把书拿出来。','books'],
+ ['unable','My uncle was unable to undo the knot.','叔叔没能解开绳结。','knot','undo'],
+ ['unsafe','My uncle said the road was unsafe after the storm.','叔叔说暴风雨过后这条路不安全。','road'],
+ ['unfair','It was unfair and unkind to take both gifts.','把两份礼物都拿走，既不公平也不友善。','🎁🎁']
+ ],
+ scenes:{uncle:['My uncle is always helpful.']},extra:[]
+})
+function picture103(line){
+ const scene=guidedUnits.get(103).rows.find(r=>r[1]===line)[3]
+ const glyph=(s,x,y,size=64)=>'<text text-anchor="middle" x="'+x+'" y="'+y+'" font-size="'+size+'">'+s+'</text>'
+ const warn=glyph('⚠️',265,81,56)
+ if(['bridge','ice','road','gate'].includes(scene)){
+  const base={bridge:'🌉',ice:'🧊',road:'🛣️',gate:'🚪'}[scene]
+  return glyph(base,127,125,111)+warn+(scene==='ice'?'<path d="M114 29L140 56L116 71L135 109" fill="none" stroke="#274d79" stroke-width="5"/>':'')
+ }
+ if(['bag','coat','books'].includes(scene)){
+  const shape=scene==='coat'?'M91 25L48 80L72 107L91 86V145H209V86L229 107L251 80L209 25Z':'M57 141V53Q57 24 84 24H216Q243 24 243 53V141Z'
+  return '<path d="'+shape+'" fill="#3697bd" stroke="#214c75" stroke-width="5"/><path d="M99 23L150 99L201 23" fill="#ffdfb0" stroke="#fff" stroke-width="7" stroke-dasharray="5 3"/><path d="M150 99V145" stroke="white" stroke-width="5"/><rect x="140" y="92" width="20" height="27" rx="5" fill="#ffc646" stroke="#483d31" stroke-width="3"/>'+glyph('⬇️',275,122,49)+(scene==='books'?glyph('📚',150,63,55):'')
+ }
+ if(scene==='cake')return glyph('🍰',74,93,46)+glyph('🍰',213,121,103)
+ if(scene==='race')return glyph('🏃',99,129)+glyph('🏃',213,64)+'<path d="M35 5V155" stroke="#7b4c22" stroke-dasharray="6 5" stroke-width="6"/>'
+ if(scene==='turns'||scene==='rule')return glyph('👧',78,75)+glyph('👦',229,75)+glyph('🎲',78,130,37)+glyph('🎲',206,130,37)+glyph('🎲',254,130,37)
+ if(scene==='undo')return '<rect x="51" y="14" width="218" height="124" rx="10" fill="#d5f2ff" stroke="#263b53" stroke-width="7"/><path d="M97 63H181Q226 63 213 103" fill="none" stroke="#117875" stroke-width="14"/><path d="M83 63L126 32V94Z" fill="#117875"/>'
+ if(scene==='call')return glyph('📱',118,129,106)+glyph('❓',225,100)
+ if(scene==='shoe')return glyph('👟',105,119,86)+glyph('🪢',217,101)
+ if(scene==='lock')return glyph('🔑',95,113)+glyph('🔒',210,118,86)
+ if(scene==='knot')return glyph('🪢',143,123,96)+glyph('🎀',232,93,50)
  const [a,b]=scene.match(/.(?:\uFE0F)?(?:\u200D.(?:\uFE0F)?)*/gu)
  return glyph(a,86,110)+glyph(b,234,110)
 }
