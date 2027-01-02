@@ -48,6 +48,7 @@ taskPicture=function(item,j){
   const eyes=en==='cat'?'<path d="M34 36v4M66 36v4" stroke-width="6"/>':''
   return shade+(art?'<g transform="translate('+(cx-size/2)+' '+(133-size*.9)+') scale('+size/100+')" stroke="#523832" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">'+art+eyes+'</g>':'<text x="'+cx+'" y="119" text-anchor="middle" font-family="Apple Color Emoji,Segoe UI Emoji,Noto Color Emoji,sans-serif" font-size="'+Math.round(size*.79)+'">'+glyph+'</text>')
  }
+ if(j===98)return head+wall+floor+picture98(line)+"</svg>"
  if(j===97)return head+wall+floor+picture97(line)+"</svg>"
  if(j===96)return head+wall+floor+picture96(line)+"</svg>"
  if(j===95)return head+wall+floor+picture95(line)+"</svg>"
@@ -7524,6 +7525,112 @@ function picture97(line){
  if(['juice','blue','cup'].includes(scene))return '<path d="M109 64H204L192 144H122Z" fill="#ffcb64" stroke="#9b582f" stroke-width="4"/><path d="M148 112L181 24H221" stroke="'+(scene==='blue'?'#1466bc':'#c83038')+'" stroke-width="10" fill="none"/>'+(scene==='juice'?glyph('🍊',71,137,51):'')
  if(scene==='paw')return '<g fill="#8c4a21"><ellipse cx="160" cy="108" rx="49" ry="29"/>'+[99,138,182,221].map((x,i)=>'<ellipse cx="'+x+'" cy="'+(i===0||i===3?69:44)+'" rx="16" ry="23"/>').join('')+'</g>'
  if(scene==='tail')return glyph('🐄',142,122,99)+'<path d="M189 65Q228 55 234 108L241 127" stroke="#8a4525" stroke-width="10" stroke-linecap="round" fill="none"/>'
+ const [a,b]=scene.match(/.(?:\uFE0F)?(?:\u200D.(?:\uFE0F)?)*/gu)
+ return glyph(a,86,110)+glyph(b,234,110)
+}
+// Keep the less common examples in the optional reading list.
+const practice98=w=>!['knowingly','tomb','bomb'].includes(w.en)
+lessons[97].bonus=lessons[97].bonus.filter(practice98)
+pilots.get(98).basic=pilots.get(98).basic.filter(practice98)
+installGuided(98,{
+ goal:'上关读过 night（夜晚）。给它加上 k 就成了 knight（骑士），读音却没变！试着从句子里猜词义。把 How many…? 换成 Do you know how many…? 问问朋友。',
+ soundWords:['knee','key','know','no','knot','not','knight','night','write','right','wring','ring','lamb','climb','climbing','honest'],
+ question:'先听开头和结尾。写出来时，哪个字母看得见却听不见？',
+ pairs:[['key','钥匙'],['now','现在'],['kit','成套用品'],['hot','热的'],['need','需要'],['nice','好的'],['white','白色的'],['map','地图'],['list','清单'],['song','歌曲'],['wing','翅膀'],['lamp','灯'],['cone','圆锥体'],['drum','鼓'],['time','时间'],['rock','石头']],
+ pairHints:['knee 跳过 k，读 /niː/。key 开头的 k 要发 /k/。','know 跳过 k，和 no 同音。now 虽然也以 /n/ 开头，结尾却读 /aʊ/。','knit 从 /n/ 开始，kit 从 /k/ 开始。听清第一个音。','knot 和 not 同音。说绳结要写 knot。hot 开头读 /h/。','knew 跳过 k，和 new 同音，末尾读 /uː/。need 末尾是 /iːd/。','knife 的 k 不发音，末尾读 /f/。nice 末尾读 /s/。','write 的 w 不发音，和 right 同音。white 从 /w/ 开始。','wrap 直接从 /r/ 开始，map 从双唇闭合的 /m/ 开始。','wrist 不读 w，开头是 /r/。list 开头用舌尖轻触上齿后面发 /l/。','wrong 从 /r/ 开始，song 从 /s/ 开始。两个词都以鼻音 /ŋ/ 收尾。','wring 的 w 不发音，和 ring 同音。wing 开头发 /w/。','lamb 闭唇发 /m/ 就停。lamp 还要松开嘴唇发 /p/。','comb 的 b 不读，最后闭唇读 /m/。cone 末尾舌尖抬起发 /n/。','thumb 开头轻咬舌尖送气，最后和 drum 一样闭唇发 /m/，不加 /b/。','climb 先连读 /kl/，和 time 押韵。末尾的 b 不读。','knock 只跳过开头的 k，结尾的 ck 仍读 /k/。rock 开头读 /r/。'],
+ heart:['honest','house','hour'],
+ title:'<ruby>鬿<rt>qí</rt>雀<rt>què</rt></ruby>',
+ lore:'<b><ruby>鬿<rt>qí</rt>雀<rt>què</rt></ruby> · 北号之山</b><small>《山海经·东山经》</small><span>还记得北号之山红头的猲狙（hè jū）吗？同一座山上还有一只白头怪鸟。鬿雀身子像鸡，脚像老鼠的脚，脚上却长着老虎一样的爪子。</span>',
+ lines:[
+ ['I bent my knee.','我弯了弯膝盖。'],
+ ['Do you know how many stars are on the flag?','你知道旗子上有几颗星星吗？'],
+ ['Can you knit a scarf?','你会织围巾吗？'],
+ ['Tie a knot in the rope.','在绳子上打个结。'],
+ ['I knew the answer.','我当时知道答案。'],
+ ['Dad cut the bread with a knife.','爸爸用刀切了面包。'],
+ ['Write your name on the card.','把你的名字写在卡片上。'],
+ ['Can you wrap this gift for me?','你能帮我包好这份礼物吗？'],
+ ['My watch is on my wrist.','手表戴在我的手腕上。'],
+ ['We took the wrong bus.','我们坐错了公交车。'],
+ ['Wring the water out of the towel.','把毛巾里的水拧出来。'],
+ ['The lamb ran back to its mother.','小羊跑回了妈妈身边。'],
+ ['I found my comb in my bag.','我在包里找到了梳子。'],
+ ['Show me your thumb.','让我看看你的拇指。'],
+ ['We can climb the hill together.','我们可以一起爬上山坡。'],
+ ['Please knock before you come in.','进来前请先敲门。'],
+ ['He is an honest boy.','他是个诚实的男孩。'],
+ ['I did not knowingly give the wrong answer.','我没有故意给出错误答案。'],
+ ['The knight stood by the old tomb.','骑士站在古墓旁。'],
+ ['The bath bomb made the water blue.','泡澡球把水变成了蓝色。']
+ ],
+ rows:[
+ ['knob','Knock before you turn the knob.','转动门把手前先敲门。','door'],
+ ['writer','A writer can write a story about a lamb.','作家可以写一个关于小羊的故事。','✍️🐑'],
+ ['climbing','The lamb is climbing the hill.','小羊正在爬山坡。','hill'],
+ ['knight','The knight tied a knot in the rope.','骑士在绳子上打了个结。','🛡️🪢'],
+ ['wrapping','I need wrapping paper to wrap the gift.','我需要包装纸来包礼物。','🎁📜'],
+ ['kneel','I kneel on one knee to tie my shoe.','我单膝跪下系鞋带。','shoe'],
+ ['thumbprint','My thumb left a thumbprint on the glass.','我的拇指在玻璃上留下了指印。','glass'],
+ ['wrinkle','There is a wrinkle in my shirt near my wrist.','我的衬衫靠近手腕的地方有一道褶皱。','shirt'],
+ ['knitting','I knit with soft wool in my knitting class.','我在编织课上用柔软的毛线织东西。','🧶🏫'],
+ ['written','My name is written on the comb.','梳子上写着我的名字。','comb'],
+ ['knuckle','I knock on the door with my knuckle.','我用指关节敲门。','✊🚪'],
+ ['knowledge','We use our knowledge of letters to write words.','我们用学到的字母知识来拼写单词。','🔊✏️'],
+ ['knowledge','I use my knowledge of sheep to write about a lamb.','我用学到的绵羊知识写小羊的故事。','📖🐑'],
+ ['knuckle','I hurt my knuckle and my wrist.','我伤到了指关节和手腕。','hand'],
+ ['written','I knew the word was written in blue.','我知道那个词是用蓝色写的。','blue'],
+ ['knitting','Grandma taught me to knit with her knitting kit.','奶奶用她的编织工具教我织东西。','👵🧶'],
+ ['wrinkle','I found a wrinkle in the paper I used to wrap the box.','我发现包盒子的纸上有道褶皱。','paper'],
+ ['thumbprint','I put my thumb in paint to make a thumbprint.','我用拇指蘸上颜料，按了一个指印。','paint'],
+ ['kneel','I kneel on the grass to feed the lamb.','我跪在草地上喂小羊。','🐑🍼'],
+ ['wrapping','We found the comb under the wrapping paper.','我们在包装纸下面找到了梳子。','comb'],
+ ['knight','The knight saw a lamb at night.','夜里，骑士看见了一只小羊。','night'],
+ ['climbing','I bend my knee when I am climbing.','攀爬时我弯曲膝盖。','🧗🦵'],
+ ['writer','The writer knew how the story would end.','作家知道故事会怎样结尾。','✍️📖'],
+ ['knob','I turned the wrong knob.','我转错了旋钮。','knobs'],
+ ['kneel','Can you kneel on one knee?','你能单膝跪下吗？','knee'],
+ ['wrinkle','Do you see a wrinkle near my wrist?','你看见我手腕旁边的一道褶皱了吗？','shirt'],
+ ['knob','Do you know which knob to turn to open the door?','你知道转哪个把手能开门吗？','door'],
+ ['written','Do you know what is written on the sign?','你知道牌子上写了什么吗？','sign'],
+ ['knuckle','Can you knock twice with your knuckle?','你能用指关节敲两下吗？','✊🚪'],
+ ['writer','Do you know who the writer is?','你知道作者是谁吗？','📖❓'],
+ ['knowledge','How can we use our knowledge of letters to write a name?','我们怎样用学过的字母知识写出一个名字？','🔤✏️'],
+ ['climbing','Do you want to climb the climbing wall?','你想爬攀岩墙吗？','🧗🧱'],
+ ['thumbprint','Can you make a thumbprint with your thumb?','你能用拇指按出一个指印吗？','print'],
+ ['knitting','Do you know how many balls of wool are in my knitting bag?','你知道我的编织袋里有几团毛线吗？','wool'],
+ ['knight','Did the knight knock on the castle door?','骑士敲城堡的门了吗？','🛡️🏰'],
+ ['wrapping','How much wrapping paper do we need to wrap this box?','包这个盒子需要多少包装纸？','📜📦'],
+ ['wrapping','I used red wrapping paper to wrap the book.','我用红色包装纸包好了书。','📕🎁'],
+ ['knitting','I keep my knitting in a bag when I knit outside.','在外面编织时，我把编织物放在袋子里。','🧶👜'],
+ ['thumbprint','My thumb left a thumbprint on the knob.','我的拇指在门把手上留下了指印。','doorprint'],
+ ['knight','The knight knew the way home.','骑士知道回家的路。','🛡️🏠'],
+ ['knob','I heard a knock and saw the knob turn.','我听到敲门声，看见门把手转动了。','door'],
+ ['climbing','The lamb is climbing over a rock.','小羊正在攀过一块石头。','🐑🪨'],
+ ['knowledge','I use my knowledge of letters to write a card.','我用学过的字母知识写卡片。','🔤💌'],
+ ['kneel','I kneel on the mat with one knee down.','我单膝跪在垫子上。','knee'],
+ ['writer','I know the writer who has written this story.','我认识写了这个故事的作家。','✍️📖','written'],
+ ['knuckle','I use my knuckle to knock on the gate.','我用指关节敲大门。','✊🚪'],
+ ['wrinkle','I see a wrinkle in the cloth I use to wrap my lunch.','我看见包午餐的布上有一道褶皱。','cloth'],
+ ['written','The wrong number was written on the box.','盒子上写错了号码。','📦❌']
+ ],
+ scenes:{honest:['He is an honest boy.']},extra:[]
+})
+function picture98(line){
+ const scene=guidedUnits.get(98).rows.find(r=>r[1]===line)[3]
+ const glyph=(s,x,y,size=65)=>'<text text-anchor="middle" x="'+x+'" y="'+y+'" font-size="'+size+'">'+s+'</text>'
+ const knob='<circle cx="160" cy="85" r="43" fill="#fac24c" stroke="#834820" stroke-width="6"/><circle cx="147" cy="71" r="10" fill="#fff8d7"/>'
+ const print='<g transform="translate(160 80)" fill="none" stroke="#22416d" stroke-linecap="round" stroke-width="4">'+[9,16,23,30,37].map(r=>'<path d="M-'+r+' 21V0A'+r+' '+r+' 0 0 1 '+r+' 0Q'+r+' 26 '+(r-9)+' 38"/>').join('')+'</g>'
+ if(scene==='door'||scene==='doorprint')return '<rect x="43" y="8" width="176" height="152" fill="#b67245" stroke="#633421" stroke-width="5"/>'+knob+(scene==='doorprint'?print:glyph('↻',263,106,63))
+ if(scene==='knobs')return '<g transform="translate(-75)">'+knob+'</g><g transform="translate(75)">'+knob+'</g>'+glyph('❌',86,102,46)
+ if(scene==='print'||scene==='paint'||scene==='glass')return (scene==='glass'?'<rect x="62" y="13" width="196" height="134" fill="#c7f2ff" stroke="#4b8397" stroke-width="6"/>':glyph(scene==='paint'?'🎨':'👍',75,113))+print
+ if(scene==='hill')return '<path d="M0 152L320 38V160H0Z" fill="#87b14b"/>'+glyph('🐑',171,97,72)
+ if(scene==='night')return '<rect width="320" height="160" fill="#253856"/>'+glyph('🌙',259,58,47)+glyph('🛡️',70,115)+glyph('🐑',189,137)
+ if(scene==='hand')return glyph('✊',150,130,107)+'<circle cx="158" cy="54" r="16" fill="none" stroke="#cb3434" stroke-width="5"/>'
+ if(scene==='knee'||scene==='shoe')return '<path d="M69 124H134V40H218V118H253" fill="none" stroke="#2a75b4" stroke-width="30" stroke-linejoin="round" stroke-linecap="round"/><circle cx="134" cy="124" r="23" fill="none" stroke="#e66b24" stroke-width="5"/>'+glyph('👟',243,139,54)
+ if(scene==='shirt'||scene==='paper'||scene==='cloth')return (scene==='shirt'?glyph('👕',160,132,113):'<rect x="65" y="26" width="190" height="110" rx="5" fill="'+(scene==='paper'?'#ffe2a0':'#91d8e2')+'"/>')+'<path d="M131 43L158 61L142 78L177 97L163 118" fill="none" stroke="#81552a" stroke-width="5"/>'
+ if(scene==='wool')return '<path d="M37 85H283L257 147H63Z" fill="#986346"/>'+[91,160,229].map(x=>glyph('🧶',x,102,57)).join('')
+ if(scene==='sign'||scene==='blue')return '<rect x="50" y="31" width="220" height="94" rx="8" fill="white" stroke="#775036" stroke-width="6"/>'+glyph(scene==='sign'?'STOP':'blue',160,99,48).replace('<text','<text fill="'+(scene==='sign'?'#bc3022':'#2862b7')+'"')
+ if(scene==='comb')return '<rect x="52" y="34" width="216" height="41" rx="7" fill="#ce654a"/>'+Array.from({length:17},(_,i)=>'<rect x="'+(56+i*12.5)+'" y="71" width="8" height="57" fill="#ce654a"/>').join('')+(line.includes('name')?glyph('Sam',160,65,29):glyph('🎁',278,63,54))
  const [a,b]=scene.match(/.(?:\uFE0F)?(?:\u200D.(?:\uFE0F)?)*/gu)
  return glyph(a,86,110)+glyph(b,234,110)
 }
