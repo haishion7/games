@@ -48,6 +48,7 @@ taskPicture=function(item,j){
   const eyes=en==='cat'?'<path d="M34 36v4M66 36v4" stroke-width="6"/>':''
   return shade+(art?'<g transform="translate('+(cx-size/2)+' '+(133-size*.9)+') scale('+size/100+')" stroke="#523832" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">'+art+eyes+'</g>':'<text x="'+cx+'" y="119" text-anchor="middle" font-family="Apple Color Emoji,Segoe UI Emoji,Noto Color Emoji,sans-serif" font-size="'+Math.round(size*.79)+'">'+glyph+'</text>')
  }
+ if(j===84)return head+wall+floor+picture84(line)+"</svg>"
  if(j===83)return head+wall+floor+picture83(line)+"</svg>"
  if(j===82)return head+wall+floor+picture82(line)+"</svg>"
  if(j===81)return head+wall+floor+picture81(line)+"</svg>"
@@ -6291,6 +6292,92 @@ function picture83(line){
  if(['paper','shop','star'].includes(scene))return '<path d="M63 129L170 12L166 55L77 139Z" fill="#ffda83" stroke="#84572b" stroke-width="3"/><path d="M47 91L106 143M76 117L48 147" stroke="#864835" stroke-width="12"/>'+glyph(scene==='star'?125:242,scene==='star'?77:110,scene==='star'?'⭐':scene==='shop'?'🏪':'📄',scene==='star'?28:65)
  if(['window','high','hunt','perch'].includes(scene))return (scene==='window'?glyph(254,97,'🪟',73):'')+'<path d="M119 159V84M56 85H179" stroke="#874b22" stroke-width="10" stroke-linecap="round"/>'+glyph(119,scene==='hunt'?64:83,'🐦',64)+(scene==='hunt'?glyph(236,135,'🪱',44):'')
  if(scene==='tree')return glyph(65,98,'⛈️')+glyph(213,129,'🌳',100)+glyph(205,84,'🐦',39)
+ const [a,b]=scene.match(/.(?:\uFE0F)?(?:\u200D.(?:\uFE0F)?)*/gu)
+ return glyph(84,110,a)+glyph(234,110,b)
+}
+
+installGuided(84,{
+ goal:'上关我们赶在风暴前上了车。今天听雨声，想一想下雨天能玩什么。读 rain 和 play，听相同的长 a，再看它后面还有没有辅音。试着问 May we play in the rain?',
+ soundWords:['rain','ray','wait','way','paid','pay','say','said','mail','tail','day','away','train','tray','late','play'],
+ question:'哪个词里有长 a /eɪ/？听完找一找它写成 ai 还是 ay。',
+ pairs:[['run','跑'],['pan','平底锅'],['mill','磨坊'],['tell','告诉'],['sell','卖'],['wet','湿的'],['pad','垫子'],['mad','生气的'],['dig','挖'],['said','说过'],['met','遇见了'],['pet','宠物'],['hen','母鸡'],['let','让'],['bet','打赌'],['red','红色的'],['again','再一次']],
+ pairHints:['rain 和 run 的开头和结尾一样。rain 中间的 ai 滑到 /ɪ/，run 中间读短音 /ʌ/。','先闭唇发 /p/，最后用 /n/ 收尾。pain 的 ai 是长 a，pan 的 a 是短音 /æ/。','mail 先闭唇哼 /m/，再读 /eɪ/。mill 中间只读短音 /ɪ/，两个词最后都抬舌尖读 /l/。','tail 里的 ai 从 /e/ 滑向 /ɪ/，tell 里的 e 只读短音 /ɛ/。','开头都是 /s/，最后都是 /l/。sail 中间是长 a，sell 是短 e。','先圆唇发 /w/。wait 要把 ai 连起来读，wet 的 e 短促，最后都读 /t/。','paid 的 ai 后有 /d/，和 pad 比一比。pad 张大嘴读短音 /æ/。','maid 和 mad 都以 /m/ 开头、以 /d/ 收尾。maid 中间是长 a，mad 中间是短 a。','day 发完 /d/ 直接滑到 /eɪ/ 就停。dig 有短音 /ɪ/，还要读出 /ɡ/。','say 末尾的 ay 读长 a。said 中间的 ai 在这里读短音 /ɛ/，后面还有 /d/。','may 的 ay 在末尾读长 a。met 中间读短 e，最后有 /t/。','两个词都从 /p/ 起步。pay 读完 /eɪ/ 就停，pet 读 /ɛ/ 后还有 /t/。','hay 先轻轻送气，再读长 a。hen 是短 e，最后读鼻音 /n/。','先抬舌尖读 /l/。lay 后面接长 a 就结束，let 后面接短 e 和 /t/。','bay 先闭唇，再张开滑到 /eɪ/。bet 读短音 /ɛ/，最后还有 /t/。','ray 的 ay 发长 a，读完就停。red 的 e 发短音，后面还有 /d/。','away 第一拍轻读 /ə/，第二拍像 way。这里 again 的第二拍读 /ɡɛn/。'],
+ heart:['said','say','sad'],
+ title:'<ruby>从<rt>cóng</rt>从<rt>cóng</rt></ruby>',
+ lore:'<b><ruby>从<rt>cóng</rt>从<rt>cóng</rt></ruby> · <ruby>栒<rt>xún</rt>状<rt>zhuàng</rt></ruby>之山</b><small>《山海经·东山经》</small><span>上关的<ruby>獂<rt>yuán</rt></ruby>像牛，有三只脚。到了东边的栒状山，书里又出现一种脚的数目很特别的小兽。</span><span>“其状如犬，六足”，意思是它像小狗，却有六只脚。想一想，几只獂的脚加起来，正好和一只从从一样多？</span>',
+ lines:[
+ ['We got in the car before the rain.','下雨前我们上了车。'],
+ ['I felt a pain in my knee.','我觉得膝盖一阵疼。'],
+ ['The mail came after lunch.','邮件是午饭后送来的。'],
+ ['Watch the dog wag its tail.','看小狗摇尾巴。'],
+ ['Our boat has a white sail.','我们的小船有一面白帆。'],
+ ['Please wait for me at the gate.','请在大门口等我。'],
+ ['Dad paid for the tickets.','爸爸付了票钱。'],
+ ['The maid made the bed.','女佣把床铺好了。'],
+ ['We were at the farm all day.','我们一整天都在农场。'],
+ ['What did you say?','你刚才说了什么？'],
+ ['May I sit by the window?','我可以坐在窗边吗？'],
+ ['Can I pay with a coin?','我可以用硬币付款吗？'],
+ ['The horse ate the hay.','马吃了干草。'],
+ ['Lay the map on the table.','把地图平放在桌上。'],
+ ['We saw a boat in the bay.','我们看见海湾里有一条船。'],
+ ['A ray of light came through the window.','一束光从窗户照了进来。'],
+ ['The bird flew away.','鸟儿飞走了。'],
+ ['Mom said we could play inside.','妈妈说我们可以在屋里玩。']
+ ],
+ rows:[
+ ['train','We wait for the train by the clock.','我们在钟旁等火车。','🕒🚆'],
+ ['play','May we play in the rain?','我们可以在雨中玩吗？','🌧️⚽'],
+ ['snail','A snail came out after the rain.','雨后，一只蜗牛爬了出来。','🌧️🐌'],
+ ['tray','May I put the cups on the tray?','我能把杯子放在托盘上吗？','cups'],
+ ['paint','I can paint a white sail.','我能画一面白帆。','🎨⛵'],
+ ['gray','The sky turned gray before the rain.','下雨前天空变成了灰色。','cloud'],
+ ['brain','My brain needs rest after a long day.','忙了一整天，我的大脑需要休息。','🧠💤'],
+ ['stay','We can stay by the bay.','我们可以留在海湾边。','🏠⛵'],
+ ['chain','Dad paid for a new bike chain.','爸爸付钱买了一条新自行车链条。','🚲⛓️'],
+ ['spray','May I spray water on the plants?','我可以给植物喷水吗？','plant'],
+ ['chain','A chain keeps the boat in the bay.','一条链子把船固定在海湾里。','⛵⛓️'],
+ ['stay','The dog will stay by the hay.','小狗会待在干草旁边。','🐕🌾'],
+ ['brain','I use my brain to plan my day.','我动脑筋安排自己的一天。','🧠📅'],
+ ['gray','The gray cat has a long tail.','灰猫有一条长尾巴。','cat'],
+ ['paint','Wait for the paint to dry.','等颜料干透。','🎨🕒'],
+ ['play','Dad said we could play outside.','爸爸说我们可以在外面玩。','🏡⚽'],
+ ['snail','The snail moves away from the leaf.','蜗牛正从叶子旁爬开。','🐌🍃'],
+ ['spray','The spray from the waves hit the sail.','浪花溅到了船帆上。','🌊⛵'],
+ ['train','The train took us to the bay.','火车带我们到了海湾。','🚆🌊'],
+ ['tray','The maid put a cup on the tray.','女佣在托盘上放了一只杯子。','cup'],
+ ['spray','Can you feel the spray from the bay?','你能感觉到海湾里溅来的水花吗？','🌊💦'],
+ ['train','How long do we have to wait for the train?','我们还要等多久火车？','🚆⏳'],
+ ['tray','May I take the tray away?','我能把托盘端走吗？','plate'],
+ ['play','What game should we play on a wet day?','下雨天我们玩什么游戏好呢？','🌧️🎲'],
+ ['paint','May I paint a star on the boat?','我能在船上画一颗星星吗？','⛵⭐'],
+ ['snail','Where does the snail go when the rain stops?','雨停后蜗牛会去哪里？','🐌☀️'],
+ ['stay','May I stay one more day?','我可以再待一天吗？','🏠📅'],
+ ['gray','Did you see the gray boat in the bay?','你在海湾里看见那条灰色的船了吗？','boat'],
+ ['chain','How much did you pay for the chain?','这条链子你花了多少钱？','🪙⛓️'],
+ ['brain','How does sleep help your brain each day?','每天睡觉对大脑有什么帮助？','😴🧠'],
+ ['snail','We saw a snail as we got the mail.','我们取邮件时看见一只蜗牛。','🐌📬'],
+ ['paint','The girl will paint the bay.','女孩要把海湾画下来。','🎨🌊'],
+ ['tray','Lay the mail on the tray.','把邮件放在托盘上。','mail'],
+ ['stay','We had to stay inside all day.','我们只好在屋里待了一整天。','🏠🌧️'],
+ ['brain','My brain helps me remember what to say.','大脑帮我记住要说的话。','🧠💬'],
+ ['chain','We put the old chain away.','我们把旧链条收了起来。','⛓️📦'],
+ ['gray','We paid for a can of gray paint.','我们付钱买了一罐灰色油漆。','paint','paint'],
+ ['train','The train brings the mail each day.','火车每天运来邮件。','🚆✉️'],
+ ['spray','I use a spray bottle to keep the dust away.','我用喷雾瓶喷水降尘。','dust'],
+ ['play','We play in the hay at the farm.','我们在农场的干草堆里玩。','🚜🌾']
+ ],
+ scenes:{said:['Mom said we could play inside.']},extra:[]
+})
+function picture84(line){
+ const scene=guidedUnits.get(84).rows.find(r=>r[1]===line)[3]
+ const glyph=(x,y,s,size=65)=>'<text x="'+x+'" y="'+y+'" font-size="'+size+'" text-anchor="middle">'+s+'</text>'
+ if(['cup','cups','plate','mail'].includes(scene))return '<path d="M38 102H282L258 128H62Z" fill="#b67b46" stroke="#653b26" stroke-width="5"/>'+(scene==='cups'?glyph(106,102,'☕',54)+glyph(213,102,'☕',54):glyph(160,102,{cup:'☕',plate:'🍽️',mail:'✉️'}[scene]))
+ if(scene==='paint')return '<rect x="108" y="49" width="102" height="91" rx="9" fill="#889098" stroke="#344456" stroke-width="4"/><ellipse cx="159" cy="49" rx="51" ry="15" fill="#636a72" stroke="#344456" stroke-width="4"/><path d="M111 75Q158 140 207 75" stroke="#e5e8ec" fill="none" stroke-width="6"/>'
+ if(scene==='boat')return '<path d="M0 116H320V155H0Z" fill="#66c8ed"/><path d="M64 98H254L219 132H101Z M121 98V63H189V98Z" fill="#858b94" stroke="#374858" stroke-width="5"/>'
+ if(scene==='cloud')return '<rect width="320" height="160" fill="#99a9b8"/><path d="M65 97Q30 68 94 53Q119 9 157 36Q226 10 235 60Q302 57 260 97Z" fill="#65717b"/>'
+ if(scene==='cat')return '<path d="M103 95Q16 4 37 91T99 109" fill="none" stroke="#737f89" stroke-width="15" stroke-linecap="round"/><path d="M95 73L89 19L140 44Q166 39 180 44L231 19L225 73C261 159 58 159 95 73Z" fill="#939da7" stroke="#424c55" stroke-width="4"/><circle cx="134" cy="86" r="5"/><circle cx="186" cy="86" r="5"/><path d="M151 98h18l-9 10Z" fill="#ef939b"/>'
+ if(scene==='plant'||scene==='dust')return glyph(247,126,scene==='plant'?'🪴':'💨')+'<path d="M69 75H114V140H56V94Z M79 75V41H128V55H107V75Z" fill="#39a7aa" stroke="#1d5c76" stroke-width="4"/><path d="M136 48L207 25M136 48L207 49M136 48L207 77" stroke="#489ceb" stroke-width="5" stroke-dasharray="6 7"/>'
  const [a,b]=scene.match(/.(?:\uFE0F)?(?:\u200D.(?:\uFE0F)?)*/gu)
  return glyph(84,110,a)+glyph(234,110,b)
 }
