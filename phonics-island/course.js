@@ -48,6 +48,7 @@ taskPicture=function(item,j){
   const eyes=en==='cat'?'<path d="M34 36v4M66 36v4" stroke-width="6"/>':''
   return shade+(art?'<g transform="translate('+(cx-size/2)+' '+(133-size*.9)+') scale('+size/100+')" stroke="#523832" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">'+art+eyes+'</g>':'<text x="'+cx+'" y="119" text-anchor="middle" font-family="Apple Color Emoji,Segoe UI Emoji,Noto Color Emoji,sans-serif" font-size="'+Math.round(size*.79)+'">'+glyph+'</text>')
  }
+ if(j===78)return head+wall+floor+picture78(line)+"</svg>"
  if(j===77)return head+wall+floor+picture77(line)+"</svg>"
  if(j===76)return head+wall+floor+picture76(line)+"</svg>"
  if(j===75)return head+wall+floor+picture75(line)+"</svg>"
@@ -5831,4 +5832,81 @@ function picture77(line){
  }
  const [a,b]=Array.from(scene.replaceAll('\uFE0F',''))
  return glyph(79,110,a)+glyph(238,110,b)
+}
+
+installGuided(78,{
+ goal:'上一关在市场买了暖和的围巾。今天去商店买玉米，试着说 The store sells corn. 听 warm、store、corn 里相同的 /ɔr/。遮住 store 最后的 e，想一想这个 e 要不要单独读。',
+ soundWords:['warm','corn','farm','fork','barn','horn','star','store','storm','shore','more','door','short','shirt','fork','word'],
+ question:'哪个词里有和 corn 相同的 /ɔr/？先听，再看拼写。',
+ pairs:[['car','汽车'],['farm','农场'],['barn','谷仓'],['star','星星'],['spot','地点'],['moon','月亮'],['car','汽车'],['stir','搅拌'],['shirt','衬衫'],['scarf','围巾'],['nurse','护士'],['bar','条形物'],['tar','焦油']],
+ pairHints:['开头都是 /k/。corn 的嘴唇先收圆，末尾还有 /n/。car 的嘴巴张得更开。','从同一个 /f/ 出发。fork 收圆嘴唇，再接 /k/。farm 张口读 ar，末尾闭唇。','两个词都以 /n/ 收尾。horn 的 or 要圆唇，barn 的 ar 要张口。','先连读 /st/。storm 读 /ɔr/ 后闭唇发 /m/；star 张口读 /ɑr/ 就结束。','sport 的 /sp/ 后有带 r 的音。spot 里没有 /r/，最后两个词都收在 /t/。','more 末尾的 ore 收圆嘴唇再滑向 /r/。moon 的 oo 读 /uː/。','开头都读 /k/。core 中的 ore 读 /ɔr/，car 中的 ar 读 /ɑr/。','store 和 stir 都从 /st/ 开始。store 里的 ore 用圆唇，stir 里的 ir 读 /ɝ/。','都先轻轻发 /ʃ/。shore 收圆嘴唇读 /ɔr/。shirt 的 ir 读 /ɝ/，再接 /t/。','开头 sc 连读 /sk/。score 在 /ɔr/ 收尾，scarf 则读 /ɑr/ 后再送气读 /f/。','north 的 or 要圆唇，末尾舌尖轻放在上下牙之间读 /θ/。nurse 的 ur 读 /ɝ/。','先闭唇读 /b/，再比较 bore 的圆唇和 bar 的张口。','开头都是 /t/。tore 最后读 /ɔr/，tar 最后读 /ɑr/。'],
+ heart:['word','fork','more'],
+ title:'<ruby>酸<rt>suān</rt>与<rt>yǔ</rt></ruby>',
+ lore:'<b><ruby>酸<rt>suān</rt>与<rt>yǔ</rt></ruby> · 景山</b><small>《山海经·北山经》</small><span>上次遇见的象蛇名字里有个“蛇”字，样子却像野鸡。到了景山，书里真的有一只身子像蛇的鸟！</span><span>它叫酸与。书里说它“四翼、六目、三足”，就是四只翅膀、六只眼睛、三只脚。闭上眼睛想一想，哪一种最多？</span>',
+ lines:[
+ ['We picked corn on the farm.','我们在农场摘了玉米。'],
+ ['Can I have a fork, please?','请给我一把叉子好吗？'],
+ ['The boy blew the horn.','男孩吹响了号角。'],
+ ['The storm shook the trees.','风暴吹得树木直摇晃。'],
+ ['What is your favorite sport?','你最喜欢什么运动？'],
+ ['May I have more soup?','我可以再喝点汤吗？'],
+ ['I ate the apple and left the core.','我吃完了苹果，剩下了果核。'],
+ ['The store is next to the park.','商店就在公园旁边。'],
+ ['We found a shell on the shore.','我们在岸边找到了一枚贝壳。'],
+ ['Can our team score a goal?','我们队能进一个球得分吗？'],
+ ['The farm is north of the town.','农场在小镇北边。'],
+ ['Long stories bore me.','太长的故事让我觉得无聊。'],
+ ['I tore the paper in half.','我把纸撕成了两半。'],
+ ['Can you spell this word?','你会拼这个单词吗？']
+ ],
+ extensions:[{raw:'wORE',en:'wore',cn:'穿了；戴了'}],
+ rows:[
+ ['door','Please close the door before the storm.','请在风暴来临前关上门。','🚪⛈️'],
+ ['floor','My fork fell on the floor.','我的叉子掉到了地板上。','🍴'],
+ ['corner','The store is on the corner.','商店在街角。','store'],
+ ['short','It is a short walk to the shore.','走到岸边只要一小会儿。','🚶🌊'],
+ ['snore','I heard my dog snore during the storm.','风暴来临时，我听见我家狗打鼾。','🐕💤'],
+ ['chore','My chore is to put a fork by each plate.','我负责在每个盘子旁边摆一把叉子。','🍴🍽️'],
+ ['before','We got home before the storm.','风暴来临前我们就到家了。','🏠⛈️'],
+ ['wore','The boy wore a hat on the shore.','那个男孩在岸边戴着一顶帽子。','🧢🌊'],
+ ['wore','I wore my warm scarf to the store.','我戴着暖和的围巾去了商店。','🧣🏪'],
+ ['short','Dad played a short song on the horn.','爸爸用号角吹了一首短曲。','📯🎵'],
+ ['floor','I saw an apple core on the floor.','我看见地板上有一个苹果核。','🍎'],
+ ['before','Wash your hands before you eat the corn.','吃玉米前先洗手。','🧼🌽'],
+ ['door','A sign on the door says the store is open.','门上的牌子写着商店正在营业。','🚪🏪'],
+ ['chore','My first chore was to feed the hen some corn.','我的第一件家务是给母鸡喂些玉米。','🐔🌽'],
+ ['snore','My dog started to snore by the shore.','我家狗在岸边打起了鼾。','🐶💤'],
+ ['corner','I wrote the score in the corner of the page.','我在书页的一角写下了比分。','score'],
+ ['corner','Which store is on the corner?','街角是哪家商店？','store'],
+ ['chore','Can you help me with one more chore?','你能再帮我做一件家务吗？','🧽🪣'],
+ ['wore','Who wore a blue shirt to the store?','谁穿了蓝衬衫去商店？','👕🏪'],
+ ['door','Did you hear the horn by the door?','你在门边听到号角声了吗？','📯🚪'],
+ ['snore','Did you hear me snore during the storm?','风暴来临时，你听到我打鼾了吗？','⛈️💤'],
+ ['floor','How much corn is on the floor?','地板上有多少玉米？','🌽'],
+ ['before','Can we score before the game ends?','我们能在比赛结束前得分吗？','⚽🥅'],
+ ['short','Is there a short path to the shore?','有条近路可以到岸边吗？','🛤️🌊'],
+ ['before','I had one more apple before lunch.','午饭前我又吃了一个苹果。','🍎🥪'],
+ ['snore','I heard Dad snore after the storm.','风暴过后，我听见爸爸打鼾。','⛈️💤'],
+ ['short','I tore a short note out of my book.','我从本子上撕下了一张简短的字条。','📖📝'],
+ ['corner','We put the horn in the corner of the room.','我们把号角放在房间的角落。','📯'],
+ ['chore','My last chore is to put the corn away.','我最后一件家务是把玉米收好。','🌽🧺'],
+ ['wore','The girl wore a coat on the north shore.','女孩在北岸穿着一件外套。','🧥🌊'],
+ ['floor','A fork fell on the floor by the door.','一把叉子掉在门边的地板上。','🍴','door'],
+ ['door','The store has a big red door.','这家商店有一扇红色的大门。','🚪🏪']
+ ],
+ scenes:{word:['Can you spell this word?']},extra:[]
+})
+function picture78(line){
+ const scene=guidedUnits.get(78).rows.find(row=>row[1]===line)[3]
+ const glyph=(x,y,s,size=68)=>'<text x="'+x+'" y="'+y+'" font-size="'+size+'" text-anchor="middle">'+s+'</text>'
+ const door='<rect x="194" y="12" width="80" height="118" rx="3" fill="#af4330" stroke="#803528" stroke-width="5"/><circle cx="208" cy="74" r="5" fill="#ffda55"/>'
+ const floor='<path d="M0 96h320v60H0z" fill="#dd9f6d"/><path d="M0 96h320M102 96l-47 65M220 96l47 65M0 129h320" stroke="#ac764f" stroke-width="3"/>'
+ if(line.includes('apple core'))return floor+'<path d="M144 101q24 20 0 38h36q-24-18 0-38z" fill="#ffe8b5" stroke="#aa743b" stroke-width="2"/><path d="M144 102h36m-36 37h36" stroke="#c43c2b" stroke-width="8" stroke-linecap="round"/><path d="M162 100l6-13" stroke="#8c542f" stroke-width="4"/>'
+ if(line.includes('floor'))return floor+(line.includes('door')?door:'')+glyph(124,145,scene,49)
+ if(scene==='score')return '<rect x="55" y="9" width="210" height="139" rx="6" fill="white" stroke="#5687a4" stroke-width="3"/><path d="M76 68h165M76 90h165M76 112h165" stroke="#b5cee1" stroke-width="3"/><text x="74" y="49" fill="#174671" font-size="30">2–1</text>'+glyph(237,86,'✏️',48)
+ if(scene==='store')return '<path d="M0 123h144V0" stroke="#626675" fill="none" stroke-width="55"/><path d="M0 123h144V0" stroke="white" stroke-dasharray="14 10" stroke-width="3" fill="none"/>'+glyph(234,98,'🏪',83)
+ if(scene==='📯')return floor+'<path d="M177 0V96L260 156" stroke="#885d41" stroke-width="5" fill="none"/>'+glyph(170,118,scene,63)
+ const [a,b]=Array.from(scene.replaceAll('\uFE0F',''))
+ if(line.includes('door'))return door+glyph(83,110,a==='🚪'?b:a)
+ return glyph(79,111,a)+glyph(238,111,b)
 }
