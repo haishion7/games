@@ -48,6 +48,7 @@ taskPicture=function(item,j){
   const eyes=en==='cat'?'<path d="M34 36v4M66 36v4" stroke-width="6"/>':''
   return shade+(art?'<g transform="translate('+(cx-size/2)+' '+(133-size*.9)+') scale('+size/100+')" stroke="#523832" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">'+art+eyes+'</g>':'<text x="'+cx+'" y="119" text-anchor="middle" font-family="Apple Color Emoji,Segoe UI Emoji,Noto Color Emoji,sans-serif" font-size="'+Math.round(size*.79)+'">'+glyph+'</text>')
  }
+ if(j===104)return head+wall+floor+picture104(line)+"</svg>"
  if(j===103)return head+wall+floor+picture103(line)+"</svg>"
  if(j===102)return head+wall+floor+picture102(line)+"</svg>"
  if(j===101)return head+wall+floor+picture101(line)+"</svg>"
@@ -8046,6 +8047,83 @@ function picture103(line){
  if(scene==='shoe')return glyph('👟',105,119,86)+glyph('🪢',217,101)
  if(scene==='lock')return glyph('🔑',95,113)+glyph('🔒',210,118,86)
  if(scene==='knot')return glyph('🪢',143,123,96)+glyph('🎀',232,93,50)
+ const [a,b]=scene.match(/.(?:\uFE0F)?(?:\u200D.(?:\uFE0F)?)*/gu)
+ return glyph(a,86,110)+glyph(b,234,110)
+}
+Object.assign(pronunciations,{view:'v j uː',reuse:'r iː j uː z'})
+installGuided(104,{
+ goal:'上关用 un- 把动作反过来。今天试试 Can I help you preview the story? 先预览，再用 Can I help you retell it? 问要不要一起把故事讲一遍。',
+ soundWords:['heat','preheat','view','preview','school','preschool','test','pretest','read','reread','write','rewrite','play','replay','tell','retell'],
+ question:'听开头多出的一拍。是提前做、再做一次，还是原来的词？',
+ pairs:[['heat','加热'],['view','观看'],['school','学校'],['read','读'],['write','写'],['play','玩、播放'],['test','测试'],['tell','讲述']],
+ pairHints:['heat 是加热。先合唇再松开发 /p/，接上 /riː/，preheat 表示预热。','view 是看，加上 pre- 变成事先看一看。不要漏掉 /p/。','school 是学校，preschool 指上小学以前的幼儿园。先读 pre，再连读 /sk/。','read 读 /riːd/。在前面再读一拍 /riː/，reread 就是再读一遍。','write 的 w 不发音。先读 /riː/，再读 /raɪt/，rewrite 表示重写。','play 前听到 /riː/ 就是 replay，重新播放或再玩一次。','test 前面加 pre-，pretest 是正式学习之前做的测试。末尾 /st/ 要读清。','tell 是讲述，加 re- 变 retell，用自己的话再讲一次。'],
+ heart:['ready','read','reread'],
+ title:'<ruby>蠪<rt>lóng</rt>蛭<rt>zhì</rt></ruby>',
+ lore:'<b><ruby>蠪<rt>lóng</rt>蛭<rt>zhì</rt></ruby> · 昆吾之山</b><small>《山海经·中山经》</small><span>第 91 关的蠪侄（lóng zhí）像狐狸。昆吾山的蠪蛭名字只差一个字，模样却大不一样！它身子像猪，头上有角，叫起来像在大声呼喊。</span>',
+ lines:[
+ ['Dad will preheat the oven before we bake the bread.','我们烤面包前，爸爸会先把烤箱预热。'],
+ ['Can I help you preview the story?','我能帮你预览这个故事吗？'],
+ ['My little sister goes to preschool.','我妹妹上幼儿园。'],
+ ['Please reread the first page.','请把第一页再读一遍。'],
+ ['I need to rewrite the last line.','我得重写最后一行。'],
+ ['Can we replay the song?','我们能把这首歌再放一遍吗？'],
+ ['We took a pretest before the lesson.','我们上课前做了一次小测验。'],
+ ['Can I help you retell it?','我能帮你把它复述一遍吗？'],
+ ['Are you ready to read?','你准备好读书了吗？']
+ ],
+ rows:[
+ ['prepay','We can prepay for lunch at preschool.','我们可以提前付幼儿园的午餐费。','lunch'],
+ ['refill','Please refill my bottle before we replay the game.','再玩一次游戏之前，请帮我把水瓶重新装满。','bottle'],
+ ['reuse','I can reuse this paper to rewrite my story.','我可以再用这张纸重写故事。','paper'],
+ ['restart','Are you ready to restart the game?','你准备好重新开始游戏了吗？','game'],
+ ['return','I want to reread the book before I return it.','我想在还书前再读一遍。','book'],
+ ['rebuild','The kids at preschool want to rebuild the tower.','幼儿园的小朋友们想把塔重新搭起来。','tower'],
+ ['prepay','Dad will prepay for the preschool trip.','爸爸会提前付幼儿园出游的费用。','bus'],
+ ['return','When we return home, we can replay the video.','我们回家后可以再看一遍视频。','🏠🎬'],
+ ['rebuild','We are ready to rebuild our sandcastle.','我们准备好重新堆沙堡了。','🏖️🏰'],
+ ['return','We return the toys to the shelf at preschool.','我们在幼儿园把玩具放回架子上。','shelf'],
+ ['prepay','We are ready to prepay for our movie tickets.','我们准备好提前付电影票的钱了。','ticket'],
+ ['reuse','We reuse boxes to make toys at preschool.','我们在幼儿园用旧盒子做玩具。','📦🧸'],
+ ['restart','I had to restart the computer to finish my pretest.','为了完成课前测试，我不得不重启电脑。','computer'],
+ ['refill','I refill my cup when the tea is ready.','茶泡好后，我又把杯子倒满了。','tea'],
+ ['reuse','We can reuse these pictures to retell the story.','我们可以再用这些图片复述故事。','🖼️📖'],
+ ['restart','I can restart the video and replay the song.','我可以从头播放视频，再听一遍这首歌。','video'],
+ ['restart','Can we restart the game and replay the first round?','我们可以重新开始游戏，再玩一次第一轮吗？','game'],
+ ['prepay','Do we need to prepay for the preschool show?','幼儿园的演出需要提前付费吗？','show'],
+ ['rebuild','Can you help us rebuild the bridge at preschool?','你能帮我们重新搭好幼儿园里的桥吗？','bridge'],
+ ['refill','Can I help you refill the paint cups at preschool?','我能帮你把幼儿园的颜料杯重新装满吗？','paint'],
+ ['return','Are you ready to return the library books?','你准备好把书还给图书馆了吗？','book'],
+ ['reuse','Can we reuse this bag when we are ready to pack?','准备收拾东西时，我们可以再用这个袋子吗？','🛍️♻️'],
+ ['refill','Who will refill the water bottle before we replay the match?','我们重赛前，谁来把水瓶重新装满？','bottle'],
+ ['rebuild','Are you ready to rebuild the house with blocks?','你准备好用积木重新搭房子了吗？','house'],
+ ['return','Please return the paper after the pretest.','课前测试结束后，请把试卷交回来。','📄↩️'],
+ ['rebuild','We used blocks to rebuild the castle from our preschool story.','我们用积木重建了幼儿园故事里的城堡。','tower'],
+ ['refill','I refill my pen before I rewrite the note.','重写便条前，我把钢笔灌满墨水。','pen'],
+ ['prepay','We are ready to prepay for our visit to the museum.','我们准备好提前付博物馆的门票钱了。','museum'],
+ ['restart','Please restart the computer so we can replay the song.','请重启电脑，这样我们就能再放一遍那首歌了。','computer'],
+ ['reuse','At preschool we reuse blocks to rebuild a tower.','在幼儿园，我们用原来的积木重新搭一座塔。','tower','rebuild'],
+ ['return','I will return the map after I retell the story.','复述完故事后，我会把地图还回去。','🗺️↩️'],
+ ['prepay','Dad will prepay for the cake so it is ready for the party.','爸爸会提前付好蛋糕的钱，好让蛋糕在聚会时备好。','cake']
+ ],
+ scenes:{ready:['Are you ready to read?']},extra:[]
+})
+function picture104(line){
+ const scene=guidedUnits.get(104).rows.find(r=>r[1]===line)[3]
+ const glyph=(s,x,y,size=61)=>'<text text-anchor="middle" x="'+x+'" y="'+y+'" font-size="'+size+'">'+s+'</text>'
+ const pay={lunch:'🍱',bus:'🚌',ticket:'🎬',museum:'🏛️',cake:'🎂',show:'🎭'}[scene]
+ if(pay)return glyph('💳',55,101,56)+glyph('→',154,100,55)+glyph(pay,253,105,63)
+ const again={computer:'💻',game:'🎮',video:'🎬',paper:'📄',book:'📚',shelf:'🧸'}[scene]
+ if(again)return glyph(again,115,119,86)+glyph(['book','shelf'].includes(scene)?'↩️':scene==='paper'?'♻️':'🔄',233,108,59)
+ if(['tower','bridge','house'].includes(scene)){
+  const block=(x,y,i)=>'<rect x="'+x+'" y="'+y+'" width="40" height="29" rx="3" fill="'+['#df603a','#1a9fa6','#fcc340'][i%3]+'" stroke="#724630" stroke-width="2"/>'
+  const blocks=scene==='tower'?[[1,0],[1,1],[1,2],[1,3]]:scene==='bridge'?[[0,0],[3,0],[0,1],[1,1],[2,1],[3,1]]:[[0,0],[2,0],[0,1],[1,1],[2,1],[1,2]]
+  return glyph('🔄',59,104,55)+blocks.map(([x,y],i)=>block(125+x*41,110-y*30,i)).join('')
+ }
+ if(scene==='pen')return glyph('🖋️',90,118,78)+glyph('💧',216,80,40)+'<rect x="182" y="90" width="69" height="53" rx="7" fill="#213c83"/>'
+ if(['bottle','tea','paint'].includes(scene)){
+  const liquid=scene==='tea'?'#c37d3f':scene==='paint'?'#923fc6':'#3d9ae4'
+  return glyph(scene==='paint'?'🎨':scene==='tea'?'🫖':'🚰',68,106)+'<path d="M161 54H256L244 143H173Z" stroke="#2f566e" stroke-width="5" fill="white"/><path d="M169 75H248L240 138H177Z" fill="'+liquid+'"/><path d="M208 9V56M190 38L208 56L226 38" fill="none" stroke="'+liquid+'" stroke-width="8"/>'
+ }
  const [a,b]=scene.match(/.(?:\uFE0F)?(?:\u200D.(?:\uFE0F)?)*/gu)
  return glyph(a,86,110)+glyph(b,234,110)
 }
