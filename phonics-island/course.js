@@ -48,6 +48,7 @@ taskPicture=function(item,j){
   const eyes=en==='cat'?'<path d="M34 36v4M66 36v4" stroke-width="6"/>':''
   return shade+(art?'<g transform="translate('+(cx-size/2)+' '+(133-size*.9)+') scale('+size/100+')" stroke="#523832" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">'+art+eyes+'</g>':'<text x="'+cx+'" y="119" text-anchor="middle" font-family="Apple Color Emoji,Segoe UI Emoji,Noto Color Emoji,sans-serif" font-size="'+Math.round(size*.79)+'">'+glyph+'</text>')
  }
+ if(j===76)return head+wall+floor+picture76(line)+"</svg>"
  if(j===75)return head+wall+floor+picture75(line)+"</svg>"
  if(j===74)return head+wall+floor+picture74(line)+"</svg>"
  if(j===73)return head+wall+floor+picture73(line)+"</svg>"
@@ -5651,3 +5652,95 @@ function picture75(line){
  const [a,b]=Array.from(scene.replaceAll('\uFE0F',''))
  return glyph(79,114,a)+glyph(236,114,b)
 }
+
+installGuided(76,{
+ goal:'还记得上关桌上的苹果吗？这次桌上多了一顶女巫帽。读一读 Which hat is mine? 问“哪一顶”写 which，说“女巫”写 witch。两个词听起来一样，读句子时用意思帮忙。',
+ soundWords:['catch','which','batch','badge','rich','ridge','cage','face','wild','find','cold','bolt','most','lost','fly','happy','table','apple','witch','which'],
+ question:'听一听，先读两词，再说说哪里相同、哪里不同。',
+ pairs:[['rich','富有的'],['batch','一批'],['ridge','山脊'],['catch','接住'],['wind','风'],['cot','小床'],['fin','鱼鳍'],['box','箱子'],['lost','迷路的'],['baby','宝宝'],['cry','哭'],['tape','胶带'],['smile','微笑'],['wish','愿望'],['cage','笼子'],['fox','狐狸'],['sunny','晴朗的']],
+ pairHints:['末尾都读 /tʃ/。catch 的短 a 后写 tch，rich 是只写 ch 的例外。','先读相同的 /bæ/。badge 收在带声的 /dʒ/，batch 收在送气的 /tʃ/。','短 i 后，rich 的 ch 送气，ridge 的 dge 带声。','cage 是长 a 加 /dʒ/，catch 是短 a 加 /tʃ/。','wild 的 ild 读 /aɪld/。表示风的 wind 中 i 读短音。','cold 中的 o 向 /ʊ/ 滑，最后接 ld。cot 里是短 o。','fin 读短 i，find 要把 i 拉开读 /aɪ/，在 n 后再读 d。','bolt 的 o 读长音，最后是 lt。box 最后听到 /ks/。','most 的 o 读长音，lost 的 o 不向 /ʊ/ 滑。末尾都读 st。','fly 只有一拍，y 读 /aɪ/。baby 后一拍轻，y 读 /iː/。','happy 轻轻收在 /iː/。cry 只有一拍，嘴巴从大开滑向 /ɪ/。','都是长 a。tape 读一拍，table 的 ble 多出轻轻的一拍。','apple 里 l 前是辅音字母 p，读两拍。smile 里 l 前是 i，只读一拍。','witch 和 wish 开头相同。witch 要先挡气再放开，wish 的 /ʃ/ 可以一直送气。','都是长 a。face 的 ce 读 /s/，cage 的 ge 读 /dʒ/。','fold 的 old 读 /oʊld/，fox 的 o 短，最后是 /ks/。','dry 只有一拍，y 读长 i。sunny 有两拍，末尾的 y 轻轻读 /iː/。'],
+ heart:['which','wish','rich'],
+ title:'领胡',
+ lore:'<b>领胡 · 阳山</b><small>《山海经·北山经》</small><span>从飞鼠住的天池之山向东走三百里，就到了阳山。山上有很多玉，山下有金和铜。</span><span>山里有一种像牛的野兽，名叫领胡。书里说它的叫声像在喊自己的名字。闭上眼，想象山谷里传来“领胡、领胡”的回声。</span>',
+ lines:[
+ ['Can you catch the red ball?','你能接住红球吗？'],
+ ['My badge is on my jacket.','我的徽章别在外套上。'],
+ ['The rich man gave the town a park.','那位富人捐了一座公园给小镇。'],
+ ['The bird flew out of the cage.','鸟儿从笼子里飞了出来。'],
+ ['We saw a wild rabbit by the pond.','我们在池塘边看到一只野兔。'],
+ ['My hands are cold and wet.','我的手又冷又湿。'],
+ ['Can you find the last puzzle piece?','你能找到最后一块拼图吗？'],
+ ['Dad fixed the loose bolt on my bike.','爸爸拧好了我自行车上松动的螺栓。'],
+ ['Most of the apples are red.','大多数苹果是红色的。'],
+ ['Can a turtle fly?','乌龟会飞吗？'],
+ ['I am happy to play with you.','我很开心能和你一起玩。'],
+ ['Please put the puzzle on the table.','请把拼图放在桌上。'],
+ ['I cut the apple in half.','我把苹果切成两半。'],
+ ['The witch wore a black hat.','女巫戴了一顶黑帽子。'],
+ ['Wash your face before bed.','睡前洗洗脸。'],
+ ['Fold the map in half.','把地图对折。'],
+ ['My boots are dry now.','我的靴子现在干了。'],
+ ['Which hat is mine?','哪顶帽子是我的？']
+ ],
+ extensions:[{raw:'litTLE',en:'little',cn:'小的'},{raw:'paTCH',en:'patch',cn:'布贴'},{raw:'staGE',en:'stage',cn:'舞台'},{raw:'chILD',en:'child',cn:'孩子'},{raw:'skY',en:'sky',cn:'天空'},{raw:'cOLT',en:'colt',cn:'小马驹'}],
+ rows:[
+ ['patch','My jacket has a patch and a badge.','我的外套上有一块布贴和一枚徽章。','🧥🏅'],
+ ['fudge','The witch made chocolate fudge.','女巫做了巧克力软糖。','🧙🍫'],
+ ['stage','I saw a happy dog on stage.','我看见舞台上有一只开心的小狗。','🎭🐕'],
+ ['nice','It was nice of you to help me find my bag.','你帮我找包，真是太好了。','😊🎒'],
+ ['child','The child can catch the ball.','那个孩子能接住球。','🧒⚾'],
+ ['colt','A wild colt ran up the hill.','一匹野生小马驹跑上了山坡。','🐴⛰️'],
+ ['sky','Birds fly high in the sky.','鸟儿在高空飞翔。','🐦☁️'],
+ ['windy','It is too windy to fly my kite today.','今天风太大，我放不了风筝。','💨🪁'],
+ ['candle','The red candle is on the table.','红蜡烛在桌子上。','🕯️🪑'],
+ ['little','A little bird sat on the cage.','一只小鸟停在笼子上。','🐦c'],
+ ['sky','The witch can fly across the night sky.','女巫能飞过夜空。','🧙🌙'],
+ ['little','My little dog can catch a stick.','我的小狗能接住木棍。','🐕🪵'],
+ ['patch','I put a star patch on my jacket next to my badge.','我在外套的徽章旁缝了一块星形布贴。','🧥🪡'],
+ ['colt','The colt has a white patch on its face.','小马驹脸上有一块白斑。','🐴⬜'],
+ ['nice','We found a nice spot for the table.','我们给桌子找了个好位置。','😊🪑'],
+ ['candle','The happy child made a wish and blew out the candle.','开心的孩子许了愿，吹灭了蜡烛。','🧒🕯️'],
+ ['fudge','Most of the fudge is in the box.','大部分软糖都在盒子里。','🍫📦'],
+ ['stage','The witch wore a purple hat on stage.','女巫在舞台上戴着紫色帽子。','🎭🧙'],
+ ['windy','It was cold and windy by the lake.','湖边又冷又刮风。','💨🌊'],
+ ['child','The happy child got a gold badge.','开心的孩子得到了一枚金色徽章。','🧒🏅'],
+ ['stage','Which child is on stage?','哪个孩子在台上？','🧒🎭'],
+ ['windy','Why is my shirt still not dry on a windy day?','今天风这么大，我的衬衫为什么还没干？','💨👕'],
+ ['child','Which child has the apple?','哪个孩子拿着苹果？','🧒🍎'],
+ ['fudge','Can you find the fudge in the box?','你能找到盒子里的软糖吗？','📦🍫'],
+ ['candle','Which candle is on the table?','哪支蜡烛在桌子上？','🕯️🪑'],
+ ['patch','Does the patch on my bag match my badge?','我包上的布贴和徽章相配吗？','🎒🏅'],
+ ['sky','Can you find the moon in the sky?','你能在天上找到月亮吗？','🌙☁️'],
+ ['colt','Is that wild colt cold?','那匹野生小马驹冷吗？','🐴❄️'],
+ ['little','Which little bird can fly?','哪只小鸟会飞？','🐦🪽'],
+ ['nice','What a nice smile on that happy face!','那张开心的脸上，笑容多美呀！','😊✨'],
+ ['nice','Have a nice day at the apple farm.','祝你在苹果园玩得愉快。','🍎🌳'],
+ ['child','The child helped me fold the blanket.','那个孩子帮我把毯子叠好了。','🧒🛏️'],
+ ['sky','We saw the kite fly across the sky.','我们看见风筝飞过天空。','🪁☁️'],
+ ['little','Dad put the little bolt in a box.','爸爸把小螺栓放进了盒子。','🔩📦'],
+ ['fudge','Put the fudge next to the apple.','把软糖放在苹果旁边。','🍫🍎'],
+ ['candle','The candle went out in the cold wind.','冷风吹灭了蜡烛。','💨🕯️'],
+ ['colt','A wild colt ran by the gate.','一匹野生小马驹从门边跑过。','🐴🚪'],
+ ['windy','My shirt will dry fast on a windy day.','刮风天我的衬衫干得快。','💨👕'],
+ ['stage','On stage, the child wore a badge.','台上那个孩子戴着一枚徽章。','🧒🏅','child'],
+ ['patch','Which patch goes on my bag?','哪块布贴该缝在我的包上？','🎒🪡']
+ ],
+ scenes:{which:['Which hat is mine?']},extra:[]
+})
+function picture76(line){
+ const scene=guidedUnits.get(76).rows.find(r=>r[1]===line)[3]
+ const [a,b]=Array.from(scene.replaceAll('\uFE0F',''))
+ const glyph=(x,y,s,size=68)=>'<text x="'+x+'" y="'+y+'" font-size="'+size+'" text-anchor="middle">'+s+'</text>'
+ const table='<path d="M62 114h201M78 115v31M249 115v31" stroke="#855636" stroke-width="12"/>'
+ if(b==='c')return '<path d="M95 144V99a65 35 0 0 1 130 0v45ZM95 100H225M130 70v75M190 70v75" fill="none" stroke="#49647c" stroke-width="5"/>'+glyph(160,62,a,58)
+ if(line.includes('stage'))return '<path d="M35 12H285V136H35Z" fill="#392450"/><path d="M35 12h250l-14 29H49ZM35 12v117l42-88M285 12v117l-42-88" fill="#cc3e49"/><path d="M26 136h268" stroke="#ac7638" stroke-width="14"/>'+glyph(160,125,scene.includes('🐕')?'🐕':scene.includes('🧙')?'🧙':'🧒')+(line.includes('badge')?glyph(188,125,'🏅',30):'')
+ if(line.includes('table'))return table+glyph(162,108,a==='🕯'?a:'✨')
+ if(line.includes('patch on my')||line.includes('patch goes')||line.includes('a patch and'))return glyph(144,122,a,96)+'<rect x="143" y="74" width="32" height="30" rx="3" fill="#e69c49" stroke="#712d33" stroke-width="3" stroke-dasharray="4 3"/>'+(line.includes('star')?glyph(159,97,'⭐',21):'')+(line.includes('badge')?glyph(229,91,'🏅',44):'')
+ return glyph(78,112,a)+glyph(237,112,b)
+}
+// Homophones need a meaning cue. Keep this distinction out of audio-only choices.
+Object.assign(pilots.get(76).puzzles.find(t=>t.item[2]==='witch'),{
+ cue:'故事里戴黑帽子的是一位女巫。选出“女巫”的拼写。',
+ choices:['witch','which','wish'],
+ why:'女巫写 witch，提问“哪一个”写 which。两词在常见美式读法中同音。wish 的末尾读 /ʃ/。'
+})
