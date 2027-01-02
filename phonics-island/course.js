@@ -48,6 +48,7 @@ taskPicture=function(item,j){
   const eyes=en==='cat'?'<path d="M34 36v4M66 36v4" stroke-width="6"/>':''
   return shade+(art?'<g transform="translate('+(cx-size/2)+' '+(133-size*.9)+') scale('+size/100+')" stroke="#523832" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">'+art+eyes+'</g>':'<text x="'+cx+'" y="119" text-anchor="middle" font-family="Apple Color Emoji,Segoe UI Emoji,Noto Color Emoji,sans-serif" font-size="'+Math.round(size*.79)+'">'+glyph+'</text>')
  }
+ if(j===96)return head+wall+floor+picture96(line)+"</svg>"
  if(j===95)return head+wall+floor+picture95(line)+"</svg>"
  if(j===94)return head+wall+floor+picture94(line)+"</svg>"
  if(j===93)return head+wall+floor+picture93(line)+"</svg>"
@@ -7291,6 +7292,120 @@ function picture95(line){
  if(scene==='lid')return '<g fill="white" stroke="#457ca6" stroke-width="5"><rect x="60" y="18" width="55" height="69" rx="8"/><path d="M85 77V142H190L177 126Q231 114 237 77Z"/><rect x="112" y="61" width="133" height="15" rx="7" fill="#a8daf7"/></g>'+glyph('⬇️',176,53,40)
  if(scene==='roll')return '<rect x="56" y="115" width="208" height="17" fill="#87522c"/>'+glyph('🧻',160,107,88)
  if(scene==='oil')return '<path d="M0 117H320" stroke="#83583d" stroke-width="77"/>'+glyph('🌱',195,100,83)+'<ellipse cx="138" cy="121" rx="69" ry="16" fill="#342918"/><path d="M87 20Q42 96 87 94Q132 96 87 20" fill="#483321"/>'
+ const [a,b]=scene.match(/.(?:\uFE0F)?(?:\u200D.(?:\uFE0F)?)*/gu)
+ return glyph(a,86,110)+glyph(b,234,110)
+}
+// Keep soup as a listening contrast only. Its ou is /uː/, taught in lesson 115.
+lessons[95].bonus=lessons[95].bonus.filter(w=>w.en!=='soup')
+pilots.get(96).basic=pilots.get(96).basic.filter(w=>w.en!=='soup')
+installGuided(96,{
+ goal:'上关问 What are you doing? 今天加上地点，问 What are you doing out here? 再用 How many…? 问数量，试着数数农场里的奶牛。',
+ soundWords:['toy','cow','out','cloud','house','mouse','loud','load','now','snow','owl','brown','how','show','shoulder','soup'],
+ question:'听一听，哪个词要先张口再收圆，滑出 /aʊ/？',
+ pairs:[['eat','吃'],['load','装载'],['cold','冷的'],['horse','马'],['miss','错过'],['math','数学'],['food','食物'],['coat','外套'],['no','不'],['high','高的'],['all','全部'],['brain','大脑']],
+ pairHints:['out 开头的 ou 从张口滑到圆唇，eat 开头的 ea 读 /iː/。','loud 和 load 都从 /l/ 开始，最后接 /d/。loud 张口更大，load 中间是 /oʊ/。','cloud 开头连读 /kl/ 再滑出 /aʊ/，cold 的 /l/ 在元音后面。','house 的 ou 和 mouse 押韵，horse 的 or 带有 /r/ 音。','mouse 从 /m/ 滑到 /aʊ/ 再接 /s/，miss 中间是短促的 /ɪ/。','mouth 和 math 都要轻咬舌尖送气。mouth 中间收圆嘴唇，math 不收圆。','found 的 ou 滑向 /ʊ/ 后接 /nd/。food 的 oo 稳稳地读 /uː/。','cow 的 ow 先张口再收圆，coat 的 oa 从 /o/ 开始，最后还有 /t/。','now 读 /naʊ/，no 读 /noʊ/。听听哪个词张口更大。','how 和 high 都从张口开始，how 收圆嘴唇，high 嘴角展开。','owl 开头的 ow 滑动后接 /l/，all 的元音不滑动。','brown 和 brain 都从 /br/ 开始。brown 中间是 /aʊ/，brain 中间是 /eɪ/。'],
+ heart:['shoulder','shout','show'],
+ title:'<ruby>精<rt>jīng</rt>精<rt>jīng</rt></ruby>',
+ lore:'<b>精精 · <ruby>踇<rt>mǔ</rt>隅<rt>yú</rt></ruby>之山</b><small>《山海经·东山经》</small><span>上关的鮯鮯（gé gé）之鱼长着鸟尾巴，再看山上的精精。它的身子像牛，身后却甩着一条马尾巴。你能用刚学的 cow 说说它像什么吗？</span>',
+ lines:[
+ ['What are you doing out here?','你在外面做什么呢？'],
+ ['The music is too loud.','音乐声太大了。'],
+ ['That cloud looks like a cow.','那朵云看起来像一头奶牛。'],
+ ['Our house has a red door.','我们家的房子有一扇红门。'],
+ ['A mouse ran under the chair.','一只老鼠跑到了椅子下面。'],
+ ['Open your mouth wide.','张大嘴巴。'],
+ ['I found a coin in my shoe.','我在鞋里找到了一枚硬币。'],
+ ['The cow eats grass.','奶牛吃草。'],
+ ['Can we play outside now?','我们现在能到外面玩吗？'],
+ ['How many cows can you see?','你能看到几头奶牛？'],
+ ['An owl sat in the tree.','一只猫头鹰停在树上。'],
+ ['My boots are brown.','我的靴子是棕色的。'],
+ ['The bird sat on my shoulder.','小鸟停在我的肩膀上。'],
+ ['The soup is too hot now.','汤现在太烫了。']
+ ],
+ rows:[
+ ['towel','I found a towel by the pool.','我在泳池边找到了一条毛巾。','pool'],
+ ['hour','We stayed in the house for an hour.','我们在屋里待了一个小时。','🏠🕐'],
+ ['mountain','A cloud hid the top of the mountain.','一朵云遮住了山顶。','☁️⛰️'],
+ ['round','The mouse has round ears.','老鼠有圆圆的耳朵。','🐭⭕'],
+ ['sound','What sound does a cow make?','奶牛怎么叫？','🐄🔊'],
+ ['count','How many stars can you count?','你能数到多少颗星星？','stars'],
+ ['shout','Do not shout in the house.','别在屋里大喊。','🏠🤫'],
+ ['ground','The brown leaf fell to the ground.','棕色的树叶落到了地上。','🍂⬇️'],
+ ['proud','I am proud of how well you read.','你读得这么好，我真为你骄傲。','📖🏅'],
+ ['sprout','Our seeds are starting to sprout now.','我们的种子现在开始发芽了。','🌰🌱'],
+ ['down','The owl flew down from the tree.','猫头鹰从树上飞了下来。','🦉⬇️'],
+ ['town','Our house is near the town park.','我们家在小镇公园附近。','🏘️🌳'],
+ ['crown','I found a paper crown.','我找到了一顶纸王冠。','📄👑'],
+ ['clown','The clown has a big red mouth.','小丑有一张红色的大嘴。','🤡👄'],
+ ['frown','The loud music made him frown.','响亮的音乐让他皱起了眉头。','🎵☹️'],
+ ['flower','A flower grew by our house.','我们家旁边长出了一朵花。','🏠🌷'],
+ ['flower','I found a yellow flower.','我找到了一朵黄花。','🌼🔎'],
+ ['clown','The clown had a bird on his shoulder.','小丑肩上停着一只鸟。','🤡🐦'],
+ ['ground','A mouse ran across the ground.','一只老鼠从地上跑过。','🐁🌱'],
+ ['towel','She put a towel over my shoulder.','她把毛巾搭在我肩上。','shoulder'],
+ ['sound','The loud sound made the baby cry.','巨响把宝宝吓哭了。','🔊👶'],
+ ['hour','The owl sat still for an hour.','猫头鹰一动不动地坐了一个小时。','🦉🕐'],
+ ['down','The cow lay down on the grass.','奶牛在草地上躺了下来。','🐄🌱'],
+ ['sprout','The beans in the brown pot will sprout soon.','棕色花盆里的豆子很快就会发芽。','pot'],
+ ['mountain','Our house is at the foot of a mountain.','我们家在山脚下。','🏠⛰️'],
+ ['proud','Look how proud she is of her picture!','瞧，她多为自己的画感到自豪呀！','🖼️🏅'],
+ ['round','I found a round stone by the river.','我在河边找到了一块圆石头。','stone'],
+ ['shout','I heard a loud shout outside.','我听见外面有人大喊了一声。','📢🔊'],
+ ['frown','The boy has a frown on his face now.','男孩现在皱着眉头。','👦☹️'],
+ ['town','We walked into town from our house.','我们从家里走到了镇上。','🚶🏘️'],
+ ['count','We can count the brown eggs.','我们可以数一数棕色的鸡蛋。','eggs'],
+ ['crown','The mouse wore a tiny crown.','老鼠戴着一顶小小的王冠。','🐭👑'],
+ ['count','How many birds can you count in the tree?','树上有几只鸟，你能数一数吗？','birds'],
+ ['town','How far is it from your house to town?','从你家到镇上有多远？','🏠🏘️'],
+ ['proud','Are you proud of how far you ran?','你跑了那么远，感到自豪吗？','🏃🏅'],
+ ['clown','What is the clown doing now?','小丑现在在做什么？','🤡🤹'],
+ ['flower','How does this flower smell?','这朵花闻起来怎么样？','🌸👃'],
+ ['towel','Where is my brown towel?','我的棕色毛巾在哪里？','brown'],
+ ['down','Can you sit down now?','你现在能坐下来吗？','⬇️🪑'],
+ ['sound','Did you hear the sound of that owl?','你听到那只猫头鹰的叫声了吗？','🦉🔊'],
+ ['round','Does that cloud look round to you?','你觉得那朵云看起来圆吗？','☁️⭕'],
+ ['hour','How far can you walk in an hour?','你一个小时能走多远？','🚶🕐'],
+ ['frown','Why did you frown when you saw the mouse?','你为什么一看到老鼠就皱眉？','🐭☹️'],
+ ['crown','How many stars are on the crown?','王冠上有几颗星星？','crown'],
+ ['ground','What did you find on the ground by the house?','你在房子旁边的地上找到了什么？','🏠🔎'],
+ ['sprout','How long does it take a seed to sprout?','一粒种子要多久才发芽？','🕐🌱'],
+ ['shout','Why did you shout when the lights went out?','灯灭时你为什么大喊？','💡📢'],
+ ['mountain','Can you see the mountain behind that cloud?','你能看见那朵云后面的山吗？','⛰️☁️'],
+ ['ground','I found a coin on the ground.','我在地上找到了一枚硬币。','🪙🌱'],
+ ['crown','The brown dog wore a crown.','棕色的小狗戴着王冠。','🐕👑'],
+ ['sprout','We saw a seed sprout in the brown soil.','我们看见一粒种子在棕色的土里发芽了。','🌱🌰'],
+ ['count','Count the trees by the house.','数一数房子旁边的树。','trees'],
+ ['round','The owl has big round eyes.','猫头鹰有一双又大又圆的眼睛。','🦉⭕'],
+ ['towel','I hung the towel out to dry.','我把毛巾挂到外面晾干。','dry'],
+ ['clown','The clown found a crown in his hat.','小丑在帽子里找到了一顶王冠。','🤡👑','crown'],
+ ['sound','A loud sound came from the kitchen.','厨房里传来一声巨响。','🍳🔊'],
+ ['mountain','We found a path up the mountain.','我们找到了一条上山的小路。','🥾⛰️'],
+ ['shout','We had to shout over the loud music.','音乐声太大，我们只好大声喊。','📢🎵'],
+ ['flower','A brown bee landed on the flower.','一只棕色的蜜蜂落在花上。','🐝🌻'],
+ ['proud','Dad is proud of how well I swim.','我游得很好，爸爸为我感到骄傲。','🏊🏅'],
+ ['hour','I can read for an hour now.','我现在能读一个小时的书了。','📖🕐'],
+ ['town','We found a toy shop in town.','我们在镇上找到了一家玩具店。','🏘️🧸'],
+ ['frown','The girl had a frown on her face when she found the broken toy.','女孩发现玩具坏了，皱起了眉头。','🧸☹️'],
+ ['down','The mouse ran down the hill.','老鼠跑下了山坡。','🐁⬇️']
+ ],
+ scenes:{shoulder:['The bird sat on my shoulder.'],soup:['The soup is too hot now.']},extra:[]
+})
+function picture96(line){
+ const scene=guidedUnits.get(96).rows.find(r=>r[1]===line)[3]
+ const glyph=(s,x,y,size=66)=>'<text text-anchor="middle" x="'+x+'" y="'+y+'" font-size="'+size+'">'+s+'</text>'
+ const row=(s,count,start,y,step,size)=>Array.from({length:count},(_,i)=>glyph(s,start+i*step,y,size)).join('')
+ if(scene==='stars')return '<rect width="320" height="160" fill="#253665"/>'+row('⭐',5,40,100,60,41)
+ if(scene==='trees')return glyph('🏠',58,125,79)+row('🌳',3,140,128,65,54)
+ if(scene==='crown')return '<path d="M63 137L32 32L114 77L160 14L207 77L287 32L257 137Z" fill="#ffb325" stroke="#97540e" stroke-width="5"/>'+row('★',3,96,121,64,45).replaceAll('<text ','<text fill="#863858" ')
+ if(scene==='birds')return '<path d="M35 155V45M35 110Q167 128 303 103" fill="none" stroke="#805434" stroke-width="14"/>'+glyph('🌿',51,65,48)+row('🐦',4,88,109,63,45)
+ if(scene==='eggs')return [55,125,195,265].map(x=>'<ellipse cx="'+x+'" cy="84" rx="27" ry="39" fill="#bb7646" stroke="#7b452a" stroke-width="3"/>').join('')
+ if(scene==='stone')return '<path d="M0 120Q133 45 320 110" stroke="#69bce2" stroke-width="60" fill="none"/><circle cx="107" cy="104" r="48" fill="#869399" stroke="#455264" stroke-width="4"/>'
+ if(scene==='pot')return glyph('🌱',160,85,74)+'<path d="M101 77H219L206 146H114Z" fill="#9c5428" stroke="#6e4020" stroke-width="4"/>'
+ if(['pool','shoulder','brown','dry'].includes(scene)){
+  const bg=scene==='pool'?'<rect y="92" width="320" height="70" fill="#6fdafa"/>'+glyph('🛟',245,128,59):scene==='dry'?'<path d="M0 28H320" stroke="#544c43" stroke-width="4"/>'+glyph('☀️',245,99):scene==='shoulder'?'<path d="M90 160V120Q160 70 230 120V160" fill="#297196"/>'+glyph('👧',160,93,80):''
+  return bg+'<g transform="'+(scene==='shoulder'?'translate(129 72) scale(.6)':scene==='brown'?'translate(46 0)':'translate(0 0)')+'"><rect x="68" y="27" width="92" height="115" rx="7" fill="'+(scene==='brown'?'#91512d':'#0e98a0')+'"/><path d="M68 42H160M68 125H160" stroke="white" stroke-width="7"/></g>'
+ }
  const [a,b]=scene.match(/.(?:\uFE0F)?(?:\u200D.(?:\uFE0F)?)*/gu)
  return glyph(a,86,110)+glyph(b,234,110)
 }
