@@ -48,6 +48,7 @@ taskPicture=function(item,j){
   const eyes=en==='cat'?'<path d="M34 36v4M66 36v4" stroke-width="6"/>':''
   return shade+(art?'<g transform="translate('+(cx-size/2)+' '+(133-size*.9)+') scale('+size/100+')" stroke="#523832" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">'+art+eyes+'</g>':'<text x="'+cx+'" y="119" text-anchor="middle" font-family="Apple Color Emoji,Segoe UI Emoji,Noto Color Emoji,sans-serif" font-size="'+Math.round(size*.79)+'">'+glyph+'</text>')
  }
+ if(j===100)return head+wall+floor+picture100(line)+"</svg>"
  if(j===99)return head+wall+floor+picture99(line)+"</svg>"
  if(j===98)return head+wall+floor+picture98(line)+"</svg>"
  if(j===97)return head+wall+floor+picture97(line)+"</svg>"
@@ -7736,4 +7737,90 @@ function picture99(line){
  if(scene==='path')return '<path d="M119 160L157 0H169L207 160" fill="#dbad68"/>'+row('🪨',2,103,73)
  const [a,b]=scene.match(/.(?:\uFE0F)?(?:\u200D.(?:\uFE0F)?)*/gu)
  return glyph(a,86,110)+glyph(b,234,110)
+}
+installGuided(100,{
+ goal:'上关问 How many cats does she have? 数完三只猫，再问 Which cat is the smallest? 先比两只，再从三只里找出最小的。还记得 young 吗？试试变成 younger 和 youngest。',
+ soundWords:['tall','taller','tallest','fast','faster','fastest','long','longer','longest','young','younger','youngest','good','better','best','small'],
+ question:'先找不变的部分，再听结尾是轻轻的 /ər/，还是带 /st/ 的一拍。',
+ pairs:[['tall','高的'],['fastest','最快'],['smallest','最小'],['longest','最长'],['taller','更高'],['faster','更快'],['smaller','更小'],['longer','更长'],['youngest','最年幼'],['younger','更年幼']],
+ pairHints:['tall 只有一拍，taller 末尾多一拍 /ər/，比较两者。','faster 和 fastest 都有 fast。最快的那个，结尾还要再读一次 /st/。','smaller 的末尾轻读 /ər/，smallest 最后能听见 /st/。','longer 和 longest 里，鼻音 /ŋ/ 后都能听见 /ɡ/。比较长度时听末尾有没有 /st/。','taller 用于比较高矮，tallest 指一组里最高的，最后的 /st/ 要轻而清楚。','fastest 的 fast 已经有 /st/，加上 -est 又有一次 /st/。','smallest 指一组里最小的。smaller 的末尾只有 /ər/。','longest 的最后一拍要收在 /st/，longer 收在 /ər/。','从 young 变成 younger，ou 仍读 /ʌ/。听 /ŋ/ 后的 /ɡ/ 和轻轻的 /ər/。','youngest 最后一拍以 /st/ 收尾，表示一组中年纪最小。'],
+ heart:['better','best','good'],
+ title:'<ruby>合<rt>hé</rt>窳<rt>yǔ</rt></ruby>',
+ lore:'<b><ruby>合<rt>hé</rt>窳<rt>yǔ</rt></ruby> · 红尾奇兽</b><small>《山海经·东山经》</small><span>上关的当康（dāng kāng）像小猪。合窳的身子也像猪，脸却像人。找找它身上的两种颜色，黄色的是身体，红色的是尾巴。书里说它的叫声像小宝宝哭。</span>',
+ lines:[
+ ['This tree is taller than that one.','这棵树比那棵高。'],
+ ['My dog runs faster than I do.','我的狗跑得比我快。'],
+ ['The red box is smaller than the blue box.','红盒子比蓝盒子小。'],
+ ['My rope is longer than yours.','我的绳子比你的长。'],
+ ['Which of the three trees is the tallest?','三棵树中哪棵最高？'],
+ ['Who runs the fastest on our team?','我们队里谁跑得最快？'],
+ ['Which cat is the smallest?','哪只猫最小？'],
+ ['This is the longest pencil in the box.','这是盒子里最长的铅笔。'],
+ ['My sister is younger than I am.','我妹妹比我小。'],
+ ['I am the youngest in my family.','我是家里年纪最小的。'],
+ ['I have a better plan.','我有个更好的计划。']
+ ],
+ extensions:[{raw:'slowER',en:'slower',cn:'更慢'},{raw:'quickEST',en:'quickest',cn:'最快的'}],
+ rows:[
+ ['higher','The smaller kite flew higher.','较小的风筝飞得更高。','kite'],
+ ['newest','The newest train is the fastest.','最新的火车跑得最快。','train'],
+ ['brighter','The smaller star looks brighter.','较小的那颗星看起来更亮。','star'],
+ ['shorter','The red rope is shorter than the blue rope but longer than the green rope.','红绳比蓝绳短，但比绿绳长。','rope'],
+ ['coldest','I wear my longest coat on the coldest days.','最冷的日子里，我穿最长的外套。','coat'],
+ ['older','My older sister is taller than I am.','姐姐比我高。','sister'],
+ ['slower','The taller dog is slower than the little dog.','高个子狗比小狗跑得慢。','dogs'],
+ ['quickest','The smallest rabbit is the quickest.','最小的兔子跑得最快。','rabbit'],
+ ['older','My older brother runs faster than I do.','哥哥跑得比我快。','run'],
+ ['quickest','The youngest runner is the quickest on our team.','我们队年纪最小的跑步选手跑得最快。','race'],
+ ['slower','The smaller car is slower.','小一点的汽车速度更慢。','cars'],
+ ['coldest','The smallest room is the coldest.','最小的房间最冷。','room'],
+ ['newest','My newest book is the longest one on the shelf.','我的新书是书架上篇幅最长的一本。','books'],
+ ['higher','My younger sister can jump higher than I can.','妹妹跳得比我高。','jump'],
+ ['shorter','This pencil is shorter but it writes better.','这支铅笔短一些，但写起来更好用。','pencil'],
+ ['brighter','The taller lamp is brighter.','较高的那盏灯更亮。','lamp'],
+ ['coldest','Which coat is better for the coldest days?','最冷的日子穿哪件外套更好？','coat'],
+ ['brighter','Is the smaller light brighter?','较小的那盏灯更亮吗？','light'],
+ ['quickest','Does the fastest bus take the quickest route?','最快的公交车走的是最省时的路线吗？','bus'],
+ ['older','Is your older brother taller than you?','你哥哥比你高吗？','brother'],
+ ['shorter','Is the shorter path better for young kids?','较短的那条路更适合小朋友吗？','path'],
+ ['slower','Is the longer train slower?','较长的那列火车更慢吗？','slowtrain'],
+ ['higher','Can the smallest bird fly higher than the other birds?','最小的鸟能比其他鸟飞得高吗？','birds'],
+ ['newest','Which of the three bikes is the newest and fastest?','这三辆自行车中哪辆最新、最快？','bikes'],
+ ['shorter','The shorter dog has a longer tail.','个头较矮的狗尾巴更长。','tail'],
+ ['higher','My kite flew higher than the tallest tree.','我的风筝飞得比最高的树还高。','tree'],
+ ['newest','The newest bus is smaller than the old bus.','最新的公交车比旧公交车小。','newbus'],
+ ['quickest','The smallest boat took the quickest route.','最小的船走了最省时的路线。','boat'],
+ ['slower','The taller horse is slower than the brown horse.','高个子马跑得比棕色马慢。','horse'],
+ ['brighter','The smaller room has a brighter light.','较小的房间里有一盏更亮的灯。','light'],
+ ['older','My older sister jumps higher than my younger brother.','我姐姐比我弟弟跳得高。','jump','higher'],
+ ['coldest','The longest night was the coldest night of the year.','最长的那个夜晚是全年最冷的一晚。','night']
+ ],
+ scenes:{better:['I have a better plan.']},extra:[]
+})
+pilots.get(100).basic.push(guidedUnits.get(100).extensions[1])
+function picture100(line){
+ const scene=guidedUnits.get(100).rows.find(r=>r[1]===line)[3]
+ const glyph=(s,x,y,size=55)=>'<text text-anchor="middle" x="'+x+'" y="'+y+'" font-size="'+size+'">'+s+'</text>'
+ const ray=(x,y,r)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="#ffdf62" opacity=".8"/>'
+ const runner=(s,x,y,size)=>'<g transform="translate('+x+' '+y+') scale(-1 1)">'+glyph(s,0,0,size)+'</g>'
+ const race=(s,front,back,third=false)=>'<path d="M277 6V155" stroke="#875748" stroke-width="4" stroke-dasharray="7 5"/>'+runner(s,233,third?44:63,front)+runner(s,92,third?96:138,back)+(third?runner(s,159,147,43):'')
+ if(scene==='kite'||scene==='birds')return glyph('☁️',166,55,39)+glyph(scene==='kite'?'🪁':'🐦',67,49,42)+glyph(scene==='kite'?'🪁':'🐦',234,138,83)+(scene==='birds'?glyph('🐦',135,108,56):'')
+ if(scene==='tree')return glyph('🪁',94,60)+glyph('🌳',80,146,56)+glyph('🌳',154,146,73)+glyph('🌳',244,146,92)
+ if(scene==='star'||scene==='light'||scene==='lamp'){
+  const tall=scene==='lamp',symbol=scene==='star'?'⭐':'💡'
+  return '<rect width="320" height="160" fill="#213653"/>'+ray(85,65,56)+ray(232,91,24)+(tall?'<path d="M85 71V140M232 95V140M62 140H108M210 140H254" stroke="#ecd7b5" stroke-width="7"/>':'')+glyph(symbol,85,82,tall?58:40)+glyph(symbol,232,112,64)
+ }
+ if(scene==='rope')return ['#2a6abd','#dd4430','#2b9653'].map((c,i)=>'<path d="M39 '+(37+i*43)+'h'+(240-i*68)+'" stroke="'+c+'" stroke-linecap="round" stroke-width="14"/>').join('')
+ if(scene==='slowtrain')return runner('🚂',162,65,49)+glyph('🚃',108,65,48)+glyph('🚃',55,65,48)+runner('🚂',238,136,49)+glyph('🚃',185,136,48)+runner('💨',124,130,35)
+ if(scene==='sister'||scene==='brother')return glyph(scene==='sister'?'👧':'👦',94,129,99)+glyph('🧒',233,129,60)
+ if(scene==='jump')return '<path d="M53 143H268" stroke="#956434" stroke-width="5"/>'+glyph('👧',95,64)+glyph('👦',229,114)+glyph('⬆️',95,125,37)
+ if(scene==='coat'||scene==='night'||scene==='room')return glyph(({coat:'🧥',night:'🌙',room:'🛏️'})[scene],83,118,82)+glyph('❄️',221,101,57)+glyph('🌡️',269,132,41)
+ if(scene==='pencil')return [0,1].map(i=>'<path d="M47 '+(48+i*64)+'h'+(135+i*68)+'" stroke="#eb9929" stroke-width="20"/><path d="M'+(182+i*68)+' '+(38+i*64)+'l20 10 -20 10Z" fill="#69351e"/>').join('')
+ if(scene==='path'||scene==='bus'||scene==='boat')return '<path d="M47 83Q145 -52 273 83M47 83H273" fill="none" stroke="#ac8e6d" stroke-width="8"/>'+glyph(({path:'🚶',bus:'🚌',boat:'⛵'})[scene],152,115,57)+glyph('🏁',277,82,39)
+ if(scene==='books')return glyph('📚',98,118,84)+glyph('📖',218,116,64)+glyph('✨',231,56,38)
+ if(scene==='tail')return glyph('🐕',82,135,65)+glyph('🐕',221,135,104)+'<path d="M105 96Q151 31 115 24" fill="none" stroke="#ae642d" stroke-width="9" stroke-linecap="round"/>'
+ if(scene==='newbus')return glyph('🚌',73,122,57)+glyph('✨',67,64,36)+glyph('🚌',214,124,99)
+ if(scene==='train'||scene==='bikes')return race(scene==='train'?'🚆':'🚲',43,43,true)+glyph('✨',190,33,27)
+ if(scene==='rabbit'||scene==='race')return race(scene==='rabbit'?'🐇':'🏃',37,53,true)
+ return race(({dogs:'🐕',cars:'🚗',horse:'🐎',run:'🏃'})[scene],scene==='cars'?66:43,scene==='cars'?42:67)
 }
