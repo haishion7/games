@@ -48,6 +48,7 @@ taskPicture=function(item,j){
   const eyes=en==='cat'?'<path d="M34 36v4M66 36v4" stroke-width="6"/>':''
   return shade+(art?'<g transform="translate('+(cx-size/2)+' '+(133-size*.9)+') scale('+size/100+')" stroke="#523832" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">'+art+eyes+'</g>':'<text x="'+cx+'" y="119" text-anchor="middle" font-family="Apple Color Emoji,Segoe UI Emoji,Noto Color Emoji,sans-serif" font-size="'+Math.round(size*.79)+'">'+glyph+'</text>')
  }
+ if(j===97)return head+wall+floor+picture97(line)+"</svg>"
  if(j===96)return head+wall+floor+picture96(line)+"</svg>"
  if(j===95)return head+wall+floor+picture95(line)+"</svg>"
  if(j===94)return head+wall+floor+picture94(line)+"</svg>"
@@ -7406,6 +7407,123 @@ function picture96(line){
   const bg=scene==='pool'?'<rect y="92" width="320" height="70" fill="#6fdafa"/>'+glyph('🛟',245,128,59):scene==='dry'?'<path d="M0 28H320" stroke="#544c43" stroke-width="4"/>'+glyph('☀️',245,99):scene==='shoulder'?'<path d="M90 160V120Q160 70 230 120V160" fill="#297196"/>'+glyph('👧',160,93,80):''
   return bg+'<g transform="'+(scene==='shoulder'?'translate(129 72) scale(.6)':scene==='brown'?'translate(46 0)':'translate(0 0)')+'"><rect x="68" y="27" width="92" height="115" rx="7" fill="'+(scene==='brown'?'#91512d':'#0e98a0')+'"/><path d="M68 42H160M68 125H160" stroke="white" stroke-width="7"/></g>'
  }
+ const [a,b]=scene.match(/.(?:\uFE0F)?(?:\u200D.(?:\uFE0F)?)*/gu)
+ return glyph(a,86,110)+glyph(b,234,110)
+}
+installGuided(97,{
+ goal:'上关问 How many…? 来数数。今天试试 How many stars can you see at night? 再用 How much…? 问油的用量。边读边找出相同字母的不同读音。',
+ soundWords:['rain','play','team','bread','book','moon','snow','cow','coin','toy','cloud','young','soup','paw','caught','light'],
+ question:'先听元音，再看拼法。哪些字母让两个词的声音不同？',
+ pairs:[['run','跑'],['pie','馅饼'],['say','说'],['ten','十'],['kite','风筝'],['boot','靴子'],['now','现在'],['toy','玩具'],['pay','付钱'],['late','迟到的'],['moon','月亮'],['pot','锅'],['book','书'],['grow','生长'],['foot','脚'],['black','黑色的'],['soap','肥皂'],['pan','平底锅'],['cat','猫'],['bead','珠子'],['bowl','碗'],['cone','圆锥体'],['tie','领带'],['cold','冷的'],['snow','雪'],['tall','高的'],['food','食物'],['heat','热量'],['jam','果酱'],['tune','曲调']],
+ pairHints:[
+ 'rain 的 ai 滑出 /eɪ/，run 中间是放松的 /ʌ/。','play 先连读 /pl/，ay 读 /eɪ/。pie 的 ie 读 /aɪ/。','see 的 ee 保持 /iː/，say 的 ay 从 /e/ 滑向 /ɪ/。','team 的 ea 像 see 的 ee，ten 的 e 短促地读 /ɛ/。','key 的 ey 读 /iː/，kite 的 i_e 读 /aɪ/。','boat 的 oa 读 /oʊ/，boot 的 oo 保持圆唇读 /uː/。','都写 ow，snow 从 /o/ 开始，now 要张大嘴从 /a/ 开始。','toe 的 oe 收圆读 /oʊ/，toy 的 oy 从圆唇滑向 /ɪ/。','pie 的 ie 从 /a/ 开始，pay 的 ay 从 /e/ 开始。','light 的 igh 合起来读 /aɪ/，late 的 a_e 读 /eɪ/。',
+ 'book 的 oo 短而放松，moon 的 oo 更圆更长。','put 的 u 读 /ʊ/，pot 的 o 要张大嘴读 /ɑ/。','moon 的 oo 保持 /uː/，book 的 oo 快速读 /ʊ/。','grew 的 ew 读 /uː/，grow 的 ow 滑向 /ʊ/。','fruit 的 ui 读 /uː/，foot 的 oo 更短。','blue 的 ue 读 /uː/，black 的 a 读 /æ/。',
+ 'sauce 的 au 像 paw 的 aw，soap 的 oa 是滑动的 /oʊ/。','paw 的 aw 稍圆唇读 /ɔ/，pan 的 a 张嘴读 /æ/。','caught 的 augh 只读一个元音，gh 不另出声。cat 中间是 /æ/。','bread 的 ea 读 /ɛ/，bead 的 ea 读 /iː/。听听开头有没有 /r/。','ball 的 a 在 ll 前常读 /ɔ/，bowl 的 ow 读 /oʊ/。',
+ 'coin 的 oi 从圆唇滑向 /ɪ/，cone 的 o_e 滑向 /ʊ/。','toy 和 tie 都滑向 /ɪ/，只有 toy 从圆唇开始。','cloud 的 ou 先张口再收圆，cold 的 o 从 /o/ 开始。','cow 和 snow 都写 ow，cow 是 /aʊ/，snow 是 /oʊ/。','tail 的 ai 读 /eɪ/，tall 的 a 像 ball 中的 a。','good 的 oo 短而放松，food 的 oo 更长。','head 的 ea 读 /ɛ/，heat 的 ea 读 /iː/。','joy 读完 /dʒ/ 滑出 /ɔɪ/，jam 中间是 /æ/。','town 的 ow 读 /aʊ/，tune 的 u_e 在这里读 /uː/。'
+ ],
+ heart:['young','cloud','soup'],
+ title:'<ruby>猲<rt>hè</rt>狙<rt>jū</rt></ruby>',
+ lore:'<b><ruby>猲<rt>hè</rt>狙<rt>jū</rt></ruby> · 北号之山</b><small>《山海经·东山经》</small><span>上关看尾巴认出了精精，这次看看头和眼睛。北号之山的猲狙身子像狼，头是红色的，眼睛像老鼠。猜猜它怎么叫？书里说它的叫声像小猪！</span>',
+ lines:[
+ ['The rain stopped at noon.','雨在中午停了。'],
+ ['Can we play after the rain?','雨停后我们能出去玩吗？'],
+ ['How many birds can you see?','你能看到几只鸟？'],
+ ['Our team won the game.','我们队赢了比赛。'],
+ ['I found the key under the mat.','我在垫子下面找到了钥匙。'],
+ ['We made a boat out of paper.','我们用纸做了一艘船。'],
+ ['We left tracks in the snow.','我们在雪地里留下了脚印。'],
+ ['I can move my big toe.','我能动我的大脚趾。'],
+ ['Would you like some apple pie?','你想吃点苹果派吗？'],
+ ['Please turn on the light.','请把灯打开。'],
+ ['I picked a book about the moon.','我选了一本关于月亮的书。'],
+ ['Put the key in your bag.','把钥匙放进包里。'],
+ ['The moon looks like a ball.','月亮看起来像一个球。'],
+ ['We grew beans in a pot.','我们在花盆里种了豆子。'],
+ ['What fruit do you like best?','你最喜欢什么水果？'],
+ ['My new shoes are blue.','我的新鞋是蓝色的。'],
+ ['Pass me the sauce, please.','请把酱汁递给我。'],
+ ['The dog gave me its paw.','小狗把爪子伸给了我。'],
+ ['She caught the ball.','她接住了球。'],
+ ['I put jam on my bread.','我在面包上抹果酱。'],
+ ['Roll the ball to me.','把球滚给我。'],
+ ['I put a coin in my pocket.','我把一枚硬币放进了口袋。'],
+ ['This is my favorite toy.','这是我最喜欢的玩具。'],
+ ['A cloud went past the moon.','一朵云从月亮前飘过。'],
+ ['The cow stood by the fence.','奶牛站在篱笆旁。'],
+ ['The dog has a long tail.','小狗有一条长尾巴。'],
+ ['The bread smells good.','面包闻起来很香。'],
+ ['A leaf fell on my head.','一片树叶落在了我头上。'],
+ ['We jumped for joy.','我们高兴得跳了起来。'],
+ ['Our town has a new park.','我们镇上有了一座新公园。'],
+ ['The young dog loves to play.','这只小狗很爱玩。']
+ ],
+ extensions:[{raw:'mOUth',en:'mouth',cn:'嘴'},{raw:'brOWn',en:'brown',cn:'棕色的'},{raw:'bOY',en:'boy',cn:'男孩'},{raw:'OIl',en:'oil',cn:'油'},{raw:'bEAch',en:'beach',cn:'海滩'},{raw:'nIGHt',en:'night',cn:'夜晚'},{raw:'spOOn',en:'spoon',cn:'勺子'},{raw:'lOOk',en:'look',cn:'看'},{raw:'drAW',en:'draw',cn:'画'},{raw:'strAW',en:'straw',cn:'吸管'}],
+ rows:[
+ ['raincoat','I put on my raincoat.','我穿上了雨衣。','coat'],
+ ['oil','We need oil for the sauce.','我们做酱汁需要油。','🫗🥣'],
+ ['night','The moon is bright at night.','夜晚月亮很亮。','🌙✨'],
+ ['brown','The cow has a brown tail.','那头奶牛有一条棕色的尾巴。','tail'],
+ ['spoon','Put the spoon in the bowl.','把勺子放进碗里。','🥄🥣'],
+ ['browse','I like to browse in the book shop.','我喜欢在书店里随便看看。','📚🔍'],
+ ['draw','Can you draw a cloud?','你能画一朵云吗？','✏️☁️'],
+ ['mouth','The dog caught the ball in its mouth.','狗用嘴接住了球。','🐶⚾'],
+ ['beach','We found a coin on the beach.','我们在海滩上找到了一枚硬币。','🏖️🪙'],
+ ['look','Look at the snow on the trees.','看看树上的雪。','❄️🌲'],
+ ['straw','I drink fruit juice through a straw.','我用吸管喝果汁。','juice'],
+ ['boy','The boy lost his key.','男孩弄丢了钥匙。','👦🔑'],
+ ['boy','The young boy can catch a ball.','小男孩会接球。','👦🏀'],
+ ['straw','My cup has a blue straw.','我的杯子里有一根蓝色吸管。','blue'],
+ ['look','Look at the toy boat.','看看那艘玩具船。','👀⛵'],
+ ['beach','We play in the sand at the beach.','我们在海滩上玩沙子。','🏖️🪣'],
+ ['mouth','The cow has grass in its mouth.','奶牛嘴里含着草。','🐮🌿'],
+ ['draw','I can draw a round moon.','我会画一轮圆月。','✏️🌕'],
+ ['browse','We browse the shelves for a good book.','我们在书架间翻看，想找一本好书。','📚👀'],
+ ['spoon','I eat my fruit with a spoon.','我用勺子吃水果。','🥄🍉'],
+ ['brown','My dog left a brown paw print.','我的狗留下了一个棕色的爪印。','paw'],
+ ['night','We turn on the light at night.','我们晚上把灯打开。','💡🌙'],
+ ['oil','Dad put oil in the pan.','爸爸在锅里放了油。','🫗🍳'],
+ ['raincoat','My blue raincoat keeps me dry.','我的蓝雨衣让我免受雨淋。','bluecoat'],
+ ['night','How many stars can you see at night?','晚上你能看见几颗星星？','stars'],
+ ['oil','How much oil do you put in the pan?','你在锅里放多少油？','🍳🫗'],
+ ['raincoat','Do you need a raincoat in the rain?','下雨时你需要雨衣吗？','rain'],
+ ['spoon','Can you pass me the spoon for the sauce?','你能把盛酱汁的勺子递给我吗？','🥣🥄'],
+ ['brown','Can you see the brown dog?','你看得见那只棕色的狗吗？','🐕👀'],
+ ['draw','How many stars can you draw on the blue card?','你能在蓝色卡片上画几颗星星？','card'],
+ ['beach','Can you see our boat from the beach?','你从海滩上能看到我们的船吗？','🏖️⛵'],
+ ['straw','Would you like a straw for your fruit drink?','你喝水果饮料要吸管吗？','juice'],
+ ['boy','Which boy is on your team?','哪个男孩和你同队？','👦⚽'],
+ ['browse','Do you want to browse the toy shop?','你想逛逛玩具店吗？','🧸🔍'],
+ ['mouth','How many teeth can you see in my mouth?','你能看见我嘴里有几颗牙吗？','teeth'],
+ ['look','Does that cloud look like a cow?','那朵云看起来像一头奶牛吗？','☁️🐄'],
+ ['draw','We can draw a map of our town.','我们可以画一张小镇地图。','✏️🗺️'],
+ ['mouth','I put a piece of bread in my mouth.','我把一块面包放进嘴里。','🍞👄'],
+ ['night','The team played a game last night.','昨晚这支队伍打了一场比赛。','🏀🌙'],
+ ['browse','We browse the market for fresh fruit.','我们逛市场找新鲜水果。','🛒🍎'],
+ ['spoon','She put the spoon next to the pie.','她把勺子放在馅饼旁边。','🥄🥧'],
+ ['boy','The boy put on his raincoat.','男孩穿上了雨衣。','boy','raincoat'],
+ ['oil','We need a little oil to make bread.','我们做面包需要一点油。','🫗🍞'],
+ ['straw','I put a straw in my cup.','我把吸管放进杯子里。','cup'],
+ ['beach','My team ran on the beach.','我们队在海滩上跑步。','🏃🏖️'],
+ ['look','Look at the light on the boat.','看船上的灯。','💡⛵'],
+ ['raincoat','I found a key in my raincoat.','我在雨衣里找到了一把钥匙。','key'],
+ ['brown','The horse has a long brown tail.','这匹马有一条长长的棕色尾巴。','🐴🟤']
+ ],
+ scenes:{young:['The young dog loves to play.']},extra:[]
+})
+const review97=pilots.get(97).basic
+for(const w of guidedUnits.get(97).extensions)if(!review97.some(t=>t.en===w.en))review97.push(w)
+function picture97(line){
+ const scene=guidedUnits.get(97).rows.find(r=>r[1]===line)[3]
+ const glyph=(s,x,y,size=65)=>'<text text-anchor="middle" x="'+x+'" y="'+y+'" font-size="'+size+'">'+s+'</text>'
+ if(['coat','bluecoat','rain','key','boy'].includes(scene)){
+  const color=scene==='bluecoat'?'#176dcc':'#ffcd47'
+  return '<g transform="translate('+(scene==='boy'?41:-27)+' 0)"><path d="M131 53Q158 -16 189 53L211 59L249 109L225 126L201 99L207 144H113L119 99L95 126L71 109L109 59Z" fill="'+color+'" stroke="#514736" stroke-width="4"/><path d="M159 55V144M124 111H146M174 111H196" stroke="white" stroke-width="5"/></g>'+(scene==='boy'?glyph('👦',63,103):glyph(scene==='key'?'🔑':'🌧️',247,93))
+ }
+ if(scene==='stars'||scene==='card')return '<rect x="9" y="8" rx="10" width="302" height="144" fill="'+(scene==='stars'?'#27365a':'#1978cb')+'"/>'+[45,109,171,232].map((x,i)=>glyph('⭐',x,72+49*(i%2),42)).join('')+(scene==='card'?glyph('✏️',270,66,45):'')
+ if(scene==='teeth')return '<ellipse cx="160" cy="84" rx="119" ry="60" fill="#b64655" stroke="#e0888d" stroke-width="9"/>'+[0,1,2,3,4,5].map(i=>'<rect x="'+(65+i*32)+'" y="'+(33+Math.abs(i-2.5)*7)+'" width="29" height="34" rx="7" fill="white"/>').join('')
+ if(['juice','blue','cup'].includes(scene))return '<path d="M109 64H204L192 144H122Z" fill="#ffcb64" stroke="#9b582f" stroke-width="4"/><path d="M148 112L181 24H221" stroke="'+(scene==='blue'?'#1466bc':'#c83038')+'" stroke-width="10" fill="none"/>'+(scene==='juice'?glyph('🍊',71,137,51):'')
+ if(scene==='paw')return '<g fill="#8c4a21"><ellipse cx="160" cy="108" rx="49" ry="29"/>'+[99,138,182,221].map((x,i)=>'<ellipse cx="'+x+'" cy="'+(i===0||i===3?69:44)+'" rx="16" ry="23"/>').join('')+'</g>'
+ if(scene==='tail')return glyph('🐄',142,122,99)+'<path d="M189 65Q228 55 234 108L241 127" stroke="#8a4525" stroke-width="10" stroke-linecap="round" fill="none"/>'
  const [a,b]=scene.match(/.(?:\uFE0F)?(?:\u200D.(?:\uFE0F)?)*/gu)
  return glyph(a,86,110)+glyph(b,234,110)
 }
