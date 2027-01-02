@@ -48,6 +48,7 @@ taskPicture=function(item,j){
   const eyes=en==='cat'?'<path d="M34 36v4M66 36v4" stroke-width="6"/>':''
   return shade+(art?'<g transform="translate('+(cx-size/2)+' '+(133-size*.9)+') scale('+size/100+')" stroke="#523832" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">'+art+eyes+'</g>':'<text x="'+cx+'" y="119" text-anchor="middle" font-family="Apple Color Emoji,Segoe UI Emoji,Noto Color Emoji,sans-serif" font-size="'+Math.round(size*.79)+'">'+glyph+'</text>')
  }
+ if(j===92)return head+wall+floor+picture92(line)+"</svg>"
  if(j===91)return head+wall+floor+picture91(line)+"</svg>"
  if(j===90)return head+wall+floor+picture90(line)+"</svg>"
  if(j===89)return head+wall+floor+picture89(line)+"</svg>"
@@ -6977,4 +6978,78 @@ function picture91(line){
  if(scene==='coach')return glyph(89,110,'🧢')+glyph(219,110,'🎵')
  const [a,b]=scene.match(/.(?:\uFE0F)?(?:\u200D.(?:\uFE0F)?)*/gu)
  return glyph(84,110,a)+glyph(234,110,b)
+}
+installGuided(92,{
+ goal:'上关用 Could you…? 请别人帮忙。今天试试用 Would you like…? 招待客人。听听 would 里的元音更像 good 还是 food。',
+ soundWords:['book','moon','put','food','pull','pool','good','room','grew','flew','fruit','blue','glue','could','would','should'],
+ question:'哪个词里有 book 的 /ʊ/ 或 moon 的 /uː/？',
+ pairs:[['back','后背'],['lake','湖'],['pot','锅'],['bell','铃'],['man','男人'],['fish','鱼'],['grow','生长'],['flow','流动'],['flat','平的'],['black','黑色的'],['glow','发光'],['goat','山羊'],['ram','公羊']],
+ pairHints:['book 的 oo 读 /ʊ/，back 的 a 要张大嘴。','look 中间短促地读 /ʊ/，lake 读 /eɪ/。','put 的 u 像 book 里的 oo。pot 张口更大。','pull 圆唇发 /ʊ/，bell 用 /ɛ/。','moon 圆唇发 /uː/，man 张口发 /æ/。','food 和 good 拼法相似，food 用 moon 的元音。fish 是 /ɪ/。','grew 的 ew 读 /uː/，grow 的 ow 滑向 /ʊ/。','flew 和 flow 都以 /fl/ 开头，听末尾是 /uː/ 还是 /oʊ/。','fruit 的 ui 合起来读 /uː/，flat 的 a 读 /æ/。','blue 末尾的 ue 读 /uː/，black 中间是 /æ/。','glue 末尾保持 /uː/，glow 要滑动到 /oʊ/。','good 里的 oo 和 book 一样短。goat 中间读 /oʊ/。','这里 room 的 oo 和 moon 一样读 /uː/，ram 中间读 /æ/。'],
+ heart:['would','could','should'],
+ title:'<ruby>峳<rt>yóu</rt>峳<rt>yóu</rt></ruby>',
+ lore:'<b><ruby>峳<rt>yóu</rt>峳<rt>yóu</rt></ruby> · 四角奇兽</b><small>《山海经·东山经》</small><span>上关的蠪（lóng）侄（zhí）有九条尾巴。这回看看峳峳的头顶，它长着四只角！它身子像马，眼睛像羊，身后还甩着一条牛尾巴。</span>',
+ lines:[
+ ['Could you pass me that book?','你能把那本书递给我吗？'],
+ ['Look at the moon!','快看月亮！'],
+ ['Put the fruit in the bowl.','把水果放进碗里。'],
+ ['Pull the door open.','把门拉开。'],
+ ['The moon is high in the sky.','月亮高高地挂在天上。'],
+ ['We have enough food for everyone.','我们有足够大家吃的食物。'],
+ ['We grew beans at school.','我们在学校种了豆子。'],
+ ['A bird flew into my room.','一只鸟飞进了我的房间。'],
+ ['Would you like some fruit?','你想吃些水果吗？'],
+ ['My school bag is blue.','我的书包是蓝色的。'],
+ ['I need glue for my paper hat.','我做纸帽子需要胶水。'],
+ ['This soup smells good.','这汤闻起来真香。'],
+ ['My room is next to the kitchen.','我的房间就在厨房旁边。'],
+ ['Would you like to read a book?','你想读本书吗？']
+ ],
+ extensions:[{raw:'wOOd',en:'wood',cn:'木头'},{raw:'hOOk',en:'hook',cn:'挂钩'},{raw:'shOOk',en:'shook',cn:'摇了摇'},{raw:'brOOm',en:'broom',cn:'扫帚'}],
+ rows:[
+ ['cook','We cook food over the fire.','我们在火上做饭。','🔥🍲'],
+ ['juice','Would you like some apple juice?','你想喝点苹果汁吗？','🍎🧃'],
+ ['hook','Put your coat on the hook.','把外套挂在挂钩上。','coat'],
+ ['tool','Which tool would you use to cut paper?','你会用哪种工具剪纸？','✂️📄'],
+ ['wood','Look at this boat made of wood.','看这艘木头做的小船。','woodboat'],
+ ['broom','I clean my room with a broom.','我用扫帚打扫房间。','🧹🛏️'],
+ ['root','The root grew down into the soil.','根向下长进了土里。','root'],
+ ['shook','The wind shook the fruit tree.','风吹得果树晃了起来。','wind'],
+ ['broom','Put the broom by the door.','把扫帚放在门旁。','🧹🚪'],
+ ['root','A long root grew out of the pot.','一条长根从花盆里长了出来。','pot'],
+ ['wood','We used glue to join two pieces of wood.','我们用胶水把两块木头粘在一起。','glue'],
+ ['cook','The cook made good soup.','厨师做了美味的汤。','👨‍🍳🍲'],
+ ['shook','She shook the blue box.','她摇了摇蓝盒子。','box'],
+ ['hook','My blue hat is on the hook.','我的蓝帽子挂在挂钩上。','hat'],
+ ['tool','Dad put the tool in his bag.','爸爸把工具放进包里。','🔧👜'],
+ ['juice','This orange juice tastes good.','这橙汁真好喝。','🍊🧃'],
+ ['tool','Would you like a tool to fix the bike?','你想要一件修自行车的工具吗？','🔧🚲'],
+ ['shook','Who shook the tree until the fruit fell?','谁摇树把水果摇下来了？','fall'],
+ ['juice','Could you put the juice in the fridge?','你能把果汁放进冰箱吗？','fridge'],
+ ['wood','Would you like to build a house out of wood?','你想用木头搭一座小房子吗？','woodhouse'],
+ ['cook','Would you like to cook with me?','你想和我一起做饭吗？','👧🍳'],
+ ['root','Can you see the root that grew under the rock?','你能看见长在石头下面的根吗？','rock'],
+ ['broom','Is the broom in your room?','扫帚在你的房间里吗？','🛏️🧹'],
+ ['hook','Could you put my bag on the hook?','你能把我的包挂到挂钩上吗？','bag'],
+ ['hook','I hung my blue coat on a hook.','我把蓝外套挂在了一个挂钩上。','bluecoat'],
+ ['wood','We put the wood by the fire.','我们把木头放在火旁。','fire'],
+ ['broom','She flew past the moon on a broom.','她骑着扫帚飞过月亮。','🧹🌕'],
+ ['root','Look at the root under the tree.','看看树底下的根。','tree'],
+ ['shook','He shook the fruit juice before lunch.','他午饭前摇了摇果汁。','shake','juice'],
+ ['tool','I put the tool back in the box.','我把工具放回了盒子里。','🔨🧰'],
+ ['cook','We can cook the food in a big pot.','我们可以用一口大锅做饭。','🍲🔥'],
+ ['juice','I put the juice next to the fruit.','我把果汁放在了水果旁。','🧃🍇']
+ ],
+ scenes:{would:['Would you like to read a book?'],school:['We grew beans at school.']},extra:[]
+})
+function picture92(line){
+ const scene=guidedUnits.get(92).rows.find(r=>r[1]===line)[3]
+ const glyph=(s,x,y,size=67)=>'<text text-anchor="middle" x="'+x+'" y="'+y+'" font-size="'+size+'">'+s+'</text>'
+ const wood='<path d="M35 100L99 60L141 80L73 124Z" fill="#b87634" stroke="#754423" stroke-width="5"/><path d="M59 101L102 73M78 104L116 80" stroke="#f2c393" stroke-width="4"/>'
+ if(['woodboat','woodhouse','glue','fire'].includes(scene))return wood+glyph(({woodboat:'⛵',woodhouse:'🏠',glue:'🧴',fire:'🔥'})[scene],228,114)
+ if(['root','pot','rock','tree'].includes(scene))return '<rect y="85" width="320" height="75" fill="#efc696"/><path d="M155 78Q156 124 209 140M159 106L124 141M180 129L181 151" stroke="#8a4b20" stroke-width="7" fill="none"/>'+glyph(({root:'🌱',pot:'🪴',rock:'🌱',tree:'🌳'})[scene],155,87,66)+(scene==='rock'?glyph('🪨',204,90,45):'')
+ if(['hat','coat','bluecoat','bag'].includes(scene))return '<path d="M160 16V50Q160 74 190 53L192 41" fill="none" stroke="#47576d" stroke-linecap="round" stroke-width="10"/>'+(scene.includes('coat')?'<path d="M158 57L126 62L92 110L117 122L132 101V145H194V101L208 122L235 110L199 62L172 57L164 74Z" fill="#1978cf"/>':glyph(scene==='bag'?'🎒':'🧢',165,132,80))
+ if(['wind','fall','box','shake'].includes(scene))return glyph('↔',161,42,46)+(scene==='box'?'<rect x="112" y="59" width="96" height="80" rx="6" fill="#147be2"/>':scene==='shake'?glyph('🧃',160,128,72):glyph('🌳',160,135,81)+glyph('🍎',145,84,29)+glyph('🍎',195,scene==='fall'?147:93,30)+(scene==='wind'?glyph('💨',68,98,41):''))
+ if(scene==='fridge')return '<rect x="112" y="10" width="96" height="140" rx="6" fill="white" stroke="#587488" stroke-width="5"/><path d="M112 55H208M193 20V42" stroke="#587488" stroke-width="4"/>'+glyph('🧃',160,125,58)
+ const [a,b]=scene.match(/.(?:\uFE0F)?(?:\u200D.(?:\uFE0F)?)*/gu)
+ return glyph(a,85,111)+glyph(b,235,111)
 }
