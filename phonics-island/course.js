@@ -48,6 +48,7 @@ taskPicture=function(item,j){
   const eyes=en==='cat'?'<path d="M34 36v4M66 36v4" stroke-width="6"/>':''
   return shade+(art?'<g transform="translate('+(cx-size/2)+' '+(133-size*.9)+') scale('+size/100+')" stroke="#523832" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">'+art+eyes+'</g>':'<text x="'+cx+'" y="119" text-anchor="middle" font-family="Apple Color Emoji,Segoe UI Emoji,Noto Color Emoji,sans-serif" font-size="'+Math.round(size*.79)+'">'+glyph+'</text>')
  }
+ if(j===77)return head+wall+floor+picture77(line)+"</svg>"
  if(j===76)return head+wall+floor+picture76(line)+"</svg>"
  if(j===75)return head+wall+floor+picture75(line)+"</svg>"
  if(j===74)return head+wall+floor+picture74(line)+"</svg>"
@@ -5744,3 +5745,90 @@ Object.assign(pilots.get(76).puzzles.find(t=>t.item[2]==='witch'),{
  choices:['witch','which','wish'],
  why:'女巫写 witch，提问“哪一个”写 which。两词在常见美式读法中同音。wish 的末尾读 /ʃ/。'
 })
+
+installGuided(77,{
+ goal:'上一关在农场找苹果，今天从 farm 里找出 ar。先听 car，再听 card。你能听出多了哪个音吗？试试从 star 变到 start，再把这个办法用到新词里。',
+ soundWords:['cat','car','jam','jar','car','card','far','farm','park','spark','star','start','sharp','shark','farm','warm'],
+ question:'听两个词，哪一个有像 car 里那样的 /ɑr/？',
+ pairs:[['cat','猫'],['bat','球棒'],['fat','胖的'],['jam','果酱'],['warm','温暖的'],['hat','帽子'],['cap','鸭舌帽'],['pack','打包'],['duck','鸭子'],['stop','停下'],['spot','小圆点'],['ship','船'],['step','脚步'],['tap','轻拍'],['bag','包'],['sock','袜子']],
+ pairHints:['cat 的 a 短，最后用 /t/ 收住。car 张口读 /ɑ/ 再滑向 /r/。','开头都要闭唇读 /b/。bar 以 /ɑr/ 结束，bat 以短 a 和 /t/ 结束。','上牙轻碰下唇读 /f/，再听 far 的 /ɑr/ 和 fat 的 /æt/。','先听相同的 /dʒ/。jam 末尾闭唇，jar 的舌头往后收。','都写 ar，都以 /m/ 收尾。farm 张口读 /ɑr/，warm 从圆唇的 /w/ 接到 /ɔr/。','hard 在 /ɑr/ 后接 /d/，hat 的短 a 后接 /t/。','card 先读 car 再接 /d/，不要把中间的 ar 读成 cap 的短 a。','先读 pack，再把短 a 换成 /ɑr/，最后仍然读 /k/。','首尾都一样。听 dark 的 /ɑr/ 和 duck 的 /ʌ/。','都从 /st/ 起步，中间不加元音。star 滑向 /r/，stop 在 /p/ 收住。','先把 /s/ 和 /p/ 连读。spark 在 ar 后还有 /k/，spot 末尾是 /t/。','开头 sh 合起来发一个音。sharp 里是 /ɑr/，ship 里是短 i。','start 先读 star，再接 /t/。step 的中间是短 e。','同样从 /t/ 起步。tar 结尾是 /ɑr/，tap 结尾闭唇。','barn 读完 /ɑr/ 后还有鼻音 /n/。bag 读完短 a 后接 /ɡ/。','scarf 开头把 /s/ 和 /k/ 连起来，读完 /ɑr/ 再轻轻送出 /f/。sock 的 /k/ 在末尾。'],
+ heart:['warm','farm','hard'],
+ title:'象蛇',
+ lore:'<b>象蛇 · 阳山</b><small>《山海经·北山经》</small><span>还记得阳山上那只像牛的领胡吗？留在同一座山上，找找名字里有“蛇”的鸟。</span><span>书里说象蛇“其状如<ruby>雌<rt>cí</rt>雉<rt>zhì</rt></ruby>”，意思是它长得像一只母野鸡。它的羽毛上有五彩花纹，叫起来像在喊自己的名字。</span>',
+ lines:[
+ ['Our car is by the gate.','我们的车停在门旁。'],
+ ['We shared a bar of chocolate.','我们分着吃了一块巧克力。'],
+ ['How far is the farm?','农场有多远？'],
+ ['The jar is full of apple jam.','罐子里装满了苹果酱。'],
+ ['We picked apples at the farm.','我们在农场摘了苹果。'],
+ ['This stone is smooth and hard.','这块石头又光滑又硬。'],
+ ['I made a card for my friend.','我给朋友做了一张卡片。'],
+ ['We flew a kite in the park.','我们在公园里放了风筝。'],
+ ['It gets dark after dinner.','晚饭后天就黑了。'],
+ ['I can see a star in the sky.','我能看到天上有一颗星星。'],
+ ['A spark flew out of the fire.','一颗火花从火里飞了出来。'],
+ ['My pencil has a sharp point.','我的铅笔笔尖很尖。'],
+ ['When does the game start?','比赛什么时候开始？'],
+ ['The black tar on the road was hot.','路上的黑色焦油很烫。'],
+ ['The horse is in the barn.','马在谷仓里。'],
+ ['I put on my red scarf.','我戴上了红围巾。'],
+ ['This scarf keeps me warm.','这条围巾让我觉得暖和。']
+ ],
+ rows:[
+ ['shark','The shark has sharp teeth.','鲨鱼有锋利的牙齿。','🦈🦷'],
+ ['smart','Our smart dog can find the car.','我们家聪明的小狗能找到汽车。','🐕🚗'],
+ ['garden','I filled a jar with flowers from the garden.','我把花园里摘来的花插满了一个罐子。','🌷🌻'],
+ ['market','We went to the market by car.','我们坐车去了市场。','🚗🍎'],
+ ['carpet','The red carpet is soft and warm.','红地毯又软又暖。','carpet'],
+ ['artist','The artist drew a star on my card.','画家在我的卡片上画了一颗星星。','🎨⭐'],
+ ['harvest','We had a good harvest on the farm.','我们农场大丰收。','🌾🚜'],
+ ['starfish','A starfish looks like a star.','海星看起来像星星。','sea'],
+ ['market','Mom bought a warm scarf at the market.','妈妈在市场上买了一条暖和的围巾。','🧣🛍️'],
+ ['harvest','The barn is full after the harvest.','丰收后，谷仓里装得满满的。','🌾🏠'],
+ ['artist','The artist painted a red barn.','画家画了一座红色的谷仓。','🎨🏠'],
+ ['garden','Our garden is not far from the park.','我们家的花园离公园不远。','🌷🌳'],
+ ['starfish','I saw a starfish in the warm water.','我在温暖的水里看到了一只海星。','sea'],
+ ['carpet','My scarf fell on the carpet.','我的围巾掉在了地毯上。','carpet'],
+ ['smart','The smart horse can open the barn door.','那匹聪明的马能打开谷仓的门。','🐴🚪'],
+ ['shark','The shark swam far from the boat.','鲨鱼游到了离船很远的地方。','🦈⛵'],
+ ['garden','Can we start a garden at school?','我们可以在学校开辟一个小花园吗？','🏫🌷'],
+ ['carpet','Where is the card on the carpet?','卡片在地毯的什么位置？','carpet'],
+ ['shark','How far can a shark swim?','鲨鱼能游多远？','🦈🌊'],
+ ['artist','Which artist painted the dark sky?','哪位画家画了这片黑暗的天空？','🎨🌙'],
+ ['market','How far is the market from the farm?','市场离农场有多远？','🍎🚜'],
+ ['starfish','Can you draw a starfish on this card?','你能在这张卡片上画一只海星吗？','sea'],
+ ['harvest','When does the apple harvest start?','苹果丰收的季节什么时候开始？','🍎🧺'],
+ ['smart','Can the smart dog catch a ball in the dark?','这只聪明的小狗能在黑暗中接住球吗？','🐕⚾'],
+ ['starfish','I found a starfish by a hard rock.','我在一块坚硬的岩石旁发现了一只海星。','sea'],
+ ['shark','The water was dark when the shark swam by.','鲨鱼游过时，水里一片漆黑。','🦈🌊'],
+ ['carpet','My toy car rolled across the carpet.','我的玩具车从地毯上滚了过去。','carpet'],
+ ['harvest','We put the corn in the barn after the harvest.','丰收后，我们把玉米放进了谷仓。','🌽🏠'],
+ ['smart','A smart dog helps us on the farm.','一只聪明的小狗在农场帮我们干活。','🐕🚜'],
+ ['garden','A little bird sat in our garden after dark.','天黑后，一只小鸟停在我家的花园里。','🐦🌷'],
+ ['artist','The artist drew a shark on my card.','画家在我的卡片上画了一条鲨鱼。','🎨🦈','shark'],
+ ['market','We took a jar of jam to the market.','我们带了一罐果酱去市场。','jar']
+ ],
+ scenes:{warm:['This scarf keeps me warm.']},extra:[]
+})
+function picture77(line){
+ const scene=guidedUnits.get(77).rows.find(row=>row[1]===line)[3]
+ const glyph=(x,y,s,size=68)=>'<text x="'+x+'" y="'+y+'" font-size="'+size+'" text-anchor="middle">'+s+'</text>'
+ const jar='<rect x="55" y="40" width="77" height="87" rx="16" fill="#bd3846" stroke="#772944" stroke-width="4"/><rect x="53" y="30" width="81" height="19" rx="6" fill="#e4a82f"/>'+glyph(94,102,'🍎',39)
+ if(line.includes('market')){
+  const stand='<rect x="157" y="39" width="136" height="94" fill="#fff2d3" stroke="#784628" stroke-width="6"/><path d="M143 47l15-28h134l15 28Z" fill="#ed6249"/><path d="M170 19l-9 28m46-28-3 28m37-28 3 28m32-28 9 28" stroke="#fff" stroke-width="15"/><path d="M151 112h149v24H151Z" fill="#ac6738"/>'+glyph(197,103,'🍎',42)+glyph(255,103,'🍐',44)
+  return stand+(scene==='jar'?jar:glyph(73,111,line.includes('scarf')?'🧣':line.includes('farm')?'🚜':'🚗',67))
+ }
+ if(line.includes('flowers'))return '<path d="M128 33L168 116L191 39M160 114V31" fill="none" stroke="#417539" stroke-width="6"/>'+glyph(112,61,'🌷',50)+glyph(200,60,'🌻',51)+glyph(156,48,'🌺',46)+'<rect x="119" y="72" width="83" height="67" rx="17" stroke="#1c799d" fill="#86dff6" fill-opacity=".65" stroke-width="5"/>'
+ if(scene==='carpet'){
+  const rug='<path d="M55 51H265L310 135H10Z" fill="#b9384e" stroke="#772642" stroke-width="5"/><path d="M68 62H252L281 123H39Z" fill="none" stroke="#ffd47a" stroke-width="4"/>'
+  return rug+(line.includes('scarf')?glyph(152,107,'🧣',59):line.includes('card')?glyph(203,110,'💌',47):line.includes('toy')?glyph(142,104,'🚗',65):'')
+ }
+ if(scene==='sea'){
+  const card=line.includes('card')
+  const base=card?'<rect x="62" y="12" width="196" height="131" rx="8" fill="#fffaf1" stroke="#b45767" stroke-width="4"/>':'<path d="M0 44q40-16 80 0t80 0t80 0t80 0v115H0Z" fill="#45bdd6"/><path d="M0 132q64-30 156-4t164-3v31H0Z" fill="#ffd38a"/>'
+  const star='<path d="M149 85Q166 -26 178 85Q278 64 186 102Q233 185 161 116Q76 178 137 101Q41 58 149 85Z" fill="#fa774a" stroke="#be4324" stroke-width="5"/>'+[0,1,2,3,4].map(i=>'<circle cx="162" cy="72" r="3" transform="rotate('+(72*i)+' 162 94)" fill="#ffe479"/>').join('')
+  return base+star+(line.includes('rock')?glyph(258,133,'🪨',51):line.includes('looks')?glyph(63,78,'⭐',52):'')
+ }
+ const [a,b]=Array.from(scene.replaceAll('\uFE0F',''))
+ return glyph(79,110,a)+glyph(238,110,b)
+}
