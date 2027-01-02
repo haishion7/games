@@ -48,6 +48,7 @@ taskPicture=function(item,j){
   const eyes=en==='cat'?'<path d="M34 36v4M66 36v4" stroke-width="6"/>':''
   return shade+(art?'<g transform="translate('+(cx-size/2)+' '+(133-size*.9)+') scale('+size/100+')" stroke="#523832" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">'+art+eyes+'</g>':'<text x="'+cx+'" y="119" text-anchor="middle" font-family="Apple Color Emoji,Segoe UI Emoji,Noto Color Emoji,sans-serif" font-size="'+Math.round(size*.79)+'">'+glyph+'</text>')
  }
+ if(j===81)return head+wall+floor+picture81(line)+"</svg>"
  if(j===80)return head+wall+floor+picture80(line)+"</svg>"
  if(j===79)return head+wall+floor+picture79(line)+"</svg>"
  if(j===78)return head+wall+floor+picture78(line)+"</svg>"
@@ -6058,6 +6059,82 @@ function picture80(line){
  if(scene==='cat')return '<path d="M53 145V28M53 76H267V145" stroke="#875329" stroke-width="10" fill="none"/><rect x="55" y="42" width="212" height="32" fill="#86c6ed" rx="10"/>'+glyph(160,145,'🐈',54)
  if(scene==='verb')return '<rect x="95" y="26" width="196" height="102" fill="#205849" stroke="#be875f" stroke-width="7"/>'+glyph(52,122,'👩‍🏫')+glyph(193,92,'We run.',36).replace('<text','<text fill="white"')
  if(scene==='herd')return glyph(48,105,'🧑‍🌾')+glyph(128,115,'🐄',55)+glyph(190,117,'🐄',54)+glyph(253,114,'🐄',57)
+ const [a,b]=scene.match(/.(?:\uFE0F)?(?:\u200D.(?:\uFE0F)?)*/gu)
+ return glyph(84,110,a)+glyph(234,110,b)
+}
+
+Object.assign(pronunciations,{born:'b ɔ r n',squirrel:'s k w ɝ ə l'})
+installGuided(81,{
+ goal:'上关听过 fern。今天听 fern、bird、turn，找出三种写法共有的声音。把 Her bag is on the chair. 里的 her 换成 their，再说说几个人的东西放在哪里。',
+ soundWords:['fern','bird','turn','her','girl','curl','shirt','short','burn','born','hurt','heart','first','third','their','thirsty'],
+ question:'哪个词的元音和 fern 里的 er 相同？听完再找 ir 或 ur。',
+ pairs:[['barn','谷仓'],['ball','球'],['dark','黑暗的'],['short','短的'],['scarf','围巾'],['fast','快的'],['ten','十'],['born','出生的'],['heart','心脏'],['far','远的'],['car','汽车'],['north','北方'],['thorn','刺'],['tall','高的']],
+ pairHints:['bird 和 barn 都从 /b/ 开始。bird 里的 ir 读 /ɝ/，最后舌尖轻抵上牙床发 /d/。barn 张口读 ar。','girl 的 ir 读 /ɝ/ 后再抬舌尖读 /l/。ball 里是 /ɔ/，结尾也有 /l/。','dirt 和 dark 都从 /d/ 开始。dirt 的 ir 和 fern 的 er 同音。dark 的 ar 要张口。','先发 /ʃ/，最后收在 /t/。shirt 中间放松嘴唇读 ir，short 先收圆嘴唇读 or。','开头都是 /sk/。skirt 的 ir 后接 /t/，scarf 的 ar 后接 /f/。','从 /f/ 起，最后连读 /st/。first 中间是 /ɝ/，fast 中间是短音 /æ/。','开头 /t/ 和结尾 /n/ 不变，ten 是短音 /ɛ/，turn 的 ur 要带上 r 音。','两头都是 /b/ 和 /n/。burn 中间放松嘴唇，born 中间先圆唇。','先轻轻送气，最后都读 /t/。hurt 的 ur 读 /ɝ/，heart 的 ear 读 /ɑr/。','先让上牙轻触下唇。fur 读 /ɝ/，far 张口读 /ɑr/。','curl 先读 /k/，接 /ɝ/，最后舌尖抬起读 /l/。car 在 /ɑr/ 结束。','nurse 的 ur 后读 /s/，north 的 or 后舌尖轻放在牙齿之间送气读 /θ/。','两个词都从 /θ/ 开始。thirsty 第一拍读 /θɝ/，第二拍读 /sti/。thorn 的 or 要圆唇。','turtle 的第一拍像 turn 开头的 /tɝ/，第二拍轻读。tall 只有一拍。'],
+ heart:['their','these','third'],
+ title:'<ruby>精<rt>jīng</rt>卫<rt>wèi</rt></ruby>',
+ lore:'<b>精卫 · <ruby>发<rt>fā</rt>鸠<rt>jiū</rt></ruby>之山</b><small>《山海经·北山经》</small><span>上关的黄鸟有白脑袋。精卫像乌鸦，头上有花纹，白色的却是嘴。再看看它的脚，是红色的！</span><span>传说炎帝的小女儿<ruby>女<rt>nǚ</rt>娃<rt>wá</rt></ruby>在东海遇难，化作精卫。它一次次从西山<ruby>衔<rt>xián</rt></ruby>来树枝和石子，想填平东海。</span>',
+ lines:[
+ ['A bird sat on a branch.','一只鸟停在树枝上。'],
+ ['The girl sat next to me.','那个女孩坐在我旁边。'],
+ ['There is dirt on my boots.','我的靴子上有泥。'],
+ ['My shirt is still wet.','我的衬衫还没干。'],
+ ['Her skirt is too long.','她的裙子太长了。'],
+ ['Wash your hands first.','先洗手。'],
+ ['Turn left at the store.','到商店那里向左转。'],
+ ['The logs burn in the fire.','木头在火里燃烧。'],
+ ['Did you hurt your knee?','你的膝盖受伤了吗？'],
+ ['The cat has soft fur.','猫的毛很柔软。'],
+ ['Can you curl your toes?','你能把脚趾蜷起来吗？'],
+ ['The nurse gave me some water.','护士给了我一些水。'],
+ ['I am thirsty after the game.','比赛后我很渴。'],
+ ['A turtle swam past the boat.','一只海龟从船旁游过。'],
+ ['Their bag is on the chair.','他们的包在椅子上。']
+ ],
+ extensions:[{raw:'squIRrel',en:'squirrel',cn:'松鼠'}],
+ rows:[
+ ['third','The girl came in third.','那个女孩得了第三名。','👧🥉'],
+ ['purse','The nurse put a coin in her purse.','护士把一枚硬币放进了钱包。','🪙👛'],
+ ['chirp','I heard a bird chirp in the tree.','我听见树上有只鸟在叽喳叫。','🐦🎵'],
+ ['purple','Their tent was purple.','他们的帐篷是紫色的。','tent'],
+ ['surf','The girl can surf.','那个女孩会冲浪。','🏄‍♀️🌊'],
+ ['stir','Stir the soup first.','先搅拌一下汤。','🥄🍲'],
+ ['squirrel','The squirrel has brown fur.','这只松鼠的毛是棕色的。','🐿️🟤'],
+ ['curt','The girl gave a curt reply.','那个女孩生硬地回了一句。','curt'],
+ ['stir','The girl can stir the milk.','那个女孩会搅拌牛奶。','🥄🥛'],
+ ['squirrel','A bird and a squirrel were in the tree.','树上有一只鸟和一只松鼠。','🐦🐿️'],
+ ['surf','It is my turn to surf.','轮到我冲浪了。','🏄🌊'],
+ ['third','The third bird was still in the nest.','第三只鸟还在巢里。','nest'],
+ ['curt','Their answer was short and curt.','他们的回答简短又生硬。','curt'],
+ ['purple','Her shirt was purple with white stars.','她的紫衬衫上有白色星星。','shirt'],
+ ['purse','The girl left her purse on the bus.','那个女孩把钱包落在了公交车上。','👛🚌'],
+ ['chirp','We heard the bird chirp in the morning.','早晨我们听见了鸟叫。','🐦🌅'],
+ ['chirp','Did you hear the bird chirp?','你听见那只鸟叽喳叫了吗？','🐦🎶'],
+ ['purple','Which girl has a purple skirt?','哪个女孩穿着紫色裙子？','skirt'],
+ ['curt','Did my curt reply hurt you?','我那句生硬的回答伤到你了吗？','hurt'],
+ ['squirrel','Is the squirrel thirsty?','这只松鼠渴了吗？','🐿️💧'],
+ ['third','Is the girl in first or third place?','那个女孩排在第一还是第三？','🥇🥉'],
+ ['purse','Where did the nurse find the purse?','护士在哪里找到钱包的？','🧑‍⚕️👛'],
+ ['stir','Can you stir the paint first?','你能先搅一搅颜料吗？','🥄🎨'],
+ ['surf','Can the girl surf on a big wave?','那个女孩能在大浪上冲浪吗？','🌊🏄‍♀️'],
+ ['surf','They went to the beach to surf with their friends.','他们去海边和朋友们一起冲浪。','🏄🌴'],
+ ['purse','I found a purse in the dirt.','我在泥地里发现了一个钱包。','mud'],
+ ['curt','The girl felt bad about her curt answer.','那个女孩为自己生硬的回答感到抱歉。','sorry'],
+ ['stir','It is your turn to stir the pot.','轮到你搅拌锅里的东西了。','🥄🍲'],
+ ['purple','The girl has a purple purse.','那个女孩有一个紫色钱包。','bag','purse'],
+ ['chirp','The bird began to chirp by my window.','那只鸟开始在我窗边叽喳叫。','🐦🪟'],
+ ['third','The turtle was third in the race.','海龟在比赛中得了第三名。','🐢🥉'],
+ ['squirrel','We saw a squirrel curl up in a ball.','我们看见一只松鼠蜷成了一团。','🐿️💤']
+ ],
+ scenes:{their:['Their bag is on the chair.']},extra:[]
+})
+function picture81(line){
+ const scene=guidedUnits.get(81).rows.find(r=>r[1]===line)[3]
+ const glyph=(x,y,s,size=65)=>'<text x="'+x+'" y="'+y+'" font-size="'+size+'" text-anchor="middle">'+s+'</text>'
+ const shapes={tent:'M23 130L105 26H215L297 130ZM105 26L178 130H51Z',shirt:'M105 31L136 21Q160 57 184 21L215 31L250 74L212 94L202 78V139H118V78L108 94L70 74Z',skirt:'M118 25H202L246 136H74Z',bag:'M99 60H221L238 129H82Z'}
+ if(shapes[scene])return (scene==='bag'?'<circle cx="160" cy="63" r="34" fill="none" stroke="#553481" stroke-width="9"/>':'')+'<path d="'+shapes[scene]+'" stroke="#532888" stroke-width="5" fill="#9345dc" fill-rule="evenodd"/>'+(scene==='shirt'?glyph(145,88,'★',27).replace('<text','<text fill="white"')+glyph(178,116,'★',26).replace('<text','<text fill="white"'):'')
+ if(scene==='mud')return '<ellipse cx="160" cy="118" rx="119" ry="28" fill="#845131"/>'+glyph(160,118,'👛')
+ if(scene==='nest')return glyph(232,147,'🪹',86)+glyph(228,97,'🐦',49)+glyph(55,59,'🐦',50)+glyph(125,78,'🐦',50)
+ if(['curt','sorry','hurt'].includes(scene))return glyph(68,124,scene==='sorry'?'😔':'😒')+glyph(251,124,scene==='sorry'?'🙂':'😢')+glyph(151,69,'💬',61)
  const [a,b]=scene.match(/.(?:\uFE0F)?(?:\u200D.(?:\uFE0F)?)*/gu)
  return glyph(84,110,a)+glyph(234,110,b)
 }
