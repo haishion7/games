@@ -48,6 +48,7 @@ taskPicture=function(item,j){
   const eyes=en==='cat'?'<path d="M34 36v4M66 36v4" stroke-width="6"/>':''
   return shade+(art?'<g transform="translate('+(cx-size/2)+' '+(133-size*.9)+') scale('+size/100+')" stroke="#523832" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">'+art+eyes+'</g>':'<text x="'+cx+'" y="119" text-anchor="middle" font-family="Apple Color Emoji,Segoe UI Emoji,Noto Color Emoji,sans-serif" font-size="'+Math.round(size*.79)+'">'+glyph+'</text>')
  }
+ if(j===90)return head+wall+floor+picture90(line)+"</svg>"
  if(j===89)return head+wall+floor+picture89(line)+"</svg>"
  if(j===88)return head+wall+floor+picture88(line)+"</svg>"
  if(j===87)return head+wall+floor+picture87(line)+"</svg>"
@@ -6809,6 +6810,82 @@ function picture89(line){
  if(scene==='hood'||scene==='rain')return (scene==='rain'?glyph(65,62,'🌧️',47):'')+'<path d="M88 148V111Q88 89 110 82C76 -12 244 -12 210 82Q232 89 232 111V148Z" fill="#079494" stroke="#075967" stroke-width="5"/>'+glyph(160,91,'🙂',67)
  if(scene==='shelf')return glyph(145,108,'📚',84)+'<path d="M27 116H293" stroke="#87522c" stroke-width="12"/>'
  if(['box','hat','coat'].includes(scene))return hook+(scene==='box'?glyph(159,153,'📦',44)+glyph(159,113,'👧',49):glyph(160,131,scene==='hat'?'🧢':'🧥',78))
+ const [a,b]=scene.match(/.(?:\uFE0F)?(?:\u200D.(?:\uFE0F)?)*/gu)
+ return glyph(84,110,a)+glyph(234,110,b)
+}
+
+installGuided(90,{
+ goal:'还记得上关的 Could you put the bread on the table? 今天把面包换成勺子，读 Could you put the spoon on the table? 听 put 和 spoon，哪一个音更圆、更长？',
+ soundWords:['book','boot','pull','pool','good','food','blood','mud','soon','spoon','moon','room','broom','tooth','smooth','stool'],
+ question:'哪个词和 moon 一样有 /uː/？留意嘴唇收圆的程度和声音的长短。',
+ pairs:[['man','男人'],['good','好的'],['sun','太阳'],['rug','小地毯'],['pull','拉'],['cook','做饭'],['book','书'],['took','拿了'],['push','推'],['shut','关上'],['brush','刷子'],['stop','停下'],['rod','杆子'],['stood','站了']],
+ pairHints:['先闭唇哼 /m/。moon 收圆嘴唇读长音，man 张口读 /æ/，最后都读鼻音 /n/。','两个词都有 oo，最后都有 /d/。food 先让上牙碰下唇，再圆唇读 /uː/。good 的 oo 短而放松。','先发 /s/。soon 中间圆唇读长音，sun 中间张口读 /ʌ/。结尾都是 /n/。','room 读 /r/ 后圆唇发长音，最后闭唇哼 /m/。rug 中间读 /ʌ/，最后是 /ɡ/。','开头 /p/ 和末尾 /l/ 不动。pool 中间圆唇发长音，pull 放松读短音。','cool 和 cook 都先发 /k/。cool 中间拉长，最后抬舌尖发 /l/。cook 中间短，最后发 /k/。','先闭唇发 /b/。boot 的 oo 读长音，最后是 /t/。book 的 oo 读短音，最后是 /k/。','tooth 先读 /t/，再圆唇发长音，最后舌尖放在牙齿之间轻轻送气。took 用短音接 /k/。','spoon 先把 /sp/ 连起来，圆唇读 /uː/ 后接 /n/。push 用短音接 /ʃ/。','smooth 的 /s/ 和 /m/ 要连读。圆唇发长音后舌尖放在牙齿之间，带声读 /ð/。shut 中间读 /ʌ/。','先把 /br/ 连起来。broom 读长音后闭唇，brush 读 /ʌ/ 后轻轻送气发 /ʃ/。','scoop 开头的 sc 读 /sk/，接 /uː/。stop 开头读 /st/，中间张口读短 o。最后都闭唇。','这里按 /ruːt/ 读 root。先发 /r/，再圆唇读长音，最后是 /t/。rod 的短 o 后面是 /d/。','开头都是 /st/。stool 中间长，结尾读 /l/。stood 中间短，结尾读 /d/。'],
+ heart:['blood','food','good'],
+ title:'<ruby>獙<rt>bì</rt>獙<rt>bì</rt></ruby>',
+ lore:'<b><ruby>獙<rt>bì</rt>獙<rt>bì</rt></ruby> · 姑<ruby>逢<rt>féng</rt></ruby>之山</b><small>《山海经·东山经》</small><span>上关的朱<ruby>獳<rt>rú</rt></ruby>像狐狸，长着鱼<ruby>鳍<rt>qí</rt></ruby>。姑逢山也有一只像狐狸的小兽，背上却长着翅膀！</span><span>“其音如<ruby>鸿<rt>hóng</rt>雁<rt>yàn</rt></ruby>”，说的是它的叫声像大雁。闭上眼睛听见雁叫，睁眼看见狐狸，你会猜到它是谁吗？</span>',
+ lines:[
+ ['The moon is high in the sky.','月亮高挂在天空中。'],
+ ['The food is still hot.','食物还很烫。'],
+ ['We will be home soon.','我们很快就到家了。'],
+ ['My room has a big window.','我的房间有一扇大窗户。'],
+ ['We can swim in the pool.','我们可以在泳池里游泳。'],
+ ['The water feels cool.','水摸起来凉凉的。'],
+ ['I found my boot by the door.','我在门边找到了靴子。'],
+ ['I have a loose tooth.','我有一颗牙松了。'],
+ ['Could you put the spoon on the table?','你能把勺子放在桌上吗？'],
+ ['This rock feels smooth.','这块石头摸起来很光滑。'],
+ ['I swept the floor with a broom.','我用扫帚扫了地。'],
+ ['Use a spoon to scoop up the rice.','用勺子把米饭舀起来。'],
+ ['A tree root came out of the ground.','一条树根露出了地面。'],
+ ['I sat on a stool.','我坐在小凳子上。'],
+ ['I saw a drop of blood on my knee.','我看见膝盖上有一滴血。']
+ ],
+ rows:[
+ ['zoo','We took food to the zoo.','我们带了食物去动物园。','🧺🦓'],
+ ['noon','The pool will open at noon.','泳池中午开放。','noon'],
+ ['school','I left my boot at school.','我把靴子落在学校了。','🥾🏫'],
+ ['bedroom','The broom is behind my bedroom door.','扫帚在我的卧室门后。','🧹🚪'],
+ ['rooftop','The moon is above the rooftop.','月亮在屋顶上方。','moon'],
+ ['afternoon','We swim in the pool each afternoon.','我们每天下午都去泳池游泳。','🕒🏊'],
+ ['cartoon','The cartoon will start soon.','动画片马上就要开始了。','tv'],
+ ['toothbrush','I use a soft toothbrush to clean my loose tooth.','我用软毛牙刷清洁那颗松动的牙。','🪥🦷'],
+ ['cartoon','In the cartoon a cat flew to the moon.','动画片里，一只猫飞到了月球。','🐈🌙'],
+ ['school','Our school has a big pool.','我们学校有一个大泳池。','🏫🏊'],
+ ['afternoon','The room gets warm in the afternoon.','下午房间里会暖和起来。','☀️🛋️'],
+ ['toothbrush','I put my toothbrush in a cup on the stool.','我把牙刷放进了凳子上的杯子里。','cup'],
+ ['noon','The food will be ready at noon.','食物中午就能做好。','🕛🍲'],
+ ['zoo','We will see the baby zebra at the zoo soon.','我们很快就能在动物园看到小斑马了。','🦓🍼'],
+ ['bedroom','I can see the moon from my bedroom.','我从卧室能看到月亮。','🛏️🌙'],
+ ['rooftop','A bird on the rooftop sang as the moon came up.','月亮升起时，一只鸟在屋顶上唱歌。','bird'],
+ ['toothbrush','Can a toothbrush clean a smooth rock?','牙刷能把一块光滑的石头刷干净吗？','🪥🪨'],
+ ['bedroom','Can you see the moon from your bedroom?','你从卧室能看到月亮吗？','window'],
+ ['zoo','What food does the monkey eat at the zoo?','动物园里的那只猴子吃什么食物？','🐒🍌'],
+ ['cartoon','Can we watch a cartoon in your room?','我们能在你的房间看动画片吗？','tv'],
+ ['noon','Will the water in the pool be cool at noon?','中午泳池里的水会凉吗？','noon'],
+ ['rooftop','Can you see the moon over the rooftop?','你能看见屋顶上方的月亮吗？','moon'],
+ ['school','What food do you like at school?','你喜欢学校里的什么食物？','🏫🍱'],
+ ['afternoon','Did you lose a tooth this afternoon?','你今天下午掉了一颗牙吗？','🕒🦷'],
+ ['noon','At noon we sat by the pool.','中午我们坐在泳池边。','noon'],
+ ['toothbrush','I left my toothbrush in the hotel room.','我把牙刷落在酒店房间里了。','🪥🏨'],
+ ['rooftop','The cat came down from the rooftop for food.','猫从屋顶下来找吃的。','cat'],
+ ['afternoon','A cool wind blew all afternoon.','凉风吹了一下午。','🌬️🕒'],
+ ['school','Our school trip to the zoo starts soon.','我们学校的动物园之旅马上开始。','🏫🦓','zoo'],
+ ['cartoon','The dog in the cartoon ran off with my boot.','动画片里的狗叼着我的靴子跑了。','🐕🥾'],
+ ['zoo','We found a cool spot by a tree at the zoo.','我们在动物园的树旁找了个凉快的地方。','🌳🦒'],
+ ['bedroom','I put a stool by the bed in my bedroom.','我在卧室的床边放了一张凳子。','bed']
+ ],
+ scenes:{blood:['I saw a drop of blood on my knee.']},extra:[]
+})
+function picture90(line){
+ const scene=guidedUnits.get(90).rows.find(r=>r[1]===line)[3]
+ const glyph=(x,y,s,size=61)=>'<text x="'+x+'" y="'+y+'" font-size="'+size+'" text-anchor="middle">'+s+'</text>'
+ const stool='<path d="M169 144L178 88H236L247 144M178 117H237" fill="none" stroke="#8f5939" stroke-width="9"/><rect x="157" y="80" width="98" height="14" rx="6" fill="#b36e44"/>'
+ if(scene==='bed')return stool+glyph(80,131,'🛏️',79)
+ if(scene==='cup')return stool+'<path d="M200 69L224 14" stroke="#12858c" stroke-width="7"/><path d="M220 19L236 26" stroke="#168887" stroke-width="14"/><path d="M182 42H230L224 80H188Z" fill="#689ac2"/>'
+ if(scene==='tv')return '<rect x="62" y="11" width="196" height="117" rx="13" fill="#abe0fb" stroke="#424256" stroke-width="11"/><path d="M160 127V141M122 142H198" stroke="#424256" stroke-width="10"/>'+glyph(160,99,'🐱',78)
+ if(scene==='noon')return '<path d="M0 84H320V155H0Z" fill="#42bdd7"/><path d="M0 128Q40 112 80 128T160 128T240 128T320 128" fill="none" stroke="white" stroke-width="4"/>'+glyph(70,70,'🕛')+glyph(205,121,'🏊')
+ if(scene==='window')return '<rect x="88" y="11" width="143" height="132" fill="#20325d" stroke="#905435" stroke-width="9"/>'+glyph(161,90,'🌙')+glyph(80,149,'🛏️')
+ if(['moon','bird','cat'].includes(scene))return '<rect width="320" height="160" fill="#283862"/><path d="M31 156L146 61H256L320 138V160Z" fill="#b45041" stroke="#6b2d23" stroke-width="6"/>'+glyph(246,52,'🌕',41)+(scene==='moon'?'':glyph(138,70,scene==='bird'?'🐦':'🐈',48))
  const [a,b]=scene.match(/.(?:\uFE0F)?(?:\u200D.(?:\uFE0F)?)*/gu)
  return glyph(84,110,a)+glyph(234,110,b)
 }
