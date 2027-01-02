@@ -48,6 +48,7 @@ taskPicture=function(item,j){
   const eyes=en==='cat'?'<path d="M34 36v4M66 36v4" stroke-width="6"/>':''
   return shade+(art?'<g transform="translate('+(cx-size/2)+' '+(133-size*.9)+') scale('+size/100+')" stroke="#523832" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">'+art+eyes+'</g>':'<text x="'+cx+'" y="119" text-anchor="middle" font-family="Apple Color Emoji,Segoe UI Emoji,Noto Color Emoji,sans-serif" font-size="'+Math.round(size*.79)+'">'+glyph+'</text>')
  }
+ if(j===95)return head+wall+floor+picture95(line)+"</svg>"
  if(j===94)return head+wall+floor+picture94(line)+"</svg>"
  if(j===93)return head+wall+floor+picture93(line)+"</svg>"
  if(j===92)return head+wall+floor+picture92(line)+"</svg>"
@@ -7213,6 +7214,83 @@ function picture94(line){
  if(['hat','head','draw','down'].includes(scene))return glyph(({hat:'🎩',head:'👦',draw:'✏️',down:'⬇️'})[scene],104,124,74)+feather
  if(['red','blue','wash','hall'].includes(scene))return (scene==='wash'?water+glyph('💧',54,96):scene==='hall'?glyph('🚪',52,123):'')+'<g transform="translate('+(scene==='hall'?38:0)+' 0)"><path d="M137 30Q160 69 183 30L207 38L253 108L226 126L202 88V141H118V88L94 126L67 108L113 38Z" fill="'+(scene==='red'?'#dd4140':'#227cca')+'" stroke="#413647" stroke-width="4"/><path d="M119 90H201M119 106H201" stroke="#ffefd3" stroke-width="8"/></g>'
  if(scene==='ball')return glyph('🏀',158,110,104)+'<path d="M70 118H250L270 145H50Z" fill="#57789f"/><rect x="131" y="125" width="55" height="16" fill="white"/>'
+ const [a,b]=scene.match(/.(?:\uFE0F)?(?:\u200D.(?:\uFE0F)?)*/gu)
+ return glyph(a,86,110)+glyph(b,234,110)
+}
+installGuided(95,{
+ goal:'上关问 Do you want to play ball? 今天换成 Do you want to play with my toy? 再问 What are you doing? 听听 toy 和 doing 的元音一样吗？',
+ soundWords:['coin','toy','oil','all','boil','bowl','soil','sail','boy','joy','point','paint','enjoy','royal','doing','do'],
+ question:'听听哪个词有从 /ɔ/ 滑到 /ɪ/ 的声音。它写成 oi 还是 oy？',
+ pairs:[['all','全部'],['bowl','碗'],['cone','圆锥体'],['sail','船帆'],['cool','凉快的'],['van','面包车'],['bay','海湾'],['tie','领带'],['jam','果酱'],['see','看见'],['key','钥匙'],['paint','画画'],['doing','正在做']],
+ pairHints:['oil 从圆唇滑向 /ɪ/ 再接 /l/。all 不滑向 /ɪ/。','boil 中间是 /ɔɪ/，bowl 中间是 /oʊ/。最后都要用舌尖碰上齿后面。','coin 从 /k/ 接 /ɔɪ/ 再接 /n/。cone 中间读 /oʊ/。','soil 的 oi 从圆唇开始，sail 的 ai 从 /e/ 开始。','coil 听得到 /ɔɪ/ 的滑动，cool 的 oo 保持圆唇。','void 的 oi 读 /ɔɪ/，末尾接 /d/。van 中间张口读 /æ/。','boy 的 oy 从圆唇开始，bay 的 ay 从 /e/ 开始。','toy 的 oy 读 /ɔɪ/，tie 的 ie 读 /aɪ/。注意起始口形。','joy 和 jam 都从 /dʒ/ 开始。joy 读完 /ɔɪ/ 就停，jam 最后闭唇。','soy 的 oy 从圆唇滑向 /ɪ/，see 的 ee 保持 /iː/。','coy 和 key 都从 /k/ 开始。coy 有滑动，key 是长音 /iː/。','point 和 paint 都以 /nt/ 结尾，中间分别是 /ɔɪ/ 和 /eɪ/。','enjoy 的第二拍是 joy。doing 分成 do 和 ing，不能把中间的 oi 合起来读。'],
+ heart:['doing','enjoy','point'],
+ title:'<ruby>鮯<rt>gé</rt>鮯<rt>gé</rt></ruby>之鱼',
+ lore:'<b><ruby>鮯<rt>gé</rt>鮯<rt>gé</rt></ruby>之鱼 · 深泽</b><small>《山海经·东山经》</small><span>上关的妴（yuàn）胡长着鱼眼睛。这次来到深泽，水里真有一条怪鱼！它的身子像鲤（lǐ）鱼，身下长着六只脚，尾巴却像鸟的尾巴。</span>',
+ lines:[
+ ['Dad put some oil in the pan.','爸爸在锅里放了点油。'],
+ ['We need to boil the water first.','我们得先把水烧开。'],
+ ['I found a coin under the bed.','我在床下找到了一枚硬币。'],
+ ['Put the seed in the soil.','把种子放进土里。'],
+ ['There is a coil of rope on the boat.','船上有一卷绳子。'],
+ ['This ticket is void after today.','这张票过了今天就失效了。'],
+ ['The boy caught the ball.','男孩接住了球。'],
+ ['Do you want to play with my toy?','你想玩我的玩具吗？'],
+ ['The kids jumped for joy.','小朋友们开心得跳了起来。'],
+ ['Would you like some soy milk?','你想喝点豆奶吗？'],
+ ['She gave me a coy smile.','她羞涩地朝我笑了笑。'],
+ ['Can you point to the moon?','你能指一指月亮吗？'],
+ ['I enjoy making paper boats.','我喜欢折纸船。'],
+ ['What are you doing?','你正在做什么？']
+ ],
+ rows:[
+ ['cowboy','The boy put on a cowboy hat.','男孩戴上了一顶牛仔帽。','hat'],
+ ['noise','My toy car makes a loud noise.','我的玩具车会发出很大的噪声。','🚗🔊'],
+ ['royal','The boy waves at the royal family.','男孩正在向王室一家挥手。','👋👑'],
+ ['joint','Point to the joint in your knee.','指一指你的膝关节。','knee'],
+ ['annoy','That toy can annoy the cat.','那个玩具可能会惹恼猫。','🐭😾'],
+ ['choice','Soy milk is a good choice.','豆奶是个不错的选择。','🥛✅'],
+ ['destroy','A wave can destroy a toy boat.','一个浪头就能毁掉一只玩具船。','🌊⛵'],
+ ['toilet','The boy closed the toilet lid.','男孩盖上了马桶盖。','lid'],
+ ['royal','We enjoy stories about the royal family.','我们喜欢听王室一家的故事。','📖👑'],
+ ['destroy','Too much oil can destroy the plants in the soil.','太多的油会毁掉土里的植物。','oil'],
+ ['joint','The toy robot has a joint in each arm.','玩具机器人每条手臂上都有一个关节。','robot'],
+ ['toilet','The boy put a roll of toilet paper on the shelf.','男孩在架子上放了一卷卫生纸。','roll'],
+ ['noise','The boy heard a noise under the bed.','男孩听到床下有响声。','🛏️🔊'],
+ ['annoy','Please do not annoy the boy while he reads.','请不要在男孩看书时打扰他。','📖🤫'],
+ ['choice','The red toy was my first choice.','那个红色玩具是我的首选。','🚗✅'],
+ ['cowboy','My toy cowboy rides a horse.','我的玩具牛仔骑着一匹马。','🤠🐴'],
+ ['choice','Which toy is your first choice?','你最想选哪个玩具？','🧸🚗'],
+ ['cowboy','What is the cowboy doing on the farm?','牛仔正在农场做什么？','🤠🐄'],
+ ['toilet','Can you point to the toilet sign?','你能指一指厕所标志吗？','👉🚻'],
+ ['annoy','Does my toy drum annoy you?','我的玩具鼓会吵到你吗？','🥁😣'],
+ ['royal','Do you enjoy drawing a royal crown?','你喜欢画一顶王冠吗？','✏️👑'],
+ ['noise','What is making that noise in the toy box?','玩具箱里是什么在发出那种声音？','📦🔊'],
+ ['joint','Can you point to your elbow joint?','你能指一指你的肘关节吗？','elbow'],
+ ['destroy','Did the wind destroy your toy plane?','风把你的玩具飞机吹坏了吗？','💨✈️'],
+ ['joint','I can fix the broken joint in my toy robot.','我能修好玩具机器人坏掉的关节。','fix'],
+ ['annoy','My loud toy might annoy the baby.','我那吵闹的玩具可能会吵到宝宝。','🥁👶'],
+ ['destroy','The boy saw a storm destroy the bridge.','男孩看到暴风雨毁掉了桥。','⛈️🌉'],
+ ['royal','The boy drew a royal castle.','男孩画了一座王室城堡。','👑🏰'],
+ ['toilet','The boy washed his hands after using the toilet.','男孩上完厕所后洗了手。','🧼🚽'],
+ ['cowboy','The toy cowboy made a funny noise.','玩具牛仔发出了滑稽的声音。','🤠🔊','noise'],
+ ['choice','The boy had a choice of two hats.','男孩可以从两顶帽子中选一顶。','🎩🧢'],
+ ['noise','The coin made a noise when it hit the floor.','硬币落地时发出了响声。','🪙🔊']
+ ],
+ scenes:{doing:['What are you doing?']},extra:[]
+})
+function picture95(line){
+ const scene=guidedUnits.get(95).rows.find(r=>r[1]===line)[3]
+ const glyph=(s,x,y,size=66)=>'<text text-anchor="middle" x="'+x+'" y="'+y+'" font-size="'+size+'">'+s+'</text>'
+ const mark=(x,y)=>'<circle cx="'+x+'" cy="'+y+'" r="20" fill="#ffd03966" stroke="#d94828" stroke-width="5"/>'
+ if(scene==='hat')return glyph('🤠',160,128,111)
+ if(scene==='knee'||scene==='elbow'){
+  const knee=scene==='knee'
+  return '<g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="'+(knee?'M98 51L195 51V126H226':'M110 36V114L195 58')+'" stroke="#e59b61" stroke-width="29"/><path d="'+(knee?'M83 50H142':'M110 32V67')+'" stroke="#4484cd" stroke-width="42"/></g>'+(knee?mark(195,51)+glyph('👟',219,146,46):mark(110,114)+glyph('✋',208,57,47))
+ }
+ if(scene==='robot'||scene==='fix')return '<path d="M89 132V84H237V128" fill="none" stroke="#63758a" stroke-width="19"/>'+glyph('🤖',163,115,85)+mark(89,84)+(scene==='fix'?glyph('🔧',54,67,47):mark(237,84))
+ if(scene==='lid')return '<g fill="white" stroke="#457ca6" stroke-width="5"><rect x="60" y="18" width="55" height="69" rx="8"/><path d="M85 77V142H190L177 126Q231 114 237 77Z"/><rect x="112" y="61" width="133" height="15" rx="7" fill="#a8daf7"/></g>'+glyph('⬇️',176,53,40)
+ if(scene==='roll')return '<rect x="56" y="115" width="208" height="17" fill="#87522c"/>'+glyph('🧻',160,107,88)
+ if(scene==='oil')return '<path d="M0 117H320" stroke="#83583d" stroke-width="77"/>'+glyph('🌱',195,100,83)+'<ellipse cx="138" cy="121" rx="69" ry="16" fill="#342918"/><path d="M87 20Q42 96 87 94Q132 96 87 20" fill="#483321"/>'
  const [a,b]=scene.match(/.(?:\uFE0F)?(?:\u200D.(?:\uFE0F)?)*/gu)
  return glyph(a,86,110)+glyph(b,234,110)
 }
