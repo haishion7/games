@@ -48,6 +48,7 @@ taskPicture=function(item,j){
   const eyes=en==='cat'?'<path d="M34 36v4M66 36v4" stroke-width="6"/>':''
   return shade+(art?'<g transform="translate('+(cx-size/2)+' '+(133-size*.9)+') scale('+size/100+')" stroke="#523832" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">'+art+eyes+'</g>':'<text x="'+cx+'" y="119" text-anchor="middle" font-family="Apple Color Emoji,Segoe UI Emoji,Noto Color Emoji,sans-serif" font-size="'+Math.round(size*.79)+'">'+glyph+'</text>')
  }
+ if(j===74)return head+wall+floor+picture74(line)+"</svg>"
  if(j===73)return head+wall+floor+picture73(line)+"</svg>"
  if(j===72)return head+wall+floor+picture72(line)+"</svg>"
  if(j===71)return head+wall+floor+picture71(keys[0],words)+"</svg>"
@@ -512,10 +513,10 @@ function installGuided(j,u){
   if(!pool.includes(line))pool.push(line)
  }
  l.study.forEach((w,i)=>add(w.en,u.lines[i][0]))
- const challenges=u.rows.map(([key,line,cn,icon],i)=>{
+ const challenges=u.rows.map(([key,line,cn,icon,second],i)=>{
   const k=Math.floor(i*4/u.rows.length),w=words.get(key)
   remember(line,cn,80+i)
-  const item=k===3?doubleTask(line,cn,[w]):entry(line,cn,w,['letter','read','speak'][k])
+  const item=k===3?doubleTask(line,cn,second?[w,words.get(second)]:[w]):entry(line,cn,w,['letter','read','speak'][k])
   item.icon=icon||plazaIcon(key)||'🌟'
   banks[k].push(item)
   add(key,line)
@@ -5487,4 +5488,81 @@ function picture73(line){
  const lands=left==='🦋'&&['✋','👒','🌹'].includes(right)
  if(lands)return glyph(160,144,right)+'<g transform="translate(64 0) scale(.6)">'+glyph(160,100,left)+'</g>'
  return (left==='7'?calendar:glyph(80,113,left))+(right==='🫙'?jar:glyph(233,113,right))
+}
+
+installGuided(74,{
+ goal:'上一关问过 Why did the baby cry? 把 baby 和 cry 各读一次。哪个词的结尾像 me，哪个像 my？今天把 baby 换成 puppy，再说一次这个问题。',
+ soundWords:['my','me','cry','baby','sky','sunny','try','happy','wind','windy','fun','funny','tiny','reply','busy','lazy'],
+ question:'先拍手数音节，再听哪个词最后轻轻读 /iː/。',
+ pairs:[['my','我的'],['spy','间谍'],['sun','太阳'],['fun','乐趣'],['cry','哭'],['hand','手'],['wind','风'],['sky','天空'],['shy','害羞的'],['dry','干燥的'],['by','在旁边'],['day','白天'],['try','尝试'],['fly','飞'],['reply','回答']],
+ pairHints:['my 只有一拍，从 /a/ 滑到 /ɪ/。happy 拍两下，第二拍嘴角稍微展开。','puppy 的两个 p 连在一起只读一个 /p/，再轻轻接 /iː/。spy 的 y 读 /aɪ/。','sun 加上轻轻的一拍就能读出 sunny。写的时候再加一个 n 和 y。','fun 和 funny 的第一拍相同，funny 末尾多出 /iː/，两个 n 只读一次。','candy 的 d 要和 /iː/ 连起来。cry 的 /kr/ 直接接 /aɪ/。','读 hand 后再添一个 /iː/，连起来就是 handy。','表示风的 wind 读短 i。windy 最后一拍的 y 则轻轻读 /iː/。','messy 的 ss 只读一个 /s/，再接 /iː/。sky 只有一拍。','silly 的开头是 /s/，结尾是 /iː/。shy 的 sh 一起读 /ʃ/，结尾是 /aɪ/。','rocky 的 ck 一起读 /k/，再轻轻接 /iː/。dry 只有一拍。','baby 的第一拍读长 a，第二拍读 /biː/。by 读 /baɪ/。','lady 先读 /leɪ/，再读 /diː/。day 的 ay 合起来读 /eɪ/。','tiny 第一拍就有 try 的 /aɪ/，但还有第二拍 /niː/。听清最后一个音。','fuzzy 的 zz 读一个带声的 /z/，再接 /iː/。fly 直接从 /fl/ 滑到 /aɪ/。','两个词都是两拍。lazy 前重后轻，y 读 /iː/。reply 后一拍重，y 读 /aɪ/。'],
+ heart:['busy','baby','by'],
+ title:'<ruby>鶌<rt>qū</rt>鶋<rt>jū</rt></ruby>',
+ lore:'<b><ruby>鶌<rt>qū</rt>鶋<rt>jū</rt></ruby> · 马成之山</b><small>《山海经·北山经》</small><span>还记得黑头白身的天马吗？同一座山上还住着一只像乌鸦的鸟。看它的头，颜色正好和天马相反！</span><span>书里说它“首白而身青，足黄”。白脑袋、青色的身体、黄色的脚。合上卡片，你能按从头到脚的顺序说出这三种颜色吗？</span>',
+ lines:[
+ ['I am happy to see you.','见到你我很开心。'],
+ ['Why did the puppy cry?','小狗为什么叫得那么伤心？'],
+ ['It is sunny outside.','外面阳光明媚。'],
+ ['That funny story made me laugh.','那个有趣的故事把我逗笑了。'],
+ ['I saved some candy for you.','我给你留了些糖果。'],
+ ['Keep a towel handy.','把毛巾放在手边。'],
+ ['It is too windy to fly my kite.','风太大了，我放不了风筝。'],
+ ['My desk is messy.','我的书桌很乱。'],
+ ['We made silly faces.','我们做了些傻乎乎的鬼脸。'],
+ ['Walk slowly on the rocky path.','在这条多石的小路上慢慢走。'],
+ ['The baby can sit up now.','宝宝现在能自己坐起来了。'],
+ ['The lady by the gate is my mom.','大门旁的那位女士是我妈妈。'],
+ ['A tiny bird sat on the fence.','一只小小的鸟停在围栏上。'],
+ ['My blanket is soft and fuzzy.','我的毯子软软的，毛茸茸的。'],
+ ['Our lazy cat likes to nap.','我们家的懒猫喜欢打盹。'],
+ ['Dad is busy making lunch.','爸爸正忙着做午饭。']
+ ],
+ extensions:[{raw:'muddY',en:'muddy',cn:'沾满泥的'},{raw:'shadY',en:'shady',cn:'背阴的'},{raw:'dustY',en:'dusty',cn:'满是灰尘的'},{raw:'foggY',en:'foggy',cn:'有雾的'}],
+ rows:[
+ ['belly','My puppy loves a belly rub.','我的小狗喜欢别人给它揉肚子。','🐕✋'],
+ ['empty','The candy jar is empty.','糖果罐空了。','jar'],
+ ['rainy','Keep your boots handy on rainy days.','下雨天把雨靴放在手边。','🌧️🥾'],
+ ['lucky','I found a lucky coin in my messy room.','我在乱糟糟的房间里找到了一枚幸运币。','🪙🛏️'],
+ ['muddy','The puppy left a muddy paw print.','小狗留下了一个带泥的爪印。','🐕🐾'],
+ ['shady','The baby is asleep in a shady spot.','宝宝在阴凉处睡着了。','🌳👶'],
+ ['dusty','I found my fuzzy bear on a dusty shelf.','我在满是灰尘的架子上找到了我的毛绒熊。','shelf'],
+ ['foggy','It was foggy on the rocky hill.','石头遍布的山丘上起雾了。','🌫️⛰️'],
+ ['shady','On sunny days we sit on a shady bench.','晴天我们坐在背阴的长椅上。','bench'],
+ ['muddy','The lady took off her muddy boots.','那位女士脱下了沾满泥的靴子。','👩🥾'],
+ ['empty','My puppy sat by the empty bowl.','我的小狗坐在空碗旁边。','bowl'],
+ ['foggy','It was foggy at first and sunny by lunch.','起初有雾，到了午饭时就放晴了。','🌫️☀️'],
+ ['lucky','I felt lucky to find my lost puppy.','找回了走失的小狗，我觉得自己很幸运。','🍀🐕'],
+ ['rainy','We play a silly game on rainy days.','下雨天我们玩一个逗趣的游戏。','🌧️🎲'],
+ ['belly','The baby has a tiny belly button.','宝宝有一个小小的肚脐。','👶👇'],
+ ['dusty','The busy shop was full of dusty boxes.','那家热闹的商店里堆满了落灰的箱子。','📦📦'],
+ ['rainy','Is it windy or rainy today?','今天刮风还是下雨？','💨🌧️'],
+ ['dusty','Why is my messy desk so dusty?','我乱糟糟的书桌上怎么这么多灰？','desk'],
+ ['belly','Can you rub the belly of this lazy cat?','你能给这只懒猫揉揉肚子吗？','🐈✋'],
+ ['lucky','Why is the lady so lucky?','这位女士为什么这么幸运？','👩🍀'],
+ ['foggy','Can you see the tiny boat on a foggy day?','起雾的日子里，你看得到那条小船吗？','🌫️⛵'],
+ ['empty','Is the seat by the lady empty?','那位女士旁边的座位空着吗？','👩🪑'],
+ ['shady','Can we find a shady spot for the puppy?','我们能给小狗找个阴凉的地方吗？','🌳🐕'],
+ ['muddy','How did your fuzzy socks get so muddy?','你的毛绒袜怎么沾了这么多泥？','🧦🟤'],
+ ['foggy','It was windy and foggy by the lake.','湖边又刮风又起雾。','💨🌫️'],
+ ['belly','The funny dog rolled over to show us his belly.','那只逗趣的狗翻过身，给我们看它的肚子。','🐶↩️'],
+ ['shady','Our lazy dog found a shady tree.','我家的懒狗找到了一棵能遮阴的树。','🐕🌳'],
+ ['lucky','My lucky hat makes me happy.','戴上幸运帽让我很开心。','🍀🧢'],
+ ['dusty','A wet cloth is handy for a dusty desk.','擦满是灰尘的书桌时，湿布很管用。','desk'],
+ ['muddy','The rocky path was muddy after the rain.','雨后，那条多石的小路满是泥。','🌧️🪨'],
+ ['rainy','My puppy loves a rainy day.','我的小狗喜欢雨天。','🐕🌧️','day'],
+ ['empty','Put the empty box by the candy jar.','把空盒子放在糖果罐旁边。','📦🍬']
+ ],
+ scenes:{busy:['Dad is busy making lunch.'],day:['It was a sunny day.','My puppy loves a rainy day.']},extra:[['It was a sunny day.','那是个晴天。']]
+})
+function picture74(line){
+ const scene=guidedUnits.get(74).rows.find(row=>row[1]===line)[3]
+ const glyph=(x,y,s,size=71)=>'<text x="'+x+'" y="'+y+'" font-size="'+size+'" text-anchor="middle">'+s+'</text>'
+ const dust=Array.from({length:15},(_,i)=>'<circle cx="'+(90+i*10)+'" cy="'+(86-i*17%10)+'" r="'+(2+i%3)+'" fill="#8c785e"/>').join('')
+ const table='<path d="M62 91h198M80 92v48M242 92v48" stroke="#855636" stroke-width="12"/>'
+ if(scene==='jar')return '<rect x="99" y="32" width="122" height="108" rx="24" fill="#fff" fill-opacity=".6" stroke="#3085a0" stroke-width="5"/><rect x="91" y="21" width="138" height="24" rx="8" fill="#cf5143"/>'+glyph(160,111,'🍬',48)+'<path d="M121 61l78 58" stroke="#c1423a" stroke-width="6"/>'
+ if(scene==='shelf'||scene==='desk')return table+dust+glyph(148,80,scene==='shelf'?'🧸':line.includes('cloth')?'🧽':'📚',62)
+ if(scene==='bowl')return glyph(92,116,'🐕')+'<path d="M152 92h130q-66 109-130 0" fill="#69c7ec" stroke="#135c8b" stroke-width="5"/><ellipse cx="217" cy="92" rx="65" ry="12" fill="white" stroke="#135c8b" stroke-width="5"/>'
+ if(scene==='bench')return glyph(145,125,'🌳',110)+'<ellipse cx="194" cy="135" rx="88" ry="10" fill="#416341" opacity=".4"/><path d="M152 104h101M165 104v29M242 104v29M165 84h77" stroke="#a46638" stroke-width="10"/>'
+ const [a,b]=Array.from(scene.replaceAll('\uFE0F',''))
+ return glyph(79,114,a)+glyph(236,114,b)
 }
